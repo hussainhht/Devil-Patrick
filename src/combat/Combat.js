@@ -37,7 +37,8 @@ export function computeDamage(attack, ctx = {}) {
 export function wrapAngle(a) {
   a = (a + Math.PI) % (Math.PI * 2);
   if (a < 0) a += Math.PI * 2;
-  return a - Math.PI;
+  const r = a - Math.PI;
+  return r <= -Math.PI ? Math.PI : r; // half-open (-PI, PI]: both seams map to +PI (BUG-103)
 }
 
 /**

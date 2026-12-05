@@ -38,7 +38,7 @@ try {
   check('C3', 'Defeat increases score and defeat counter', rulesAfterKill.score > 0 && (rulesAfterKill.defeats.total ?? Object.values(rulesAfterKill.defeats).reduce((a, b) => a + (typeof b === 'number' ? b : 0), 0)) >= 1, rulesAfterKill);
   await G(() => window.__GAME__.advance(1.0));
   const fx = await G(() => window.__GAME__.fxStats());
-  check('C4', 'Blood particles and splat decals were produced', fx.decals > 0 && (fx.bloodSpawned ?? fx.particles ?? 0) >= 0, fx);
+  check('C4', 'Blood bursts and splat decals were produced', fx.bloodBursts >= 1 && fx.decalsPlaced >= 1 && fx.decals >= 1, fx);
   await page.screenshot({ path: `${outDir}/${tag}_defeat_blood.png` });
 
   // ---------- C5: corpse falls and rests on the ground (BUG-003 runtime check) ----------
@@ -74,7 +74,7 @@ try {
   const hpBeforeSlam = await G((ids) => window.__GAME__.npcs().filter((m) => ids.includes(m.id)).map((m) => m.hp), slamTargets);
   await G(() => { const g = window.__GAME__; g.setInput({ slam: true }); g.advance(1.4); });
   const hpAfterSlam = await G((ids) => window.__GAME__.npcs().filter((m) => ids.includes(m.id)).map((m) => m.hp), slamTargets);
-  check('C8', 'Belly slam (F) jumps and damages nearby NPCs on landing', hpAfterSlam.some((h, i) => h < hpBeforeSlam[i]), { hpBeforeSlam, hpAfterSlam });
+  check('C8', 'Belly slam (F) jumps and damages BOTH nearby NPCs on landing', hpAfterSlam.length === 2 && hpAfterSlam.every((h, i) => h < hpBeforeSlam[i]), { hpBeforeSlam, hpAfterSlam });
   await page.screenshot({ path: `${outDir}/${tag}_slam.png` });
 
   // ---------- C9: collision with a house ----------
@@ -103,9 +103,12 @@ try {
   await page.screenshot({ path: `${outDir}/${tag}_devil.png` });
 
   // ---------- C13: police dispatched when heat > 0 ----------
-  await G(() => { const g = window.__GAME__; g.clearNpcs(); g.game.rules.heat = 2.5; g.advance(12); });
+  await G(() => { const g = window.__GAME__; g.clearNpcs(); g.game.rules.heat = 2.5; g.game.rules.sinceViolence = 0; g.advance(0.1); });
+  const heatSet = (await G(() => window.__GAME__.rules())).heat;
+  await G(() => window.__GAME__.advance(6));
   const police = await G(() => window.__GAME__.npcs().filter((m) => m.type === 'police' && m.alive).length);
-  check('C13', 'Police NPCs are dispatched at heat >= 1', police >= 1, { police, heat: (await G(() => window.__GAME__.rules())).heat });
+  const heatAfter = (await G(() => window.__GAME__.rules())).heat;
+  check('C13', 'Police NPCs are dispatched while heat level >= 1 (heat checked before and after)', heatSet >= 1 && heatAfter >= 1 && police >= 1, { police, heatSet, heatAfter });
 
   // ---------- C14: pause / resume via UI ----------
   await G(() => window.__GAME__.pause());

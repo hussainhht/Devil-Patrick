@@ -23,6 +23,11 @@ try {
   res.player = await page.evaluate(() => window.__GAME__.player());
   res.npcs = await page.evaluate(() => window.__GAME__.npcs().length);
   res.perf = await page.evaluate(() => window.__GAME__.perf());
+  // assertions (previously only recorded)
+  if (res.title !== 'Devil Patrick') { res.ok = false; res.fail = `title was ${res.title}`; }
+  if (res.stateAfterPlay !== 'playing') { res.ok = false; res.fail = `state after Play was ${res.stateAfterPlay}`; }
+  if (!(res.npcs >= 10)) { res.ok = false; res.fail = `only ${res.npcs} NPCs`; }
+  if (!(Math.hypot(res.player.x - 0, res.player.z - 7) > 3)) { res.ok = false; res.fail = 'player did not move'; }
 } catch (e) { res.ok = false; res.exception = String(e).slice(0, 800); }
 res.errors = errors.slice(0, 25); res.warnings = [...new Set(warnings)].slice(0, 15);
 console.log(JSON.stringify(res, null, 2));
