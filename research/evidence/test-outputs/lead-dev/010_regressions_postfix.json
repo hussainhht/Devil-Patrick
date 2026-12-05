@@ -72,10 +72,15 @@
     },
     {
       "id": "R6",
-      "desc": "View against the buoy-house wall is not blacked out (<= 3 of 9 sampled pixels near-black)",
+      "desc": "View against the buoy-house wall is not a uniform blackout (9-sample colour spread > 30)",
       "pass": true,
       "actual": {
-        "dark": 0
+        "spread": 132,
+        "first": [
+          130,
+          153,
+          162
+        ]
       }
     },
     {

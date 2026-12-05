@@ -94,8 +94,10 @@ try {
   // screenshot of the hardest case: back against the lighthouse/buoy house
   await G(() => { const g = window.__GAME__; const h = g.houses.buoy; g.teleport(h.x, h.z + 4.1, 0); g.setCamera(Math.PI, 0.3, 6.8); g.advance(0.6); });
   await page.screenshot({ path: `${outDir}/${tag}_camera_against_buoy.png` });
-  const px = await G(() => { const gl = window.__GAME__.game.renderer.getContext(); const c = gl.canvas; const buf = new Uint8Array(4 * 9); const pts = [[.25, .25], [.5, .25], [.75, .25], [.25, .5], [.5, .5], [.75, .5], [.25, .75], [.5, .75], [.75, .75]]; window.__GAME__.game.render(); let i = 0; for (const [u, v] of pts) { gl.readPixels(Math.floor(c.width * u), Math.floor(c.height * v), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, buf.subarray(i, i + 4)); i += 4; } let dark = 0; for (let k = 0; k < 9; k++) if (buf[k * 4] + buf[k * 4 + 1] + buf[k * 4 + 2] < 60) dark++; return { dark }; });
-  check('R6', 'View against the buoy-house wall is not blacked out (<= 3 of 9 sampled pixels near-black)', px.dark <= 3, px);
+  const px = await G(() => { const gl = window.__GAME__.game.renderer.getContext(); const c = gl.canvas; const buf = new Uint8Array(4 * 9); const pts = [[.25, .25], [.5, .25], [.75, .25], [.25, .5], [.5, .5], [.75, .5], [.25, .75], [.5, .75], [.75, .75]]; window.__GAME__.game.render(); let i = 0; for (const [u, v] of pts) { gl.readPixels(Math.floor(c.width * u), Math.floor(c.height * v), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, buf.subarray(i, i + 4)); i += 4; } const ch = (k) => { let lo = 255, hi = 0; for (let j = 0; j < 9; j++) { lo = Math.min(lo, buf[j * 4 + k]); hi = Math.max(hi, buf[j * 4 + k]); } return hi - lo; }; return { spread: Math.max(ch(0), ch(1), ch(2)), first: [buf[0], buf[1], buf[2]] }; });
+  // A blackout is a uniform fill (pre-fix: every sample was (42,24,48), spread 0). v1 of this check used a
+  // near-black threshold that the dark-purple fill slipped past; replaced after the pre-fix run.
+  check('R6', 'View against the buoy-house wall is not a uniform blackout (9-sample colour spread > 30)', px.spread > 30, px);
 
   // ---------- R7 (CR-006): devil fire emission is frame-rate independent ----------
   const fire = await G(() => {
