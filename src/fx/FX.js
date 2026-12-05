@@ -79,7 +79,7 @@ export class FX {
       this.rings.push({ mesh: r, life: 0, max: 0.5, radius: 4 });
     }
     this.ringNext = 0;
-    this.stats = { bloodBursts: 0, decalsPlaced: 0, comics: 0 };
+    this.stats = { bloodBursts: 0, decalsPlaced: 0, comics: 0, fireGlows: 0 };
   }
 
   _spawn(px, py, pz, vx, vy, vz, life, size, color, g, drag, kind = 0, stretch = 0) {
@@ -130,6 +130,7 @@ export class FX {
 
   fire(pos, amount = 2) {
     const r = this.rng;
+    this.stats.fireGlows += amount;
     for (let i = 0; i < amount; i++) {
       const g = this._glow();
       g.p.set(pos.x + r.float(-0.45, 0.45), pos.y + r.float(0, 1.6), pos.z + r.float(-0.45, 0.45));

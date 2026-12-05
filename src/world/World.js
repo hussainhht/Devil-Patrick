@@ -30,6 +30,7 @@ function textTexture(lines, { w = 512, h = 128, bg = '#2f8f4e', fg = '#fff', bor
   if (widest > maxW) { size = Math.floor(size * maxW / widest); g.font = `${size}px "${font}", Impact, sans-serif`; }
   lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.05 + size * 0.06));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  t.userData.textFit = { lines, maxW, widest: Math.max(...lines.map((l) => g.measureText(l).width)) }; // checked by e2e
   return t;
 }
 

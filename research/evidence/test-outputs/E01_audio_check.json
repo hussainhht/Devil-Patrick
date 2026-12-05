@@ -4,6 +4,8 @@
   "chrome": "158.0.8127.89",
   "live": {
     "contextState": "running",
+    "hiddenSuspended": false,
+    "bubbleScheduled": false,
     "loadedSamples": 9,
     "failedSamples": [],
     "activeVoices": 5,
@@ -12,31 +14,31 @@
   "offline": {
     "jump": {
       "seconds": 0.21,
-      "peak": 0.3512
+      "peak": 0.3641
     },
     "land": {
       "seconds": 0.18,
-      "peak": 0.5815
+      "peak": 0.7229
     },
     "whoosh": {
       "seconds": 0.19,
-      "peak": 0.3023
+      "peak": 0.2964
     },
     "whoosh_heavy": {
       "seconds": 0.31,
-      "peak": 0.5214
+      "peak": 0.6317
     },
     "slam": {
       "seconds": 0.68,
-      "peak": 0.7919
+      "peak": 0.841
     },
     "spin": {
       "seconds": 0.59,
-      "peak": 0.2903
+      "peak": 0.3053
     },
     "splat": {
       "seconds": 0.212,
-      "peak": 0.5405
+      "peak": 0.5538
     },
     "scream": {
       "seconds": 0.52,
@@ -60,11 +62,11 @@
     },
     "devil_on": {
       "seconds": 1.08,
-      "peak": 0.808
+      "peak": 0.8029
     },
     "devil_off": {
       "seconds": 0.62,
-      "peak": 0.4519
+      "peak": 0.4412
     },
     "combo": {
       "seconds": 0.16,
@@ -95,7 +97,7 @@
     "failedSamples": [
       "punch"
     ],
-    "peak": 0.5984
+    "peak": 0.597
   },
   "missingContext": {
     "ready": false,

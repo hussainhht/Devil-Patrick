@@ -1,0 +1,153 @@
+{
+  "tag": "regressions",
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "id": "R1",
+      "desc": "Tab moves focus through menu buttons and Enter opens Controls",
+      "pass": true,
+      "actual": {
+        "focusAfterTab": [
+          "btn-play",
+          "btn-controls",
+          "btn-settings"
+        ],
+        "onControls": true,
+        "controlsShown": true
+      }
+    },
+    {
+      "id": "R2",
+      "desc": "Back button visible without scrolling on Controls/Settings/Credits at 1280x720",
+      "pass": true,
+      "actual": {
+        "controls": {
+          "top": 515,
+          "bottom": 569,
+          "vh": 720,
+          "panelScroll": 0
+        },
+        "settings": {
+          "top": 455,
+          "bottom": 509,
+          "vh": 720,
+          "panelScroll": 0
+        },
+        "credits": {
+          "top": 482,
+          "bottom": 536,
+          "vh": 720,
+          "panelScroll": 0
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "desc": "Keyboard Tab + Enter on Back returns to the main menu",
+      "pass": true,
+      "actual": {
+        "onBack": true,
+        "backToMenu": true
+      }
+    },
+    {
+      "id": "R4",
+      "desc": "Saved sensitivity / invert-Y are applied to the camera at boot",
+      "pass": true,
+      "actual": {
+        "sens": 2.1,
+        "inv": true
+      }
+    },
+    {
+      "id": "R5",
+      "desc": "Camera is never inside a camera-blocking collider while the player hugs buildings (all sides, 2 pitches)",
+      "pass": true,
+      "actual": {
+        "samples": 230,
+        "failures": 0,
+        "firstFails": []
+      }
+    },
+    {
+      "id": "R6",
+      "desc": "View against the buoy-house wall is not blacked out (<= 3 of 9 sampled pixels near-black)",
+      "pass": true,
+      "actual": {
+        "dark": 0
+      }
+    },
+    {
+      "id": "R7",
+      "desc": "Devil fire glows per second agree within 15% at 30 vs 144 steps/s",
+      "pass": true,
+      "actual": {
+        "at30": 36,
+        "at144": 36,
+        "ratio": 1
+      }
+    },
+    {
+      "id": "R8",
+      "desc": "Main menu after a violent run shows no corpses, police, heat, decals or devil tint",
+      "pass": true,
+      "actual": {
+        "beforeMenu": {
+          "dead": 1,
+          "police": 2,
+          "heat": 2,
+          "devilTint": true,
+          "runs": 1
+        },
+        "afterMenu": {
+          "state": "menu",
+          "dead": 0,
+          "police": 0,
+          "heat": 0,
+          "score": 0,
+          "devilTint": false,
+          "decals": 0,
+          "runs": 1
+        }
+      }
+    },
+    {
+      "id": "R9",
+      "desc": "All text signs are back-to-back single-sided panels and their text fits the board",
+      "pass": true,
+      "actual": {
+        "panels": 3,
+        "all": [
+          {
+            "frontSide": true,
+            "opposed": true,
+            "fits": true,
+            "lines": [
+              "BARNACLE BURGERS"
+            ]
+          },
+          {
+            "frontSide": true,
+            "opposed": true,
+            "fits": true,
+            "lines": [
+              "CORAL ROW"
+            ]
+          },
+          {
+            "frontSide": true,
+            "opposed": true,
+            "fits": true,
+            "lines": [
+              "BUS"
+            ]
+          }
+        ],
+        "doubleSidedText": 0
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,213 @@
+{
+  "tag": "prefix",
+  "passed": 1,
+  "total": 9,
+  "checks": [
+    {
+      "id": "R1",
+      "desc": "Tab moves focus through menu buttons and Enter opens Controls",
+      "pass": false,
+      "actual": {
+        "focusAfterTab": [
+          "BODY",
+          "BODY",
+          "BODY"
+        ],
+        "onControls": false,
+        "controlsShown": false
+      }
+    },
+    {
+      "id": "R2",
+      "desc": "Back button visible without scrolling on Controls/Settings/Credits at 1280x720",
+      "pass": false,
+      "actual": {
+        "controls": {
+          "top": 629,
+          "bottom": 683,
+          "vh": 720,
+          "panelScroll": 23
+        },
+        "settings": {
+          "top": 470,
+          "bottom": 524,
+          "vh": 720,
+          "panelScroll": 0
+        },
+        "credits": {
+          "top": 497,
+          "bottom": 551,
+          "vh": 720,
+          "panelScroll": 0
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "desc": "Keyboard Tab + Enter on Back returns to the main menu",
+      "pass": false,
+      "actual": {
+        "onBack": false,
+        "backToMenu": false
+      }
+    },
+    {
+      "id": "R4",
+      "desc": "Saved sensitivity / invert-Y are applied to the camera at boot",
+      "pass": false,
+      "actual": {
+        "sens": 1,
+        "inv": false
+      }
+    },
+    {
+      "id": "R5",
+      "desc": "Camera is never inside a camera-blocking collider while the player hugs buildings (all sides, 2 pitches)",
+      "pass": false,
+      "actual": {
+        "samples": 172,
+        "failures": 172,
+        "firstFails": [
+          {
+            "tag": "urchinhouse",
+            "at": [
+              -16.1,
+              -13.1
+            ],
+            "pitch": 0.15,
+            "cam": [
+              -17.06,
+              1.74,
+              -14.06
+            ],
+            "inside": "urchinhouse"
+          },
+          {
+            "tag": "urchinhouse",
+            "at": [
+              -16.1,
+              -13.1
+            ],
+            "pitch": 0.6,
+            "cam": [
+              -16.9,
+              2.28,
+              -13.9
+            ],
+            "inside": "urchinhouse"
+          },
+          {
+            "tag": "urchinhouse",
+            "at": [
+              -14.6,
+              -17
+            ],
+            "pitch": 0.15,
+            "cam": [
+              -15.84,
+              1.74,
+              -17
+            ],
+            "inside": "urchinhouse"
+          },
+          {
+            "tag": "urchinhouse",
+            "at": [
+              -14.6,
+              -17
+            ],
+            "pitch": 0.6,
+            "cam": [
+              -15.62,
+              2.28,
+              -17
+            ],
+            "inside": "urchinhouse"
+          },
+          {
+            "tag": "urchinhouse",
+            "at": [
+              -16.1,
+              -20.9
+            ],
+            "pitch": 0.15,
+            "cam": [
+              -17.06,
+              1.74,
+              -19.94
+            ],
+            "inside": "urchinhouse"
+          },
+          {
+            "tag": "urchinhouse",
+            "at": [
+              -16.1,
+              -20.9
+            ],
+            "pitch": 0.6,
+            "cam": [
+              -16.9,
+              2.28,
+              -20.1
+            ],
+            "inside": "urchinhouse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R6",
+      "desc": "View against the buoy-house wall is not blacked out (<= 3 of 9 sampled pixels near-black)",
+      "pass": true,
+      "actual": {
+        "dark": 0
+      }
+    },
+    {
+      "id": "R7",
+      "desc": "Devil fire glows per second agree within 15% at 30 vs 144 steps/s",
+      "pass": false,
+      "actual": {
+        "at30": null,
+        "at144": null,
+        "ratio": null
+      }
+    },
+    {
+      "id": "R8",
+      "desc": "Main menu after a violent run shows no corpses, police, heat, decals or devil tint",
+      "pass": false,
+      "actual": {
+        "beforeMenu": {
+          "dead": 1,
+          "police": 2,
+          "heat": 2,
+          "devilTint": true,
+          "runs": 1
+        },
+        "afterMenu": {
+          "state": "menu",
+          "dead": 1,
+          "police": 2,
+          "heat": 2,
+          "score": 600,
+          "devilTint": true,
+          "decals": 9,
+          "runs": 1
+        }
+      }
+    },
+    {
+      "id": "R9",
+      "desc": "All text signs are back-to-back single-sided panels and their text fits the board",
+      "pass": false,
+      "actual": {
+        "panels": 0,
+        "all": [],
+        "doubleSidedText": 0
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

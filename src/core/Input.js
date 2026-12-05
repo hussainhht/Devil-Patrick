@@ -57,7 +57,9 @@ export class Input {
     if (this.locked) return;
     try {
       const p = this.canvas.requestPointerLock?.({ unadjustedMovement: true });
-      if (p && p.catch) p.catch(() => { try { this.canvas.requestPointerLock(); } catch { /* ignore */ } });
+      // Older Chrome rejects the unadjustedMovement option; retry without it. Both calls return
+      // promises in current browsers, so the retry's rejection is caught too (BUG-105).
+      if (p && p.catch) p.catch(() => { try { this.canvas.requestPointerLock()?.catch?.(() => {}); } catch { /* ignore */ } });
     } catch { /* pointer lock unavailable (e.g. headless) */ }
   }
   exitLock() { if (document.pointerLockElement) document.exitPointerLock(); }

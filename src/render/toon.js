@@ -208,6 +208,7 @@ export function twoSidedPanel(geometry, material) {
   const back = new THREE.Mesh(geometry, material);
   back.rotation.y = Math.PI; back.position.z = -0.01;
   g.add(front, back);
+  g.userData.signPanel = true;
   return g;
 }
 
