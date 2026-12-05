@@ -14,31 +14,31 @@
   "offline": {
     "jump": {
       "seconds": 0.21,
-      "peak": 0.3641
+      "peak": 0.3671
     },
     "land": {
       "seconds": 0.18,
-      "peak": 0.7229
+      "peak": 0.5421
     },
     "whoosh": {
       "seconds": 0.19,
-      "peak": 0.2964
+      "peak": 0.2621
     },
     "whoosh_heavy": {
       "seconds": 0.31,
-      "peak": 0.6317
+      "peak": 0.4703
     },
     "slam": {
       "seconds": 0.68,
-      "peak": 0.841
+      "peak": 0.8395
     },
     "spin": {
       "seconds": 0.59,
-      "peak": 0.3053
+      "peak": 0.322
     },
     "splat": {
       "seconds": 0.212,
-      "peak": 0.5538
+      "peak": 0.6882
     },
     "scream": {
       "seconds": 0.52,
@@ -62,11 +62,11 @@
     },
     "devil_on": {
       "seconds": 1.08,
-      "peak": 0.8029
+      "peak": 0.8531
     },
     "devil_off": {
       "seconds": 0.62,
-      "peak": 0.4412
+      "peak": 0.4425
     },
     "combo": {
       "seconds": 0.16,
@@ -97,7 +97,7 @@
     "failedSamples": [
       "punch"
     ],
-    "peak": 0.597
+    "peak": 0.6126
   },
   "missingContext": {
     "ready": false,

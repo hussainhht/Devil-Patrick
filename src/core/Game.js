@@ -70,8 +70,14 @@ export class Game {
 
     // menu backdrop: the player stands in front of the urchin-dome home, citizens wander
     this.player.reset({ x: PLAYER_START.x, z: PLAYER_START.z, yaw: PLAYER_START.yaw });
+    // Shader warm-up: tough and police fish first appear mid-run; compiling their programs then
+    // caused a 60-100 ms frame. Spawn one of each, compile, then clear (the NPC RNG is re-seeded).
+    for (const t of ['citizen', 'tough', 'police']) this.npcs.spawn(t, PLAYER_START.x, PLAYER_START.z - 6);
+    this.renderer.compile(this.scene, this.camera);
+    this.npcs.clear();
     this.npcs.spawnInitial();
     this.camCtl.reset(this.player.pos, 0);
+    this.warmupDone = performance.now() - t0;
     this.last = performance.now();
     this.setupDebugApi();
   }

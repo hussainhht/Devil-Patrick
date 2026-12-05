@@ -151,7 +151,7 @@ float causticAt(vec2 p, float t) {
 }`;
 
 /** Adds animated caustic light to a (toon/standard/basic) material, in world XZ space. */
-export function applyCaustics(material, scale = 0.32, tint = [0.75, 0.95, 1.0]) {
+export function applyCaustics(material, scale = 0.32, tint = [0.75, 0.95, 1.0], gain = 1) {
   const prev = material.onBeforeCompile;
   material.onBeforeCompile = (shader, r) => {
     prev?.(shader, r);
@@ -165,9 +165,9 @@ export function applyCaustics(material, scale = 0.32, tint = [0.75, 0.95, 1.0]) 
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         float cst = causticAt(vCWorld.xz * ${scale.toFixed(3)} + vec2(3.1, 7.3), uTime * 0.55);
         float up = clamp(vCUp * 0.6 + 0.4, 0.0, 1.0);
-        totalEmissiveRadiance += vec3(${tint.map((v) => v.toFixed(3)).join(',')}) * cst * uCausticStrength * up;`);
+        totalEmissiveRadiance += vec3(${tint.map((v) => (v * gain).toFixed(3)).join(',')}) * cst * uCausticStrength * up;`);
   };
-  material.customProgramCacheKey = () => `caustic-${scale}-${material.type}-${material.vertexColors}`;
+  material.customProgramCacheKey = () => `caustic-${scale}-${gain}-${material.type}-${material.vertexColors}`;
   material.needsUpdate = true;
   return material;
 }

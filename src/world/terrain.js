@@ -41,8 +41,9 @@ export function buildTerrain() {
   for (let i = 0; i < pos.count; i++) pos.setY(i, heightAt(pos.getX(i), pos.getZ(i)));
   geo.computeVertexNormals();
   const tex = sandTexture();
-  const mat = toonMat(0xffffff, { map: tex, unique: true, steps: 4 });
-  applyCaustics(mat, 0.3);
+  // slight warm multiply + softer caustics: the untone-mapped sand clipped to near-white in sunlit areas
+  const mat = toonMat(0xeee0c4, { map: tex, unique: true, steps: 4 });
+  applyCaustics(mat, 0.3, undefined, 0.75);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = true;
   mesh.name = 'terrain';

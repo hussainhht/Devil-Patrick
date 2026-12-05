@@ -1,4 +1,5 @@
-// Full e2e run against the production build: `npm run build`, then smoke + gameplay with --dist
+// Full test run: unit tests, `npm run build`, then smoke + gameplay + ui-screens + regressions on the
+// production build (--dist) and the two audio suites on the dev server
 // (so concurrent source edits cannot hot-reload the page, see BUG-006).
 // Usage: node tests/e2e/run-all.mjs   (or: npm run test:e2e)
 // Writes screenshots to research/evidence/screenshots/test-runs/<stamp>/ and JSON results to
@@ -35,11 +36,32 @@ results.push({ name: 'build', pass: buildOk, seconds: (Date.now() - t0) / 1000 }
 const buildFile = save('build', { ok: buildOk, exitCode: build.status, stdout: build.stdout, stderr: build.stderr, error: build.error?.message });
 results[0].file = buildFile;
 
-for (const name of ['smoke', 'gameplay']) {
-  if (!buildOk) { results.push({ name, pass: false, detail: 'skipped: build failed' }); continue; }
-  console.log(`[run-all] ${name} (--dist)`);
+console.log('[run-all] unit tests');
+{
   const start = Date.now();
-  const p = run(process.execPath, [`tests/e2e/${name}.mjs`, shotDir, name, '--dist'], { timeout: 600000 });
+  const u = run(process.execPath, ['--test', ...fs.readdirSync(path.join(root, 'tests/unit')).filter((f) => f.endsWith('.test.mjs')).map((f) => `tests/unit/${f}`)], { timeout: 300000 });
+  const m = /# pass (\d+)[\s\S]*# fail (\d+)/.exec(u.stdout || '');
+  const file = save('unit', { exitCode: u.status, stdout: u.stdout, stderr: u.stderr });
+  results.push({ name: 'unit', pass: u.status === 0, exitCode: u.status, seconds: (Date.now() - start) / 1000, detail: m ? `${m[1]} pass, ${m[2]} fail` : 'no TAP summary', file });
+}
+
+// Browser suites. Game suites run against the production build (--dist). The audio suites need the
+// dev server because they use tools/audio-test.html, which is not part of the build.
+const SUITES = [
+  { name: 'smoke', dist: true }, { name: 'gameplay', dist: true }, { name: 'ui-screens', dist: true }, { name: 'regressions', dist: true },
+  { name: 'audio-check', dist: false }, { name: 'audio-visibility', dist: false, plain: true },
+];
+for (const { name, dist, plain } of SUITES) {
+  if (dist && !buildOk) { results.push({ name, pass: false, detail: 'skipped: build failed' }); continue; }
+  console.log(`[run-all] ${name}${dist ? ' (--dist)' : ' (dev server)'}`);
+  const start = Date.now();
+  const p = run(process.execPath, [`tests/e2e/${name}.mjs`, shotDir, name, ...(dist ? ['--dist'] : [])], { timeout: 600000 });
+  if (plain) {
+    const last = (p.stdout || '').trim().split(/\r?\n/).pop();
+    const file = save(name, { exitCode: p.status, stdout: p.stdout, stderr: p.stderr });
+    results.push({ name, pass: p.status === 0, exitCode: p.status, seconds: (Date.now() - start) / 1000, detail: last, file });
+    continue;
+  }
   let json = null;
   try { json = JSON.parse(p.stdout.slice(p.stdout.indexOf('{'), p.stdout.lastIndexOf('}') + 1)); } catch { /* reported below */ }
   const pass = p.status === 0 && json !== null;
@@ -48,8 +70,10 @@ for (const name of ['smoke', 'gameplay']) {
   if (json?.checks) {
     const failed = json.checks.filter((c) => !c.pass).map((c) => c.id);
     detail = `${json.passed}/${json.total} checks${failed.length ? `, failed: ${failed.join(' ')}` : ''}, ${json.errors.length} console errors`;
-  } else if (json) {
+  } else if (json && 'stateAfterPlay' in json) {
     detail = `ok=${json.ok}, state=${json.stateAfterPlay}, loadMs=${json.loadMs}, ${json.errors.length} console errors${json.exception ? `, ${json.exception}` : ''}`;
+  } else if (json) {
+    detail = `ok=${json.ok}, ${(json.errors || []).length} errors`;
   }
   results.push({ name, pass, exitCode: p.status, seconds: (Date.now() - start) / 1000, detail, file });
 }
