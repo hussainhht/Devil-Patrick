@@ -322,6 +322,8 @@ export class Game {
     }
     if (playing || this.state === 'gameover') this.camCtl.update(rawDt, playing ? this.input : null, this.player.pos, { speed: this.player.speed, devil: this.rules.devilActive });
     else if (this.state === 'menu' || this.state === 'loading') this.camCtl.orbit(rawDt, { x: HOUSES.buoy.x, z: HOUSES.buoy.z + 8 }, 30, 9);
+    // when walls squeeze the camera right up to the player, hide the model instead of filling the screen with it
+    this.player.model.root.visible = !(playing || this.state === 'gameover') || this.camera.position.distanceTo(this.camCtl.target) > 1.9;
     this.world.update(rawDt, globalUniforms.uTime.value, this.player.pos, this.camera);
     this.world.sky.material.uniforms.uDevil.value += ((this.rules.devilActive ? 1 : 0) - this.world.sky.material.uniforms.uDevil.value) * Math.min(1, rawDt * 2);
     const f = this.camCtl.forward;

@@ -34,9 +34,9 @@ export class UI {
         </div>
         <div class="menu-buttons">
           <button class="btn big" data-act="play" data-testid="btn-play">Play</button>
-          <button class="btn" data-act="controls">Controls</button>
-          <button class="btn" data-act="settings">Settings</button>
-          <button class="btn" data-act="credits">Credits</button>
+          <button class="btn" data-act="controls" data-testid="btn-controls">Controls</button>
+          <button class="btn" data-act="settings" data-testid="btn-settings">Settings</button>
+          <button class="btn" data-act="credits" data-testid="btn-credits">Credits</button>
         </div>
         <div class="best" data-ref="best"></div>
         <div class="disclaimer">Private, non-commercial academic AI-development experiment. All characters, buildings and art are original procedural designs.</div>
@@ -44,7 +44,7 @@ export class UI {
 
     this.screens.controls = h(`<div class="screen panel-screen"><div class="panel"><h2>Controls</h2>${controlsHtml}
       <p class="hint">Cause chaos to fill the <b>Devil Meter</b>. Violence raises your <b>Heat</b> and the police fish come running. Out-run them or fight back! Your health slowly regenerates when you avoid damage.</p>
-      <button class="btn" data-act="back">Back</button></div></div>`);
+      <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
     this.screens.settings = h(`<div class="screen panel-screen"><div class="panel"><h2>Settings</h2>
       <label>Master volume <input type="range" min="0" max="1" step="0.05" data-set="master"></label>
@@ -54,7 +54,7 @@ export class UI {
       <label class="row">Invert Y <input type="checkbox" data-set="invertY"></label>
       <label class="row">Mute <input type="checkbox" data-set="muted"></label>
       <label class="row">Graphics quality <select data-set="quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
-      <button class="btn" data-act="back">Back</button></div></div>`);
+      <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
     this.screens.credits = h(`<div class="screen panel-screen"><div class="panel credits"><h2>Credits</h2>
       <p>Designed, coded and tested by an autonomous multi-agent AI team (Claude Opus 5.5 lead, Codex, Gemini, independent auditor) as an academic experiment.</p>
@@ -63,7 +63,7 @@ export class UI {
       <p><b>Fonts:</b> Luckiest Guy (Apache 2.0), Fredoka (SIL OFL 1.1).</p>
       <p><b>Engine:</b> three.js (MIT), Vite (MIT).</p>
       <p>All characters, buildings, textures and the town of Coral Row are original procedural designs made for this experiment.</p>
-      <button class="btn" data-act="back">Back</button></div></div>`);
+      <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
     this.screens.hud = h(`
       <div class="screen hud">
@@ -94,7 +94,7 @@ export class UI {
       <h2 class="go-title">K.O.!</h2><p class="go-sub">Patrick has been taken down.</p>
       <div class="stats" data-ref="stats"></div>
       <button class="btn big" data-act="restart" data-testid="btn-restart-go">Play again</button>
-      <button class="btn" data-act="menu">Main Menu</button></div></div>`);
+      <button class="btn" data-act="menu" data-testid="btn-menu-go">Main Menu</button></div></div>`);
 
     this.overlay = h(`<div class="overlay"><div class="vignette" data-ref="vignette"></div><div class="devil-tint" data-ref="devilTint"></div><div class="toasts" data-ref="toasts"></div><div class="debug" data-ref="debug"></div></div>`);
     this.root.append(this.overlay);
@@ -182,8 +182,8 @@ export class UI {
     const el = h(`<div class="toast" style="--c:${color}"><span>${text}</span>${sub ? `<b>${sub}</b>` : ''}</div>`);
     el.dataset.text = text;
     box.append(el);
-    // at most 4 messages at once: retire the oldest
-    while (box.children.length > 4) box.firstElementChild.remove();
+    // at most 3 messages at once: retire the oldest
+    while (box.children.length > 3) box.firstElementChild.remove();
     el._t1 = setTimeout(() => el.classList.add('out'), 2600);
     el._t2 = setTimeout(() => el.remove(), 3200);
   }
