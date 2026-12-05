@@ -1,0 +1,24 @@
+Audit start UTC from date -u: 2026-12-05T16:27:32Z
+Audit end UTC from date -u: 2026-12-05T16:51:07Z
+Candidate HEAD: bcba0c8210cb168d4d48c54a9bc8a53f6cc50dbc
+Outside-audit git status: empty
+git status --short:
+ M research/audit/AGENT_COMPARISON.csv
+ M research/audit/AGENT_REVIEWS.csv
+ M research/audit/AI_MISTAKES.csv
+ M research/audit/BUG_VERIFICATION.csv
+ M research/audit/DECISION_AUDIT.csv
+ M research/audit/EVIDENCE_INDEX.csv
+ M research/audit/EXPERIMENT_LIMITATIONS.md
+ M research/audit/EXPERIMENT_STATISTICS.json
+ M research/audit/FINAL_INDEPENDENT_AUDIT.md
+ M research/audit/FINAL_QUALITY_ASSESSMENT.md
+ M research/audit/HUMAN_INTERVENTIONS.csv
+ M research/audit/INDEPENDENT_TEST_RESULTS.csv
+ M research/audit/OBSERVATION_LOG.md
+ M research/audit/QUALITY_COMPARISON.csv
+ M research/audit/REGRESSION_ANALYSIS.csv
+ M research/audit/REQUIREMENT_VERIFICATION.csv
+ M research/audit/RESEARCH_FINDINGS.md
+?? research/audit/evidence/AC-FINAL/
+All audit-started Playwright and local server commands exited.

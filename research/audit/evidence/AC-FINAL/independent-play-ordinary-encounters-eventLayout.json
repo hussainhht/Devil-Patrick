@@ -1,0 +1,4834 @@
+{
+  "browser": "158.0.8127.89",
+  "ordinary": {
+    "title": "Devil Patrick",
+    "start": {
+      "state": "playing",
+      "player": {
+        "x": 0,
+        "y": 0.052436744704297746,
+        "z": 7,
+        "yaw": 3.141592653589793,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 0,
+        "dead": false,
+        "vy": 0
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 0,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": true,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 0,
+        "playedCount": 0
+      },
+      "npcs": [
+        {
+          "id": 20,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 40,
+          "maxHp": 40,
+          "x": -49.999999999999986,
+          "y": 0.0006303927214265424,
+          "z": 33.200000000000024,
+          "phys": null,
+          "rootY": 0.0006303927214265424,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 21,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 45,
+          "maxHp": 45,
+          "x": 23.600000000000023,
+          "y": 0,
+          "z": -56.39999999999999,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 22,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 52,
+          "maxHp": 52,
+          "x": 46.000000000000036,
+          "y": 0,
+          "z": -1.999999999999977,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 23,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 55.600000000000044,
+          "y": 0.5109690723459346,
+          "z": 30.00000000000002,
+          "phys": null,
+          "rootY": 0.5109690723459346,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 24,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 34,
+          "maxHp": 34,
+          "x": -53.19999999999999,
+          "y": 0,
+          "z": -17.999999999999975,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 25,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 37,
+          "maxHp": 37,
+          "x": -43.59999999999998,
+          "y": 0,
+          "z": 14.000000000000025,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 26,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 46,
+          "maxHp": 46,
+          "x": -37.199999999999974,
+          "y": 0.09720603995646628,
+          "z": -30.799999999999972,
+          "phys": null,
+          "rootY": 0.09720603995646628,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 27,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 33.200000000000024,
+          "y": 0.10379729355162141,
+          "z": 7.600000000000024,
+          "phys": null,
+          "rootY": 0.10379729355162141,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 28,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 48,
+          "maxHp": 48,
+          "x": -11.599999999999977,
+          "y": 0.340937646457599,
+          "z": 62.00000000000005,
+          "phys": null,
+          "rootY": 0.340937646457599,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 29,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 33,
+          "maxHp": 33,
+          "x": -43.59999999999998,
+          "y": 0.06941423441649071,
+          "z": 49.20000000000004,
+          "phys": null,
+          "rootY": 0.06941423441649071,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 30,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 4.4000000000000234,
+          "y": 0,
+          "z": 42.80000000000003,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 31,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 52,
+          "maxHp": 52,
+          "x": -17.999999999999975,
+          "y": 0.9998057808365526,
+          "z": -46.79999999999998,
+          "phys": null,
+          "rootY": 0.9998057808365526,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 32,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 44,
+          "maxHp": 44,
+          "x": 62.00000000000005,
+          "y": 0.35466861415592005,
+          "z": 20.400000000000023,
+          "phys": null,
+          "rootY": 0.35466861415592005,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 33,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 32,
+          "maxHp": 32,
+          "x": 4.4000000000000234,
+          "y": 0,
+          "z": 36.40000000000003,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 34,
+          "type": "tough",
+          "alive": true,
+          "state": "idle",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -27.599999999999973,
+          "y": 0.5604169757589565,
+          "z": 49.20000000000004,
+          "phys": null,
+          "rootY": 0.5604169757589565,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 35,
+          "type": "tough",
+          "alive": true,
+          "state": "idle",
+          "hp": 90,
+          "maxHp": 90,
+          "x": 1.2000000000000233,
+          "y": 0,
+          "z": -46.79999999999998,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": true,
+      "camera": [
+        0,
+        0.3
+      ],
+      "actualCameraDistance": 6.600252414517169,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "walk": {
+      "state": "playing",
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 3.9766298999320386,
+        "yaw": 3.141592653589793,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 3.89900000035762,
+        "dead": false,
+        "vy": 0
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 0,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": true,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 2,
+        "playedCount": 3
+      },
+      "npcs": [
+        {
+          "id": 20,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 40,
+          "maxHp": 40,
+          "x": -49.999999999999986,
+          "y": 0.0006303927214265424,
+          "z": 33.200000000000024,
+          "phys": null,
+          "rootY": 0.0006303927214265424,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 21,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 45,
+          "maxHp": 45,
+          "x": 23.86833506971453,
+          "y": 0,
+          "z": -55.5949947908565,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 22,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": 46.000000000000036,
+          "y": 0,
+          "z": -2.7526758090781973,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 23,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 55.04922759826777,
+          "y": 0.5133684876472586,
+          "z": 29.082045997112882,
+          "phys": null,
+          "rootY": 0.5133684876472586,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 24,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 34,
+          "maxHp": 34,
+          "x": -53.19999999999999,
+          "y": 0,
+          "z": -17.999999999999975,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 25,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 37,
+          "maxHp": 37,
+          "x": -43.59999999999998,
+          "y": 0,
+          "z": 14.000000000000025,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 26,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 46,
+          "maxHp": 46,
+          "x": -37.199999999999974,
+          "y": 0.09720603995646628,
+          "z": -30.799999999999972,
+          "phys": null,
+          "rootY": 0.09720603995646628,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 27,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 33.200000000000024,
+          "y": 0.10379729355162141,
+          "z": 7.600000000000024,
+          "phys": null,
+          "rootY": 0.10379729355162141,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 28,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 48,
+          "maxHp": 48,
+          "x": -11.599999999999977,
+          "y": 0.340937646457599,
+          "z": 62.00000000000005,
+          "phys": null,
+          "rootY": 0.340937646457599,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 29,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 33,
+          "maxHp": 33,
+          "x": -43.59999999999998,
+          "y": 0.06941423441649071,
+          "z": 49.20000000000004,
+          "phys": null,
+          "rootY": 0.06941423441649071,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 30,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 4.4000000000000234,
+          "y": 0,
+          "z": 42.80000000000003,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 31,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": -18.47570213430346,
+          "y": 1.0048146280281853,
+          "z": -47.03785106715172,
+          "phys": null,
+          "rootY": 1.0048146280281853,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 32,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 44,
+          "maxHp": 44,
+          "x": 62.00000000000005,
+          "y": 0.35466861415592005,
+          "z": 20.400000000000023,
+          "phys": null,
+          "rootY": 0.35466861415592005,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 33,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 32,
+          "maxHp": 32,
+          "x": 4.4000000000000234,
+          "y": 0,
+          "z": 36.40000000000003,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 34,
+          "type": "tough",
+          "alive": true,
+          "state": "idle",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -27.599999999999973,
+          "y": 0.5604169757589565,
+          "z": 49.20000000000004,
+          "phys": null,
+          "rootY": 0.5604169757589565,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 35,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": 0.6787081683798913,
+          "y": 0,
+          "z": -46.27870816837986,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": true,
+      "camera": [
+        0,
+        0.3
+      ],
+      "actualCameraDistance": 6.599999999999999,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "runDiagonal": {
+      "state": "playing",
+      "player": {
+        "x": 4.375527815472403,
+        "y": 0,
+        "z": -1.1846540274409167,
+        "yaw": 2.7773341770785565,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 7.557227828975057,
+        "dead": false,
+        "vy": 0
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 0,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": true,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 1,
+        "playedCount": 9
+      },
+      "npcs": [
+        {
+          "id": 20,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 40,
+          "maxHp": 40,
+          "x": -49.17488114426062,
+          "y": 0,
+          "z": 33.40627971393486,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 21,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 45,
+          "maxHp": 45,
+          "x": 24.69202851678559,
+          "y": 0.10606681344117747,
+          "z": -53.12391444964335,
+          "phys": null,
+          "rootY": 0.10606681344117747,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 22,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": 46.000000000000036,
+          "y": 0,
+          "z": -5.2593391843212025,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 23,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 53.71991802475511,
+          "y": 0.47540901167514715,
+          "z": 26.866530041258528,
+          "phys": null,
+          "rootY": 0.47540901167514715,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 24,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 34,
+          "maxHp": 34,
+          "x": -53.19999999999999,
+          "y": 0,
+          "z": -17.999999999999975,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 25,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 37,
+          "maxHp": 37,
+          "x": -43.59999999999998,
+          "y": 0,
+          "z": 14.000000000000025,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 26,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 46,
+          "maxHp": 46,
+          "x": -37.199999999999974,
+          "y": 0.09720603995646628,
+          "z": -30.799999999999972,
+          "phys": null,
+          "rootY": 0.09720603995646628,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 27,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 33.531184817722824,
+          "y": 0.145996973683007,
+          "z": 7.931184817722841,
+          "phys": null,
+          "rootY": 0.145996973683007,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 28,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": -11.599999999999977,
+          "y": 0.4582706305716173,
+          "z": 59.98693512093093,
+          "phys": null,
+          "rootY": 0.4582706305716173,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 29,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 33,
+          "maxHp": 33,
+          "x": -42.50418416144032,
+          "y": 0.03263127634136531,
+          "z": 49.41916316771197,
+          "phys": null,
+          "rootY": 0.03263127634136531,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 30,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 4.965388063835047,
+          "y": 0,
+          "z": 42.046149248220004,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 31,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": -20.286416325428895,
+          "y": 0.982842406730993,
+          "z": -47.94320816271444,
+          "phys": null,
+          "rootY": 0.982842406730993,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 32,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 44,
+          "maxHp": 44,
+          "x": 61.70319033824916,
+          "y": 0.32329928304866556,
+          "z": 20.400000000000023,
+          "phys": null,
+          "rootY": 0.32329928304866556,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 33,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 32,
+          "maxHp": 32,
+          "x": 4.4000000000000234,
+          "y": 0,
+          "z": 38.17759454741012,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 34,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -26.861402609302328,
+          "y": 0.535291931123594,
+          "z": 48.83070130465121,
+          "phys": null,
+          "rootY": 0.535291931123594,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 35,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -0.6194769615237489,
+          "y": 0,
+          "z": -44.980523038476214,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": true,
+      "camera": [
+        0.414,
+        0.3897
+      ],
+      "actualCameraDistance": 6.6,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "jump": {
+      "state": "playing",
+      "player": {
+        "x": 4.7640330370367465,
+        "y": 1.0563147999764262,
+        "z": -2.2697185003022913,
+        "yaw": 2.7773341770785565,
+        "hp": 100,
+        "grounded": false,
+        "action": null,
+        "speed": 4.725327828700887,
+        "dead": false,
+        "vy": 4.3312000001072875
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 0,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": true,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 1,
+        "playedCount": 10
+      },
+      "npcs": [
+        {
+          "id": 20,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 40,
+          "maxHp": 40,
+          "x": -48.81749549904202,
+          "y": 0,
+          "z": 33.49562612523951,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 21,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 45,
+          "maxHp": 45,
+          "x": 24.817217703887962,
+          "y": 0.11944767480417409,
+          "z": -52.748346888336236,
+          "phys": null,
+          "rootY": 0.11944767480417409,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 22,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": 46.000000000000036,
+          "y": 0,
+          "z": -5.640319800967347,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 23,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 53.51788581667766,
+          "y": 0.4633691439831932,
+          "z": 26.529809694462788,
+          "phys": null,
+          "rootY": 0.4633691439831932,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 24,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 34,
+          "maxHp": 34,
+          "x": -53.19999999999999,
+          "y": 0,
+          "z": -17.999999999999975,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 25,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 37,
+          "maxHp": 37,
+          "x": -43.50654255819352,
+          "y": 0,
+          "z": 14.046728720903253,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 26,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 46,
+          "maxHp": 46,
+          "x": -37.199999999999974,
+          "y": 0.09720603995646628,
+          "z": -30.799999999999972,
+          "phys": null,
+          "rootY": 0.09720603995646628,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 27,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 33.74327488900964,
+          "y": 0.17458763360930415,
+          "z": 8.143274889009657,
+          "phys": null,
+          "rootY": 0.17458763360930415,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 28,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": -11.599999999999977,
+          "y": 0.4806558903739766,
+          "z": 59.66342370230834,
+          "phys": null,
+          "rootY": 0.4806558903739766,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 29,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 33,
+          "maxHp": 33,
+          "x": -42.21004626108131,
+          "y": 0.02518905687625289,
+          "z": 49.47799074778378,
+          "phys": null,
+          "rootY": 0.02518905687625289,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 30,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 5.179342366039113,
+          "y": 0,
+          "z": 41.76087684528125,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 31,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": -20.561632037436613,
+          "y": 0.9742122391173632,
+          "z": -48.080816018718295,
+          "phys": null,
+          "rootY": 0.9742122391173632,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 32,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 44,
+          "maxHp": 44,
+          "x": 61.37468195901953,
+          "y": 0.2933341392925623,
+          "z": 20.400000000000023,
+          "phys": null,
+          "rootY": 0.2933341392925623,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 33,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 32,
+          "maxHp": 32,
+          "x": 4.4000000000000234,
+          "y": 0,
+          "z": 38.50234567051812,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 34,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -26.626217602976887,
+          "y": 0.5285409081467869,
+          "z": 48.71310880148849,
+          "phys": null,
+          "rootY": 0.5285409081467869,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 35,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -0.8167789623656223,
+          "y": 0,
+          "z": -44.78322103763434,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": true,
+      "camera": [
+        0.414,
+        0.3897
+      ],
+      "actualCameraDistance": 6.599999999999999,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "land": {
+      "state": "playing",
+      "player": {
+        "x": 5.092972425805214,
+        "y": 0,
+        "z": -3.1884202954550895,
+        "yaw": 2.7773341770785565,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 0,
+        "dead": false,
+        "vy": 0
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 0,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": true,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 0,
+        "playedCount": 12
+      },
+      "npcs": [
+        {
+          "id": 20,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 40,
+          "maxHp": 40,
+          "x": -45.066923201426704,
+          "y": 0,
+          "z": 34.43326919964332,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 21,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 45,
+          "maxHp": 45,
+          "x": 26.13092212711088,
+          "y": 0.18900022737584368,
+          "z": -48.80723361866744,
+          "phys": null,
+          "rootY": 0.18900022737584368,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 22,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": 46.000000000000036,
+          "y": 0,
+          "z": -9.63823633700964,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 23,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 51.397809702054666,
+          "y": 0.23855310875800628,
+          "z": 22.996349503424412,
+          "phys": null,
+          "rootY": 0.23855310875800628,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 24,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 34,
+          "maxHp": 34,
+          "x": -52.829019326088066,
+          "y": 0,
+          "z": -16.145096630440303,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 25,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 37,
+          "maxHp": 37,
+          "x": -40.06343346112493,
+          "y": 0,
+          "z": 15.768283269437555,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 26,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 46,
+          "maxHp": 46,
+          "x": -36.58286043581788,
+          "y": 0.21144289257630458,
+          "z": -28.948581307453633,
+          "phys": null,
+          "rootY": 0.21144289257630458,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 27,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 35.97055126779296,
+          "y": 0.41095237434923204,
+          "z": 10.370551267792992,
+          "phys": null,
+          "rootY": 0.41095237434923204,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 28,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": -12.459071531333366,
+          "y": 0.6713041718805333,
+          "z": 57.26990318488208,
+          "phys": null,
+          "rootY": 0.6713041718805333,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 29,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 33,
+          "maxHp": 33,
+          "x": -39.12343346065292,
+          "y": 0,
+          "z": 50.095313307869446,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 30,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 7.424578720659744,
+          "y": 0,
+          "z": 38.76722837245371,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 31,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": -23.449677775040115,
+          "y": 0.8199362389056457,
+          "z": -49.52483888752,
+          "phys": null,
+          "rootY": 0.8199362389056457,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 32,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 44,
+          "maxHp": 44,
+          "x": 57.905646790154925,
+          "y": 0.09387875385694688,
+          "z": 20.400000000000023,
+          "phys": null,
+          "rootY": 0.09387875385694688,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 33,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 32,
+          "maxHp": 32,
+          "x": 5.206311140273907,
+          "y": 0,
+          "z": 39.95732612491071,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 34,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -24.158232376337473,
+          "y": 0.5319556795895494,
+          "z": 47.479116188168774,
+          "phys": null,
+          "rootY": 0.5319556795895494,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 35,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -2.814758891792766,
+          "y": 0,
+          "z": -43.17887947286933,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": true,
+      "camera": [
+        0.414,
+        0.3897
+      ],
+      "actualCameraDistance": 6.6,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "mouse": {
+      "state": "playing",
+      "player": {
+        "x": 5.092972425805214,
+        "y": 0,
+        "z": -3.1884202954550895,
+        "yaw": -2.7275926535897934,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 0,
+        "dead": false,
+        "vy": 0
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 0,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": true,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 0,
+        "playedCount": 13
+      },
+      "npcs": [
+        {
+          "id": 20,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 40,
+          "maxHp": 40,
+          "x": -44.1441942784433,
+          "y": 0,
+          "z": 34.663951430389176,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 21,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 45,
+          "maxHp": 45,
+          "x": 26.4541241963676,
+          "y": 0.18606312487817908,
+          "z": -47.837627410897255,
+          "phys": null,
+          "rootY": 0.18606312487817908,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 22,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": 46.000000000000036,
+          "y": 0,
+          "z": -10.621817479253602,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 23,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 50.87622130278075,
+          "y": 0.16151231244186137,
+          "z": 22.12703550463453,
+          "phys": null,
+          "rootY": 0.16151231244186137,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 24,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 34,
+          "maxHp": 34,
+          "x": -52.66639718306835,
+          "y": 0,
+          "z": -15.33198591534173,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 25,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 37,
+          "maxHp": 37,
+          "x": -39.211863639608616,
+          "y": 0,
+          "z": 16.19406818019571,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 26,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 46,
+          "maxHp": 46,
+          "x": -36.26251947538254,
+          "y": 0.27552686191200493,
+          "z": -27.987558426147615,
+          "phys": null,
+          "rootY": 0.27552686191200493,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 27,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 36.51851512073819,
+          "y": 0.41828631930273813,
+          "z": 10.918515120738215,
+          "phys": null,
+          "rootY": 0.41828631930273813,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 28,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": -12.409572539847453,
+          "y": 0.7302369896750809,
+          "z": 56.43615886950455,
+          "phys": null,
+          "rootY": 0.7302369896750809,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 29,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 33,
+          "maxHp": 33,
+          "x": -38.364054387625096,
+          "y": 0.0008763381361768084,
+          "z": 50.247189122475,
+          "phys": null,
+          "rootY": 0.0008763381361768084,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 30,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 7.976959524985593,
+          "y": 0,
+          "z": 38.03072063335258,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 31,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 52,
+          "maxHp": 52,
+          "x": -23.776729083941966,
+          "y": 0.7972686567495314,
+          "z": -49.68836454197094,
+          "phys": null,
+          "rootY": 0.7972686567495314,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 32,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 44,
+          "maxHp": 44,
+          "x": 57.05216082627401,
+          "y": 0.04542433909412347,
+          "z": 20.400000000000023,
+          "phys": null,
+          "rootY": 0.04542433909412347,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 33,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 32,
+          "maxHp": 32,
+          "x": 5.095442261439835,
+          "y": 0,
+          "z": 40.78837617732546,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 34,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -23.551050171734584,
+          "y": 0.5580834436475158,
+          "z": 47.17552508586733,
+          "phys": null,
+          "rootY": 0.5580834436475158,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 35,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -3.3148898001755347,
+          "y": 0,
+          "z": -43.125687138280284,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": true,
+      "camera": [
+        0.13799999999999996,
+        0.4587
+      ],
+      "actualCameraDistance": 5.847735256787932,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "route": [
+      {
+        "player": {
+          "x": 23.182130590568608,
+          "y": 0,
+          "z": -5.70069230918608,
+          "yaw": -4.574388980384536,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 8.199999999999958,
+          "dead": false,
+          "vy": 0
+        },
+        "npcs": [
+          {
+            "id": 20,
+            "state": "wander",
+            "x": -39.97655317113969,
+            "z": 35.705861707215114,
+            "hp": 40
+          },
+          {
+            "id": 21,
+            "state": "wander",
+            "x": 27.913913952870267,
+            "z": -43.458258141389194,
+            "hp": 45
+          },
+          {
+            "id": 22,
+            "state": "wander",
+            "x": 46.000000000000036,
+            "z": -15.064306598951697,
+            "hp": 52
+          },
+          {
+            "id": 23,
+            "state": "wander",
+            "x": 48.52039046258311,
+            "z": 18.200650770971766,
+            "hp": 51
+          },
+          {
+            "id": 24,
+            "state": "wander",
+            "x": -51.93189031812628,
+            "z": -11.659451590631186,
+            "hp": 34
+          },
+          {
+            "id": 25,
+            "state": "idle",
+            "x": -37.803049067374054,
+            "z": 16.89847546631299,
+            "hp": 37
+          },
+          {
+            "id": 26,
+            "state": "wander",
+            "x": -34.934873064744316,
+            "z": -23.647140766214147,
+            "hp": 46
+          },
+          {
+            "id": 27,
+            "state": "wander",
+            "x": 38.993474582794676,
+            "z": 13.393474582794688,
+            "hp": 48
+          },
+          {
+            "id": 28,
+            "state": "wander",
+            "x": -12.186002924010783,
+            "z": 52.67042985824456,
+            "hp": 48
+          },
+          {
+            "id": 29,
+            "state": "wander",
+            "x": -34.93420694061519,
+            "z": 50.93315861187693,
+            "hp": 33
+          },
+          {
+            "id": 30,
+            "state": "wander",
+            "x": 10.471868798611133,
+            "z": 34.70417493518514,
+            "hp": 51
+          },
+          {
+            "id": 31,
+            "state": "idle",
+            "x": -23.77710002485949,
+            "z": -49.688550012429666,
+            "hp": 52
+          },
+          {
+            "id": 32,
+            "state": "wander",
+            "x": 53.19726574389602,
+            "z": 20.400000000000023,
+            "hp": 44
+          },
+          {
+            "id": 33,
+            "state": "wander",
+            "x": 4.594566998214714,
+            "z": 44.54192066397125,
+            "hp": 32
+          },
+          {
+            "id": 34,
+            "state": "idle",
+            "x": -21.841341896181994,
+            "z": 46.32067094809108,
+            "hp": 90
+          },
+          {
+            "id": 35,
+            "state": "idle",
+            "x": -4.949261354906717,
+            "z": -41.064005942702906,
+            "hp": 90
+          }
+        ]
+      },
+      {
+        "player": {
+          "x": 26.97583030541258,
+          "y": 0.04057016483709883,
+          "z": 16.043383132673664,
+          "yaw": -6.198079762763052,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 8.199999999999914,
+          "dead": false,
+          "vy": 0
+        },
+        "npcs": [
+          {
+            "id": 20,
+            "state": "idle",
+            "x": -37.854542368098606,
+            "z": 36.23636440797538,
+            "hp": 40
+          },
+          {
+            "id": 21,
+            "state": "wander",
+            "x": 29.686645395474823,
+            "z": -38.14006381357555,
+            "hp": 45
+          },
+          {
+            "id": 22,
+            "state": "idle",
+            "x": 46.000000000000036,
+            "z": -20.451982849051337,
+            "hp": 52
+          },
+          {
+            "id": 23,
+            "state": "idle",
+            "x": 46.344804742223296,
+            "z": 14.574674570372103,
+            "hp": 51
+          },
+          {
+            "id": 24,
+            "state": "wander",
+            "x": -51.039923917833676,
+            "z": -7.199619589167893,
+            "hp": 34
+          },
+          {
+            "id": 25,
+            "state": "idle",
+            "x": -37.80304906737188,
+            "z": 16.89847546631408,
+            "hp": 37
+          },
+          {
+            "id": 26,
+            "state": "wander",
+            "x": -33.131131502179876,
+            "z": -18.391823391136263,
+            "hp": 46
+          },
+          {
+            "id": 27,
+            "state": "wander",
+            "x": 41.999002219918594,
+            "z": 16.399002219918582,
+            "hp": 48
+          },
+          {
+            "id": 28,
+            "state": "wander",
+            "x": -11.914505685553282,
+            "z": 48.09742460673415,
+            "hp": 48
+          },
+          {
+            "id": 29,
+            "state": "wander",
+            "x": -30.76908769274609,
+            "z": 51.766182461450676,
+            "hp": 33
+          },
+          {
+            "id": 30,
+            "state": "wander",
+            "x": 13.501622978005956,
+            "z": 30.664502695992088,
+            "hp": 51
+          },
+          {
+            "id": 31,
+            "state": "wander",
+            "x": -21.787229354170247,
+            "z": -47.62964310576933,
+            "hp": 52
+          },
+          {
+            "id": 32,
+            "state": "idle",
+            "x": 49.8853679370767,
+            "z": 20.400000000000023,
+            "hp": 44
+          },
+          {
+            "id": 33,
+            "state": "wander",
+            "x": 4.253413925003436,
+            "z": 45.01539349322688,
+            "hp": 32
+          },
+          {
+            "id": 34,
+            "state": "idle",
+            "x": -21.841341874003323,
+            "z": 46.32067093700174,
+            "hp": 90
+          },
+          {
+            "id": 35,
+            "state": "idle",
+            "x": -4.949646045977497,
+            "z": -41.062987204575265,
+            "hp": 90
+          }
+        ]
+      },
+      {
+        "player": {
+          "x": -3.2966545061897565,
+          "y": 0.0629922053495181,
+          "z": 19.773263684614676,
+          "yaw": -7.644681602537328,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 8.200000000000012,
+          "dead": false,
+          "vy": 0
+        },
+        "npcs": [
+          {
+            "id": 20,
+            "state": "wander",
+            "x": -40.33644921278999,
+            "z": 37.689378377226625,
+            "hp": 40
+          },
+          {
+            "id": 21,
+            "state": "wander",
+            "x": 29.156239744522075,
+            "z": -41.076691253327375,
+            "hp": 45
+          },
+          {
+            "id": 22,
+            "state": "wander",
+            "x": 45.56674985967806,
+            "z": -17.59000849947214,
+            "hp": 52
+          },
+          {
+            "id": 23,
+            "state": "wander",
+            "x": 45.55113046880008,
+            "z": 11.580114018043586,
+            "hp": 51
+          },
+          {
+            "id": 24,
+            "state": "idle",
+            "x": -50.13607329829294,
+            "z": -2.6803664914645378,
+            "hp": 34
+          },
+          {
+            "id": 25,
+            "state": "wander",
+            "x": -31.45694195768359,
+            "z": 17.086018128741234,
+            "hp": 37
+          },
+          {
+            "id": 26,
+            "state": "idle",
+            "x": -31.016869899509537,
+            "z": -12.231857128156452,
+            "hp": 46
+          },
+          {
+            "id": 27,
+            "state": "wander",
+            "x": 41.85082044010338,
+            "z": 15.17737104875388,
+            "hp": 48
+          },
+          {
+            "id": 28,
+            "state": "idle",
+            "x": -11.640991799633426,
+            "z": 43.490451645319204,
+            "hp": 48
+          },
+          {
+            "id": 29,
+            "state": "wander",
+            "x": -27.288977824211354,
+            "z": 51.96509064821896,
+            "hp": 33
+          },
+          {
+            "id": 30,
+            "state": "wander",
+            "x": 15.837639495097767,
+            "z": 30.36158054097126,
+            "hp": 51
+          },
+          {
+            "id": 31,
+            "state": "wander",
+            "x": -17.58403010803721,
+            "z": -43.28061877699939,
+            "hp": 52
+          },
+          {
+            "id": 32,
+            "state": "wander",
+            "x": 48.093541739888934,
+            "z": 24.446256818963956,
+            "hp": 44
+          },
+          {
+            "id": 33,
+            "state": "wander",
+            "x": 0.14059671956138484,
+            "z": 40.134847494222086,
+            "hp": 32
+          },
+          {
+            "id": 34,
+            "state": "wander",
+            "x": -19.9784456398849,
+            "z": 42.00278423715605,
+            "hp": 90
+          },
+          {
+            "id": 35,
+            "state": "wander",
+            "x": -7.665074799360381,
+            "z": -38.81332651009667,
+            "hp": 90
+          }
+        ]
+      },
+      {
+        "player": {
+          "x": -8.271740310642068,
+          "y": 0,
+          "z": 1.6254738051981092,
+          "yaw": -9.215477960769343,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 8.200000000000001,
+          "dead": false,
+          "vy": 0
+        },
+        "npcs": [
+          {
+            "id": 20,
+            "state": "idle",
+            "x": -43.01836104602742,
+            "z": 39.25948378482039,
+            "hp": 40
+          },
+          {
+            "id": 21,
+            "state": "wander",
+            "x": 28.237775531100308,
+            "z": -45.802367092540756,
+            "hp": 45
+          },
+          {
+            "id": 22,
+            "state": "wander",
+            "x": 44.89185419221116,
+            "z": -13.006545602166213,
+            "hp": 52
+          },
+          {
+            "id": 23,
+            "state": "wander",
+            "x": 44.32776912941564,
+            "z": 6.964327768685377,
+            "hp": 51
+          },
+          {
+            "id": 24,
+            "state": "idle",
+            "x": -50.13607329797318,
+            "z": -2.6803664898655954,
+            "hp": 34
+          },
+          {
+            "id": 25,
+            "state": "idle",
+            "x": -28.285659479325993,
+            "z": 17.17973712040335,
+            "hp": 37
+          },
+          {
+            "id": 26,
+            "state": "idle",
+            "x": -31.016869055536564,
+            "z": -12.231854669215219,
+            "hp": 46
+          },
+          {
+            "id": 27,
+            "state": "wander",
+            "x": 40.81145334433235,
+            "z": 11.678349092048414,
+            "hp": 48
+          },
+          {
+            "id": 28,
+            "state": "idle",
+            "x": -11.640991799558845,
+            "z": 43.490451644063015,
+            "hp": 48
+          },
+          {
+            "id": 29,
+            "state": "wander",
+            "x": -23.792906213808905,
+            "z": 50.924399724161546,
+            "hp": 33
+          },
+          {
+            "id": 30,
+            "state": "idle",
+            "x": 19.724010627103564,
+            "z": 30.05357415374788,
+            "hp": 51
+          },
+          {
+            "id": 31,
+            "state": "idle",
+            "x": -15.281753621641636,
+            "z": -40.89846750018331,
+            "hp": 52
+          },
+          {
+            "id": 32,
+            "state": "wander",
+            "x": 46.465761699092305,
+            "z": 28.122068878076664,
+            "hp": 44
+          },
+          {
+            "id": 33,
+            "state": "wander",
+            "x": -2.404210021286967,
+            "z": 37.115008357959546,
+            "hp": 32
+          },
+          {
+            "id": 34,
+            "state": "wander",
+            "x": -18.71177085976693,
+            "z": 39.06684068542643,
+            "hp": 90
+          },
+          {
+            "id": 35,
+            "state": "wander",
+            "x": -10.277951041987452,
+            "z": -36.64862785053815,
+            "hp": 90
+          }
+        ]
+      },
+      {
+        "player": {
+          "x": 32.69602917650199,
+          "y": 0,
+          "z": 32.979661221071126,
+          "yaw": -3.993756009571002,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 7.692999999821417,
+          "dead": false,
+          "vy": 0
+        },
+        "npcs": [
+          {
+            "id": 20,
+            "state": "wander",
+            "x": -31.417876836213672,
+            "z": 49.14616057142237,
+            "hp": 40
+          },
+          {
+            "id": 21,
+            "state": "wander",
+            "x": 21.598815392078208,
+            "z": -47.53860102301873,
+            "hp": 45
+          },
+          {
+            "id": 22,
+            "state": "wander",
+            "x": 41.52887569849665,
+            "z": 0.8144566656658735,
+            "hp": 52
+          },
+          {
+            "id": 23,
+            "state": "wander",
+            "x": 43.20536233841343,
+            "z": -3.8651976878833922,
+            "hp": 51
+          },
+          {
+            "id": 24,
+            "state": "wander",
+            "x": -58.72018852083285,
+            "z": -7.289814842693896,
+            "hp": 34
+          },
+          {
+            "id": 25,
+            "state": "wander",
+            "x": -15.363565615503285,
+            "z": 17.19878583634289,
+            "hp": 37
+          },
+          {
+            "id": 26,
+            "state": "idle",
+            "x": -49.31340657976035,
+            "z": -14.707113758447164,
+            "hp": 46
+          },
+          {
+            "id": 27,
+            "state": "wander",
+            "x": 35.65935659249987,
+            "z": 1.2271368746410802,
+            "hp": 48
+          },
+          {
+            "id": 28,
+            "state": "wander",
+            "x": -14.137741645453461,
+            "z": 27.769858683856963,
+            "hp": 48
+          },
+          {
+            "id": 29,
+            "state": "wander",
+            "x": -13.828993202209778,
+            "z": 44.87749543921941,
+            "hp": 33
+          },
+          {
+            "id": 30,
+            "state": "wander",
+            "x": 13.648121492271471,
+            "z": 28.986259911331583,
+            "hp": 51
+          },
+          {
+            "id": 31,
+            "state": "wander",
+            "x": -6.143117961247121,
+            "z": -44.170510911328726,
+            "hp": 52
+          },
+          {
+            "id": 32,
+            "state": "wander",
+            "x": 41.17040964008902,
+            "z": 35.08083040859367,
+            "hp": 44
+          },
+          {
+            "id": 33,
+            "state": "wander",
+            "x": -12.528568533939472,
+            "z": 31.152401009326883,
+            "hp": 32
+          },
+          {
+            "id": 34,
+            "state": "wander",
+            "x": -14.440698770911366,
+            "z": 29.055193811810703,
+            "hp": 90
+          },
+          {
+            "id": 35,
+            "state": "wander",
+            "x": -20.26996150254253,
+            "z": -30.887529214563965,
+            "hp": 90
+          }
+        ]
+      }
+    ],
+    "pause": {
+      "state": "paused",
+      "player": {
+        "x": 33.38734183084657,
+        "y": 0,
+        "z": 32.36767944607031,
+        "yaw": -3.993756009571002,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 0,
+        "dead": false,
+        "vy": 0
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 3,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": false,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 1,
+        "playedCount": 152
+      },
+      "npcs": [
+        {
+          "id": 20,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 40,
+          "maxHp": 40,
+          "x": -30.787729440736364,
+          "y": 0.6272457869747032,
+          "z": 49.683212584669896,
+          "phys": null,
+          "rootY": 0.6272457869747032,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 21,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 45,
+          "maxHp": 45,
+          "x": 20.95037433664326,
+          "y": 0.12186366890085254,
+          "z": -46.92943212722995,
+          "phys": null,
+          "rootY": 0.12186366890085254,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 22,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": 40.69698467242686,
+          "y": 0,
+          "z": 1.0169691577579465,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 23,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 43.126789680183194,
+          "y": 0,
+          "z": -4.74419269666027,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 24,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 34,
+          "maxHp": 34,
+          "x": -58.469273870281015,
+          "y": 0.018486217147307662,
+          "z": -6.6130131947182,
+          "phys": null,
+          "rootY": 0.018486217147307662,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 25,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 37,
+          "maxHp": 37,
+          "x": -14.534777048625259,
+          "y": 0,
+          "z": 17.19888484539103,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 26,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 46,
+          "maxHp": 46,
+          "x": -49.3140868197888,
+          "y": 0,
+          "z": -14.707205785165934,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 27,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 35.317493928763625,
+          "y": 0,
+          "z": 0.6455939726652831,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 28,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": -14.251782945917782,
+          "y": 0.0760429033931658,
+          "z": 27.05180642555801,
+          "phys": null,
+          "rootY": 0.0760429033931658,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 29,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 33,
+          "maxHp": 33,
+          "x": -13.33584704929989,
+          "y": 0.6508252078147958,
+          "z": 44.417866902657195,
+          "phys": null,
+          "rootY": 0.6508252078147958,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 30,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 12.858790851435268,
+          "y": 0.16224372487718577,
+          "z": 28.847630003363765,
+          "phys": null,
+          "rootY": 0.16224372487718577,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 31,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": -5.492080982670199,
+          "y": 0,
+          "z": -44.403640031754705,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 32,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 44,
+          "maxHp": 44,
+          "x": 40.46994303328868,
+          "y": 0.5110841301066483,
+          "z": 34.833172051930866,
+          "phys": null,
+          "rootY": 0.5110841301066483,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 33,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 32,
+          "maxHp": 32,
+          "x": -13.251762734256246,
+          "y": 0.09696588877874705,
+          "z": 31.25065390043174,
+          "phys": null,
+          "rootY": 0.09696588877874705,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 34,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -14.220644944361762,
+          "y": 0.10537459083484829,
+          "z": 28.506755107386606,
+          "phys": null,
+          "rootY": 0.10537459083484829,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 35,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -20.43042272024249,
+          "y": 0.8332083782136914,
+          "z": -30.887529214563965,
+          "phys": null,
+          "rootY": 0.8332083782136914,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": false,
+      "camera": [
+        2.3644,
+        1.1885
+      ],
+      "actualCameraDistance": 5.799999999999995,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "resume": {
+      "state": "playing",
+      "player": {
+        "x": 33.38734183084657,
+        "y": 0,
+        "z": 32.36767944607031,
+        "yaw": -3.993756009571002,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 0,
+        "dead": false,
+        "vy": 0
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 2,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": true,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 2,
+        "playedCount": 154
+      },
+      "npcs": [
+        {
+          "id": 20,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 40,
+          "maxHp": 40,
+          "x": -30.757742439919536,
+          "y": 0.6270456852943013,
+          "z": 49.708769429426404,
+          "phys": null,
+          "rootY": 0.6270456852943013,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 21,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 45,
+          "maxHp": 45,
+          "x": 20.919516790300055,
+          "y": 0.11892954346735946,
+          "z": -46.900443436160664,
+          "phys": null,
+          "rootY": 0.11892954346735946,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 22,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": 40.65739627031775,
+          "y": 0,
+          "z": 1.0266064127803207,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 23,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 43.12305062106236,
+          "y": 0,
+          "z": -4.786021678633948,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 24,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 34,
+          "maxHp": 34,
+          "x": -58.45733329973469,
+          "y": 0.016325702274750404,
+          "z": -6.580805438791037,
+          "phys": null,
+          "rootY": 0.016325702274750404,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 25,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 37,
+          "maxHp": 37,
+          "x": -14.495337254681296,
+          "y": 0,
+          "z": 17.19888955696237,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 26,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 46,
+          "maxHp": 46,
+          "x": -49.3140869747979,
+          "y": 0,
+          "z": -14.707205806136443,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 27,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 35.30122561431802,
+          "y": 0,
+          "z": 0.6179199275105616,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 28,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 48,
+          "maxHp": 48,
+          "x": -14.257209861262858,
+          "y": 0.07585136571164931,
+          "z": 27.017636271383484,
+          "phys": null,
+          "rootY": 0.07585136571164931,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 29,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 33,
+          "maxHp": 33,
+          "x": -13.31237956503151,
+          "y": 0.6467488371166815,
+          "z": 44.395994430597085,
+          "phys": null,
+          "rootY": 0.6467488371166815,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 30,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 12.821228752882794,
+          "y": 0.15767154076488446,
+          "z": 28.84103298305819,
+          "phys": null,
+          "rootY": 0.15767154076488446,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 31,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 52,
+          "maxHp": 52,
+          "x": -5.461099903404475,
+          "y": 0,
+          "z": -44.41473401258334,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 32,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 44,
+          "maxHp": 44,
+          "x": 40.43660973243822,
+          "y": 0.5049494935551049,
+          "z": 34.82138666426123,
+          "phys": null,
+          "rootY": 0.5049494935551049,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 33,
+          "type": "citizen",
+          "alive": true,
+          "state": "wander",
+          "hp": 32,
+          "maxHp": 32,
+          "x": -13.286177579467498,
+          "y": 0.09795891516990236,
+          "z": 31.255329488313183,
+          "phys": null,
+          "rootY": 0.09795891516990236,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 34,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -14.210173181209006,
+          "y": 0.10403458214711248,
+          "z": 28.48065640096289,
+          "phys": null,
+          "rootY": 0.10403458214711248,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 35,
+          "type": "tough",
+          "alive": true,
+          "state": "wander",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -20.43737444834416,
+          "y": 0.8335419224453496,
+          "z": -30.887529214563965,
+          "phys": null,
+          "rootY": 0.8335419224453496,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": true,
+      "camera": [
+        2.3644,
+        1.1885
+      ],
+      "actualCameraDistance": 5.799999999999995,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "restart": {
+      "state": "playing",
+      "player": {
+        "x": 0,
+        "y": 0.052436744704297746,
+        "z": 7,
+        "yaw": 3.141592653589793,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 0,
+        "dead": false,
+        "vy": 0
+      },
+      "rules": {
+        "score": 0,
+        "defeats": {
+          "citizen": 0,
+          "tough": 0,
+          "police": 0,
+          "total": 0
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 0,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      },
+      "fx": {
+        "bloodBursts": 0,
+        "decalsPlaced": 0,
+        "comics": 0,
+        "fireGlows": 0,
+        "particles": 0,
+        "decals": 0
+      },
+      "audio": {
+        "contextState": "running",
+        "hiddenSuspended": false,
+        "bubbleScheduled": true,
+        "loadedSamples": 9,
+        "failedSamples": [],
+        "activeVoices": 1,
+        "playedCount": 156
+      },
+      "npcs": [
+        {
+          "id": 36,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 31,
+          "maxHp": 31,
+          "x": -49.999999999999986,
+          "y": 0.0006303927214265424,
+          "z": 33.200000000000024,
+          "phys": null,
+          "rootY": 0.0006303927214265424,
+          "radius": 0.48206387137770645
+        },
+        {
+          "id": 37,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 36,
+          "maxHp": 36,
+          "x": 23.600000000000023,
+          "y": 0,
+          "z": -56.39999999999999,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.42313275014031676
+        },
+        {
+          "id": 38,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 51,
+          "maxHp": 51,
+          "x": 46.000000000000036,
+          "y": 0,
+          "z": -1.999999999999977,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6142347706854344
+        },
+        {
+          "id": 39,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 49,
+          "maxHp": 49,
+          "x": 55.600000000000044,
+          "y": 0.5109690723459346,
+          "z": 30.00000000000002,
+          "phys": null,
+          "rootY": 0.5109690723459346,
+          "radius": 0.5733381115844473
+        },
+        {
+          "id": 40,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 31,
+          "maxHp": 31,
+          "x": -53.19999999999999,
+          "y": 0,
+          "z": -17.999999999999975,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.410427070222795
+        },
+        {
+          "id": 41,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 43,
+          "maxHp": 43,
+          "x": -43.59999999999998,
+          "y": 0,
+          "z": 14.000000000000025,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.4426974796254188
+        },
+        {
+          "id": 42,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 47,
+          "maxHp": 47,
+          "x": -37.199999999999974,
+          "y": 0.09720603995646628,
+          "z": -30.799999999999972,
+          "phys": null,
+          "rootY": 0.09720603995646628,
+          "radius": 0.4628871147751808
+        },
+        {
+          "id": 43,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 42,
+          "maxHp": 42,
+          "x": 33.200000000000024,
+          "y": 0.10379729355162141,
+          "z": 7.600000000000024,
+          "phys": null,
+          "rootY": 0.10379729355162141,
+          "radius": 0.4447005661839619
+        },
+        {
+          "id": 44,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 31,
+          "maxHp": 31,
+          "x": -11.599999999999977,
+          "y": 0.340937646457599,
+          "z": 62.00000000000005,
+          "phys": null,
+          "rootY": 0.340937646457599,
+          "radius": 0.5879999318383634
+        },
+        {
+          "id": 45,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 45,
+          "maxHp": 45,
+          "x": -43.59999999999998,
+          "y": 0.06941423441649071,
+          "z": 49.20000000000004,
+          "phys": null,
+          "rootY": 0.06941423441649071,
+          "radius": 0.5552266876442358
+        },
+        {
+          "id": 46,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 48,
+          "maxHp": 48,
+          "x": 4.4000000000000234,
+          "y": 0,
+          "z": 42.80000000000003,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.40741667884588245
+        },
+        {
+          "id": 47,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 55,
+          "maxHp": 55,
+          "x": -17.999999999999975,
+          "y": 0.9998057808365526,
+          "z": -46.79999999999998,
+          "phys": null,
+          "rootY": 0.9998057808365526,
+          "radius": 0.4679958075389266
+        },
+        {
+          "id": 48,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 40,
+          "maxHp": 40,
+          "x": 62.00000000000005,
+          "y": 0.35466861415592005,
+          "z": 20.400000000000023,
+          "phys": null,
+          "rootY": 0.35466861415592005,
+          "radius": 0.49553681113421916
+        },
+        {
+          "id": 49,
+          "type": "citizen",
+          "alive": true,
+          "state": "idle",
+          "hp": 50,
+          "maxHp": 50,
+          "x": 4.4000000000000234,
+          "y": 0,
+          "z": 36.40000000000003,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.43171781091149897
+        },
+        {
+          "id": 50,
+          "type": "tough",
+          "alive": true,
+          "state": "idle",
+          "hp": 90,
+          "maxHp": 90,
+          "x": -27.599999999999973,
+          "y": 0.5604169757589565,
+          "z": 49.20000000000004,
+          "phys": null,
+          "rootY": 0.5604169757589565,
+          "radius": 0.6736441556334496
+        },
+        {
+          "id": 51,
+          "type": "tough",
+          "alive": true,
+          "state": "idle",
+          "hp": 90,
+          "maxHp": 90,
+          "x": 1.2000000000000233,
+          "y": 0,
+          "z": -46.79999999999998,
+          "phys": null,
+          "rootY": 0,
+          "radius": 0.6875292145639659
+        }
+      ],
+      "lock": true,
+      "camera": [
+        0,
+        0.3
+      ],
+      "actualCameraDistance": 42.59542697003272,
+      "ratio": 1,
+      "dpr": 1,
+      "quality": "high",
+      "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "score": "0"
+    },
+    "menu": "menu",
+    "loadMs": 4768,
+    "errors": [],
+    "warnings": []
+  },
+  "encounters": {
+    "rounds": [
+      {
+        "ids": [
+          36,
+          37,
+          38
+        ],
+        "sampled": [
+          {
+            "lock": true,
+            "fx": {
+              "bloodBursts": 0,
+              "decalsPlaced": 0,
+              "comics": 0,
+              "fireGlows": 0,
+              "particles": 0,
+              "decals": 0
+            },
+            "score": "0",
+            "rules": {
+              "score": 0,
+              "defeats": {
+                "citizen": 0,
+                "tough": 0,
+                "police": 0,
+                "total": 0
+              },
+              "heat": 0,
+              "multiplier": 1,
+              "devilMeter": 0,
+              "devilActive": false,
+              "challenges": [
+                {
+                  "id": "defeat5",
+                  "done": false
+                },
+                {
+                  "id": "combo3",
+                  "done": false
+                },
+                {
+                  "id": "slam3",
+                  "done": false
+                },
+                {
+                  "id": "heat3",
+                  "done": false
+                },
+                {
+                  "id": "police",
+                  "done": false
+                },
+                {
+                  "id": "devil",
+                  "done": false
+                },
+                {
+                  "id": "defeat30",
+                  "done": false
+                }
+              ]
+            },
+            "npcs": [
+              {
+                "id": 36,
+                "type": "citizen",
+                "alive": true,
+                "state": "idle",
+                "hp": 31,
+                "maxHp": 31,
+                "x": 0,
+                "y": 0,
+                "z": 5.54,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.48206387137770645
+              },
+              {
+                "id": 37,
+                "type": "citizen",
+                "alive": true,
+                "state": "idle",
+                "hp": 36,
+                "maxHp": 36,
+                "x": 5,
+                "y": 0,
+                "z": 4,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.42313275014031676
+              },
+              {
+                "id": 38,
+                "type": "citizen",
+                "alive": true,
+                "state": "idle",
+                "hp": 51,
+                "maxHp": 51,
+                "x": -6,
+                "y": 0,
+                "z": 2,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.6142347706854344
+              }
+            ],
+            "audio": {
+              "contextState": "running",
+              "hiddenSuspended": false,
+              "bubbleScheduled": true,
+              "loadedSamples": 9,
+              "failedSamples": [],
+              "activeVoices": 0,
+              "playedCount": 0
+            }
+          },
+          {
+            "lock": true,
+            "fx": {
+              "bloodBursts": 4,
+              "decalsPlaced": 1,
+              "comics": 3,
+              "fireGlows": 0,
+              "particles": 70,
+              "decals": 1
+            },
+            "score": "200",
+            "rules": {
+              "score": 200,
+              "defeats": {
+                "citizen": 1,
+                "tough": 0,
+                "police": 0,
+                "total": 1
+              },
+              "heat": 0,
+              "multiplier": 2,
+              "devilMeter": 37,
+              "devilActive": false,
+              "challenges": [
+                {
+                  "id": "defeat5",
+                  "done": false
+                },
+                {
+                  "id": "combo3",
+                  "done": false
+                },
+                {
+                  "id": "slam3",
+                  "done": false
+                },
+                {
+                  "id": "heat3",
+                  "done": false
+                },
+                {
+                  "id": "police",
+                  "done": false
+                },
+                {
+                  "id": "devil",
+                  "done": false
+                },
+                {
+                  "id": "defeat30",
+                  "done": false
+                }
+              ]
+            },
+            "npcs": [
+              {
+                "id": 36,
+                "type": "citizen",
+                "alive": false,
+                "state": "dead",
+                "hp": 0,
+                "maxHp": 31,
+                "x": 0,
+                "y": 0.3845444820887623,
+                "z": 3.3002836007379375,
+                "phys": {
+                  "x": 0,
+                  "y": 0.31952401562789856,
+                  "z": 3.3002836007379375
+                },
+                "rootY": 0.3845444820887623,
+                "radius": 0.48206387137770645
+              },
+              {
+                "id": 37,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 36,
+                "maxHp": 36,
+                "x": 9.229641522438012,
+                "y": 0,
+                "z": 1.587694995521,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.42313275014031676
+              },
+              {
+                "id": 38,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 51,
+                "maxHp": 51,
+                "x": -9.699267154081207,
+                "y": 0,
+                "z": -0.9920567887926823,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.6142347706854344
+              }
+            ],
+            "audio": {
+              "contextState": "running",
+              "hiddenSuspended": false,
+              "bubbleScheduled": true,
+              "loadedSamples": 9,
+              "failedSamples": [],
+              "activeVoices": 6,
+              "playedCount": 11
+            }
+          }
+        ],
+        "afterRestart": {
+          "state": "playing",
+          "player": {
+            "x": 0,
+            "y": 0.052436744704297746,
+            "z": 7,
+            "yaw": 3.141592653589793,
+            "hp": 100,
+            "grounded": true,
+            "action": null,
+            "speed": 0,
+            "dead": false,
+            "vy": 0
+          },
+          "rules": {
+            "score": 0,
+            "defeats": {
+              "citizen": 0,
+              "tough": 0,
+              "police": 0,
+              "total": 0
+            },
+            "heat": 0,
+            "multiplier": 1,
+            "devilMeter": 0,
+            "devilActive": false,
+            "challenges": [
+              {
+                "id": "defeat5",
+                "done": false
+              },
+              {
+                "id": "combo3",
+                "done": false
+              },
+              {
+                "id": "slam3",
+                "done": false
+              },
+              {
+                "id": "heat3",
+                "done": false
+              },
+              {
+                "id": "police",
+                "done": false
+              },
+              {
+                "id": "devil",
+                "done": false
+              },
+              {
+                "id": "defeat30",
+                "done": false
+              }
+            ]
+          },
+          "fx": {
+            "bloodBursts": 4,
+            "decalsPlaced": 9,
+            "comics": 3,
+            "fireGlows": 0,
+            "particles": 0,
+            "decals": 0
+          },
+          "audio": {
+            "contextState": "running",
+            "hiddenSuspended": false,
+            "bubbleScheduled": true,
+            "loadedSamples": 9,
+            "failedSamples": [],
+            "activeVoices": 2,
+            "playedCount": 15
+          },
+          "npcs": [
+            {
+              "id": 40,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 41,
+              "maxHp": 41,
+              "x": -49.999999999999986,
+              "y": 0.0006303927214265424,
+              "z": 33.200000000000024,
+              "phys": null,
+              "rootY": 0.0006303927214265424,
+              "radius": 0.48206387137770645
+            },
+            {
+              "id": 41,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 40,
+              "maxHp": 40,
+              "x": 23.600000000000023,
+              "y": 0,
+              "z": -56.39999999999999,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.42313275014031676
+            },
+            {
+              "id": 42,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 48,
+              "maxHp": 48,
+              "x": 46.000000000000036,
+              "y": 0,
+              "z": -1.999999999999977,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.6142347706854344
+            },
+            {
+              "id": 43,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 52,
+              "maxHp": 52,
+              "x": 55.600000000000044,
+              "y": 0.5109690723459346,
+              "z": 30.00000000000002,
+              "phys": null,
+              "rootY": 0.5109690723459346,
+              "radius": 0.5733381115844473
+            },
+            {
+              "id": 44,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 50,
+              "maxHp": 50,
+              "x": -53.19999999999999,
+              "y": 0,
+              "z": -17.999999999999975,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.410427070222795
+            },
+            {
+              "id": 45,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 37,
+              "maxHp": 37,
+              "x": -43.59999999999998,
+              "y": 0,
+              "z": 14.000000000000025,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.4426974796254188
+            },
+            {
+              "id": 46,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 47,
+              "maxHp": 47,
+              "x": -37.199999999999974,
+              "y": 0.09720603995646628,
+              "z": -30.799999999999972,
+              "phys": null,
+              "rootY": 0.09720603995646628,
+              "radius": 0.4628871147751808
+            },
+            {
+              "id": 47,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 46,
+              "maxHp": 46,
+              "x": 33.200000000000024,
+              "y": 0.10379729355162141,
+              "z": 7.600000000000024,
+              "phys": null,
+              "rootY": 0.10379729355162141,
+              "radius": 0.4447005661839619
+            },
+            {
+              "id": 48,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 52,
+              "maxHp": 52,
+              "x": -11.599999999999977,
+              "y": 0.340937646457599,
+              "z": 62.00000000000005,
+              "phys": null,
+              "rootY": 0.340937646457599,
+              "radius": 0.5879999318383634
+            },
+            {
+              "id": 49,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 51,
+              "maxHp": 51,
+              "x": -43.59999999999998,
+              "y": 0.06941423441649071,
+              "z": 49.20000000000004,
+              "phys": null,
+              "rootY": 0.06941423441649071,
+              "radius": 0.5552266876442358
+            },
+            {
+              "id": 50,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 37,
+              "maxHp": 37,
+              "x": 4.4000000000000234,
+              "y": 0,
+              "z": 42.80000000000003,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.40741667884588245
+            },
+            {
+              "id": 51,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 50,
+              "maxHp": 50,
+              "x": -17.999999999999975,
+              "y": 0.9998057808365526,
+              "z": -46.79999999999998,
+              "phys": null,
+              "rootY": 0.9998057808365526,
+              "radius": 0.4679958075389266
+            },
+            {
+              "id": 52,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 30,
+              "maxHp": 30,
+              "x": 62.00000000000005,
+              "y": 0.35466861415592005,
+              "z": 20.400000000000023,
+              "phys": null,
+              "rootY": 0.35466861415592005,
+              "radius": 0.49553681113421916
+            },
+            {
+              "id": 53,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 50,
+              "maxHp": 50,
+              "x": 4.4000000000000234,
+              "y": 0,
+              "z": 36.40000000000003,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.43171781091149897
+            },
+            {
+              "id": 54,
+              "type": "tough",
+              "alive": true,
+              "state": "idle",
+              "hp": 90,
+              "maxHp": 90,
+              "x": -27.599999999999973,
+              "y": 0.5604169757589565,
+              "z": 49.20000000000004,
+              "phys": null,
+              "rootY": 0.5604169757589565,
+              "radius": 0.6736441556334496
+            },
+            {
+              "id": 55,
+              "type": "tough",
+              "alive": true,
+              "state": "idle",
+              "hp": 90,
+              "maxHp": 90,
+              "x": 1.2000000000000233,
+              "y": 0,
+              "z": -46.79999999999998,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.6875292145639659
+            }
+          ],
+          "lock": true,
+          "camera": [
+            0,
+            0.3
+          ],
+          "actualCameraDistance": 6.022379482754642,
+          "ratio": 1,
+          "dpr": 1,
+          "quality": "high",
+          "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "score": "200"
+        }
+      },
+      {
+        "ids": [
+          56,
+          57,
+          58
+        ],
+        "sampled": [
+          {
+            "lock": true,
+            "fx": {
+              "bloodBursts": 5,
+              "decalsPlaced": 9,
+              "comics": 4,
+              "fireGlows": 0,
+              "particles": 12,
+              "decals": 0
+            },
+            "score": "0",
+            "rules": {
+              "score": 0,
+              "defeats": {
+                "citizen": 0,
+                "tough": 0,
+                "police": 0,
+                "total": 0
+              },
+              "heat": 0,
+              "multiplier": 1,
+              "devilMeter": 9.5,
+              "devilActive": false,
+              "challenges": [
+                {
+                  "id": "defeat5",
+                  "done": false
+                },
+                {
+                  "id": "combo3",
+                  "done": false
+                },
+                {
+                  "id": "slam3",
+                  "done": false
+                },
+                {
+                  "id": "heat3",
+                  "done": false
+                },
+                {
+                  "id": "police",
+                  "done": false
+                },
+                {
+                  "id": "devil",
+                  "done": false
+                },
+                {
+                  "id": "defeat30",
+                  "done": false
+                }
+              ]
+            },
+            "npcs": [
+              {
+                "id": 56,
+                "type": "citizen",
+                "alive": true,
+                "state": "stagger",
+                "hp": 27,
+                "maxHp": 45,
+                "x": 0,
+                "y": 0,
+                "z": 5.297054958382637,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.48206387137770645
+              },
+              {
+                "id": 57,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 47,
+                "maxHp": 47,
+                "x": 5.055061627375439,
+                "y": 0,
+                "z": 3.966963023574737,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.42313275014031676
+              },
+              {
+                "id": 58,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 49,
+                "maxHp": 49,
+                "x": -6.047784706295584,
+                "y": 0,
+                "z": 1.9601794114203477,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.6142347706854344
+              }
+            ],
+            "audio": {
+              "contextState": "running",
+              "hiddenSuspended": false,
+              "bubbleScheduled": true,
+              "loadedSamples": 9,
+              "failedSamples": [],
+              "activeVoices": 4,
+              "playedCount": 20
+            }
+          },
+          {
+            "lock": true,
+            "fx": {
+              "bloodBursts": 6,
+              "decalsPlaced": 10,
+              "comics": 5,
+              "fireGlows": 0,
+              "particles": 21,
+              "decals": 1
+            },
+            "score": "0",
+            "rules": {
+              "score": 0,
+              "defeats": {
+                "citizen": 0,
+                "tough": 0,
+                "police": 0,
+                "total": 0
+              },
+              "heat": 0,
+              "multiplier": 1,
+              "devilMeter": 19,
+              "devilActive": false,
+              "challenges": [
+                {
+                  "id": "defeat5",
+                  "done": false
+                },
+                {
+                  "id": "combo3",
+                  "done": false
+                },
+                {
+                  "id": "slam3",
+                  "done": false
+                },
+                {
+                  "id": "heat3",
+                  "done": false
+                },
+                {
+                  "id": "police",
+                  "done": false
+                },
+                {
+                  "id": "devil",
+                  "done": false
+                },
+                {
+                  "id": "defeat30",
+                  "done": false
+                }
+              ]
+            },
+            "npcs": [
+              {
+                "id": 56,
+                "type": "citizen",
+                "alive": true,
+                "state": "stagger",
+                "hp": 9,
+                "maxHp": 45,
+                "x": 0,
+                "y": 0,
+                "z": 3.213103948453808,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.48206387137770645
+              },
+              {
+                "id": 57,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 47,
+                "maxHp": 47,
+                "x": 8.92898977665577,
+                "y": 0,
+                "z": 2.317143334963714,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.42313275014031676
+              },
+              {
+                "id": 58,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 49,
+                "maxHp": 49,
+                "x": -9.337071287266074,
+                "y": 0,
+                "z": -0.27710379492362747,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.6142347706854344
+              }
+            ],
+            "audio": {
+              "contextState": "running",
+              "hiddenSuspended": false,
+              "bubbleScheduled": true,
+              "loadedSamples": 9,
+              "failedSamples": [],
+              "activeVoices": 0,
+              "playedCount": 23
+            }
+          },
+          {
+            "lock": true,
+            "fx": {
+              "bloodBursts": 6,
+              "decalsPlaced": 12,
+              "comics": 5,
+              "fireGlows": 0,
+              "particles": 1,
+              "decals": 3
+            },
+            "score": "0",
+            "rules": {
+              "score": 0,
+              "defeats": {
+                "citizen": 0,
+                "tough": 0,
+                "police": 0,
+                "total": 0
+              },
+              "heat": 0,
+              "multiplier": 1,
+              "devilMeter": 19,
+              "devilActive": false,
+              "challenges": [
+                {
+                  "id": "defeat5",
+                  "done": false
+                },
+                {
+                  "id": "combo3",
+                  "done": false
+                },
+                {
+                  "id": "slam3",
+                  "done": false
+                },
+                {
+                  "id": "heat3",
+                  "done": false
+                },
+                {
+                  "id": "police",
+                  "done": false
+                },
+                {
+                  "id": "devil",
+                  "done": false
+                },
+                {
+                  "id": "defeat30",
+                  "done": false
+                }
+              ]
+            },
+            "npcs": [
+              {
+                "id": 56,
+                "type": "citizen",
+                "alive": true,
+                "state": "stagger",
+                "hp": 9,
+                "maxHp": 45,
+                "x": 0,
+                "y": 0,
+                "z": 3.212992091565619,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.48206387137770645
+              },
+              {
+                "id": 57,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 47,
+                "maxHp": 47,
+                "x": 11.257726345780519,
+                "y": 0,
+                "z": 1.6894532199648924,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.42313275014031676
+              },
+              {
+                "id": 58,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 49,
+                "maxHp": 49,
+                "x": -11.22041628153256,
+                "y": 0,
+                "z": -1.2844104799275675,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.6142347706854344
+              }
+            ],
+            "audio": {
+              "contextState": "running",
+              "hiddenSuspended": false,
+              "bubbleScheduled": true,
+              "loadedSamples": 9,
+              "failedSamples": [],
+              "activeVoices": 0,
+              "playedCount": 23
+            }
+          },
+          {
+            "lock": true,
+            "fx": {
+              "bloodBursts": 8,
+              "decalsPlaced": 13,
+              "comics": 6,
+              "fireGlows": 0,
+              "particles": 56,
+              "decals": 4
+            },
+            "score": "200",
+            "rules": {
+              "score": 200,
+              "defeats": {
+                "citizen": 1,
+                "tough": 0,
+                "police": 0,
+                "total": 1
+              },
+              "heat": 0,
+              "multiplier": 2,
+              "devilMeter": 38.5,
+              "devilActive": false,
+              "challenges": [
+                {
+                  "id": "defeat5",
+                  "done": false
+                },
+                {
+                  "id": "combo3",
+                  "done": false
+                },
+                {
+                  "id": "slam3",
+                  "done": false
+                },
+                {
+                  "id": "heat3",
+                  "done": false
+                },
+                {
+                  "id": "police",
+                  "done": false
+                },
+                {
+                  "id": "devil",
+                  "done": false
+                },
+                {
+                  "id": "defeat30",
+                  "done": false
+                }
+              ]
+            },
+            "npcs": [
+              {
+                "id": 56,
+                "type": "citizen",
+                "alive": false,
+                "state": "dead",
+                "hp": 0,
+                "maxHp": 45,
+                "x": 0,
+                "y": 1.2138590937464024,
+                "z": 0.8930783037323069,
+                "phys": {
+                  "x": 0,
+                  "y": 0.9105107806875377,
+                  "z": 0.8930783037323069
+                },
+                "rootY": 1.2138590937464024,
+                "radius": 0.48206387137770645
+              },
+              {
+                "id": 57,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 47,
+                "maxHp": 47,
+                "x": 13.134171060687422,
+                "y": 0,
+                "z": 1.192150689064758,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.42313275014031676
+              },
+              {
+                "id": 58,
+                "type": "citizen",
+                "alive": true,
+                "state": "flee",
+                "hp": 49,
+                "maxHp": 49,
+                "x": -12.88116767756867,
+                "y": 0,
+                "z": -2.1661785347913063,
+                "phys": null,
+                "rootY": 0,
+                "radius": 0.6142347706854344
+              }
+            ],
+            "audio": {
+              "contextState": "running",
+              "hiddenSuspended": false,
+              "bubbleScheduled": true,
+              "loadedSamples": 9,
+              "failedSamples": [],
+              "activeVoices": 3,
+              "playedCount": 28
+            }
+          }
+        ],
+        "afterRestart": {
+          "state": "playing",
+          "player": {
+            "x": 0,
+            "y": 0.052436744704297746,
+            "z": 7,
+            "yaw": 3.141592653589793,
+            "hp": 100,
+            "grounded": true,
+            "action": null,
+            "speed": 0,
+            "dead": false,
+            "vy": 0
+          },
+          "rules": {
+            "score": 0,
+            "defeats": {
+              "citizen": 0,
+              "tough": 0,
+              "police": 0,
+              "total": 0
+            },
+            "heat": 0,
+            "multiplier": 1,
+            "devilMeter": 0,
+            "devilActive": false,
+            "challenges": [
+              {
+                "id": "defeat5",
+                "done": false
+              },
+              {
+                "id": "combo3",
+                "done": false
+              },
+              {
+                "id": "slam3",
+                "done": false
+              },
+              {
+                "id": "heat3",
+                "done": false
+              },
+              {
+                "id": "police",
+                "done": false
+              },
+              {
+                "id": "devil",
+                "done": false
+              },
+              {
+                "id": "defeat30",
+                "done": false
+              }
+            ]
+          },
+          "fx": {
+            "bloodBursts": 8,
+            "decalsPlaced": 21,
+            "comics": 6,
+            "fireGlows": 0,
+            "particles": 0,
+            "decals": 0
+          },
+          "audio": {
+            "contextState": "running",
+            "hiddenSuspended": false,
+            "bubbleScheduled": true,
+            "loadedSamples": 9,
+            "failedSamples": [],
+            "activeVoices": 0,
+            "playedCount": 32
+          },
+          "npcs": [
+            {
+              "id": 60,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 31,
+              "maxHp": 31,
+              "x": -49.999999999999986,
+              "y": 0.0006303927214265424,
+              "z": 33.200000000000024,
+              "phys": null,
+              "rootY": 0.0006303927214265424,
+              "radius": 0.48206387137770645
+            },
+            {
+              "id": 61,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 55,
+              "maxHp": 55,
+              "x": 23.600000000000023,
+              "y": 0,
+              "z": -56.39999999999999,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.42313275014031676
+            },
+            {
+              "id": 62,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 39,
+              "maxHp": 39,
+              "x": 46.000000000000036,
+              "y": 0,
+              "z": -1.999999999999977,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.6142347706854344
+            },
+            {
+              "id": 63,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 48,
+              "maxHp": 48,
+              "x": 55.600000000000044,
+              "y": 0.5109690723459346,
+              "z": 30.00000000000002,
+              "phys": null,
+              "rootY": 0.5109690723459346,
+              "radius": 0.5733381115844473
+            },
+            {
+              "id": 64,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 32,
+              "maxHp": 32,
+              "x": -53.19999999999999,
+              "y": 0,
+              "z": -17.999999999999975,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.410427070222795
+            },
+            {
+              "id": 65,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 50,
+              "maxHp": 50,
+              "x": -43.59999999999998,
+              "y": 0,
+              "z": 14.000000000000025,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.4426974796254188
+            },
+            {
+              "id": 66,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 46,
+              "maxHp": 46,
+              "x": -37.199999999999974,
+              "y": 0.09720603995646628,
+              "z": -30.799999999999972,
+              "phys": null,
+              "rootY": 0.09720603995646628,
+              "radius": 0.4628871147751808
+            },
+            {
+              "id": 67,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 53,
+              "maxHp": 53,
+              "x": 33.200000000000024,
+              "y": 0.10379729355162141,
+              "z": 7.600000000000024,
+              "phys": null,
+              "rootY": 0.10379729355162141,
+              "radius": 0.4447005661839619
+            },
+            {
+              "id": 68,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 47,
+              "maxHp": 47,
+              "x": -11.599999999999977,
+              "y": 0.340937646457599,
+              "z": 62.00000000000005,
+              "phys": null,
+              "rootY": 0.340937646457599,
+              "radius": 0.5879999318383634
+            },
+            {
+              "id": 69,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 35,
+              "maxHp": 35,
+              "x": -43.59999999999998,
+              "y": 0.06941423441649071,
+              "z": 49.20000000000004,
+              "phys": null,
+              "rootY": 0.06941423441649071,
+              "radius": 0.5552266876442358
+            },
+            {
+              "id": 70,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 32,
+              "maxHp": 32,
+              "x": 4.4000000000000234,
+              "y": 0,
+              "z": 42.80000000000003,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.40741667884588245
+            },
+            {
+              "id": 71,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 50,
+              "maxHp": 50,
+              "x": -17.999999999999975,
+              "y": 0.9998057808365526,
+              "z": -46.79999999999998,
+              "phys": null,
+              "rootY": 0.9998057808365526,
+              "radius": 0.4679958075389266
+            },
+            {
+              "id": 72,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 51,
+              "maxHp": 51,
+              "x": 62.00000000000005,
+              "y": 0.35466861415592005,
+              "z": 20.400000000000023,
+              "phys": null,
+              "rootY": 0.35466861415592005,
+              "radius": 0.49553681113421916
+            },
+            {
+              "id": 73,
+              "type": "citizen",
+              "alive": true,
+              "state": "idle",
+              "hp": 32,
+              "maxHp": 32,
+              "x": 4.4000000000000234,
+              "y": 0,
+              "z": 36.40000000000003,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.43171781091149897
+            },
+            {
+              "id": 74,
+              "type": "tough",
+              "alive": true,
+              "state": "idle",
+              "hp": 90,
+              "maxHp": 90,
+              "x": -27.599999999999973,
+              "y": 0.5604169757589565,
+              "z": 49.20000000000004,
+              "phys": null,
+              "rootY": 0.5604169757589565,
+              "radius": 0.6736441556334496
+            },
+            {
+              "id": 75,
+              "type": "tough",
+              "alive": true,
+              "state": "idle",
+              "hp": 90,
+              "maxHp": 90,
+              "x": 1.2000000000000233,
+              "y": 0,
+              "z": -46.79999999999998,
+              "phys": null,
+              "rootY": 0,
+              "radius": 0.6875292145639659
+            }
+          ],
+          "lock": true,
+          "camera": [
+            -0.0023,
+            0.3092
+          ],
+          "actualCameraDistance": 6.626240850264028,
+          "ratio": 1,
+          "dpr": 1,
+          "quality": "high",
+          "glRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "score": "0"
+        }
+      }
+    ],
+    "afterMenu": "menu",
+    "loadMs": 3362,
+    "errors": [],
+    "warnings": []
+  },
+  "eventLayout": {
+    "events": {
+      "toasts": [
+        "CHALLENGE COMPLETE: Defeat 5 fish+500"
+      ],
+      "words": [
+        "SPLAT!"
+      ],
+      "rules": {
+        "score": 600,
+        "defeats": {
+          "citizen": 1,
+          "tough": 0,
+          "police": 0,
+          "total": 5
+        },
+        "heat": 0,
+        "multiplier": 1,
+        "devilMeter": 18,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": true
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      }
+    },
+    "scenery": {
+      "lighthouse": {
+        "distance": 3.7820638713777064,
+        "minimumDistance": 3.7820638713777064,
+        "state": "idle"
+      },
+      "boundary": {
+        "distance": 71.5179361286223,
+        "maxDistance": 71.5179361286223,
+        "state": "idle"
+      }
+    },
+    "loadMs": 2547,
+    "errors": [],
+    "warnings": []
+  }
+}

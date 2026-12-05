@@ -1,0 +1,77 @@
+{
+  "browser": "158.0.8127.89",
+  "eventLayout": {
+    "events": {
+      "toasts": [
+        "HEAT LEVEL 1",
+        "CHALLENGE COMPLETE: Defeat 5 fish+500",
+        "POLICE FISH INBOUND!"
+      ],
+      "words": [
+        "SPLAT!"
+      ],
+      "rules": {
+        "score": 600,
+        "defeats": {
+          "citizen": 1,
+          "tough": 0,
+          "police": 0,
+          "total": 5
+        },
+        "heat": 1,
+        "multiplier": 1,
+        "devilMeter": 18,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": true
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      }
+    },
+    "scenery": {
+      "lighthouse": {
+        "distance": 3.7820638713777064,
+        "minimumDistance": 3.7820638713777064,
+        "state": "idle"
+      },
+      "boundary": {
+        "distance": 71.5179361286223,
+        "maxDistance": 71.5179361286223,
+        "state": "idle"
+      }
+    },
+    "boundaryInput": {
+      "radius": 71.42,
+      "expectedMaximum": null
+    },
+    "loadMs": 3220,
+    "errors": [],
+    "warnings": []
+  }
+}

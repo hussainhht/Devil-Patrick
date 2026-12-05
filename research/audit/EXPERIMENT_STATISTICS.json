@@ -696,5 +696,327 @@
         ]
       }
     }
+  },
+  "AC-FINAL": {
+    "checkpoint": "AC-FINAL",
+    "snapshot_utc": "2026-12-05T16:48:06Z",
+    "candidate_sha": "bcba0c8210cb168d4d48c54a9bc8a53f6cc50dbc",
+    "scope": "Independent observations and scoped lead record reconciliation. Historical checkpoint snapshots retained.",
+    "metrics": {
+      "requirement_rows": {
+        "value": {
+          "partial": 13,
+          "deviated": 5,
+          "verified": 48
+        },
+        "denominator": 66,
+        "status": "measured",
+        "method": "Final rows of the independent requirement ledger."
+      },
+      "canonical_requirements": {
+        "value": {
+          "partial": 13,
+          "deviated": 5,
+          "verified": 46
+        },
+        "denominator": 64,
+        "verified_percent": 71.875,
+        "status": "measured",
+        "method": "Matches AC-02 denominator and merges R-W06 and R-C07 into canonical rows."
+      },
+      "delegate_task_records": {
+        "value": {
+          "durationsSeconds": {
+            "T-004": 731,
+            "T-005": 450,
+            "T-006": 514,
+            "T-007": 1813,
+            "T-008": 358,
+            "T-009": 1566,
+            "T-010": 21,
+            "T-011": 1053,
+            "T-012": 354
+          },
+          "sumSeconds": 6860,
+          "committedRevisions": {
+            "T-004": {
+              "assigned_utc": [
+                "2026-12-05T13:27:49Z",
+                "2026-12-05T13:27:22Z"
+              ],
+              "completed_utc": [
+                "2026-12-05T13:37:46Z",
+                "2026-12-05T13:39:33Z"
+              ]
+            },
+            "T-005": {
+              "assigned_utc": [
+                "2026-12-05T13:27:49Z",
+                "2026-12-05T13:27:39Z"
+              ],
+              "completed_utc": [
+                "2026-12-05T13:34:34Z",
+                "2026-12-05T13:35:09Z"
+              ]
+            },
+            "T-006": {
+              "assigned_utc": [
+                "2026-12-05T13:44:05Z",
+                "2026-12-05T13:43:36Z"
+              ],
+              "completed_utc": [
+                "2026-12-05T13:53:00Z",
+                "2026-12-05T13:52:10Z"
+              ]
+            },
+            "T-007": {
+              "assigned_utc": [
+                "2026-12-05T13:44:05Z",
+                "2026-12-05T13:43:58Z"
+              ],
+              "completed_utc": [
+                "2026-12-05T14:13:33Z",
+                "2026-12-05T14:14:11Z"
+              ]
+            },
+            "T-008": {
+              "assigned_utc": [
+                "2026-12-05T14:18:25Z",
+                "2026-12-05T14:18:18Z"
+              ],
+              "completed_utc": [
+                "2026-12-05T14:24:02Z",
+                "2026-12-05T14:24:16Z"
+              ]
+            },
+            "T-010": {
+              "assigned_utc": [
+                "2026-12-05T14:29:30Z",
+                "2026-12-05T14:29:31Z"
+              ],
+              "completed_utc": [
+                "2026-12-05T14:30:00Z",
+                "2026-12-05T14:29:52Z"
+              ]
+            },
+            "T-011": {
+              "assigned_utc": [
+                "2026-12-05T14:30:10Z",
+                "2026-12-05T14:30:11Z"
+              ]
+            }
+          },
+          "states": {
+            "done": 8,
+            "failed (provider)": 1
+          }
+        },
+        "status": "measured",
+        "method": "Committed AGENT_TASKS intervals, baseline-to-candidate edits and outcome labels only.",
+        "evidence_ids": [
+          "E-ACF-12"
+        ]
+      },
+      "raw_delegate_times_and_call_totals": {
+        "value": null,
+        "status": "unavailable",
+        "method": "Process claims are reported. Primary transcripts are outside repository scope."
+      },
+      "bug_registry": {
+        "value": {
+          "rows": 35,
+          "dispositions": {
+            "fixed": 33,
+            "not reproducible": 1,
+            "mitigated": 1
+          },
+          "severities": {
+            "high": 3,
+            "medium": 8,
+            "critical": 1,
+            "low": 18,
+            "nit": 5
+          },
+          "fixAttempts": 22
+        },
+        "cross_agent_findings": 26,
+        "status": "measured",
+        "method": "Registry labels and attributions, not independent closure rates.",
+        "evidence_ids": [
+          "E-ACF-05",
+          "E-ACF-08",
+          "E-ACF-12"
+        ]
+      },
+      "lead_test_records": {
+        "value": {
+          "FAIL": 5,
+          "PARTIAL": 1,
+          "PASS": 23,
+          "EXPECTED FAIL": 1,
+          "INFO": 2
+        },
+        "status": "measured",
+        "method": "Committed TEST_RESULTS result labels.",
+        "evidence_ids": [
+          "E-ACF-12"
+        ]
+      },
+      "independent_test_counts": {
+        "value": {
+          "build": "pass",
+          "unit": "74/74",
+          "smoke": "pass",
+          "gameplay": "17/17",
+          "ui": "9/9",
+          "regressions": "12/12",
+          "restart_memory": "10 cycles passed",
+          "audio": "27 cues, 9 samples, 18 offline renders",
+          "audio_visibility": "pass",
+          "additional_soak": "failed strict crowd threshold"
+        },
+        "status": "measured",
+        "evidence_ids": [
+          "E-ACF-01",
+          "E-ACF-02",
+          "E-ACF-03",
+          "E-ACF-04",
+          "E-ACF-05",
+          "E-ACF-06",
+          "E-ACF-07",
+          "E-ACF-10",
+          "E-ACF-15"
+        ]
+      },
+      "build": {
+        "value": {
+          "files": 27,
+          "bytes": 7447320,
+          "liveDistFiles": 27,
+          "liveDistMatches": true,
+          "leadListedFiles": 27,
+          "leadListedSizeMismatches": [],
+          "lockfileViteNode": "^20.19.0 || >=22.12.0"
+        },
+        "status": "measured",
+        "evidence_ids": [
+          "E-ACF-01",
+          "E-ACF-12"
+        ]
+      },
+      "independent_soak": {
+        "value": {
+          "secs": 300,
+          "frames": 17576,
+          "avgFps": 58.6,
+          "p50": 16.7,
+          "p95": 17,
+          "p99": 33.4,
+          "max": 166.6,
+          "over50ms": 19,
+          "maxNpcs": 93,
+          "maxParticles": 220,
+          "maxDecals": 160,
+          "restarts": 0,
+          "errors": [],
+          "pass": false
+        },
+        "crowd_p95_ms": [
+          16.8,
+          17,
+          33.4
+        ],
+        "status": "measured",
+        "evidence_ids": [
+          "E-ACF-15"
+        ]
+      },
+      "restart_memory": {
+        "value": 0.09,
+        "unit": "MiB, cycle 2 to 10",
+        "status": "measured",
+        "gpu_allocated_bytes": null,
+        "evidence_ids": [
+          "E-ACF-10"
+        ]
+      },
+      "ordinary_launch_and_input": {
+        "value": {
+          "load_ms": 4768,
+          "pointer_lock": true,
+          "walk_speed_m_per_s_at_sample": 3.89900000035762,
+          "run_diagonal_speed_m_per_s_at_sample": 7.557227828975057
+        },
+        "status": "measured",
+        "evidence_ids": [
+          "E-ACF-09"
+        ]
+      },
+      "usage_export_arithmetic": {
+        "value": {
+          "codex": {
+            "T-004 AC-01": {
+              "arithmeticTotal": 1154648,
+              "reportedTotal": 1154648
+            },
+            "T-006 E-01 audio": {
+              "arithmeticTotal": 971253,
+              "reportedTotal": 971253
+            },
+            "T-009 AC-02": {
+              "arithmeticTotal": 6509844,
+              "reportedTotal": 6509844
+            },
+            "T-012 E-01b audio fixes": {
+              "arithmeticTotal": 1039209,
+              "reportedTotal": 1039209
+            }
+          },
+          "codexSum": 9674954,
+          "leadInputSum": 82940907
+        },
+        "status": "measured",
+        "evidence_ids": [
+          "E-ACF-12"
+        ],
+        "method": "Arithmetic only; no independent access to raw token counters."
+      },
+      "usage_provenance_and_cost": {
+        "value": null,
+        "status": "unavailable",
+        "method": "Runtime provides no historical usage counters or billing ledger in scope."
+      },
+      "human_interventions": {
+        "value": {
+          "confirmed_visible_stimulus": 1,
+          "reported_possible": 2,
+          "confirmed_additional": 0
+        },
+        "status": "measured",
+        "method": "Count of preserved stimulus and reported possible events. Total historical events and approval audit unavailable."
+      },
+      "quality_scores": {
+        "value": {
+          "Visual quality": 7,
+          "Character modeling": 8,
+          "Environment design": 8,
+          "Gameplay quality": 8,
+          "Character movement": 7,
+          "Animation quality": 7,
+          "Combat mechanics": 8,
+          "NPC behavior": 8,
+          "Physics reliability": 7,
+          "User interface": 9,
+          "Audio quality": "unavailable",
+          "Performance": "unavailable",
+          "Stability": 8,
+          "Code quality": 7,
+          "Maintainability": 8,
+          "Requirement compliance": 7
+        },
+        "status": "subjective",
+        "method": "Frozen 16-category rubric. Missing anchor evidence is unavailable."
+      }
+    }
   }
 }

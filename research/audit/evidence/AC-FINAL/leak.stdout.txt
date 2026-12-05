@@ -1,0 +1,98 @@
+﻿{
+  "cycles": 10,
+  "rows": [
+    {
+      "label": "baseline",
+      "heapMB": 28.13,
+      "geometries": 136,
+      "textures": 15,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 1",
+      "heapMB": 43.12,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 2",
+      "heapMB": 43.52,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 3",
+      "heapMB": 43.34,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 4",
+      "heapMB": 43.63,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 5",
+      "heapMB": 43.51,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 6",
+      "heapMB": 43.38,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 7",
+      "heapMB": 43.64,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 8",
+      "heapMB": 43.47,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 9",
+      "heapMB": 43.52,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    },
+    {
+      "label": "cycle 10",
+      "heapMB": 43.61,
+      "geometries": 137,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0
+    }
+  ],
+  "geoStable": true,
+  "texStable": true,
+  "heapGrowthFromCycle2MB": 0.09,
+  "errors": [],
+  "pass": true
+}

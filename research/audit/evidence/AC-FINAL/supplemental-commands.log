@@ -1,0 +1,10 @@
+START independent-play 2026-12-05T16:31:58Z
+END independent-play exit=1 2026-12-05T16:33:41Z
+START soak-300 2026-12-05T16:33:41Z
+END soak-300 exit=1 2026-12-05T16:38:50Z
+START independent-play ordinary encounters 2026-12-05T16:38:52Z
+END independent-play ordinary encounters exit=0 2026-12-05T16:39:49Z
+START independent-play eventLayout 2026-12-05T16:41:59Z
+END independent-play eventLayout exit=0 2026-12-05T16:42:09Z
+START independent-play eventLayout rim expectation 2026-12-05T16:43:16Z
+END independent-play eventLayout rim expectation exit=0 2026-12-05T16:43:27Z

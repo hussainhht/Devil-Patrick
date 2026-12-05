@@ -1,0 +1,110 @@
+{
+  "assets/fredoka-hebrew-400-normal-CT3eDt6U.woff2": {
+    "bytes": 5060,
+    "sha256": "be3b2f7beebe6b0b308067dcb8c42d60beeeb3fbdc3b8a1ee358ee2c40cc8369"
+  },
+  "assets/fredoka-hebrew-400-normal-S03uWvSu.woff": {
+    "bytes": 6480,
+    "sha256": "90ee854c7a3319c01966a6f12d1c84b40877acabd5fc5bc1a46f153fbc946d6b"
+  },
+  "assets/fredoka-hebrew-600-normal-BiVDObXj.woff": {
+    "bytes": 6484,
+    "sha256": "532ac12b17b3cb3056366a89c605a96b8e77fbc5929d0c8b157f9db8fc89a55d"
+  },
+  "assets/fredoka-hebrew-600-normal-CTBxhdlE.woff2": {
+    "bytes": 5188,
+    "sha256": "7521b23981c7dc8a240d4cd1568e299bb2b591693b185e30fcb726fc118d6c6f"
+  },
+  "assets/fredoka-latin-400-normal-17JuUzdy.woff2": {
+    "bytes": 16076,
+    "sha256": "9cf74f703532ef61311d6c6dd32a582b6e410727f5fce1dbf5570cbe6b023c2f"
+  },
+  "assets/fredoka-latin-400-normal-DbXSrOeS.woff": {
+    "bytes": 20124,
+    "sha256": "fa766c68579a2b7345a706210be3077fc7c3c42846b7d9bfd0d112c8b7340aab"
+  },
+  "assets/fredoka-latin-600-normal-C4zohCW5.woff2": {
+    "bytes": 16468,
+    "sha256": "b62f2898de150f019961f4884a49f83dcd2ce74375be5e0992c594ebb8f30294"
+  },
+  "assets/fredoka-latin-600-normal-CcrEjrB4.woff": {
+    "bytes": 20380,
+    "sha256": "ca6f7ba0a393960b2a3036754726529ddd19b8a20be3faeb8cfabad3882b888a"
+  },
+  "assets/index-01cdXtmz.js": {
+    "bytes": 751755,
+    "sha256": "4db668fd9a424d08d06ff98be61232896cfa5786916d717c0c0383d32b883324"
+  },
+  "assets/index-DAYSUpJ6.css": {
+    "bytes": 27240,
+    "sha256": "287d105b0bb089e7062d9e99cac970a34ab3ceafb802b4dc51661af681a095e4"
+  },
+  "assets/luckiest-guy-latin-400-normal-dJClyBWO.woff2": {
+    "bytes": 17360,
+    "sha256": "3877b522181765adf66ba89bd68d288ecb9f2483b441baab3424646b0c7aaa0a"
+  },
+  "assets/luckiest-guy-latin-400-normal-f5b8-b44.woff": {
+    "bytes": 21456,
+    "sha256": "1eb91422a9bc502067c4e342ce945bb809cabd94fe68cb5ce0e1a75550b21a9d"
+  },
+  "assets/luckiest-guy-latin-ext-400-normal-Dplr6uOI.woff": {
+    "bytes": 9236,
+    "sha256": "b54e19bb38d6acd808ac6225b234b0cd209cdc945ec79da8a672612fa90bdbcc"
+  },
+  "assets/luckiest-guy-latin-ext-400-normal-Dzj4o2hI.woff2": {
+    "bytes": 7612,
+    "sha256": "1fbdf1d552eaa1c0c01788630cacb64a3d072beda38e9e7c8d730ad8eb54bfdb"
+  },
+  "audio/music/carefree.ogg": {
+    "bytes": 2534580,
+    "sha256": "66e62cb8ad20d1182d7229d566264430c2e057a4e001f69299abc6b8eaee47ca"
+  },
+  "audio/music/CREDITS.txt": {
+    "bytes": 497,
+    "sha256": "25b756e011c2af649b1589b86394eb4fd28991996fc6ac05ee08e40cbebd7068"
+  },
+  "audio/music/daily-beetle.ogg": {
+    "bytes": 3918542,
+    "sha256": "33e0517d67c745a01ebdc19974bc010541626bab38077a2fc0b240db6df705ad"
+  },
+  "audio/sfx/back_002.ogg": {
+    "bytes": 7029,
+    "sha256": "61581c58194e3f19f531072edabbc344204c7e0a2887b8ededce4357bcf09195"
+  },
+  "audio/sfx/click_002.ogg": {
+    "bytes": 4275,
+    "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+  },
+  "audio/sfx/footstep_concrete_001.ogg": {
+    "bytes": 6308,
+    "sha256": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d"
+  },
+  "audio/sfx/footstep_snow_002.ogg": {
+    "bytes": 7694,
+    "sha256": "db52bafdc66304f3b999f2c29227826c65993916e630ac2ffbca17d07b263178"
+  },
+  "audio/sfx/impactPunch_heavy_003.ogg": {
+    "bytes": 10029,
+    "sha256": "4ab53b26f4ea575120dcc1348526c9e0db2afc6af7a442aa0489bdead2ca80b6"
+  },
+  "audio/sfx/impactPunch_medium_000.ogg": {
+    "bytes": 8800,
+    "sha256": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c"
+  },
+  "audio/sfx/impactSoft_heavy_001.ogg": {
+    "bytes": 6689,
+    "sha256": "4d0096364ba9e46119d2ff6df493fdc101bd2e1efae061da5e5f77a53b3fdcb6"
+  },
+  "audio/sfx/impactWood_medium_002.ogg": {
+    "bytes": 6607,
+    "sha256": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799"
+  },
+  "audio/sfx/tick_001.ogg": {
+    "bytes": 4497,
+    "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+  },
+  "index.html": {
+    "bytes": 854,
+    "sha256": "298d7d4deb7bc12662698f476cef9c306f91d91e60ea8e940e60b232100807e8"
+  }
+}

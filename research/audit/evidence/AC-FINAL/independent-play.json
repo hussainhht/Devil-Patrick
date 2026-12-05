@@ -1,0 +1,556 @@
+﻿{
+    "browser":  "158.0.8127.89",
+    "ordinary":  {
+                     "error":  "page.waitForFunction: Timeout 30000ms exceeded."
+                 },
+    "focus1280":  {
+                      "title":  [
+                                    {
+                                        "key":  "Tab",
+                                        "label":  "Play",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    },
+                                    {
+                                        "key":  "Tab",
+                                        "label":  "Controls",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    },
+                                    {
+                                        "key":  "Shift+Tab",
+                                        "label":  "Play",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    },
+                                    {
+                                        "key":  "Tab",
+                                        "label":  "Controls",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    }
+                                ],
+                      "controls":  "controls",
+                      "ctrlFocus":  [
+                                        {
+                                            "key":  "Tab",
+                                            "label":  "Back",
+                                            "focusVisible":  true,
+                                            "outline":  "rgb(255, 225, 77) solid 4px",
+                                            "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                        },
+                                        {
+                                            "key":  "Shift+Tab",
+                                            "label":  "BODY",
+                                            "focusVisible":  false,
+                                            "outline":  "rgb(255, 255, 255) none 3px",
+                                            "shadow":  "none"
+                                        },
+                                        {
+                                            "key":  "Tab",
+                                            "label":  "Back",
+                                            "focusVisible":  true,
+                                            "outline":  "rgb(255, 225, 77) solid 4px",
+                                            "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                        }
+                                    ],
+                      "backFocus":  {
+                                        "label":  "Back",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    },
+                      "fit":  {
+                                  "top":  515,
+                                  "bottom":  569,
+                                  "height":  720,
+                                  "insidePanel":  true,
+                                  "scroll":  0
+                              },
+                      "afterSpace":  "menu",
+                      "paused":  "pause",
+                      "pauseFocus":  [
+                                         {
+                                             "key":  "Tab",
+                                             "label":  "Resume",
+                                             "focusVisible":  true,
+                                             "outline":  "rgb(255, 225, 77) solid 4px",
+                                             "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                         },
+                                         {
+                                             "key":  "Tab",
+                                             "label":  "Restart",
+                                             "focusVisible":  true,
+                                             "outline":  "rgb(255, 225, 77) solid 4px",
+                                             "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                         },
+                                         {
+                                             "key":  "Shift+Tab",
+                                             "label":  "Resume",
+                                             "focusVisible":  true,
+                                             "outline":  "rgb(255, 225, 77) solid 4px",
+                                             "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                         }
+                                     ],
+                      "afterEnter":  "hud",
+                      "loadMs":  3291,
+                      "errors":  [
+
+                                 ],
+                      "warnings":  [
+
+                                   ]
+                  },
+    "focus1920":  {
+                      "title":  [
+                                    {
+                                        "key":  "Tab",
+                                        "label":  "Play",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    },
+                                    {
+                                        "key":  "Tab",
+                                        "label":  "Controls",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    },
+                                    {
+                                        "key":  "Shift+Tab",
+                                        "label":  "Play",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    },
+                                    {
+                                        "key":  "Tab",
+                                        "label":  "Controls",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    }
+                                ],
+                      "controls":  "controls",
+                      "ctrlFocus":  [
+                                        {
+                                            "key":  "Tab",
+                                            "label":  "Back",
+                                            "focusVisible":  true,
+                                            "outline":  "rgb(255, 225, 77) solid 4px",
+                                            "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                        },
+                                        {
+                                            "key":  "Shift+Tab",
+                                            "label":  "BODY",
+                                            "focusVisible":  false,
+                                            "outline":  "rgb(255, 255, 255) none 3px",
+                                            "shadow":  "none"
+                                        },
+                                        {
+                                            "key":  "Tab",
+                                            "label":  "Back",
+                                            "focusVisible":  true,
+                                            "outline":  "rgb(255, 225, 77) solid 4px",
+                                            "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                        }
+                                    ],
+                      "backFocus":  {
+                                        "label":  "Back",
+                                        "focusVisible":  true,
+                                        "outline":  "rgb(255, 225, 77) solid 4px",
+                                        "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                    },
+                      "fit":  {
+                                  "top":  686.5,
+                                  "bottom":  740.5,
+                                  "height":  1080,
+                                  "insidePanel":  true,
+                                  "scroll":  0
+                              },
+                      "afterSpace":  "menu",
+                      "paused":  "pause",
+                      "pauseFocus":  [
+                                         {
+                                             "key":  "Tab",
+                                             "label":  "Resume",
+                                             "focusVisible":  true,
+                                             "outline":  "rgb(255, 225, 77) solid 4px",
+                                             "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                         },
+                                         {
+                                             "key":  "Tab",
+                                             "label":  "Restart",
+                                             "focusVisible":  true,
+                                             "outline":  "rgb(255, 225, 77) solid 4px",
+                                             "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                         },
+                                         {
+                                             "key":  "Shift+Tab",
+                                             "label":  "Resume",
+                                             "focusVisible":  true,
+                                             "outline":  "rgb(255, 225, 77) solid 4px",
+                                             "shadow":  "rgb(42, 16, 48) 0px 6px 0px 0px"
+                                         }
+                                     ],
+                      "afterEnter":  "hud",
+                      "loadMs":  4384,
+                      "errors":  [
+
+                                 ],
+                      "warnings":  [
+
+                                   ]
+                  },
+    "encounters":  {
+                       "error":  "page.waitForFunction: Timeout 30000ms exceeded."
+                   },
+    "wallAndFx":  {
+                      "wall":  {
+                                   "center":  {
+                                                  "x":  0,
+                                                  "z":  -17,
+                                                  "name":  "Buoy Lighthouse"
+                                              },
+                                   "contact":  {
+                                                   "x":  0,
+                                                   "y":  0,
+                                                   "z":  -13.120000000000001,
+                                                   "yaw":  3.141592653589793,
+                                                   "hp":  100,
+                                                   "grounded":  true,
+                                                   "action":  null,
+                                                   "speed":  0,
+                                                   "dead":  false,
+                                                   "vy":  0
+                                               },
+                                   "contactDistance":  3.879999999999999,
+                                   "jump":  [
+                                                {
+                                                    "x":  0,
+                                                    "y":  0.655,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  false,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  5.800000000000001
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  1.1300000000000001,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  false,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  4.000000000000002
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  1.4250000000000003,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  false,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  2.200000000000003
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  1.5400000000000005,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  false,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  0.40000000000000263
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  1.475000000000001,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  false,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  -1.3999999999999975
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  1.2300000000000013,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  false,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  -3.199999999999997
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  0.8050000000000016,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  false,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  -4.9999999999999964
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  0.20000000000000198,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  false,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  -6.799999999999995
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  0,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  true,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  0
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  0,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  true,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  0
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  0,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  true,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  0
+                                                },
+                                                {
+                                                    "x":  0,
+                                                    "y":  0,
+                                                    "z":  -13.120000000000001,
+                                                    "yaw":  3.141592653589793,
+                                                    "hp":  100,
+                                                    "grounded":  true,
+                                                    "action":  null,
+                                                    "speed":  0,
+                                                    "dead":  false,
+                                                    "vy":  0
+                                                }
+                                            ],
+                                   "beforeOrbit":  {
+                                                       "position":  [
+                                                                        0,
+                                                                        3.5201976548859846,
+                                                                        -6.814779171770999
+                                                                    ],
+                                                       "inside":  [
+
+                                                                  ],
+                                                       "avatarVisible":  true,
+                                                       "distance":  6.6000000000000005
+                                                   },
+                                   "firstOrbitFrame":  {
+                                                           "position":  [
+                                                                            4.8445474704901823E-16,
+                                                                            2.7907062670801577,
+                                                                            -17.075873214924616
+                                                                        ],
+                                                           "inside":  [
+                                                                          "buoyhouse"
+                                                                      ],
+                                                           "avatarVisible":  true,
+                                                           "distance":  4.140816623203959
+                                                       },
+                                   "settled":  {
+                                                   "position":  [
+                                                                    4.0948248827667115E-17,
+                                                                    2.091008902022033,
+                                                                    -13.454367826349415
+                                                                ],
+                                                   "inside":  [
+
+                                                              ],
+                                                   "avatarVisible":  false,
+                                                   "distance":  0.6359318727439445
+                                               }
+                               },
+                      "fx":  {
+                                 "before":  {
+                                                "bloodBursts":  0,
+                                                "decalsPlaced":  0,
+                                                "comics":  0,
+                                                "fireGlows":  0,
+                                                "particles":  0,
+                                                "decals":  0,
+                                                "bloodLive":  0,
+                                                "hp":  44,
+                                                "state":  "idle",
+                                                "alive":  true,
+                                                "defeats":  0
+                                            },
+                                 "hit":  {
+                                             "bloodBursts":  1,
+                                             "decalsPlaced":  0,
+                                             "comics":  1,
+                                             "fireGlows":  0,
+                                             "particles":  12,
+                                             "decals":  0,
+                                             "bloodLive":  12,
+                                             "hp":  32,
+                                             "state":  "stagger",
+                                             "alive":  true,
+                                             "defeats":  0
+                                         },
+                                 "beforeKill":  {
+                                                    "bloodBursts":  1,
+                                                    "decalsPlaced":  2,
+                                                    "comics":  1,
+                                                    "fireGlows":  0,
+                                                    "particles":  0,
+                                                    "decals":  2,
+                                                    "bloodLive":  0,
+                                                    "hp":  1,
+                                                    "state":  "idle",
+                                                    "alive":  true,
+                                                    "defeats":  0
+                                                },
+                                 "kill":  {
+                                              "bloodBursts":  3,
+                                              "decalsPlaced":  3,
+                                              "comics":  2,
+                                              "fireGlows":  0,
+                                              "particles":  56,
+                                              "decals":  3,
+                                              "bloodLive":  56,
+                                              "hp":  0,
+                                              "state":  "dead",
+                                              "alive":  false,
+                                              "defeats":  1
+                                          },
+                                 "killAfterFall":  {
+                                                       "bloodBursts":  3,
+                                                       "decalsPlaced":  5,
+                                                       "comics":  2,
+                                                       "fireGlows":  0,
+                                                       "particles":  50,
+                                                       "decals":  5,
+                                                       "bloodLive":  42,
+                                                       "hp":  0,
+                                                       "state":  "dead",
+                                                       "alive":  false,
+                                                       "defeats":  1
+                                                   },
+                                 "confirmed":  true
+                             },
+                      "notices":  [
+                                      "HEAT LEVEL 1",
+                                      "KO!+200",
+                                      "CHALLENGE COMPLETE: Defeat 5 fish+500"
+                                  ],
+                      "noticeLayout":  {
+                                           "player":  {
+                                                          "left":  568.1447254064406,
+                                                          "right":  709.8917828173484,
+                                                          "top":  263.2925888903879,
+                                                          "bottom":  489.4896542658923
+                                                      },
+                                           "target":  {
+                                                          "left":  570.5907321381562,
+                                                          "right":  656.1898513116961,
+                                                          "top":  262.0385026553102,
+                                                          "bottom":  363.67186743456546
+                                                      },
+                                           "toasts":  [
+                                                          {
+                                                              "left":  569.96875,
+                                                              "right":  710.015625,
+                                                              "top":  86.390625,
+                                                              "bottom":  117.390625
+                                                          },
+                                                          {
+                                                              "left":  620.140625,
+                                                              "right":  659.84375,
+                                                              "top":  121.390625,
+                                                              "bottom":  174.390625
+                                                          },
+                                                          {
+                                                              "left":  432.34375,
+                                                              "right":  847.640625,
+                                                              "top":  178.390625,
+                                                              "bottom":  231.390625
+                                                          }
+                                                      ],
+                                           "playerOverlap":  false,
+                                           "targetOverlap":  false
+                                       },
+                      "signInfo":  [
+                                       {
+                                           "lines":  [
+                                                         "BARNACLE BURGERS"
+                                                     ],
+                                           "maxW":  880.64,
+                                           "widest":  875.2412109375
+                                       },
+                                       {
+                                           "lines":  [
+                                                         "CORAL ROW"
+                                                     ],
+                                           "maxW":  440.32,
+                                           "widest":  407.15087890625
+                                       },
+                                       {
+                                           "lines":  [
+                                                         "BUS"
+                                                     ],
+                                           "maxW":  184.32,
+                                           "widest":  183.544921875
+                                       }
+                                   ],
+                      "loadMs":  3531,
+                      "errors":  [
+
+                                 ],
+                      "warnings":  [
+
+                                   ]
+                  }
+}

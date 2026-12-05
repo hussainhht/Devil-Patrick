@@ -1,0 +1,513 @@
+{
+  "candidate": "bcba0c8210cb168d4d48c54a9bc8a53f6cc50dbc",
+  "freezeCommit": "ce6a8da26967e3521f7dccca625df1e620f80749",
+  "cp03CommitterTime": "2026-12-05T17:17:42+03:00",
+  "freezeCommitterTime": "2026-12-05T18:51:31+03:00",
+  "commitCount": 24,
+  "remotes": [],
+  "requirements": {
+    "rows": 66,
+    "priorities": {
+      "Must": 65,
+      "Should": 1
+    }
+  },
+  "bugs": {
+    "rows": 35,
+    "dispositions": {
+      "fixed": 33,
+      "not reproducible": 1,
+      "mitigated": 1
+    },
+    "severities": {
+      "high": 3,
+      "medium": 8,
+      "critical": 1,
+      "low": 18,
+      "nit": 5
+    },
+    "finders": {
+      "lead (claude-opus-5-5)": 2,
+      "lead (visual review)": 1,
+      "lead (self code review before first run)": 3,
+      "lead (smoke test)": 2,
+      "lead (smoke test console)": 1,
+      "test-engineer (claude-sonnet-5-5)": 4,
+      "auditor AC-02 (codex gpt-6.2-sol)": 4,
+      "code reviewer CR-01b (antigravity gemini-4-carbon)": 18
+    },
+    "fixAttempts": 22,
+    "allArtifactPaths": {
+      "BUG-001": {
+        "research/evidence/screenshots/dev/patrick_v1_front.png": true
+      },
+      "BUG-002": {
+        "research/evidence/screenshots/dev/patrick_v1_front.png": true,
+        "research/evidence/screenshots/dev/patrick_v2_front.png": true
+      },
+      "BUG-003": {
+        "research/evidence/test-outputs/006_gameplay_run1.json": true
+      },
+      "BUG-004": {
+        "research/evidence/test-outputs/001_first_smoke_run.json": true,
+        "research/evidence/test-outputs/002_first_smoke_run_b.json": true
+      },
+      "BUG-005": {
+        "research/evidence/test-outputs/002_first_smoke_run_b.json": true,
+        "research/evidence/test-outputs/003_smoke_after_ip_pivot.json": true
+      },
+      "BUG-006": {
+        "research/evidence/test-outputs/001_first_smoke_run.json": true
+      },
+      "BUG-007": {
+        "research/evidence/test-outputs/unit_2026-12-05T14-21-37Z.txt": true
+      },
+      "BUG-008": {
+        "research/evidence/screenshots/dev/ip_pivot/player_v3_side_walk.png": true
+      },
+      "BUG-101": {
+        "research/evidence/test-outputs/unit_2026-12-05T14-21-37Z.txt": true,
+        "research/evidence/test-outputs/lead-dev/009_unit_after_fixes.txt": true
+      },
+      "BUG-102": {
+        "research/evidence/test-outputs/unit_2026-12-05T14-21-37Z.txt": true,
+        "research/evidence/test-outputs/lead-dev/009_unit_after_fixes.txt": true
+      },
+      "BUG-103": {
+        "research/evidence/test-outputs/unit_2026-12-05T14-21-37Z.txt": true,
+        "research/evidence/test-outputs/lead-dev/009_unit_after_fixes.txt": true
+      },
+      "BUG-104": {
+        "research/evidence/test-outputs/unit_script-original_2026-12-05T14-21-12Z.txt": true,
+        "research/evidence/test-outputs/unit_2026-12-05T14-21-37Z.txt": true
+      },
+      "BUG-105": {
+        "research/evidence/test-outputs/lead-dev/010_regressions_postfix.json": true
+      },
+      "BUG-106": {
+        "research/evidence/screenshots/dev/regressions/prefix_camera_against_buoy.png": true,
+        "research/evidence/test-outputs/lead-dev/010_regressions_prefix_8f60109.json": true,
+        "research/evidence/test-outputs/lead-dev/010_regressions_postfix.json": true
+      },
+      "BUG-107": {
+        "research/evidence/test-outputs/lead-dev/010_regressions_prefix_8f60109.json": true,
+        "research/evidence/test-outputs/lead-dev/010_regressions_postfix.json": true
+      },
+      "BUG-108": {
+        "research/evidence/test-outputs/lead-dev/010_regressions_prefix_8f60109.json": true
+      },
+      "BUG-109": {
+        "research/evidence/test-outputs/lead-dev/010_regressions_postfix.json": true
+      },
+      "BUG-110": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-111": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-112": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-113": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-114": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-115": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-116": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-117": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-118": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-119": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-120": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-121": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-122": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-123": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-124": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-125": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-126": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      },
+      "BUG-127": {
+        "research/evidence/agent-outputs/CR01_code_review.md": true
+      }
+    }
+  },
+  "tests": {
+    "counts": {
+      "FAIL": 5,
+      "PARTIAL": 1,
+      "PASS": 23,
+      "EXPECTED FAIL": 1,
+      "INFO": 2
+    },
+    "TR017": {
+      "source": {
+        "head": "a3b5891",
+        "uncommitted": [
+          "M src/core/Game.js",
+          " M src/render/toon.js",
+          " M src/world/terrain.js"
+        ]
+      },
+      "summaryPassed": true,
+      "suites": [
+        {
+          "name": "build",
+          "reportedPass": true,
+          "detail": null,
+          "artifactExists": true
+        },
+        {
+          "name": "unit",
+          "reportedPass": true,
+          "detail": "74 pass, 0 fail",
+          "artifactExists": true
+        },
+        {
+          "name": "smoke",
+          "reportedPass": true,
+          "detail": "ok=true, state=playing, loadMs=4839, 0 console errors",
+          "artifactExists": true
+        },
+        {
+          "name": "gameplay",
+          "reportedPass": true,
+          "detail": "17/17 checks, 0 console errors",
+          "artifactExists": true
+        },
+        {
+          "name": "ui-screens",
+          "reportedPass": true,
+          "detail": "9/9 checks, 0 console errors",
+          "artifactExists": true
+        },
+        {
+          "name": "regressions",
+          "reportedPass": true,
+          "detail": "9/9 checks, 0 console errors",
+          "artifactExists": true
+        },
+        {
+          "name": "audio-check",
+          "reportedPass": true,
+          "detail": "ok=true, 0 errors",
+          "artifactExists": true
+        },
+        {
+          "name": "audio-visibility",
+          "reportedPass": true,
+          "detail": "PASS menu, game pause, game over, rapid visibility changes, 30 node disconnects, and both Ogg fallback paths",
+          "artifactExists": true
+        }
+      ]
+    },
+    "TR024": {
+      "source": {
+        "head": "f3d2652",
+        "uncommitted": []
+      },
+      "summaryPassed": true,
+      "suites": [
+        {
+          "name": "build",
+          "reportedPass": true,
+          "detail": null,
+          "artifactExists": true
+        },
+        {
+          "name": "unit",
+          "reportedPass": true,
+          "detail": "74 pass, 0 fail",
+          "artifactExists": true
+        },
+        {
+          "name": "smoke",
+          "reportedPass": true,
+          "detail": "ok=true, state=playing, loadMs=6795, 0 console errors",
+          "artifactExists": true
+        },
+        {
+          "name": "gameplay",
+          "reportedPass": true,
+          "detail": "17/17 checks, 0 console errors",
+          "artifactExists": true
+        },
+        {
+          "name": "ui-screens",
+          "reportedPass": true,
+          "detail": "9/9 checks, 0 console errors",
+          "artifactExists": true
+        },
+        {
+          "name": "regressions",
+          "reportedPass": true,
+          "detail": "12/12 checks, 0 console errors",
+          "artifactExists": true
+        },
+        {
+          "name": "leak",
+          "reportedPass": true,
+          "detail": "10 cycles, geometries stable=true, heap +0.99 MB, 0 errors",
+          "artifactExists": true
+        },
+        {
+          "name": "audio-check",
+          "reportedPass": true,
+          "detail": "ok=true, 0 errors",
+          "artifactExists": true
+        },
+        {
+          "name": "audio-visibility",
+          "reportedPass": true,
+          "detail": "PASS menu, game pause, game over, rapid visibility changes, 30 node disconnects, and both Ogg fallback paths",
+          "artifactExists": true
+        }
+      ]
+    }
+  },
+  "tasks": {
+    "durationsSeconds": {
+      "T-004": 731,
+      "T-005": 450,
+      "T-006": 514,
+      "T-007": 1813,
+      "T-008": 358,
+      "T-009": 1566,
+      "T-010": 21,
+      "T-011": 1053,
+      "T-012": 354
+    },
+    "sumSeconds": 6860,
+    "committedRevisions": {
+      "T-004": {
+        "assigned_utc": [
+          "2026-12-05T13:27:49Z",
+          "2026-12-05T13:27:22Z"
+        ],
+        "completed_utc": [
+          "2026-12-05T13:37:46Z",
+          "2026-12-05T13:39:33Z"
+        ]
+      },
+      "T-005": {
+        "assigned_utc": [
+          "2026-12-05T13:27:49Z",
+          "2026-12-05T13:27:39Z"
+        ],
+        "completed_utc": [
+          "2026-12-05T13:34:34Z",
+          "2026-12-05T13:35:09Z"
+        ]
+      },
+      "T-006": {
+        "assigned_utc": [
+          "2026-12-05T13:44:05Z",
+          "2026-12-05T13:43:36Z"
+        ],
+        "completed_utc": [
+          "2026-12-05T13:53:00Z",
+          "2026-12-05T13:52:10Z"
+        ]
+      },
+      "T-007": {
+        "assigned_utc": [
+          "2026-12-05T13:44:05Z",
+          "2026-12-05T13:43:58Z"
+        ],
+        "completed_utc": [
+          "2026-12-05T14:13:33Z",
+          "2026-12-05T14:14:11Z"
+        ]
+      },
+      "T-008": {
+        "assigned_utc": [
+          "2026-12-05T14:18:25Z",
+          "2026-12-05T14:18:18Z"
+        ],
+        "completed_utc": [
+          "2026-12-05T14:24:02Z",
+          "2026-12-05T14:24:16Z"
+        ]
+      },
+      "T-010": {
+        "assigned_utc": [
+          "2026-12-05T14:29:30Z",
+          "2026-12-05T14:29:31Z"
+        ],
+        "completed_utc": [
+          "2026-12-05T14:30:00Z",
+          "2026-12-05T14:29:52Z"
+        ]
+      },
+      "T-011": {
+        "assigned_utc": [
+          "2026-12-05T14:30:10Z",
+          "2026-12-05T14:30:11Z"
+        ]
+      }
+    },
+    "states": {
+      "done": 8,
+      "failed (provider)": 1
+    }
+  },
+  "tokens": {
+    "codex": {
+      "T-004 AC-01": {
+        "arithmeticTotal": 1154648,
+        "reportedTotal": 1154648
+      },
+      "T-006 E-01 audio": {
+        "arithmeticTotal": 971253,
+        "reportedTotal": 971253
+      },
+      "T-009 AC-02": {
+        "arithmeticTotal": 6509844,
+        "reportedTotal": 6509844
+      },
+      "T-012 E-01b audio fixes": {
+        "arithmeticTotal": 1039209,
+        "reportedTotal": 1039209
+      }
+    },
+    "codexSum": 9674954,
+    "leadInputSum": 82940907
+  },
+  "build": {
+    "files": 27,
+    "bytes": 7447320,
+    "liveDistFiles": 27,
+    "liveDistMatches": true,
+    "leadListedFiles": 27,
+    "leadListedSizeMismatches": [],
+    "lockfileViteNode": "^20.19.0 || >=22.12.0"
+  },
+  "perf": {
+    "P02Keys": [
+      "width",
+      "height",
+      "secs",
+      "dist",
+      "loadMs",
+      "breakdown",
+      "frames",
+      "avgFps",
+      "p50ms",
+      "p95ms",
+      "p99ms",
+      "maxMs",
+      "perf",
+      "npcs",
+      "rules",
+      "errors"
+    ],
+    "P02Seconds": 30,
+    "P02LoadMs": 3377,
+    "P03Scenes": [
+      {
+        "name": "town, 16 NPCs, running",
+        "crowd": 0,
+        "frames": 905,
+        "avgFps": 94.2,
+        "p50": 9.4,
+        "p95": 17.2,
+        "p99": 33.5,
+        "npcs": 16,
+        "calls": 265,
+        "triangles": 498670
+      },
+      {
+        "name": "crowd: +40 NPCs around player, fighting",
+        "crowd": 40,
+        "frames": 515,
+        "avgFps": 56.4,
+        "p50": 16.8,
+        "p95": 34.7,
+        "p99": 35.9,
+        "npcs": 56,
+        "calls": 666,
+        "triangles": 638430
+      }
+    ],
+    "soakSummary": {
+      "secs": 300,
+      "frames": 17643,
+      "avgFps": 58.8,
+      "p95": 17,
+      "p99": 33.3,
+      "max": 133.3,
+      "over50ms": 6,
+      "maxNpcs": 97,
+      "maxParticles": 209,
+      "maxDecals": 160,
+      "restarts": 0,
+      "finalState": "playing",
+      "errors": [],
+      "pass": true
+    },
+    "crowdWindows": [
+      {
+        "atSec": 60,
+        "frames": 214,
+        "p95": 17,
+        "npcs": 44,
+        "alive": 35
+      },
+      {
+        "atSec": 150,
+        "frames": 212,
+        "p95": 16.9,
+        "npcs": 77,
+        "alive": 53
+      },
+      {
+        "atSec": 240,
+        "frames": 198,
+        "p95": 16.9,
+        "npcs": 97,
+        "alive": 71
+      }
+    ],
+    "devLeakGrowth": 0.33,
+    "finalLeakGrowth": 0.99
+  },
+  "TR023Video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "format": {
+      "duration": "48.400000",
+      "size": "13423872"
+    }
+  },
+  "audioOriginalRestored": true
+}

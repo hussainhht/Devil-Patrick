@@ -1,0 +1,16 @@
+﻿Gate start UTC from date -u: 2026-12-05T16:27:32Z
+HEAD / annotated tag object / peeled tag / freeze SHA:
+bcba0c8210cb168d4d48c54a9bc8a53f6cc50dbc
+2b0089eb244cae2d5361dcd9f2bb3775fbd1f481
+bcba0c8210cb168d4d48c54a9bc8a53f6cc50dbc
+4febee8d5a7761d50c578519566c91ff64b3e42f
+Frozen game diff:
+Outside-audit status at start:
+Outside-audit diff hashes at fixture prep:
+887970da986d0e88b43c07d9efe640fcfcd934db
+a73ada684b69afbaada7643ea4a723ee24bc523d
+4c6d8d805388088e5ab197abfd8cbda4132d77f8
+Toolchain:
+v22.19.0
+10.9.3
+Microsoft Windows NT 10.0.26300.0

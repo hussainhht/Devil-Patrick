@@ -1,0 +1,26 @@
+﻿
+> devil-patrick@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 0.85 kB │ gzip:   0.54 kB
+dist/assets/fredoka-hebrew-400-normal-CT3eDt6U.woff2            5.06 kB
+dist/assets/fredoka-hebrew-600-normal-CTBxhdlE.woff2            5.18 kB
+dist/assets/fredoka-hebrew-400-normal-S03uWvSu.woff             6.48 kB
+dist/assets/fredoka-hebrew-600-normal-BiVDObXj.woff             6.48 kB
+dist/assets/luckiest-guy-latin-ext-400-normal-Dzj4o2hI.woff2    7.61 kB
+dist/assets/luckiest-guy-latin-ext-400-normal-Dplr6uOI.woff     9.23 kB
+dist/assets/fredoka-latin-400-normal-17JuUzdy.woff2            16.07 kB
+dist/assets/fredoka-latin-600-normal-C4zohCW5.woff2            16.46 kB
+dist/assets/luckiest-guy-latin-400-normal-dJClyBWO.woff2       17.36 kB
+dist/assets/fredoka-latin-400-normal-DbXSrOeS.woff             20.12 kB
+dist/assets/fredoka-latin-600-normal-CcrEjrB4.woff             20.38 kB
+dist/assets/luckiest-guy-latin-400-normal-f5b8-b44.woff        21.45 kB
+dist/assets/index-DAYSUpJ6.css                                 27.24 kB │ gzip:  15.01 kB
+dist/assets/index-01cdXtmz.js                                 751.75 kB │ gzip: 204.23 kB
+
+✓ built in 1.37s
