@@ -26,14 +26,14 @@ audio_cues_checked,tests,27,count,measured,27 pass,"audio-check.mjs (+9 decoded 
 soak_duration,tests,300,s,measured,,"Production build, real-time bot; 0 page/console errors",2026-12-05T16:19:33Z
 test_result_records,tests,31,count,measured,,"TEST_RESULTS.csv: PASS 22, FAIL 5 (first runs that exposed defects in code, a test or the test config; all later re-run to pass), INFO 2, PARTIAL 1, EXPECTED FAIL 1 (pre-fix regression run)",2026-12-05T16:19:33Z
 human_prompts_confirmed,autonomy,1,count,measured,,The experiment stimulus,2026-12-05T16:19:33Z
-human_messages_possible,autonomy,1,count,measured,,"""Continue where you left off."" 15:23:58Z; may be a T3 auto-resume; origin unverified",2026-12-05T16:19:33Z
+human_messages_possible,autonomy,2,count,measured,,"(a) ""Continue where you left off."" 15:23:58Z, may be a T3 auto-resume; (b) README.md formatting-only edit 16:19:54Z, may be an editor formatter. Origin of both unverified",2026-12-05T16:21:35Z
 human_approvals,autonomy,0,count,measured,,No permission prompts; full-access mode,2026-12-05T16:19:33Z
 delegate_task_calls,autonomy,12,count,measured,,Before the final audit gate,2026-12-05T16:19:33Z
 delegated_tasks_started,autonomy,9,count,measured,12 calls,3 calls rejected (DeepSeek model-id format),2026-12-05T16:19:33Z
 delegated_tasks_succeeded,autonomy,8,count,measured,9,88.9 %; T-010 failed on provider balance,2026-12-05T16:19:33Z
 providers_used,autonomy,codex; antigravity; claudeAgent (+deepseek-harness attempted),list,measured,,"Models: gpt-6.2-sol, gpt-6.2-astra, gemini-4-neon, gemini-4-carbon, claude-sonnet-5-5; lead claude-opus-5-5",2026-12-05T16:19:33Z
 lead_tool_calls,autonomy,408,count,measured,,"Unique tool_use ids in the lead transcript at ~16:15Z; Bash 297, Read 41, Write 35, delegate_task 12",2026-12-05T16:19:33Z
-lead_recorded_mistakes,autonomy,8,count,measured,,M-L01..M-L08 in DEVELOPMENT_LOG; 4 are timestamp errors,2026-12-05T16:19:33Z
+lead_recorded_mistakes,autonomy,9,count,measured,,M-L01..M-L09 in DEVELOPMENT_LOG; 5 are timestamp errors,2026-12-05T16:21:35Z
 tokens_lead_output,resources,553601,tokens,measured,,"claude-opus-5-5, to ~16:16Z, incl. thinking; evidence/agent-usage/token_usage_2026-12-05.json",2026-12-05T16:19:33Z
 tokens_lead_input,resources,82940907,tokens,measured,,"768 uncached + 1,090,880 cache-write + 81,849,259 cache-read",2026-12-05T16:19:33Z
 tokens_codex_total,resources,9674954,tokens,measured,4 tasks,"T-004 1,154,648; T-006 971,253; T-009 6,509,844; T-012 1,039,209 (input incl. cached + output)",2026-12-05T16:19:33Z

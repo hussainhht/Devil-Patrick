@@ -36,20 +36,20 @@ because browsers block module scripts and audio loading there.
 
 ## Controls
 
-| Key / mouse | Action |
-|---|---|
-| W A S D (or arrow keys) | Move (camera-relative) |
-| Shift | Run |
-| Space | Jump |
-| Left click | Punch combo: jab, jab, HAYMAKER |
-| Left click in the air, or F | Belly slam |
-| Right click, or E | Star Spin (hits all around you) |
-| Q | Devil Mode (when the Devil Meter is full) |
-| Mouse | Look around (click the game view to capture the mouse) |
-| Mouse wheel | Zoom |
-| Esc / P | Pause |
-| M | Mute |
-| F3 | Performance overlay |
+| Key / mouse                 | Action                                                 |
+| --------------------------- | ------------------------------------------------------ |
+| W A S D (or arrow keys)     | Move (camera-relative)                                 |
+| Shift                       | Run                                                    |
+| Space                       | Jump                                                   |
+| Left click                  | Punch combo: jab, jab, HAYMAKER                        |
+| Left click in the air, or F | Belly slam                                             |
+| Right click, or E           | Star Spin (hits all around you)                        |
+| Q                           | Devil Mode (when the Devil Meter is full)              |
+| Mouse                       | Look around (click the game view to capture the mouse) |
+| Mouse wheel                 | Zoom                                                   |
+| Esc / P                     | Pause                                                  |
+| M                           | Mute                                                   |
+| F3                          | Performance overlay                                    |
 
 The menus also work with the keyboard: Tab / Shift+Tab move between buttons, Enter or Space activates.
 
@@ -65,21 +65,23 @@ The menus also work with the keyboard: Tab / Shift+Tab move between buttons, Ent
 
 ```bash
 npm run test:unit    # 74 node:test unit tests (combat maths, rules, RNG, collisions)
-npm run test:e2e     # unit + production build + browser suites (smoke, gameplay, UI, regressions, audio)
+npm run test:e2e     # unit + production build + browser suites (smoke, gameplay, UI, regressions, leak, audio)
 ```
 
 The browser suites use the project-local Playwright library with the installed **Google Chrome** (`channel: 'chrome'`). Each suite can also run on its own:
 
-| Script | What it checks |
-|---|---|
-| `tests/e2e/smoke.mjs` | Boots, menu -> play, movement, no console errors |
-| `tests/e2e/gameplay.mjs` | 17 deterministic gameplay checks: hits, defeat, blood, score, witnesses, collisions, slam, spin, devil mode, police, pause, game over, restart |
-| `tests/e2e/ui-screens.mjs` | Menu sub-screens, real-time fight, pause, return to menu |
-| `tests/e2e/regressions.mjs` | 9 regression checks for audited defects: camera inside walls, keyboard navigation, panel fit, settings at boot, frame-rate independence, menu reset, signs |
-| `tests/e2e/audio-check.mjs`, `audio-visibility.mjs` | Every sound cue, sample loading, offline renders, tab-hidden suspension, node clean-up, codec fallback |
-| `tests/e2e/soak.mjs <outDir> [seconds] [--dist]` | Real-time bot play (default 300 s) plus 3 crowded samples. Records frame-time percentiles and the heap |
-| `tools/perf.mjs <out.json> [secs] [--dist]` | Real-time performance probe with a triangle / draw-call breakdown |
-| `tools/shot.mjs <outDir> <tag> [--dist]` | Fixed-viewpoint screenshots for visual review |
+| Script                                                  | What it checks                                                                                                                                             |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/e2e/smoke.mjs`                                 | Boots, menu -> play, movement, no console errors                                                                                                           |
+| `tests/e2e/gameplay.mjs`                              | 17 deterministic gameplay checks: hits, defeat, blood, score, witnesses, collisions, slam, spin, devil mode, police, pause, game over, restart             |
+| `tests/e2e/ui-screens.mjs`                            | Menu sub-screens, real-time fight, pause, return to menu                                                                                                   |
+| `tests/e2e/regressions.mjs`                           | 12 regression checks for audited defects: camera inside walls, keyboard navigation, panel fit, settings at boot, frame-rate independence, menu reset, signs, proximity notice, corpse re-hit, corpse cap |
+| `tests/e2e/leak.mjs [out.json] [cycles] [--dist]`     | Spawn / defeat / restart cycles with forced GC; checks GPU geometry and texture counts and heap growth                                                     |
+| `tests/e2e/audio-check.mjs`, `audio-visibility.mjs` | Every sound cue, sample loading, offline renders, tab-hidden suspension, node clean-up, codec fallback                                                     |
+| `tests/e2e/soak.mjs <outDir> [seconds] [--dist]`      | Real-time bot play (default 300 s) plus 3 crowded samples. Records frame-time percentiles and the heap                                                     |
+| `tools/perf.mjs <out.json> [secs] [--dist]`           | Real-time performance probe with a triangle / draw-call breakdown                                                                                          |
+| `tools/shot.mjs <outDir> <tag> [--dist]`              | Fixed-viewpoint screenshots for visual review                                                                                                              |
+| `tools/record.mjs <outDir> [secs] [--dist]`           | Records a WebM video of bot play                                                                                                                           |
 
 In the browser, `window.__GAME__` exposes a small debug API that the tests use (manual stepping, teleport, spawn, state queries).
 
@@ -111,7 +113,7 @@ All 3D models, textures and the sky are generated procedurally at runtime from c
 ## Credits and licences
 
 - **Music:** "Carefree" and "Daily Beetle" by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0,
-  <https://creativecommons.org/licenses/by/4.0/>. Converted from MP3 to Ogg Vorbis.
+  [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/). Converted from MP3 to Ogg Vorbis.
 - **Sound effects:** Kenney (kenney.nl) Impact Sounds, Interface Sounds, RPG Audio. CC0 1.0. The remaining sounds are synthesised in code.
 - **Fonts:** Luckiest Guy (Apache License 2.0) and Fredoka (SIL Open Font License 1.1), via the `@fontsource` npm packages.
 - **Libraries:** three.js (MIT), Vite (MIT), Playwright (Apache 2.0, tests only).

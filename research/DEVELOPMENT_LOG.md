@@ -242,3 +242,5 @@ Fields per entry: phase · agent · task id · action · tools · reason · expe
   - AGENT_PERFORMANCE said "corrected at 16:19Z", but it was 16:18:17Z.
 
   Both were caught at once by the `date -u` in the same command, and fixed. Since then, every time written goes through a shell variable taken from `date -u` in the same command.
+- **External change detected.** At commit time `README.md` showed a formatting-only diff (mtime 16:19:54Z) that the lead did not make (HUMAN_INTERVENTIONS #3).
+  It was kept. The README was then updated for R10-R12, the leak probe and the record tool.

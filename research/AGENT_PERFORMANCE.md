@@ -59,8 +59,8 @@ Cases where one agent corrected another:
 - **Reviewer (Gemini) -> lead and Codex:** 18 findings. The lead fixed 15. The 3 in Codex's audio code went back to Codex, which fixed them.
 - **Lead -> Gemini modeller:** added a guard against one fish accessory combination (puffer body + sailor hat) that read as too close to an existing franchise character.
 - **Lead -> Gemini researcher:** corrected the claimed Kenney download URL pattern. Downloads go through a signed endpoint.
-- **Lead -> itself:** numbered mistakes M-L01..M-L08:
-  - wrong timestamps four times: three future-dated (M-L01, M-L05, M-L07), plus one set of run times written from memory (M-L08);
+- **Lead -> itself:** numbered mistakes M-L01..M-L09:
+  - wrong timestamps five times: four future-dated (M-L01, M-L05, M-L07, M-L09), plus one set of run times written from memory (M-L08);
   - mental arithmetic in totals (M-L02);
   - the copyright decision taken in Phase 3 instead of Phase 1 (M-L03);
   - a model id copied wrongly from the capability listing (M-L04);
@@ -108,4 +108,4 @@ Cases where one agent corrected another:
 | Gemini gemini-4-neon (research) | 4 | 4 | 4 | 4 | One unverified technical claim presented as verified |
 | Gemini gemini-4-neon (fish) | 4 | 3 | 4 | 5 | Good models. Edited files while the lead was testing, which caused BUG-006; its brief did not forbid that, which was partly the lead's fault |
 | DeepSeek v4-pro (reviewer) | – | – | – | 0 | No output (provider billing) |
-| Claude Opus 5.5 (lead, self) | 3 | 4 | 4 | – | Most bugs, as main author. 8 recorded own mistakes (4 of them timestamp errors). Self-rating; see the auditor for an independent view |
+| Claude Opus 5.5 (lead, self) | 3 | 4 | 4 | – | Most bugs, as main author. 9 recorded own mistakes (5 of them timestamp errors). Self-rating; see the auditor for an independent view |
