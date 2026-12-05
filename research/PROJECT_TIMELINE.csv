@@ -14,3 +14,17 @@ timestamp_utc,phase,event_id,agent,model,event,status,evidence
 2026-12-05T14:03:36Z,3,EV-012,lead,claude-opus-5-5,"First playable boots: menu -> play -> walk works (one NaN geometry console error, BUG-005)",partial,research/evidence/test-outputs/002_first_smoke_run_b.json
 2026-12-05T14:09:00Z,3,EV-013,lead,claude-opus-5-5,Design pivot: player character and hero houses replaced with ORIGINAL designs (copyright policy); see LOG-014 and REQUIREMENT_CHANGES.csv,decision,research/DEVELOPMENT_LOG.md
 2026-12-05T14:13:30Z,3,EV-014,lead,claude-opus-5-5,Original-design build passes smoke with zero console errors; lighting toned down,success,research/evidence/test-outputs/005_smoke_lighting_tweak2.json
+2026-12-05T14:17:42Z,4,EV-015,lead,claude-opus-5-5,Checkpoint tag cp-03-first-playable (fac8a38),milestone,research/checkpoints/CHECKPOINTS.md
+2026-12-05T14:18:43Z,4,EV-016,lead,claude-opus-5-5,Delegated T-008 test engineer (claude-sonnet-5-5) and T-009 AC-02 auditor (codex gpt-6.2-sol) in parallel,delegation,research/AGENT_TASKS.csv
+2026-12-05T14:24:16Z,4,EV-017,test-engineer,claude-sonnet-5-5,"T-008 completed: 74 unit tests (3 real failures BUG-101..103), BUG-104 fixed, TEST_PLAN",success,research/TEST_RESULTS.csv
+2026-12-05T14:29:52Z,5,EV-018,code-reviewer,deepseek-v4-pro,T-010 CR-01 failed on provider side (Insufficient Balance); not retried (no new charges),failed,research/DEVELOPMENT_LOG.md#LOG-016
+2026-12-05T14:30:11Z,5,EV-019,lead,claude-opus-5-5,Delegated T-011 CR-01b code review to antigravity gemini-4-carbon (replacement),delegation,research/AGENT_TASKS.csv
+2026-12-05T14:44:49Z,5,EV-020,auditor,gpt-6.2-sol,AC-02 audit completed: ACCEPT WITH CONDITIONS (5 conditions),success,research/audit/
+2026-12-05T14:47:44Z,5,EV-021,code-reviewer,gemini-4-carbon,CR-01b completed: 16 confirmed + 2 suspected findings,success,research/evidence/agent-outputs/CR01_code_review.md
+2026-12-05T15:24:58Z,5,EV-022,lead,claude-opus-5-5,"dev-polish merged to main (7b0c288): BUG-101..103 fixes, strengthened e2e, UI polish",milestone,git log
+2026-12-05T15:25:17Z,5,EV-023,lead,claude-opus-5-5,Delegated T-012 audio fixes (CR-009/010/017) to codex gpt-6.2-astra,delegation,research/AGENT_TASKS.csv
+2026-12-05T15:31:57Z,5,EV-024,lead,claude-opus-5-5,T-012 reviewed and committed on main (8f60109),success,research/evidence/agent-outputs/E01b_audio_fixes.md
+2026-12-05T15:32:03Z,5,EV-025,lead,claude-opus-5-5,"Review fixes committed (e07a1e9): AC-02 conditions 1-3 + CR-001..016, CR-018",success,research/BUG_FIX_ATTEMPTS.csv
+2026-12-05T15:33:31Z,5,EV-026,lead,claude-opus-5-5,"Full suite pass on merged build: unit 74/74, gameplay 17/17, smoke, UI 9/9, audio-check, audio-visibility",success,research/evidence/test-outputs/lead-dev/010_summary.txt
+2026-12-05T15:39:30Z,5,EV-027,lead,claude-opus-5-5,"Regression e2e run on pre-fix code: 1/9 (R6 v1 non-discriminating, mistake M-L06); post-fix 9/9",success,research/evidence/test-outputs/lead-dev/010_regressions_prefix_8f60109.json
+2026-12-05T15:43:03Z,5,EV-028,lead,claude-opus-5-5,main fast-forwarded to b796b5d (all review fixes + regression/soak tests),milestone,git log

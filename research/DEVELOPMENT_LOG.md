@@ -146,3 +146,30 @@ Fields per entry: phase · agent · task id · action · tools · reason · expe
   caused by the environment, not by model quality.
 - **AI MISTAKE M-L05 (record-keeping, repeat of M-L01):** the lead first wrote T-010/T-011 timestamps by estimating forward (14:30:30, 14:32, 14:33),
   but `date -u` showed 14:30:21Z. Those times were in the future. Corrected to approximate real times and marked approximate. Rule re-affirmed: always run `date -u` before writing a time.
+
+### LOG-017 · 2026-12-05T14:48–15:45Z · Phase 5 · Lead + Engineer-Audio (Codex gpt-6.2-astra) · Acting on the AC-02 audit and the CR-01b review
+- **Inputs.** AC-02 (Codex gpt-6.2-sol) returned *accept with conditions* at 14:44:49Z. CR-01b (Gemini gemini-4-carbon) returned 16 confirmed and 2 suspected findings at 14:47:44Z.
+  The lead read the cited source lines for every finding before changing anything. **No finding was rejected as false.** Two were preventive rather than observed failures: CR-007 (partly) and CR-018.
+- **Split of work.** The three audio findings (CR-009/010/017) went to Codex (**T-012**, 15:25–15:31Z), because Codex wrote the audio engine.
+  The lead fixed the rest in the `dev-polish` worktree (commit e07a1e9; CR-012 remainder b796b5d). T-012 ran in the main checkout. Its diff was reviewed
+  (hidden + paused state machine, timer and listener lifetimes) and committed on main as 8f60109, then merged into the worktree.
+- **AC-02 conditions:**
+  1. Camera blackout: fixed. The minimum distance was 1.3 m and overrode the collision result.
+  2. Tab navigation and Back clipping: fixed.
+  3. Signs: fixed. They are now two back-to-back single-sided panels, with text fitted to the board.
+  4. Effects checks that fail when absent: already done in LOG-015. The soak harness is written, but the acceptance soak waits for the final build.
+  5. Handoff: pending.
+- **Regression tests that fail without the fix.** New `tests/e2e/regressions.mjs` (R1–R9) was run against the pre-fix commit in a throw-away detached worktree.
+  The node_modules junction was removed before the worktree was deleted, so the real node_modules was untouched.
+  - Pre-fix: 1/9 pass. Post-fix: 9/9.
+  - **AI MISTAKE M-L06 (test design).** The first R6 ("no blackout") used a near-black threshold (RGB sum < 60). The pre-fix screenshot was a uniform
+    dark-purple fill (42,24,48), so R6 *passed on broken code*. It was found by looking at the screenshot, not from the numbers. It was replaced by a colour-spread metric:
+    spread 0 pre-fix vs 132 post-fix, checked on both saved screenshots. R7 and R9 also read counters that did not exist pre-fix, so their pre-fix failure is partly an instrumentation artefact.
+    R5, the camera-inside-collider sweep (172/172 fail pre-fix, 0/230 post-fix), is the behavioural test for condition 1.
+- **New bug found by the new test:** BUG-105. The pointer-lock retry promise was never caught, which produced a page error. Fixed.
+- **Full suite after all changes (TR-012/014):**
+  - unit 74/74; gameplay 17/17; smoke ok; UI 9/9; regressions 9/9.
+  - audio-check ok; audio-visibility PASS.
+- **Soak harness.** `tests/e2e/soak.mjs` is a seeded in-page bot that plays in real time and fights, plus 3 crowded samples of +20 NPCs. A first 40 s trial showed the bot's aim was inverted
+  (yaw + PI; lead mistake, fixed). A 45 s trial gave 59.4 fps avg and p99 17.3 ms. Three frames went over 50 ms, during NPC spawn bursts. A noted limitation: each fish builds its own geometry.
+- Bugs: BUG-105..BUG-127 recorded (BUG-110..127 = CR-001..CR-018). Fix attempts FA-104..FA-111.
