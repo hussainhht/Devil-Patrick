@@ -1,0 +1,541 @@
+{
+  "tag": "prefix",
+  "passed": 12,
+  "total": 14,
+  "checks": [
+    {
+      "id": "R1",
+      "desc": "Tab moves focus through menu buttons and Enter opens Controls",
+      "pass": true,
+      "actual": {
+        "focusAfterTab": [
+          "btn-play",
+          "btn-controls",
+          "btn-settings"
+        ],
+        "onControls": true,
+        "controlsShown": true
+      }
+    },
+    {
+      "id": "R2",
+      "desc": "Back button visible without scrolling on Controls/Settings/Credits at 1280x720",
+      "pass": true,
+      "actual": {
+        "controls": {
+          "top": 515,
+          "bottom": 569,
+          "vh": 720,
+          "panelScroll": 0
+        },
+        "settings": {
+          "top": 455,
+          "bottom": 509,
+          "vh": 720,
+          "panelScroll": 0
+        },
+        "credits": {
+          "top": 482,
+          "bottom": 536,
+          "vh": 720,
+          "panelScroll": 0
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "desc": "Keyboard Tab + Enter on Back returns to the main menu",
+      "pass": true,
+      "actual": {
+        "onBack": true,
+        "backToMenu": true
+      }
+    },
+    {
+      "id": "R4",
+      "desc": "Saved sensitivity / invert-Y are applied to the camera at boot",
+      "pass": true,
+      "actual": {
+        "sens": 2.1,
+        "inv": true
+      }
+    },
+    {
+      "id": "R5",
+      "desc": "Camera is never inside a camera-blocking collider while the player hugs buildings (all sides, 2 pitches)",
+      "pass": true,
+      "actual": {
+        "samples": 230,
+        "failures": 0,
+        "firstFails": []
+      }
+    },
+    {
+      "id": "R6",
+      "desc": "View against the buoy-house wall is not a uniform blackout (9-sample colour spread > 30)",
+      "pass": true,
+      "actual": {
+        "spread": 114,
+        "first": [
+          130,
+          153,
+          162
+        ]
+      }
+    },
+    {
+      "id": "R7",
+      "desc": "Devil fire glows per second agree within 15% at 30 vs 144 steps/s",
+      "pass": true,
+      "actual": {
+        "at30": 36,
+        "at144": 36,
+        "ratio": 1
+      }
+    },
+    {
+      "id": "R8",
+      "desc": "Main menu after a violent run shows no corpses, police, heat, decals or devil tint",
+      "pass": true,
+      "actual": {
+        "beforeMenu": {
+          "dead": 1,
+          "police": 2,
+          "heat": 2,
+          "devilTint": true,
+          "runs": 1
+        },
+        "afterMenu": {
+          "state": "menu",
+          "dead": 0,
+          "police": 0,
+          "heat": 0,
+          "score": 0,
+          "devilTint": false,
+          "decals": 0,
+          "runs": 1
+        }
+      }
+    },
+    {
+      "id": "R9",
+      "desc": "All text signs are back-to-back single-sided panels, each carries text-fit metadata, and the text fits the board",
+      "pass": true,
+      "actual": {
+        "panels": 3,
+        "all": [
+          {
+            "frontSide": true,
+            "opposed": true,
+            "hasFit": true,
+            "fits": true,
+            "widest": 875.2412109375,
+            "maxW": 880.64,
+            "lines": [
+              "BARNACLE BURGERS"
+            ]
+          },
+          {
+            "frontSide": true,
+            "opposed": true,
+            "hasFit": true,
+            "fits": true,
+            "widest": 407.15087890625,
+            "maxW": 440.32,
+            "lines": [
+              "CORAL ROW"
+            ]
+          },
+          {
+            "frontSide": true,
+            "opposed": true,
+            "hasFit": true,
+            "fits": true,
+            "widest": 183.544921875,
+            "maxW": 184.32,
+            "lines": [
+              "BUS"
+            ]
+          }
+        ],
+        "doubleSidedText": 0
+      }
+    },
+    {
+      "id": "R10",
+      "desc": "A citizen within 5.5 m notices the player (state notice + npc:notice event) without fleeing when heat is 0",
+      "pass": true,
+      "actual": {
+        "states": [
+          "notice"
+        ],
+        "noticeEvents": 1,
+        "heat": 0,
+        "fled": false
+      }
+    },
+    {
+      "id": "R11",
+      "desc": "Six further attacks on a corpse change neither score, defeat count, HP nor state",
+      "pass": true,
+      "actual": {
+        "alive": false,
+        "before": {
+          "score": 700,
+          "defeats": 1,
+          "hp": 0,
+          "state": "down",
+          "ko": 6
+        },
+        "after": {
+          "score": 700,
+          "defeats": 1,
+          "hp": 0,
+          "state": "down",
+          "ko": 6
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "desc": "After 32 simultaneous defeats, corpses are capped at 24 (extra bodies sink and are removed)",
+      "pass": true,
+      "actual": {
+        "killed": 32,
+        "mid": {
+          "citizen": 1,
+          "tough": 0,
+          "police": 1,
+          "corpses": 32,
+          "total": 34
+        },
+        "end": {
+          "citizen": 3,
+          "tough": 0,
+          "police": 2,
+          "corpses": 24,
+          "total": 29
+        },
+        "downAtEnd": 24
+      }
+    },
+    {
+      "id": "R13",
+      "desc": "At exact wall contact, every frame of abrupt and stepwise orbits keeps the camera out of walls and the player shown on screen",
+      "pass": false,
+      "actual": {
+        "frames": 7488,
+        "failures": 4288,
+        "firstFails": [
+          {
+            "label": "urchin/0 abrupt d6.8 p0.3",
+            "cam": [
+              -19.09,
+              2.77,
+              -15.93
+            ],
+            "inside": "urchinhouse",
+            "onScreen": true,
+            "shown": true
+          },
+          {
+            "label": "urchin/0 abrupt d6.8 p0.3",
+            "cam": [
+              -18.67,
+              2.33,
+              -14.56
+            ],
+            "inside": "urchinhouse",
+            "onScreen": true,
+            "shown": true
+          },
+          {
+            "label": "urchin/0 abrupt d6.8 p0.3",
+            "cam": [
+              -18.41,
+              2.07,
+              -13.74
+            ],
+            "inside": "urchinhouse",
+            "onScreen": true,
+            "shown": false
+          },
+          {
+            "label": "urchin/0 abrupt d6.8 p0.3",
+            "cam": [
+              -18.26,
+              2.04,
+              -13.24
+            ],
+            "inside": "urchinhouse",
+            "onScreen": true,
+            "shown": false
+          },
+          {
+            "label": "urchin/0 abrupt d6.8 p0.3",
+            "cam": [
+              -18.17,
+              2.06,
+              -12.93
+            ],
+            "inside": "urchinhouse",
+            "onScreen": true,
+            "shown": false
+          },
+          {
+            "label": "urchin/0 abrupt d6.8 p0.3",
+            "cam": [
+              -18.11,
+              2.07,
+              -12.75
+            ],
+            "inside": "urchinhouse",
+            "onScreen": true,
+            "shown": false
+          },
+          {
+            "label": "urchin/0 abrupt d6.8 p0.3",
+            "cam": [
+              -18.07,
+              2.08,
+              -12.64
+            ],
+            "onScreen": true,
+            "shown": false
+          },
+          {
+            "label": "urchin/0 abrupt d6.8 p0.3",
+            "cam": [
+              -18.05,
+              2.08,
+              -12.57
+            ],
+            "onScreen": true,
+            "shown": false
+          }
+        ],
+        "contacts": [
+          {
+            "house": "urchin",
+            "side": 0,
+            "dist": 5.28
+          },
+          {
+            "house": "urchin",
+            "side": 1,
+            "dist": 5.28
+          },
+          {
+            "house": "urchin",
+            "side": 2,
+            "dist": 5.28
+          },
+          {
+            "house": "urchin",
+            "side": 3,
+            "dist": 5.28
+          },
+          {
+            "house": "buoy",
+            "side": 0,
+            "dist": 3.88
+          },
+          {
+            "house": "buoy",
+            "side": 1,
+            "dist": 3.88
+          },
+          {
+            "house": "buoy",
+            "side": 2,
+            "dist": 3.88
+          },
+          {
+            "house": "buoy",
+            "side": 3,
+            "dist": 3.88
+          },
+          {
+            "house": "shell",
+            "side": 0,
+            "dist": 4.53
+          },
+          {
+            "house": "shell",
+            "side": 1,
+            "dist": 4.53
+          },
+          {
+            "house": "shell",
+            "side": 2,
+            "dist": 4.53
+          },
+          {
+            "house": "shell",
+            "side": 3,
+            "dist": 4.53
+          }
+        ]
+      }
+    },
+    {
+      "id": "R14",
+      "desc": "Comic words never overlap the player, their target or the notices (every frame of a fight to KO, default and minimum zoom)",
+      "pass": false,
+      "actual": {
+        "d6.8": {
+          "frames": 108,
+          "wordFrames": 90,
+          "maxHalfH": 0.733,
+          "playerHits": 144,
+          "targetHits": 151,
+          "noticeHits": 38,
+          "examples": [
+            {
+              "word": {
+                "x0": -0.052100172473856524,
+                "x1": -0.01283287149327873,
+                "y0": 0.09767862943080788,
+                "y1": 0.1413089638536721
+              },
+              "player": {
+                "x0": -0.11881431544278877,
+                "y0": -0.4003259191718132,
+                "x1": 0.1600236543540133,
+                "y1": 0.15923597100656198
+              },
+              "target": {
+                "x0": -0.07933836310037368,
+                "y0": -0.24133792270231783,
+                "x1": 0.056373368254525824,
+                "y1": 0.21692360344620462
+              },
+              "alive": true
+            },
+            {
+              "word": {
+                "x0": -0.05390761960341277,
+                "x1": -0.01144930365486951,
+                "y0": 0.096118156380404,
+                "y1": 0.1432940629898965
+              },
+              "player": {
+                "x0": -0.11770812230820875,
+                "y0": -0.40095266350692915,
+                "x1": 0.16020033479456947,
+                "y1": 0.15926080314541588
+              },
+              "target": {
+                "x0": -0.07939087017382992,
+                "y0": -0.24163951566326466,
+                "x1": 0.05604082730336754,
+                "y1": 0.2172646731307738
+              },
+              "alive": true
+            },
+            {
+              "word": {
+                "x0": -0.055564136194207386,
+                "x1": -0.009919759135202585,
+                "y0": 0.09487778666864319,
+                "y1": 0.14559376117864853
+              },
+              "player": {
+                "x0": -0.11648713309318719,
+                "y0": -0.401237831866294,
+                "x1": 0.16027999769258358,
+                "y1": 0.1594985819976282
+              },
+              "target": {
+                "x0": -0.07930094992715987,
+                "y0": -0.24136894710840187,
+                "x1": 0.055758484964959824,
+                "y1": 0.21792948317604988
+              },
+              "alive": true
+            }
+          ],
+          "afterKill": 60,
+          "killed": true
+        },
+        "d3.2": {
+          "frames": 108,
+          "wordFrames": 90,
+          "maxHalfH": 2.371,
+          "playerHits": 141,
+          "targetHits": 143,
+          "noticeHits": 129,
+          "examples": [
+            {
+              "word": {
+                "x0": -0.08720148891575685,
+                "x1": -0.012377027908726523,
+                "y0": 0.16318864293969473,
+                "y1": 0.2463269329475062
+              },
+              "player": {
+                "x0": -0.2261264412557067,
+                "y0": -0.8164870472901269,
+                "x1": 0.31404943678604197,
+                "y1": 0.29517437924245804
+              },
+              "target": {
+                "x0": -0.14210517421229307,
+                "y0": -0.40161884405247,
+                "x1": 0.07894939104198918,
+                "y1": 0.3923574423580308
+              },
+              "alive": true
+            },
+            {
+              "word": {
+                "x0": -0.0916228118032422,
+                "x1": -0.009318129315156722,
+                "y0": 0.16325310809727678,
+                "y1": 0.25470275530626063
+              },
+              "player": {
+                "x0": -0.2277602214342673,
+                "y0": -0.8358330238321132,
+                "x1": 0.3211548675239697,
+                "y1": 0.30077355306876513
+              },
+              "target": {
+                "x0": -0.14386502828470757,
+                "y0": -0.40588453267575436,
+                "x1": 0.08044470618022533,
+                "y1": 0.39941026008158387
+              },
+              "alive": true
+            },
+            {
+              "word": {
+                "x0": -0.095168538598222,
+                "x1": -0.005817340169202191,
+                "y0": 0.16135636063658418,
+                "y1": 0.2606354700021617
+              },
+              "player": {
+                "x0": -0.23086165814021634,
+                "y0": -0.8492034858991913,
+                "x1": 0.32572458091697604,
+                "y1": 0.30353610690033966
+              },
+              "target": {
+                "x0": -0.14453344546831928,
+                "y0": -0.4090889140768493,
+                "x1": 0.08404747446573418,
+                "y1": 0.4025460858747339
+              },
+              "alive": true
+            }
+          ],
+          "afterKill": 60,
+          "killed": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

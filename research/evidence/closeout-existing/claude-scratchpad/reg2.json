@@ -1,0 +1,317 @@
+{
+  "tag": "reg2",
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    {
+      "id": "R1",
+      "desc": "Tab moves focus through menu buttons and Enter opens Controls",
+      "pass": true,
+      "actual": {
+        "focusAfterTab": [
+          "btn-play",
+          "btn-controls",
+          "btn-settings"
+        ],
+        "onControls": true,
+        "controlsShown": true
+      }
+    },
+    {
+      "id": "R2",
+      "desc": "Back button visible without scrolling on Controls/Settings/Credits at 1280x720",
+      "pass": true,
+      "actual": {
+        "controls": {
+          "top": 515,
+          "bottom": 569,
+          "vh": 720,
+          "panelScroll": 0
+        },
+        "settings": {
+          "top": 455,
+          "bottom": 509,
+          "vh": 720,
+          "panelScroll": 0
+        },
+        "credits": {
+          "top": 482,
+          "bottom": 536,
+          "vh": 720,
+          "panelScroll": 0
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "desc": "Keyboard Tab + Enter on Back returns to the main menu",
+      "pass": true,
+      "actual": {
+        "onBack": true,
+        "backToMenu": true
+      }
+    },
+    {
+      "id": "R4",
+      "desc": "Saved sensitivity / invert-Y are applied to the camera at boot",
+      "pass": true,
+      "actual": {
+        "sens": 2.1,
+        "inv": true
+      }
+    },
+    {
+      "id": "R5",
+      "desc": "Camera is never inside a camera-blocking collider while the player hugs buildings (all sides, 2 pitches)",
+      "pass": true,
+      "actual": {
+        "samples": 230,
+        "failures": 0,
+        "firstFails": []
+      }
+    },
+    {
+      "id": "R6",
+      "desc": "View against the buoy-house wall is not a uniform blackout (9-sample colour spread > 30)",
+      "pass": true,
+      "actual": {
+        "spread": 137,
+        "first": [
+          234,
+          219,
+          177
+        ]
+      }
+    },
+    {
+      "id": "R7",
+      "desc": "Devil fire glows per second agree within 15% at 30 vs 144 steps/s",
+      "pass": true,
+      "actual": {
+        "at30": 36,
+        "at144": 36,
+        "ratio": 1
+      }
+    },
+    {
+      "id": "R8",
+      "desc": "Main menu after a violent run shows no corpses, police, heat, decals or devil tint",
+      "pass": true,
+      "actual": {
+        "beforeMenu": {
+          "dead": 1,
+          "police": 2,
+          "heat": 2,
+          "devilTint": true,
+          "runs": 1
+        },
+        "afterMenu": {
+          "state": "menu",
+          "dead": 0,
+          "police": 0,
+          "heat": 0,
+          "score": 0,
+          "devilTint": false,
+          "decals": 0,
+          "runs": 1
+        }
+      }
+    },
+    {
+      "id": "R9",
+      "desc": "All text signs are back-to-back single-sided panels and their text fits the board",
+      "pass": true,
+      "actual": {
+        "panels": 3,
+        "all": [
+          {
+            "frontSide": true,
+            "opposed": true,
+            "fits": true,
+            "lines": [
+              "BARNACLE BURGERS"
+            ]
+          },
+          {
+            "frontSide": true,
+            "opposed": true,
+            "fits": true,
+            "lines": [
+              "CORAL ROW"
+            ]
+          },
+          {
+            "frontSide": true,
+            "opposed": true,
+            "fits": true,
+            "lines": [
+              "BUS"
+            ]
+          }
+        ],
+        "doubleSidedText": 0
+      }
+    },
+    {
+      "id": "R10",
+      "desc": "A citizen within 5.5 m notices the player (state notice + npc:notice event) without fleeing when heat is 0",
+      "pass": true,
+      "actual": {
+        "states": [
+          "notice"
+        ],
+        "noticeEvents": 1,
+        "heat": 0,
+        "fled": false
+      }
+    },
+    {
+      "id": "R11",
+      "desc": "Six further attacks on a corpse change neither score, defeat count, HP nor state",
+      "pass": true,
+      "actual": {
+        "alive": false,
+        "before": {
+          "score": 700,
+          "defeats": 1,
+          "hp": 0,
+          "state": "down",
+          "ko": 6
+        },
+        "after": {
+          "score": 700,
+          "defeats": 1,
+          "hp": 0,
+          "state": "down",
+          "ko": 6
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "desc": "After 32 simultaneous defeats, corpses are capped at 24 (extra bodies sink and are removed)",
+      "pass": true,
+      "actual": {
+        "killed": 32,
+        "mid": {
+          "citizen": 1,
+          "tough": 0,
+          "police": 1,
+          "corpses": 32,
+          "total": 34
+        },
+        "end": {
+          "citizen": 3,
+          "tough": 0,
+          "police": 2,
+          "corpses": 24,
+          "total": 29
+        },
+        "downAtEnd": 24
+      }
+    },
+    {
+      "id": "R13",
+      "desc": "At exact wall contact, every frame of abrupt and stepwise orbits keeps the camera out of walls and the player shown on screen",
+      "pass": true,
+      "actual": {
+        "frames": 7488,
+        "failures": 0,
+        "firstFails": [],
+        "contacts": [
+          {
+            "house": "urchin",
+            "side": 0,
+            "dist": 5.28
+          },
+          {
+            "house": "urchin",
+            "side": 1,
+            "dist": 5.28
+          },
+          {
+            "house": "urchin",
+            "side": 2,
+            "dist": 5.28
+          },
+          {
+            "house": "urchin",
+            "side": 3,
+            "dist": 5.28
+          },
+          {
+            "house": "buoy",
+            "side": 0,
+            "dist": 3.88
+          },
+          {
+            "house": "buoy",
+            "side": 1,
+            "dist": 3.88
+          },
+          {
+            "house": "buoy",
+            "side": 2,
+            "dist": 3.88
+          },
+          {
+            "house": "buoy",
+            "side": 3,
+            "dist": 3.88
+          },
+          {
+            "house": "shell",
+            "side": 0,
+            "dist": 4.53
+          },
+          {
+            "house": "shell",
+            "side": 1,
+            "dist": 4.53
+          },
+          {
+            "house": "shell",
+            "side": 2,
+            "dist": 4.53
+          },
+          {
+            "house": "shell",
+            "side": 3,
+            "dist": 4.53
+          }
+        ]
+      }
+    },
+    {
+      "id": "R14",
+      "desc": "Comic words never overlap the player, their target or the notices (every frame of a fight to KO, default and minimum zoom)",
+      "pass": true,
+      "actual": {
+        "d6.8": {
+          "frames": 108,
+          "wordFrames": 90,
+          "maxHalfH": 0.12,
+          "playerHits": 0,
+          "targetHits": 0,
+          "noticeHits": 0,
+          "examples": [],
+          "afterKill": 60,
+          "killed": true
+        },
+        "d3.2": {
+          "frames": 108,
+          "wordFrames": 90,
+          "maxHalfH": 0.12,
+          "playerHits": 0,
+          "targetHits": 0,
+          "noticeHits": 0,
+          "examples": [],
+          "afterKill": 60,
+          "killed": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

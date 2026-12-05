@@ -1,0 +1,8 @@
+event_id,timestamp_utc,provider_or_system,model,event_type,impact_on_experiment,measured_wait_minutes,source
+LIM-01,2026-12-05T14:05:36Z,Claude Code Harness,claude-opus-5-5,Context Compaction #1,Automatic context summary; uncounted compaction tokens; work continued,,HUMAN_INTERVENTIONS.md; token_usage_2026-12-05.json
+LIM-02,2026-12-05T14:28:00Z,T3 / DeepSeek Harness,deepseek-v4-pro,3 Rejected Delegate Calls (Model-ID Format),"Display labels rejected; required JSON pair ['deepseek-account','deepseek-v4-pro'] (~2m lost)",2.0,DEVELOPMENT_LOG.md LOG-016 (M-L04)
+LIM-03,2026-12-05T14:29:52Z,DeepSeek Provider,deepseek-v4-pro,Insufficient Account Balance Block (T-010),Turn failed after 21s; not topped up ($0 rule); substituted Gemini 4 Carbon 19s later,0.67,"AGENT_TASKS.csv T-010, T-011"
+LIM-04,2026-12-05T15:23:58Z,T3 Code Session Host,claude-opus-5-5,Session Pause / Resume ('Continue where you left off.'),Occurred near end of Phase 5 fixes; exact idle vs coding split between 14:48Z and 15:24Z unavailable,,HUMAN_INTERVENTIONS.md #2
+LIM-05,2026-12-05T15:29:10Z,Claude Code Harness,claude-opus-5-5,Context Compaction #2,Automatic context summary during Phase 5 integration,,HUMAN_INTERVENTIONS.md
+LIM-06,2026-12-05T16:11:43Z,Claude Code Harness,claude-opus-5-5,Context Compaction #3,Automatic context summary during Phase 7 report writing,,HUMAN_INTERVENTIONS.md
+LIM-07,2026-12-05T16:52:04Z,Codex / ChatGPT Subscription,gpt-6.2-sol (high),Provider Usage Limit Hit at End of AC-FINAL (T-013),Terminated T-013 return summary after all 17 audit files were written (16:51:07Z); may block immediate re-audit until quota resets,,PROJECT_TIMELINE.csv EV-045; AGENT_TASKS.csv T-013

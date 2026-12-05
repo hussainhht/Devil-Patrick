@@ -1,0 +1,304 @@
+{
+  "tag": "gameplay",
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "id": "C1",
+      "desc": "Jab damages an NPC in front of the player",
+      "pass": true,
+      "actual": {
+        "hpBefore": 36,
+        "hpAfter": 24,
+        "state": "stagger"
+      }
+    },
+    {
+      "id": "C4h",
+      "desc": "A non-lethal hit produces a blood burst, live blood particles and ground decals (per-stage)",
+      "pass": true,
+      "actual": {
+        "bursts": 1,
+        "particles": 12,
+        "liveBlood": 12,
+        "decalsPlaced": 1,
+        "decalsShown": 1
+      }
+    },
+    {
+      "id": "C2",
+      "desc": "Repeated attacks defeat the NPC",
+      "pass": true,
+      "actual": {
+        "swings": 3,
+        "state": "dead",
+        "hp": 0
+      }
+    },
+    {
+      "id": "C3",
+      "desc": "Defeat increases score and defeat counter",
+      "pass": true,
+      "actual": {
+        "score": 200,
+        "defeats": {
+          "citizen": 1,
+          "tough": 0,
+          "police": 0,
+          "total": 1
+        },
+        "heat": 0,
+        "multiplier": 2,
+        "devilMeter": 34,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": false
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C4",
+      "desc": "The defeating blow produces a blood burst, live blood particles and ground decals (per-stage)",
+      "pass": true,
+      "actual": {
+        "bursts": 2,
+        "particles": 56,
+        "liveBlood": 68,
+        "decalsPlaced": 10,
+        "decalsShown": 10
+      }
+    },
+    {
+      "id": "C5",
+      "desc": "Defeated NPC lies on the ground (no floating, no sinking below sand before cleanup)",
+      "pass": true,
+      "actual": {
+        "id": 37,
+        "type": "citizen",
+        "alive": false,
+        "state": "down",
+        "hp": 0,
+        "maxHp": 36,
+        "x": 3.8825137283316914e-16,
+        "y": 0.35966283761926926,
+        "z": 1.7538929055722272,
+        "phys": {
+          "x": 3.8825137283316914e-16,
+          "y": 0,
+          "z": 1.7538929055722272
+        },
+        "rootY": 0.35966283761926926,
+        "radius": 0.42313275014031676,
+        "ground": 0
+      }
+    },
+    {
+      "id": "C6",
+      "desc": "Nearby witnesses flee or become alarmed after violence",
+      "pass": true,
+      "actual": [
+        "flee",
+        "flee"
+      ]
+    },
+    {
+      "id": "C7",
+      "desc": "Spin attack damages NPCs on several sides",
+      "pass": true,
+      "actual": {
+        "hpBeforeSpin": [
+          44,
+          31,
+          40
+        ],
+        "hpAfterSpin": [
+          8,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "desc": "Belly slam (F) jumps and damages BOTH nearby NPCs on landing",
+      "pass": true,
+      "actual": {
+        "hpBeforeSlam": [
+          32,
+          43
+        ],
+        "hpAfterSlam": [
+          8,
+          19
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "desc": "Player cannot walk through the buoy-lighthouse house (collider radius 3.3 + player radius 0.58)",
+      "pass": true,
+      "actual": {
+        "distanceToCentre": 6.539884851352104,
+        "player": {
+          "x": 4.070884209772316,
+          "y": 0,
+          "z": -22.11839775902295,
+          "yaw": 3.104792653589794,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 2.2000000000000797,
+          "dead": false,
+          "vy": 0
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "desc": "Player running at the map edge stops at the boundary (radius 72); must have moved outward first",
+      "pass": true,
+      "actual": {
+        "x": 0.0681121461811556,
+        "y": 1.4483715794832739,
+        "z": 71.41996752124396,
+        "yaw": 0.0022999999999998456,
+        "hp": 100,
+        "grounded": true,
+        "action": null,
+        "speed": 0.011275910051485588,
+        "dead": false,
+        "vy": 0
+      }
+    },
+    {
+      "id": "C11",
+      "desc": "Jump leaves the ground and lands again",
+      "pass": true,
+      "actual": {
+        "airY": 1.9116599012516824,
+        "landed": true
+      }
+    },
+    {
+      "id": "C12",
+      "desc": "Devil mode activates when the meter is full (Q)",
+      "pass": true,
+      "actual": {
+        "score": 1800,
+        "defeats": {
+          "citizen": 3,
+          "tough": 0,
+          "police": 0,
+          "total": 3
+        },
+        "heat": 2,
+        "multiplier": 1,
+        "devilMeter": 90.1388888888884,
+        "devilActive": true,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": true
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": false
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": true
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C13",
+      "desc": "Police NPCs are dispatched while heat level >= 1 (heat checked before and after)",
+      "pass": true,
+      "actual": {
+        "police": 2,
+        "heatSet": 2,
+        "heatAfter": 2
+      }
+    },
+    {
+      "id": "C14",
+      "desc": "Pause menu appears and Resume returns to play",
+      "pass": true,
+      "actual": {
+        "pauseVisible": true
+      }
+    },
+    {
+      "id": "C15",
+      "desc": "Aggressive tough NPC damages the player",
+      "pass": true,
+      "actual": {
+        "hp": 75
+      }
+    },
+    {
+      "id": "C16",
+      "desc": "Player death leads to the game-over screen",
+      "pass": true,
+      "actual": {
+        "goState": "gameover",
+        "goVisible": true
+      }
+    },
+    {
+      "id": "C17",
+      "desc": "Restart resets score, HP and state",
+      "pass": true,
+      "actual": {
+        "score": 0,
+        "hp": 100
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

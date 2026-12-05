@@ -1,0 +1,96 @@
+bench start 2026-12-05T17:31:58Z head 01bebb7 bundle dist/assets/index-CYlnXBwM.js
+[bench] ordinary run 1/3 (30s warm-up + 60s sample)
+[bench]   {"frames":3598,"seconds":60,"meanFps":59.97,"p50":16.7,"p95":16.9,"p99":17.2,"max":33.8,"over25":2,"over33_4":1,"over50":0} npcs 18-28 load 2779.9 ms
+[bench] ordinary run 2/3 (30s warm-up + 60s sample)
+[bench]   {"frames":3596,"seconds":60,"meanFps":59.93,"p50":16.7,"p95":16.9,"p99":17.2,"max":33.5,"over25":4,"over33_4":1,"over50":0} npcs 20-30 load 3205.8 ms
+[bench] ordinary run 3/3 (30s warm-up + 60s sample)
+[bench]   {"frames":3600,"seconds":60,"meanFps":60,"p50":16.7,"p95":16.9,"p99":17.2,"max":18.5,"over25":0,"over33_4":0,"over50":0} npcs 16-16 load 2468.1 ms
+[bench] busiest run 1/3 (30s warm-up + 60s sample)
+[bench]   {"frames":3591,"seconds":60,"meanFps":59.85,"p50":16.7,"p95":16.8,"p99":17.2,"max":33.7,"over25":9,"over33_4":3,"over50":0} npcs 41-44 load 2509.9 ms
+[bench] busiest run 2/3 (30s warm-up + 60s sample)
+[bench]   {"frames":3565,"seconds":60,"meanFps":59.42,"p50":16.7,"p95":16.9,"p99":17.3,"max":100.1,"over25":23,"over33_4":16,"over50":3} npcs 41-44 load 2672.8 ms
+[bench] busiest run 3/3 (30s warm-up + 60s sample)
+[bench]   {"frames":3599,"seconds":60,"meanFps":59.98,"p50":16.7,"p95":17,"p99":17.2,"max":33.1,"over25":1,"over33_4":0,"over50":0} npcs 41-44 load 2612.5 ms
+[bench] restart memory
+{
+  "ordinary": {
+    "runs": 3,
+    "framesPerRun": [
+      3598,
+      3596,
+      3600
+    ],
+    "medianOfRuns": {
+      "meanFps": 59.97,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 17.2,
+      "max": 33.5,
+      "over33_4": 1,
+      "over50": 0
+    },
+    "perRunP95": [
+      16.9,
+      16.9,
+      16.9
+    ],
+    "npcsRange": [
+      16,
+      30
+    ]
+  },
+  "busiest": {
+    "runs": 3,
+    "framesPerRun": [
+      3591,
+      3565,
+      3599
+    ],
+    "medianOfRuns": {
+      "meanFps": 59.85,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 17.2,
+      "max": 33.7,
+      "over33_4": 3,
+      "over50": 0
+    },
+    "perRunP95": [
+      16.8,
+      16.9,
+      17
+    ],
+    "npcsRange": [
+      41,
+      44
+    ]
+  },
+  "coldLaunchNavToReadyMs": {
+    "samples": [
+      2779.9,
+      3205.8,
+      2468.1,
+      2509.9,
+      2672.8,
+      2612.5
+    ],
+    "median": 2642.65,
+    "min": 2468.1,
+    "max": 3205.8
+  },
+  "restartHeapMB": [
+    27.27,
+    31.96,
+    32.13,
+    31.19,
+    31.95
+  ],
+  "restartHeapDeltaCycle2to5MB": -0.01,
+  "busiestP95Below33_4": true,
+  "errors": 0
+}
+bench exit 0 end 2026-12-05T17:42:46Z
+soak300 start 2026-12-05T17:42:46Z
+soak300 exit 0 end 2026-12-05T17:47:54Z
+soak900 start 2026-12-05T17:47:54Z
+soak900 exit 0 end 2026-12-05T18:03:02Z

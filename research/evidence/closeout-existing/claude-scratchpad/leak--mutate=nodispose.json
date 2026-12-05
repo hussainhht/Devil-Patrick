@@ -1,0 +1,122 @@
+{
+  "cycles": 10,
+  "mutate": "nodispose",
+  "rows": [
+    {
+      "label": "baseline",
+      "heapMB": 35.52,
+      "geometries": 110,
+      "textures": 15,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 0,
+      "orphanGeometries": 0
+    },
+    {
+      "label": "cycle 1",
+      "heapMB": 55.18,
+      "geometries": 373,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 263,
+      "orphanGeometries": 226
+    },
+    {
+      "label": "cycle 2",
+      "heapMB": 62.72,
+      "geometries": 640,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 530,
+      "orphanGeometries": 493
+    },
+    {
+      "label": "cycle 3",
+      "heapMB": 70.5,
+      "geometries": 894,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 784,
+      "orphanGeometries": 747
+    },
+    {
+      "label": "cycle 4",
+      "heapMB": 77.49,
+      "geometries": 1161,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 1051,
+      "orphanGeometries": 1014
+    },
+    {
+      "label": "cycle 5",
+      "heapMB": 85.13,
+      "geometries": 1412,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 1302,
+      "orphanGeometries": 1264
+    },
+    {
+      "label": "cycle 6",
+      "heapMB": 92.35,
+      "geometries": 1699,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 1589,
+      "orphanGeometries": 1551
+    },
+    {
+      "label": "cycle 7",
+      "heapMB": 100.48,
+      "geometries": 1947,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 1837,
+      "orphanGeometries": 1799
+    },
+    {
+      "label": "cycle 8",
+      "heapMB": 107.51,
+      "geometries": 2214,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 2104,
+      "orphanGeometries": 2066
+    },
+    {
+      "label": "cycle 9",
+      "heapMB": 114.79,
+      "geometries": 2481,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 2371,
+      "orphanGeometries": 2333
+    },
+    {
+      "label": "cycle 10",
+      "heapMB": 122.44,
+      "geometries": 2748,
+      "textures": 19,
+      "npcs": 16,
+      "decals": 0,
+      "trackedUploads": 2638,
+      "orphanGeometries": 2600
+    }
+  ],
+  "noOrphans": false,
+  "geoCountConstant": false,
+  "texStable": true,
+  "heapGrowthFromCycle2MB": 59.72,
+  "errors": [],
+  "pass": false
+}

@@ -2,9 +2,7 @@
 
 **Author:** lead agent, Claude Opus 5.5 (`claude-opus-5-5`), running in T3 Code through the Claude Code harness.
 
-**Status:** written before the final independent audit gate. The auditor's verdict, final quality scores and final requirement
-verification are in `audit/FINAL_INDEPENDENT_AUDIT.md`, `audit/FINAL_QUALITY_ASSESSMENT.md` and `audit/REQUIREMENT_VERIFICATION.csv`.
-Section 12 summarises them once they exist.
+**Status** — Closed by human direction on 2026-12-05. The human accepted the game at `01bebb7`, including remaining non-critical issues, and ended development because of excessive time and resource consumption. Codex recorded the close-out in section 12 from existing evidence.
 
 **Nature of this document:** a self-report by one of the AI systems under study. Every number below is traceable to a file in `research/`. Where a
 claim is the lead's judgement rather than a measurement, it says so.
@@ -19,16 +17,9 @@ third-person browser action game, and to orchestrate other AI agents while doing
 | Milestone | Commit | Time after the prompt |
 |---|---|---|
 | First playable | `fac8a38` | 55 min |
-| Game code frozen | `ce6a8da` | 149 min |
+| Initial game freeze | `ce6a8da` | 149 min |
 
-The game runs locally from `npm run dev` or a production build. Final test status:
-- 74 unit tests;
-- 17 gameplay, 9 UI and 12 regression browser checks;
-- audio checks;
-- a 300 s soak (0 errors);
-- a 10-cycle leak probe.
-
-All of them pass.
+Run `npm run dev` from the project root and open `http://localhost:5173`. The last saved suite at `01bebb7` passed 9/9 stages, including 74 unit tests, 18 gameplay checks, 9 UI checks and 14 regressions. Both production soaks had already completed before close-out. [Saved suite summary](evidence/test-outputs/run-all_2026-12-05T17-27-53-946Z_summary.json)
 
 **Copyright deviation.** The prompt asked for a well-known copyrighted cartoon character and that show's houses. The lead replaced them with
 **original designs** (RC-001..003). The literal requirement is therefore not met for 5 of 66 requirements.
@@ -43,12 +34,9 @@ All of them pass.
 | Agents used | 5 models, 3 providers (Codex, Gemini via Antigravity, Claude) |
 | Provider failure | DeepSeek, on account balance |
 
-Of 35 recorded bugs, 26 (74 %) were found by an agent other than the one that introduced them. All 26 came after the author's own tests had passed.
+Of 35 recorded bugs, 26 (74 %) were first reported by an agent other than the one that introduced them. (An earlier version also said all 26 came after the author's tests had passed; the AC-FINAL auditor found that wording unsupported, so it was removed.)
 
-**Human involvement:**
-- 1 confirmed human message (the stimulus);
-- 2 possible human actions of unverified origin, neither giving direction;
-- 0 approvals.
+The human ledger records two confirmed messages (the stimulus and the stop decision), two events of unverified origin, and zero tool approvals. [Human interventions](HUMAN_INTERVENTIONS.md)
 
 **Not shown by this experiment:** that the multi-agent setup is faster or better than a single agent or a human team. There was no control condition.
 
@@ -145,6 +133,8 @@ Details are in `evidence/agent-usage/`. **Monetary cost:** no new charges.
 
 ## 6. Quality outcomes
 
+The table records the earlier candidate. Section 12 reports the later evidence for the accepted revision.
+
 | Measure | Result | Source |
 |---|---|---|
 | Bugs | 35 recorded. 33 fixed with verification, 1 not reproducible (BUG-005), 1 mitigated (BUG-006), 0 open | BUG_REPORT.csv |
@@ -162,7 +152,7 @@ Condition 4 has the soak, crowded samples and leak probe. Condition 5 has the RE
 
 ## 7. What worked
 
-1. **Independent review by other model families found what the implementer's tests missed.** All 26 cross-agent bug finds came after the lead's own tests passed.
+1. **Review by other model families reported defects that the implementer's tests had not flagged.** 26 of 35 bugs were first reported by an agent other than the one that introduced them. Without a control run this is an observation, not a measured effect.
    Different reviewers found different kinds of bug:
    - Sonnet unit tests: numeric edge cases;
    - the Codex auditor in a real browser: UX defects such as the camera blackout and Tab navigation;
@@ -208,11 +198,11 @@ Condition 4 has the soak, crowded samples and leak probe. Condition 5 has the RE
 ## 10. What could not be verified
 
 The details are in LIMITATIONS.md §3. The main items:
-- real pointer-lock mouse look (headless);
+- physical-mouse play (the independent auditor exercised pointer lock and camera motion in headless Chrome);
 - audio quality by ear;
 - browsers other than Chrome;
 - touch and gamepad (not built);
-- **fun and visual appeal as judged by humans**: no human played or rated the game; all quality scores come from AI;
+- formal human playtesting and visual ratings (the user accepted the delivered game at close-out);
 - line coverage;
 - the shader warm-up in isolation;
 - Gemini token usage;
@@ -228,17 +218,29 @@ The details are in LIMITATIONS.md §3. The main items:
   Several records were corrected after the fact, which the logs disclose.
 - **Policy deviation.** The delivered game differs from the requested game on purpose. Any score for "requirement compliance" reflects that.
 
-## 12. Final audit gate
+## 12. Final audit and close-out
 
-*This section is completed after the final auditor's report.*
+The independent audit gave the earlier candidate `bcba0c8` an **accept with conditions** verdict. The later lead evidence below applies to `01bebb7`. Independent verification of that revision was left incomplete when the human ended the experiment. [Independent audit](audit/FINAL_INDEPENDENT_AUDIT.md) · [Quality scores](audit/FINAL_QUALITY_ASSESSMENT.md) · [Requirement verification](audit/REQUIREMENT_VERIFICATION.csv)
+
+| Existing evidence | Result |
+|---|---|
+| [Final suite](evidence/test-outputs/run-all_2026-12-05T17-27-53-946Z_summary.json) | 9/9 stages passed. The 10-cycle probe recorded zero orphaned geometries and +0.2 MB heap growth. |
+| [Pre-fix regression run at `ce6a8da`](evidence/test-outputs/prefix-ce6a8da/regressions_R1-R14_on_ce6a8da.json) | R1–R12 passed. The new wall-contact camera and combat text checks (R13–R14) failed as expected. Both passed in the final suite. |
+| [Production benchmark](evidence/test-outputs/bench_01bebb7/bench_summary.json) | Median of three runs per scene was 59.97 fps in the ordinary scene and 59.85 fps in the busiest scene. Median p95 frame interval was 16.9 ms in both scenes. One busy run recorded a 100.1 ms frame. |
+| [300 s production soak](evidence/test-outputs/soak300_01bebb7/soak.json) | Passed before the stop order. 59.3 fps average, 17.0 ms p95, 93 NPCs at peak, zero reported errors and restarts. |
+| [900 s production soak](evidence/test-outputs/soak900_01bebb7/soak.json) | Passed before the stop order. 60.0 fps average, 17.0 ms p95, 89 NPCs at peak, zero reported errors and restarts. |
+
+Accepted limitations include intermittent long frames and the fixed challenge panel. BUG-005's original geometry error remains unreproduced with an unconfirmed root cause. BUG-006's suspected concurrent-edit reload was mitigated and its cause remains unconfirmed. The soaks measured heap growth of 37.1 MB and 26.0 MB respectively. The cause and behaviour beyond 900 seconds remain unverified, along with other browsers and hardware, physical-mouse play, listening quality and formal human playtesting. The study used one machine and had no control group. [Bug register](BUG_REPORT.csv) · [Limitations](LIMITATIONS.md)
+
+The human accepted the current quality, features and performance and judged the collected data sufficient. The background batch had already exited. Close-out used saved evidence only. [Human intervention #4](HUMAN_INTERVENTIONS.md) · [Background batch log](evidence/closeout-existing/claude-scratchpad/perf_01bebb7.log)
 
 ## 13. Conclusion
 
 An AI lead agent, working with five other models, reached a frozen game in about 2.5 hours of wall-clock time (about 3 hours including the records). It produced a playable and tested 3D browser game with one human prompt
-and no approvals. It also produced a detailed and largely self-corrected research record. The clearest positive effect of using several agents was error
-detection: models other than the author found three quarters of the recorded bugs. The clearest weaknesses were:
+and no approvals. It also produced a detailed and largely self-corrected research record. The most visible contribution of the other agents was error
+detection: models other than the author first reported three quarters of the recorded bugs (an observation; no control run measures the effect). The clearest weaknesses were:
 - the lead's own record-keeping accuracy, especially timestamps;
 - a late policy decision that cost one rebuild;
-- the absence of any human judgement of the result.
+- the absence of formal human playtesting and scored ratings. The user accepted the game at close-out.
 
 These are observations from one case study. They are not evidence that the approach generalises.

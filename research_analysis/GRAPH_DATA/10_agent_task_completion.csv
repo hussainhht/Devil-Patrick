@@ -1,0 +1,9 @@
+agent_role,provider,model,tasks_assigned,tasks_completed_lead,tasks_failed_or_blocked,auditor_verified_successful,auditor_partially_successful,auditor_blocked,unregistered_workstreams,wall_clock_task_seconds,wall_clock_task_minutes,source
+Lead Orchestrator & Core Dev,Claude Code (claudeAgent),claude-opus-5-5,3,3,0,1,2,0,Core implementation (LOG-013/014) + fixes/close-out (LOG-017..020): both Partially Successful per Auditor,205,3.42,AGENT_TASKS.csv; audit/AGENT_REVIEWS.csv
+Independent Research Auditor,Codex,gpt-6.2-sol (high),3,3,0,2,0,0,"T-004 AC-01, T-009 AC-02, T-013 AC-FINAL (T-013 completed files then hit ChatGPT usage limit; not self-adjudicated)",3793,63.22,AGENT_TASKS.csv; audit/AGENT_REVIEWS.csv
+Audio Software Engineer,Codex,gpt-6.2-astra (high),2,2,0,2,0,0,T-006 E-01 AudioEngine + T-012 E-01b lifecycle/codec fixes,868,14.47,AGENT_TASKS.csv; audit/AGENT_REVIEWS.csv
+Researcher & Discovery (R-01),Antigravity,gemini-4-neon (high),1,1,0,0,1,0,T-005: 37 asset rows + 9 skills; 1 inaccurate Kenney direct-ZIP claim (M-009),450,7.5,AGENT_TASKS.csv; audit/AGENT_REVIEWS.csv
+3D Character Modeller (E-02),Antigravity,gemini-4-neon (high),1,1,0,0,1,0,T-007: 6 citizen types + tough + police (3 iterations); minor lead IP guard; HMR overlap BUG-006,1813,30.22,AGENT_TASKS.csv; audit/AGENT_REVIEWS.csv
+Independent Test Engineer,Claude Code (claudeAgent),claude-sonnet-5-5,1,1,0,0,1,0,T-008: 74 unit tests + run-all + TEST_PLAN; 1 disclosed out-of-scope package.json fix (BUG-104),358,5.97,AGENT_TASKS.csv; audit/AGENT_REVIEWS.csv
+Senior Code Reviewer (CR-01b),Antigravity,gemini-4-carbon (high),1,1,0,1,0,0,T-011: 16 confirmed + 2 suspected findings across src/; 0 rejected as false,1053,17.55,AGENT_TASKS.csv; audit/AGENT_REVIEWS.csv
+Attempted Code Reviewer (CR-01),DeepSeek Harness,deepseek-v4-pro (high),1,0,1,0,0,1,T-010: 3 rejected model-id calls + provider Insufficient Balance block; replaced by T-011,21,0.35,AGENT_TASKS.csv; audit/AGENT_REVIEWS.csv

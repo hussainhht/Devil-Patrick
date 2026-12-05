@@ -1,0 +1,6 @@
+token_type,claude_tokens,codex_tokens,total_recorded_tokens,pct_of_recorded_tokens,unit,notes,source
+Cached Input (Cache Read),83916729,9177344,93094073,97.561,tokens,Reused prompt/context prefix tokens across turns,research/evidence/agent-usage/token_usage_2026-12-05.json
+Cache-Write Input (Cache Creation),1227810,,1227810,1.287,tokens,Separately metered by Claude; Codex groups non-cached input together,research/evidence/agent-usage/token_usage_2026-12-05.json
+Uncached Input,802,388678,389480,0.408,tokens,Codex uncached = input_tokens - cached_input_tokens,research/evidence/agent-usage/token_usage_2026-12-05.json
+Output (Standard + Claude Thinking),601433,91217,692650,0.726,tokens,Claude output_tokens bundles extended thinking; Codex non-reasoning output separated,research/evidence/agent-usage/token_usage_2026-12-05.json
+Output (Codex Reasoning Subset),,17715,17715,0.019,tokens,"Separately reported reasoning_output_tokens for T-004, T-006, T-009, T-012",research/evidence/agent-usage/token_usage_2026-12-05.json

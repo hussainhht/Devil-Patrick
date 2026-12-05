@@ -101,6 +101,7 @@ Fields per entry: phase · agent · task id · action · tools · reason · expe
 - Defects found by execution: BUG-001 (outline shader), BUG-002 (smile/brows), BUG-004 (crash at construction, found by the first e2e smoke run), BUG-005 (NaN geometry).
 - **Agent interference (BUG-006):** the first smoke run was interrupted by a Vite HMR full reload because Gemini (T-007) was editing
   `FishModel.js` in the shared workspace at the same moment. This is a real cost of parallel agents sharing one checkout. Mitigation: the final test runs use the production build.
+  *[Correction after AC-FINAL: no reload line was captured. The saved run shows the BUG-004 errors and a 90 s timeout; the reload was the lead's inference. See BUG-006 and mistake M-L10.]*
 - First playable boots (TR-002): menu -> Play -> walking works with 16 NPCs; 206 draw calls, ~466k triangles at 1280x720.
 
 ### LOG-014 · 2026-12-05T14:05–14:14Z · Phase 3 · Lead · DESIGN PIVOT: original characters and buildings (requirement deviation)

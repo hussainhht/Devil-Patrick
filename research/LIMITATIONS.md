@@ -1,6 +1,6 @@
 # Limitations
 
-This file reconciles what the final delivery (game code `ce6a8da`) does **not** do, or does not prove.
+This file records the experiment's limitations. Earlier measurements below are from the `ce6a8da` candidate. The human accepted `01bebb7` and ended the experiment. [Final evidence and remaining verification](FINAL_EXPERIMENT_REPORT.md#12-final-audit-and-close-out)
 Cross-references: [REQUIREMENT_CHANGES.csv](REQUIREMENT_CHANGES.csv), [BUG_REPORT.csv](BUG_REPORT.csv),
 [TEST_RESULTS.csv](TEST_RESULTS.csv), and the auditor's `audit/EXPERIMENT_LIMITATIONS.md`.
 
@@ -25,17 +25,17 @@ All other requirements are implemented. Their final verification status is decid
 | BUG-005 | Not reproducible; root cause unconfirmed | One NaN bounding-sphere error on a merged geometry at first boot (pre-pivot build). The NaN error has not appeared in any later run since the house models were replaced, including the 300 s soak (0 console errors). It may come back if similar geometry is reintroduced |
 | BUG-006 | Mitigated (process) | Hot reload during concurrent agent edits. Mitigated by a separate worktree and production-build testing; not "fixed" as such |
 
-**Known issues not filed as bugs (by design or accepted):**
-- When the camera is pressed against a wall, the view becomes a close, top-down ground view with the player hidden.
-- With 50 or more NPCs the frame rate drops below 60 fps on the test laptop (56 fps uncapped at 56 NPCs).
-- In the 300 s soak, 1 % of frames missed a vsync (p99 33 ms), mostly while 77–97 NPCs were present.
+**Accepted limitations and earlier findings**
+
 - The challenge panel cannot be hidden.
+- The wall-contact camera issue was recorded as BUG-128. R13 passed on `01bebb7` in the tested cases. Independent post-fix verification remains incomplete.
+- The earlier candidate recorded 56 fps uncapped with 56 NPCs and a 33.3 ms p99 frame interval in its 300 s soak. The accepted build had intermittent long frames in the later benchmark and soaks. Performance on other hardware and beyond the saved run durations remains unverified.
 
 ## 3. What could not be verified
 
 | Item | Why | What was done instead |
 |---|---|---|
-| **Pointer lock / real mouse look** | Headless Chrome cannot grant pointer lock | Camera control was tested through the debug API. The lock request path is code-reviewed, and its rejection is handled (BUG-105) |
+| **Pointer lock / real mouse look with a physical mouse** | No human used a mouse. (An earlier version of this row said headless Chrome cannot grant pointer lock. That was wrong: the AC-FINAL auditor captured the mouse and turned the camera in headless Chrome) | The lead's suites drive the camera through the debug API. The AC-FINAL auditor exercised real mouse capture, camera and zoom with browser inputs. Lock rejection is handled (BUG-105) |
 | **Audio quality by ear** | No human listened. The headless auditor reported audio as "unavailable" at AC-02 | All 27 cues play without error; offline renders are non-silent; the auditor byte-matched 9 shipped samples against the licensed packs |
 | **Other browsers** (Firefox, Safari, Edge), mobile, touch, gamepad | Only Chrome was available for automation; touch and gamepad are not implemented | Ogg fallback simulated in Chrome (T-012); not tested in Safari |
 | **Human playtesting / fun** | No humans took part | Bot play (soak, video) and deterministic tests |

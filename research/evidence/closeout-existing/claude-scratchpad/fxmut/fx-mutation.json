@@ -1,0 +1,123 @@
+{
+  "when": "2026-12-05T17:13:14.038Z",
+  "dist": false,
+  "runs": [
+    {
+      "mutation": "none",
+      "exitCode": 0,
+      "combatOk": true,
+      "fx": {
+        "C4h": {
+          "pass": true,
+          "actual": {
+            "bursts": 1,
+            "particles": 12,
+            "liveBlood": 12,
+            "decalsPlaced": 1,
+            "decalsShown": 1
+          }
+        },
+        "C4": {
+          "pass": true,
+          "actual": {
+            "bursts": 2,
+            "particles": 56,
+            "liveBlood": 68,
+            "decalsPlaced": 10,
+            "decalsShown": 10
+          }
+        }
+      },
+      "expected": "C4h and C4 pass",
+      "ok": true
+    },
+    {
+      "mutation": "burst",
+      "exitCode": 1,
+      "combatOk": true,
+      "fx": {
+        "C4h": {
+          "pass": false,
+          "actual": {
+            "bursts": 0,
+            "particles": 0,
+            "liveBlood": 0,
+            "decalsPlaced": 0,
+            "decalsShown": 0
+          }
+        },
+        "C4": {
+          "pass": false,
+          "actual": {
+            "bursts": 0,
+            "particles": 0,
+            "liveBlood": 0,
+            "decalsPlaced": 2,
+            "decalsShown": 2
+          }
+        }
+      },
+      "expected": "C4h and C4 fail",
+      "ok": true
+    },
+    {
+      "mutation": "blood",
+      "exitCode": 1,
+      "combatOk": true,
+      "fx": {
+        "C4h": {
+          "pass": false,
+          "actual": {
+            "bursts": 1,
+            "particles": 0,
+            "liveBlood": 0,
+            "decalsPlaced": 0,
+            "decalsShown": 0
+          }
+        },
+        "C4": {
+          "pass": false,
+          "actual": {
+            "bursts": 2,
+            "particles": 0,
+            "liveBlood": 0,
+            "decalsPlaced": 2,
+            "decalsShown": 2
+          }
+        }
+      },
+      "expected": "C4h and C4 fail",
+      "ok": true
+    },
+    {
+      "mutation": "decal",
+      "exitCode": 1,
+      "combatOk": true,
+      "fx": {
+        "C4h": {
+          "pass": false,
+          "actual": {
+            "bursts": 1,
+            "particles": 12,
+            "liveBlood": 12,
+            "decalsPlaced": 0,
+            "decalsShown": 0
+          }
+        },
+        "C4": {
+          "pass": false,
+          "actual": {
+            "bursts": 2,
+            "particles": 56,
+            "liveBlood": 68,
+            "decalsPlaced": 0,
+            "decalsShown": 0
+          }
+        }
+      },
+      "expected": "C4h and C4 fail",
+      "ok": true
+    }
+  ],
+  "pass": true
+}

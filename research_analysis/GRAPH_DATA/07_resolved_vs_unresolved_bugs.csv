@@ -1,0 +1,5 @@
+disposition,lead_reported_count,lead_reported_pct,auditor_ac_final_count,auditor_ac_final_pct,denominator,bug_ids_notes,source
+Fixed (Verified without Open Residual),33,94.29,32,91.43,35,Auditor confirmed 32 closed/preventive fixes; reclassified BUG-106 as partly fixed,BUG_REPORT.csv; audit/BUG_VERIFICATION.csv; FINAL_INDEPENDENT_AUDIT.md
+Partly Fixed (Residual Defect Open at AC-FINAL),0,0.0,1,2.86,35,"BUG-106: settled purple blackout fixed, but abrupt 180 deg orbit clips buoyhouse on frame 1 and settled view hides avatar",audit/BUG_VERIFICATION.csv BV-ACF-005; M-ACF-01
+Mitigated (Process / Build Isolation),1,2.86,1,2.86,35,BUG-006: Vite HMR reload during concurrent workspace edits; mitigated via git worktree + --dist builds,BUG_REPORT.csv; FA-114; audit/BUG_VERIFICATION.csv BV-ACF-003
+Not Reproducible (Root Cause Unconfirmed),1,2.86,1,2.86,35,BUG-005: Pre-pivot merged geometry NaN bounding sphere; disappeared after house replacement without causal isolation,BUG_REPORT.csv; FA-005; audit/BUG_VERIFICATION.csv BV-ACF-002

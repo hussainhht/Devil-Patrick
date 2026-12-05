@@ -1,0 +1,8 @@
+agent_or_role,bugs_introduced_bug_report,bugs_discovered_bug_report,bugs_resolved_bug_report,process_and_record_mistakes,notes,source
+Claude Opus 5.5 (Lead),31,9,29,9,Wrote majority of codebase (31/35 bugs); 9 self-logged mistakes M-L01..09 (5 timestamp errors) + 10+ report draft errors caught pre-commit; BUG-106 partly fixed at AC-FINAL,BUG_REPORT.csv; DEVELOPMENT_LOG.md; audit/AI_MISTAKES.csv
+Codex gpt-6.2-astra (Audio Engineer),3,0,3,0,Introduced CR-009/010/017 in T-006 AudioEngine v1; resolved all 3 in T-012 with new regression test,"BUG_REPORT.csv BUG-118,119,126; E01b_audio_fixes.md"
+Gemini 4 Carbon (Code Reviewer),0,18,0,0,Read-only review T-011 found 15 bugs in Lead code and 3 in Codex audio code (51.4% of all recorded bugs),BUG_REPORT.csv BUG-110..127; CR01_code_review.md
+Codex gpt-6.2-sol (Auditor),0,4,0,2,Found BUG-106..109 at AC-02 plus AC-FINAL residuals; 2 self-corrected probe slips (PowerShell stderr IT-AC02-001; audio().ready M-ACF-05),BUG_REPORT.csv; audit/AI_MISTAKES.csv; INDEPENDENT_TEST_RESULTS.csv
+Claude Sonnet 5.5 (Test Engineer),0,4,1,2,Found BUG-101..104 + 4 weak lead e2e checks; fixed BUG-104 out-of-scope (disclosed); 1 own unit assertion bug U-211 fixed in TR-102,BUG_REPORT.csv; TEST_RESULTS.csv TR-101..106
+Gemini 4 Neon (Researcher & Fish Modeller),0,0,0,3,1 wrong Kenney URL claim in R-01 (M-009); 2 internal FishModel v1/v2 iterations fixed pre-handoff; shared-checkout edit triggered BUG-006 (process),"E02_fish_report.md; audit/AI_MISTAKES.csv M-009, M-010"
+Shared Multi-Agent Process / DeepSeek Provider,1,0,0,1,BUG-006 attributed to shared workspace HMR; T-010 DeepSeek blocked by provider Insufficient Balance,BUG_REPORT.csv BUG-006; AGENT_TASKS.csv T-010

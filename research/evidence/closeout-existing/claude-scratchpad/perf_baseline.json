@@ -1,0 +1,311 @@
+{
+  "width": 1280,
+  "height": 720,
+  "secs": 12,
+  "dist": false,
+  "loadMs": 5286,
+  "breakdown": [
+    [
+      "Props",
+      {
+        "tris": 115628,
+        "meshes": 15,
+        "shadow": 86092
+      }
+    ],
+    [
+      "Props [outline]",
+      {
+        "tris": 84492,
+        "meshes": 8,
+        "shadow": 0
+      }
+    ],
+    [
+      "terrain",
+      {
+        "tris": 45000,
+        "meshes": 1,
+        "shadow": 0
+      }
+    ],
+    [
+      "Tower",
+      {
+        "tris": 23684,
+        "meshes": 3,
+        "shadow": 23684
+      }
+    ],
+    [
+      "Tower [outline]",
+      {
+        "tris": 23684,
+        "meshes": 3,
+        "shadow": 0
+      }
+    ],
+    [
+      "PlayerSeaStar",
+      {
+        "tris": 16924,
+        "meshes": 17,
+        "shadow": 16924
+      }
+    ],
+    [
+      "ShellHouse",
+      {
+        "tris": 14416,
+        "meshes": 2,
+        "shadow": 14416
+      }
+    ],
+    [
+      "ShellHouse [outline]",
+      {
+        "tris": 14416,
+        "meshes": 2,
+        "shadow": 0
+      }
+    ],
+    [
+      "UrchinHouse",
+      {
+        "tris": 10480,
+        "meshes": 2,
+        "shadow": 10480
+      }
+    ],
+    [
+      "UrchinHouse [outline]",
+      {
+        "tris": 10480,
+        "meshes": 2,
+        "shadow": 0
+      }
+    ],
+    [
+      "PlayerSeaStar [outline]",
+      {
+        "tris": 8864,
+        "meshes": 10,
+        "shadow": 0
+      }
+    ],
+    [
+      "BarrelHouse",
+      {
+        "tris": 7928,
+        "meshes": 2,
+        "shadow": 7928
+      }
+    ],
+    [
+      "BarrelHouse [outline]",
+      {
+        "tris": 7928,
+        "meshes": 2,
+        "shadow": 0
+      }
+    ],
+    [
+      "BuoyHouse",
+      {
+        "tris": 7852,
+        "meshes": 4,
+        "shadow": 7496
+      }
+    ],
+    [
+      "BuoyHouse [outline]",
+      {
+        "tris": 7496,
+        "meshes": 1,
+        "shadow": 0
+      }
+    ],
+    [
+      "Diner",
+      {
+        "tris": 4014,
+        "meshes": 2,
+        "shadow": 4014
+      }
+    ],
+    [
+      "Diner [outline]",
+      {
+        "tris": 4012,
+        "meshes": 1,
+        "shadow": 0
+      }
+    ],
+    [
+      "fish_citizen_8",
+      {
+        "tris": 2418,
+        "meshes": 9,
+        "shadow": 2418
+      }
+    ],
+    [
+      "fish_citizen_9",
+      {
+        "tris": 2324,
+        "meshes": 9,
+        "shadow": 2324
+      }
+    ],
+    [
+      "fish_citizen_2",
+      {
+        "tris": 2318,
+        "meshes": 9,
+        "shadow": 2318
+      }
+    ],
+    [
+      "fish_citizen_7",
+      {
+        "tris": 2318,
+        "meshes": 9,
+        "shadow": 2318
+      }
+    ],
+    [
+      "fish_citizen_3",
+      {
+        "tris": 2316,
+        "meshes": 9,
+        "shadow": 2316
+      }
+    ],
+    [
+      "fish_citizen_1",
+      {
+        "tris": 2310,
+        "meshes": 9,
+        "shadow": 2310
+      }
+    ],
+    [
+      "fish_citizen_13",
+      {
+        "tris": 2310,
+        "meshes": 9,
+        "shadow": 2310
+      }
+    ],
+    [
+      "fish_citizen_6",
+      {
+        "tris": 2298,
+        "meshes": 9,
+        "shadow": 2298
+      }
+    ],
+    [
+      "fish_citizen_4",
+      {
+        "tris": 2278,
+        "meshes": 9,
+        "shadow": 2278
+      }
+    ],
+    [
+      "fish_citizen_14",
+      {
+        "tris": 2254,
+        "meshes": 9,
+        "shadow": 2254
+      }
+    ],
+    [
+      "fish_citizen_12",
+      {
+        "tris": 2222,
+        "meshes": 9,
+        "shadow": 2222
+      }
+    ],
+    [
+      "sky",
+      {
+        "tris": 2208,
+        "meshes": 1,
+        "shadow": 0
+      }
+    ],
+    [
+      "fish_citizen_5",
+      {
+        "tris": 2198,
+        "meshes": 9,
+        "shadow": 2198
+      }
+    ]
+  ],
+  "frames": 722,
+  "avgFps": 59.99966759186929,
+  "p50ms": 16.69999999999891,
+  "p95ms": 16.899999999999636,
+  "p99ms": 17.200000000000728,
+  "maxMs": 17.400000000001455,
+  "perf": {
+    "fps": 59.97001499250376,
+    "frameMs": 17,
+    "pixelRatio": 1,
+    "calls": 264,
+    "triangles": 513218,
+    "geometries": 175,
+    "textures": 15,
+    "buildTimeMs": 535.0999999940395,
+    "heapMB": 47.386016845703125
+  },
+  "npcs": 16,
+  "rules": {
+    "score": 0,
+    "defeats": {
+      "citizen": 0,
+      "tough": 0,
+      "police": 0,
+      "total": 0
+    },
+    "heat": 0,
+    "multiplier": 1,
+    "devilMeter": 0,
+    "devilActive": false,
+    "challenges": [
+      {
+        "id": "defeat5",
+        "done": false
+      },
+      {
+        "id": "combo3",
+        "done": false
+      },
+      {
+        "id": "slam3",
+        "done": false
+      },
+      {
+        "id": "heat3",
+        "done": false
+      },
+      {
+        "id": "police",
+        "done": false
+      },
+      {
+        "id": "devil",
+        "done": false
+      },
+      {
+        "id": "defeat30",
+        "done": false
+      }
+    ]
+  },
+  "errors": []
+}

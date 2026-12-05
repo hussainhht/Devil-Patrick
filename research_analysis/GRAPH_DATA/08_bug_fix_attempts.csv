@@ -1,0 +1,23 @@
+attempt_id,bug_id,attempt_type,timestamp_utc,agent,model,outcome_lead,auditor_status,duration_raw,source
+FA-001,BUG-001,Single-Bug Code Fix,2026-12-05T13:46:30Z,lead,claude-opus-5-5,success,Verified / Accepted,1 (est.),research/BUG_FIX_ATTEMPTS.csv
+FA-002,BUG-002,Single-Bug Code Fix,2026-12-05T13:47:00Z,lead,claude-opus-5-5,success,Verified / Accepted,1 (est.),research/BUG_FIX_ATTEMPTS.csv
+FA-003,BUG-003,Single-Bug Code Fix,2026-12-05T13:58:00Z,lead,claude-opus-5-5,applied (runtime verification pending),Verified / Accepted,<1,research/BUG_FIX_ATTEMPTS.csv
+FA-004,BUG-004,Single-Bug Code Fix,2026-12-05T14:03:25Z,lead,claude-opus-5-5,success,Verified / Accepted,<1,research/BUG_FIX_ATTEMPTS.csv
+FA-005,BUG-005,No Targeted Fix (Disappeared After IP Pivot),2026-12-05T14:12:09Z,lead,claude-opus-5-5,error gone; cause unconfirmed,Verified / Accepted,n/a,research/BUG_FIX_ATTEMPTS.csv
+FA-006,BUG-006,Process Mitigation Plan,2026-12-05T14:14:00Z,lead,claude-opus-5-5,planned,Verified / Accepted,n/a,research/BUG_FIX_ATTEMPTS.csv
+FA-007,BUG-007,Single-Bug Code Fix,2026-12-05T13:55:00Z,lead,claude-opus-5-5,applied (unit test pending),Verified / Accepted,<1,research/BUG_FIX_ATTEMPTS.csv
+FA-008,BUG-008,Single-Bug Code Fix,2026-12-05T13:45:00Z,lead,claude-opus-5-5,success,Verified / Accepted,<1,research/BUG_FIX_ATTEMPTS.csv
+FA-101,BUG-101,Single-Bug Code Fix,2026-12-05T14:25:30Z,lead,claude-opus-5-5,success,Verified / Accepted,2,research/BUG_FIX_ATTEMPTS.csv
+FA-102,BUG-102,Single-Bug Code Fix,2026-12-05T14:25:30Z,lead,claude-opus-5-5,success,Verified / Accepted,4,research/BUG_FIX_ATTEMPTS.csv
+FA-103,BUG-103,Single-Bug Code Fix,2026-12-05T14:25:30Z,lead,claude-opus-5-5,success,Verified / Accepted,1,research/BUG_FIX_ATTEMPTS.csv
+FA-104,BUG-105,Single-Bug Code Fix,2026-12-05T15:38:30Z,lead,claude-opus-5-5,success,Verified / Accepted,2,research/BUG_FIX_ATTEMPTS.csv
+FA-105,BUG-106,Single-Bug Code Fix,2026-12-05T15:20:00Z,lead,claude-opus-5-5,success,Partly fixed (residual open),batched with other review fixes (14:48-15:32Z); not timed individually,research/BUG_FIX_ATTEMPTS.csv
+FA-106,BUG-107,Single-Bug Code Fix,2026-12-05T15:21:00Z,lead,claude-opus-5-5,success,Verified / Accepted,batched with other review fixes (14:48-15:32Z); not timed individually,research/BUG_FIX_ATTEMPTS.csv
+FA-107,BUG-108,Single-Bug Code Fix,2026-12-05T15:21:30Z,lead,claude-opus-5-5,success,Verified / Accepted,batched with other review fixes (14:48-15:32Z); not timed individually,research/BUG_FIX_ATTEMPTS.csv
+FA-108,BUG-109,Single-Bug Code Fix,2026-12-05T15:24:00Z,lead,claude-opus-5-5,success,Verified / Accepted,batched with other review fixes (14:48-15:32Z); not timed individually,research/BUG_FIX_ATTEMPTS.csv
+FA-109,"BUG-110..BUG-125 (CR-001..008, 011..016)",Batched Multi-Bug Code Fix,2026-12-05T15:32:03Z,lead,claude-opus-5-5,success,Verified / Accepted,batched with other review fixes (14:48-15:32Z); not timed individually,research/BUG_FIX_ATTEMPTS.csv
+FA-110,"BUG-118;BUG-119;BUG-126 (CR-009, CR-010, CR-017)",Batched Multi-Bug Code Fix,2026-12-05T15:30:38Z,engineer-audio (T-012),gpt-6.2-astra,success,Verified / Accepted,~5 (agent-reported 15:25:34-15:30:38),research/BUG_FIX_ATTEMPTS.csv
+FA-111,BUG-106 (test),Regression Test Correction (M-L06),2026-12-05T15:41:16Z,lead,claude-opus-5-5,success,Verified / Accepted,3,research/BUG_FIX_ATTEMPTS.csv
+FA-112,BUG-003,Administrative Closure Record (No Code Edit),2026-12-05T16:14:56Z,lead,claude-opus-5-5,success,Verified / Accepted,n/a (record only),research/BUG_FIX_ATTEMPTS.csv
+FA-113,BUG-007,Administrative Closure Record (No Code Edit),2026-12-05T16:14:56Z,lead,claude-opus-5-5,success,Verified / Accepted,n/a (record only),research/BUG_FIX_ATTEMPTS.csv
+FA-114,BUG-006,Administrative Closure Record (No Code Edit),2026-12-05T16:14:56Z,lead,claude-opus-5-5,mitigated,Verified / Accepted,n/a (record only),research/BUG_FIX_ATTEMPTS.csv

@@ -1,0 +1,155 @@
+{
+  "source": {
+    "head": "879b019db56c39cdd5104d7e057e2b825207ef44",
+    "uncommitted": [
+      "M src/camera/ThirdPersonCamera.js",
+      " M src/core/Game.js",
+      " M src/entities/NPCManager.js",
+      " M src/fx/FX.js"
+    ]
+  },
+  "bundle": null,
+  "protocol": {
+    "runsPerScene": 1,
+    "warmupSec": 12,
+    "sampleSec": 10,
+    "restarts": 2,
+    "viewport": "1280x720",
+    "threshold": "busiest-scene p95 frame interval < 33.4 ms (AC-02 cond. 4)"
+  },
+  "chrome": "158.0.8127.89",
+  "summary": {
+    "ordinary": {
+      "runs": 1,
+      "framesPerRun": [
+        589
+      ],
+      "medianOfRuns": {
+        "meanFps": 59,
+        "p50": 16.7,
+        "p95": 17.1,
+        "p99": 17.9,
+        "max": 83.3,
+        "over33_4": 3,
+        "over50": 1
+      },
+      "perRunP95": [
+        17.1
+      ],
+      "npcsRange": [
+        16,
+        17
+      ]
+    },
+    "busiest": {
+      "runs": 1,
+      "framesPerRun": [
+        599
+      ],
+      "medianOfRuns": {
+        "meanFps": 59.9,
+        "p50": 16.7,
+        "p95": 17,
+        "p99": 17.1,
+        "max": 33.2,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "perRunP95": [
+        17
+      ],
+      "npcsRange": [
+        40,
+        41
+      ]
+    },
+    "coldLaunchNavToReadyMs": {
+      "samples": [
+        2787.4,
+        2736.7
+      ],
+      "median": 2762.05,
+      "min": 2736.7,
+      "max": 2787.4
+    },
+    "restartHeapMB": [
+      34.84,
+      38.08
+    ],
+    "restartHeapDeltaCycle2to5MB": null,
+    "busiestP95Below33_4": true,
+    "errors": 0
+  },
+  "runs": [
+    {
+      "scene": "ordinary",
+      "run": 1,
+      "stats": {
+        "frames": 589,
+        "seconds": 9.98,
+        "meanFps": 59,
+        "p50": 16.7,
+        "p95": 17.1,
+        "p99": 17.9,
+        "max": 83.3,
+        "over25": 5,
+        "over33_4": 3,
+        "over50": 1
+      },
+      "population": {
+        "npcsMin": 16,
+        "npcsMax": 17,
+        "npcsMean": 16.2,
+        "inViewMean": 5.2,
+        "policeMax": 1,
+        "callsMean": 195,
+        "trianglesMean": 475974,
+        "restarts": 0
+      },
+      "coldLaunch": {
+        "navToReadyMs": 2787.4,
+        "domContentLoadedMs": 735.1,
+        "loadEventMs": 750,
+        "readyMarkKnown": true,
+        "transferKB": 8083.3
+      },
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "scene": "busiest",
+      "run": 1,
+      "stats": {
+        "frames": 599,
+        "seconds": 10,
+        "meanFps": 59.9,
+        "p50": 16.7,
+        "p95": 17,
+        "p99": 17.1,
+        "max": 33.2,
+        "over25": 1,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "population": {
+        "npcsMin": 40,
+        "npcsMax": 41,
+        "npcsMean": 40.8,
+        "inViewMean": 22.7,
+        "policeMax": 3,
+        "callsMean": 520,
+        "trianglesMean": 585359,
+        "restarts": 0
+      },
+      "coldLaunch": {
+        "navToReadyMs": 2736.7,
+        "domContentLoadedMs": 593,
+        "loadEventMs": 605.5,
+        "readyMarkKnown": true,
+        "transferKB": 8083.3
+      },
+      "dpr": 1,
+      "errors": 0
+    }
+  ]
+}

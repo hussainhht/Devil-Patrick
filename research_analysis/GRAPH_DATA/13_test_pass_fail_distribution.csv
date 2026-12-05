@@ -1,0 +1,10 @@
+ledger_or_suite,outcome,count,denominator,percentage,notes,source
+Lead TEST_RESULTS.csv (Execution Rows),PASS,23,32,71.88,Includes TR-024 final candidate run-all (EXPERIMENT_METRICS.csv had stale 22/31),research/TEST_RESULTS.csv
+Lead TEST_RESULTS.csv (Execution Rows),FAIL (Initial Defect Exposure),5,32,15.62,"TR-001 boot crash, TR-101 Node 22 runner, TR-102 test bug, TR-103 wrapAngle, TR-106 Colliders",research/TEST_RESULTS.csv
+Lead TEST_RESULTS.csv (Execution Rows),PARTIAL,1,32,3.12,TR-002 first boot with NaN bounding-sphere console error,research/TEST_RESULTS.csv
+Lead TEST_RESULTS.csv (Execution Rows),EXPECTED FAIL (Pre-Fix Validation),1,32,3.12,"TR-013 regressions R1-R9 on pre-fix commit 8f60109 (1/9 pass, proving discrimination)",research/TEST_RESULTS.csv
+Lead TEST_RESULTS.csv (Execution Rows),INFO (Diagnostic / Trial),2,32,6.25,TR-016 45s soak trial; TR-020 uncapped FPS probe,research/TEST_RESULTS.csv
+Auditor INDEPENDENT_TEST_RESULTS.csv (AC-FINAL),Pass,11,15,73.33,"Build, 74 unit, smoke, 17 gameplay, 12 regressions, 9 UI, 10-cycle leak, 2 audio, FX stages, collider replay",research/audit/INDEPENDENT_TEST_RESULTS.csv
+Auditor INDEPENDENT_TEST_RESULTS.csv (AC-FINAL),Fail,2,15,13.33,IT-ACF-010 exact wall contact camera clip/avatar hidden; IT-ACF-013 soak crowd burst p95 33.40ms vs <33.4ms,research/audit/INDEPENDENT_TEST_RESULTS.csv
+Auditor INDEPENDENT_TEST_RESULTS.csv (AC-FINAL),Partial,1,15,6.67,IT-ACF-015 native defeat SPLAT! graphic overlaps avatar at close zoom; rim bounds pass,research/audit/INDEPENDENT_TEST_RESULTS.csv
+Auditor INDEPENDENT_TEST_RESULTS.csv (AC-FINAL),Reviewed (Observational),1,15,6.67,IT-ACF-014 live browser keyboard/mouse play encounters (retry after auditor audio().ready fix),research/audit/INDEPENDENT_TEST_RESULTS.csv

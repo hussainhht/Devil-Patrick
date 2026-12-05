@@ -1,0 +1,110 @@
+{
+  "ok": true,
+  "errors": [],
+  "chrome": "158.0.8127.89",
+  "live": {
+    "contextState": "running",
+    "hiddenSuspended": false,
+    "bubbleScheduled": false,
+    "loadedSamples": 9,
+    "failedSamples": [],
+    "activeVoices": 5,
+    "playedCount": 27
+  },
+  "offline": {
+    "jump": {
+      "seconds": 0.21,
+      "peak": 0.3547
+    },
+    "land": {
+      "seconds": 0.18,
+      "peak": 0.6015
+    },
+    "whoosh": {
+      "seconds": 0.19,
+      "peak": 0.238
+    },
+    "whoosh_heavy": {
+      "seconds": 0.31,
+      "peak": 0.5938
+    },
+    "slam": {
+      "seconds": 0.68,
+      "peak": 0.8878
+    },
+    "spin": {
+      "seconds": 0.59,
+      "peak": 0.3368
+    },
+    "splat": {
+      "seconds": 0.212,
+      "peak": 0.5501
+    },
+    "scream": {
+      "seconds": 0.52,
+      "peak": 0.6929
+    },
+    "yelp": {
+      "seconds": 0.18,
+      "peak": 0.5546
+    },
+    "gasp": {
+      "seconds": 0.223,
+      "peak": 0.5227
+    },
+    "police_whistle": {
+      "seconds": 0.37,
+      "peak": 0.2748
+    },
+    "player_hurt": {
+      "seconds": 0.26,
+      "peak": 0.6096
+    },
+    "devil_on": {
+      "seconds": 1.08,
+      "peak": 0.811
+    },
+    "devil_off": {
+      "seconds": 0.62,
+      "peak": 0.4259
+    },
+    "combo": {
+      "seconds": 0.16,
+      "peak": 0.4718
+    },
+    "challenge": {
+      "seconds": 0.825,
+      "peak": 0.457
+    },
+    "game_over": {
+      "seconds": 1.77,
+      "peak": 0.6176
+    },
+    "bubble": {
+      "seconds": 0.095,
+      "peak": 0.3685
+    }
+  },
+  "spatialAndLimits": {
+    "culled": true,
+    "retriggerLimited": true,
+    "rightPan": 1,
+    "fullGainAt4m": true,
+    "voiceCap": 24
+  },
+  "musicAndAmbience": "both tracks played, crossfade overlapped, danger and devil moods, pause, mute and stop passed",
+  "fallback": {
+    "failedSamples": [
+      "punch"
+    ],
+    "peak": 0.5377
+  },
+  "missingContext": {
+    "ready": false,
+    "played": 0
+  },
+  "rejectedContext": {
+    "ready": false,
+    "played": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "secs": 900,
+  "avgFps": 60,
+  "p95": 17,
+  "p99": 17.2,
+  "max": 100.3,
+  "restarts": 0,
+  "heapGrowthMB": 26,
+  "crowded": [
+    {
+      "at": 180,
+      "p95": 17.1,
+      "npcs": 60
+    },
+    {
+      "at": 450,
+      "p95": 17,
+      "npcs": 73
+    },
+    {
+      "at": 720,
+      "p95": 17,
+      "npcs": 87
+    }
+  ],
+  "errors": 0
+}

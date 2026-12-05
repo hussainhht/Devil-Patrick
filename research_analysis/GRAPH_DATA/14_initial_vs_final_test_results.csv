@@ -1,0 +1,10 @@
+suite_name,unique_cases,initial_passed,initial_pass_rate_pct,final_lead_passed,final_auditor_passed,final_pass_rate_pct,notes,source
+"Unit Tests (Combat, Rules, RNG, Colliders)",74,71,95.95,74,74,100.0,TR-101 initially 0/1 runner error; first valid run 71/74 exposed BUG-101..103; final 74/74,"TEST_RESULTS.csv TR-103..106, TR-024; IT-ACF-002"
+Smoke Boot & Walk Suite,4,0,0.0,4,4,100.0,TR-001 crashed at boot (BUG-004); initial smoke had 0 assertions until strengthened in TR-008,"TEST_RESULTS.csv TR-001, TR-008, TR-024; IT-ACF-003"
+Gameplay E2E Suite (C1-C17),17,17,100.0,17,17,100.0,"5 initial checks (C4,C8,C10,C13,smoke) were weak/non-discriminating at cp-03; Auditor notes C4 still aggregates stages","TEST_RESULTS.csv TR-006, TR-007, TR-024; IT-ACF-004"
+UI Screens & Keyboard Flow,9,2,33.33,9,9,100.0,Initial 6-case draft passed 2/6 (TR-010); Tab focus failed at AC-02 (BUG-107); final 9/9 + Auditor 720p/1080p keyboard pass,"TEST_RESULTS.csv TR-010, TR-024; IT-ACF-006"
+Audited Defect Regressions (R1-R12),12,1,11.11,12,12,100.0,R1-R9 passed 1/9 on pre-fix 8f60109 (TR-013); extended to R1-R12 (12/12); Auditor found exact-wall residual outside R5/R6,"TEST_RESULTS.csv TR-013, TR-022; IT-ACF-005"
+Audio Cue & Offline Synth Suite,27,27,100.0,27,27,100.0,"27 live cues, 9 byte-matched samples, 18 offline synth renders; sensory ear quality unavailable",E01_audio_check_T006_original_fac8a38.json; IT-ACF-008
+"Audio Visibility, Cleanup & Fallback",5,,,5,5,100.0,Added in T-012 for CR-009/010/017 (30 node disconnects + 2 simulated Ogg fallbacks),"TEST_RESULTS.csv TR-015, TR-024; IT-ACF-009"
+Forced-GC Restart Memory Leak Probe,1,,,1,1,100.0,"10 spawn/kill/restart cycles: GPU 137 geos / 19 textures constant; heap +0.33 MB (dev), +0.99 MB (prod), +0.09 MiB (Auditor)","TR-021, TR-024; IT-ACF-007"
+Continuous 300s Bot Soak Stress Test,1,,,1,0,50.0,"Both 300s runs had 0 runtime errors; Lead crowded p95 16.9ms (PASS), Auditor 3rd burst p95 33.40ms vs strict <33.4ms (FAIL)",TR-018; IT-ACF-013

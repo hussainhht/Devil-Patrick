@@ -1,0 +1,82 @@
+{
+  "stamp": "2026-12-05T17-21-28-629Z",
+  "passed": false,
+  "source": {
+    "head": "038ad59",
+    "uncommitted": []
+  },
+  "seconds": 147.397,
+  "screenshots": "research/evidence/screenshots/test-runs/2026-12-05T17-21-28-629Z",
+  "results": [
+    {
+      "name": "build",
+      "pass": true,
+      "seconds": 2.77,
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_build.json"
+    },
+    {
+      "name": "unit",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.474,
+      "detail": "74 pass, 0 fail",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_unit.json"
+    },
+    {
+      "name": "smoke",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 9.425,
+      "detail": "ok=true, state=playing, loadMs=3233, 0 console errors",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_smoke.json"
+    },
+    {
+      "name": "gameplay",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 11.86,
+      "detail": "18/18 checks, 0 console errors",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_gameplay.json"
+    },
+    {
+      "name": "ui-screens",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 18.134,
+      "detail": "9/9 checks, 0 console errors",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_ui-screens.json"
+    },
+    {
+      "name": "regressions",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 56.74,
+      "detail": "14/14 checks, 0 console errors",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_regressions.json"
+    },
+    {
+      "name": "leak",
+      "pass": false,
+      "exitCode": 1,
+      "seconds": 17.069,
+      "detail": "10 cycles, geometries stable=false, heap +0.3 MB, 0 errors",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_leak.json"
+    },
+    {
+      "name": "audio-check",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 14.011,
+      "detail": "ok=true, 0 errors",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_audio-check.json"
+    },
+    {
+      "name": "audio-visibility",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 16.908,
+      "detail": "PASS menu, game pause, game over, rapid visibility changes, 30 node disconnects, and both Ogg fallback paths",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T17-21-28-629Z_audio-visibility.json"
+    }
+  ]
+}

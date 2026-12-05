@@ -32,3 +32,9 @@ None of these carried a human decision.
 | # | Timestamp (UTC) | Type | Content summary | Was it required by the AI? | Effect |
 |---|---|---|---|---|---|
 | 3 | 2026-12-05T16:19:54Z (file modification time) | **Possible** manual action, origin unverified | `README.md` was reformatted outside the lead's tool calls. Two kinds of change: table columns padded, and one `<url>` autolink rewritten as `[url](url)`. There was no change to content. This is typical of an editor's Markdown formatter running on save, so it may mean a human opened the file. The lead did not make this edit | No | Kept as-is and committed. The lead then added its own content updates to the README (12 regression checks, leak and record tools) |
+
+### Final human intervention
+
+| # | Date | Type | Content summary | Was it required by the AI? | Effect |
+|---|---|---|---|---|---|
+| 4 | 2026-12-05 | **Confirmed human message** | “FINALIZE THE PROJECT NOW.” End development, optimization, research and testing immediately due to excessive time and resource consumption. The human judged the collected data sufficient and accepted the current game, including remaining non-critical issues. | No | Cancelled further work and limited close-out to local preservation of the game and evidence, a brief report update and the launch command. Both soaks had already exited when the stop order was handled. |

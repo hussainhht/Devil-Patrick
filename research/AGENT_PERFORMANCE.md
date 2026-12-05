@@ -34,7 +34,7 @@ The AGENT_TASKS times were corrected to these values at 16:18Z (LOG-019).
 | Modeller (E-02 fish) | antigravity / gemini-4-neon (high) | T-007 | 30 m 13 s | Done. 6 citizen body types + tough + police variants, with rigs and expressions. Caused an interference incident (edited files during a lead test run, BUG-006). Needed a small IP guard from the lead |
 | Test Engineer | claudeAgent / claude-sonnet-5-5 | T-008 | 5 m 58 s | Done. 74 unit tests, run-all runner, TEST_PLAN. Found 3 real bugs in lead code and 1 tooling bug, and correctly criticised 4 weak lead e2e checks |
 | Code Reviewer (CR-01) | deepseek-harness / deepseek-v4-pro | T-010 | 21 s | **Failed (provider):** "Insufficient Balance". 3 delegate calls failed before that on the model-id format |
-| Code Reviewer (CR-01b) | antigravity / gemini-4-carbon (high) | T-011 | 17 m 33 s | Done. 16 confirmed + 2 suspected findings, all with file:line and a failure scenario. None were false positives on lead review |
+| Code Reviewer (CR-01b) | antigravity / gemini-4-carbon (high) | T-011 | 17 m 33 s | Done. 16 confirmed + 2 suspected findings, all with file:line and a failure scenario. The lead judged none of them to be false positives (lead judgement, not independently checked) |
 
 **Task success rate (delegated):** 8 of 9 delegated tasks done (T-004..T-012) = **88.9 %**. The failure, T-010, was caused by the environment
 (provider billing), not model output. There were 12 `delegate_task` calls in total: 3 were rejected before any task started (model-id format), 9 started a task, and 8 of those succeeded.
@@ -48,10 +48,11 @@ Bugs found, by who found them and who introduced them (35 bugs in BUG_REPORT.csv
 | Introduced by lead | 9 | 4 | 4 | 15 | 32* |
 | Introduced by audio engineer (Codex astra) | 0 | 0 | 0 | 3 | 3 |
 
-\*Includes BUG-006 (a process issue: Vite hot reload during an agent's edit). 26 of the 35 bugs (74 %) were found by an agent other than
-the one that introduced them. All 26 were found *after* the lead's own tests for that code had passed. This is the clearest benefit of the
-multi-agent setup in this experiment. The independent reviewers found defect classes that the implementer's own tests did not cover:
-camera geometry, keyboard accessibility, state leaks between runs, frame-rate dependence, and audio lifetime.
+\*Includes BUG-006 (a process issue: a suspected Vite hot reload during an agent's edit; the reload was inferred, not captured, M-L10). 26 of the 35 bugs (74 %) were found by an agent other than
+the one that introduced them; the introducing agent's own tests and review had not reported them first. This is an observation about who
+reported which bug. It does not show that the lead would not have found them later, or that the multi-agent setup caused a better result
+(there is no control run; AC-FINAL claim correction). The other agents reported defect classes that the implementer's own tests did not
+cover at the time: camera geometry, keyboard accessibility, state leaks between runs, frame-rate dependence, and audio lifetime.
 
 Cases where one agent corrected another:
 - **Test engineer -> lead:** BUG-101..103 found by unit tests; 4 weak e2e assertions exposed (one had an always-true clause). The lead fixed all of them.
@@ -59,8 +60,9 @@ Cases where one agent corrected another:
 - **Reviewer (Gemini) -> lead and Codex:** 18 findings. The lead fixed 15. The 3 in Codex's audio code went back to Codex, which fixed them.
 - **Lead -> Gemini modeller:** added a guard against one fish accessory combination (puffer body + sailor hat) that read as too close to an existing franchise character.
 - **Lead -> Gemini researcher:** corrected the claimed Kenney download URL pattern. Downloads go through a signed endpoint.
-- **Lead -> itself:** numbered mistakes M-L01..M-L09:
+- **Lead -> itself:** numbered mistakes M-L01..M-L10:
   - wrong timestamps five times: four future-dated (M-L01, M-L05, M-L07, M-L09), plus one set of run times written from memory (M-L08);
+  - an inferred error message recorded as if quoted from tool output (BUG-006, M-L10; found by the AC-FINAL auditor, not by the lead);
   - mental arithmetic in totals (M-L02);
   - the copyright decision taken in Phase 3 instead of Phase 1 (M-L03);
   - a model id copied wrongly from the capability listing (M-L04);
@@ -82,8 +84,8 @@ Cases where one agent corrected another:
 ## 4. Did multi-agent collaboration help?
 
 **Helped:**
-- Independent testing and review found 26 bugs that the lead's own process missed, including the highest-severity user-facing one (camera blackout, BUG-106).
-- Parallel work: audio (Codex) and fish models (Gemini) were built while the lead built the core game, which saved about 30–40 min of serial work (estimate, not measured).
+- Independent testing and review reported 26 bugs before the lead's own process did, including the highest-severity user-facing one (camera blackout, BUG-106).
+- Parallel work: audio (Codex) and fish models (Gemini) were built while the lead built the core game (overlapping task times in AGENT_TASKS.csv). How much time this saved compared with serial work was not measured and is not claimed.
 - Different model families found different classes of bugs:
   - Sonnet (unit tests): numeric edge cases.
   - Codex sol (auditor, browser): UX and visuals.
@@ -95,7 +97,7 @@ Cases where one agent corrected another:
 - Every agent output needed review time. For example, the T-012 diff review and re-run took several minutes.
 - Some agents wrote research records in their own style, which the lead had to normalise.
 
-**Net:** positive for quality. Whether it was faster than a single agent cannot be judged, because there was no single-agent control run.
+**Net:** no causal verdict. Other agents reported most of the recorded bugs, but without a single-agent or human control run neither a quality nor a speed effect can be attributed to the multi-agent setup (AC-FINAL claim correction).
 
 ## 5. Per-agent ratings (lead's view, 1–5)
 

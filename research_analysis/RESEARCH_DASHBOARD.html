@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devil Patrick — Autonomous AI Game Development Research Dashboard (ENGL219)</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+    --navy: #1E3A8A;
+    --teal: #0F766E;
+    --amber: #B45309;
+    --red: #B91C1C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #FFFFFF;
+    padding: 32px 24px;
+    border-bottom: 4px solid #F59E0B;
+  }
+  .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .badge-live { background: #FEF3C7; color: #92400E; }
+  .badge-info { background: rgba(255,255,255,0.16); color: #F8FAFC; }
+  header h1 { font-size: 28px; margin-bottom: 6px; }
+  header p { color: #CBD5E1; font-size: 15px; max-width: 920px; }
+  nav {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  nav .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  nav a { color: var(--navy); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  main { padding: 28px 0 56px 0; }
+  section { margin-bottom: 36px; scroll-margin-top: 56px; }
+  h2 {
+    font-size: 20px;
+    color: var(--navy);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-size: 26px; font-weight: 800; color: var(--ink); margin: 4px 0; }
+  .kpi-sub { font-size: 12.5px; color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #F1F5F9; font-weight: 700; color: #1E293B; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; display: block; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--amber);
+    background: #FFFBEB;
+    color: #78350F;
+  }
+  footer {
+    background: #0F172A;
+    color: #94A3B8;
+    padding: 24px 0;
+    font-size: 12.5px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge badge-live">STATUS: ONGOING SNAPSHOT (Post-AC-FINAL Remediation Active)</span>
+      <span class="badge badge-info">Snapshot UTC: 2026-12-05T17:10:23Z (20:10:23+03:00)</span>
+      <span class="badge badge-info">Audited Candidate: bcba0c8 · HEAD: 879b019</span>
+    </div>
+    <h1>The Impact of Generative AI on Indie Game Development</h1>
+    <p>Independent Empirical Research Analysis of the <strong>Devil Patrick</strong> Multi-Agent Autonomous 3D Game Experiment (Undergraduate Course ENGL219)</p>
+  </div>
+</header>
+<nav>
+  <div class="container">
+    <a href="#overview">Overview</a>
+    <a href="#time">Time &amp; Productivity</a>
+    <a href="#tokens">Tokens &amp; Cost</a>
+    <a href="#agents">Multi-Agent Performance</a>
+    <a href="#bugs">Bugs &amp; Debugging</a>
+    <a href="#testing">Testing Reliability</a>
+    <a href="#quality">Quality &amp; Requirements</a>
+    <a href="#performance">Game Performance</a>
+    <a href="#autonomy">Autonomy &amp; IP</a>
+    <a href="#limitations">Research Limitations</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="alert">
+    <strong>Snapshot Provenance Notice:</strong> At <code>2026-12-05T16:52:04Z</code>, the Independent Research Auditor (Codex <code>gpt-6.2-sol</code>, task <code>T-013</code>) issued a verdict of <strong>Accept with conditions</strong> on candidate <code>bcba0c8</code> (committed at <code>879b019</code>, <code>16:53:53Z</code>). Inspection of the working tree at <code>17:10:23Z</code> shows uncommitted edits across 6 files (<code>+345/-28</code> lines, latest mtime <code>17:10:02Z</code>), indicating the Lead orchestrator is actively remediating open audit conditions. Run <code>python research_analysis/scripts/build_datasets_and_excel.py</code> and <code>node research_analysis/scripts/generate_charts_and_dashboard.mjs</code> to refresh after final termination.
+  </div>
+
+  <section id="overview">
+    <h2>1. Development Overview &amp; Verified Headline Metrics</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Time to First Playable</div><div class="kpi-val">55.2 min</div><div class="kpi-sub">148.97 min to game-code freeze (ce6a8da); 227.83 min at snapshot</div></div>
+      <div class="kpi"><div class="kpi-label">Requirement Compliance</div><div class="kpi-val">71.9%</div><div class="kpi-sub">46/64 canonical verified (13 partial, 5 IP policy deviations)</div></div>
+      <div class="kpi"><div class="kpi-label">Recorded Tokens</div><div class="kpi-val">95.42M</div><div class="kpi-sub">98.29% cached input reads; 710,365 newly generated output tokens</div></div>
+      <div class="kpi"><div class="kpi-label">Direct Incremental Cost</div><div class="kpi-val">$0.00</div><div class="kpi-sub">Ran on existing subscriptions; API-equivalent cost unavailable</div></div>
+      <div class="kpi"><div class="kpi-label">Cross-Agent Bug Finds</div><div class="kpi-val">74.3%</div><div class="kpi-sub">26 of 35 recorded bugs found by non-author agents</div></div>
+      <div class="kpi"><div class="kpi-label">Auditor Bug Closure</div><div class="kpi-val">91.4%</div><div class="kpi-sub">32/35 closed (Lead claimed 94.3%; BUG-106 residual open)</div></div>
+      <div class="kpi"><div class="kpi-label">AI Quality Rubric (Paired)</div><div class="kpi-val">6.64 &rarr; 7.79</div><div class="kpi-sub">+1.14 mean gain across 14 paired 1–10 AI rubric categories</div></div>
+      <div class="kpi"><div class="kpi-label">Human Interventions</div><div class="kpi-val">1 Prompt</div><div class="kpi-sub">0 approvals, 0 code/design edits, 2 unverified minor events</div></div>
+    </div>
+  </section>
+
+  <section id="time">
+    <h2>2. Time &amp; Productivity Analysis</h2>
+    <div class="card"><figure><img src="CHARTS/fig02_development_timeline_gantt.png" alt="Timeline Gantt"><figcaption>Figure 2. Chronological execution timeline from initial human prompt (13:22:33Z) to current analysis snapshot (17:10:23Z; 227.8 minutes elapsed). Horizontal bars depict parallel agent execution intervals from AGENT_TASKS.csv (sum = 139.3 delegated minutes) alongside the Lead agent continuous session and tagged Git checkpoints.</figcaption></figure></div>
+    <div class="card"><figure><img src="CHARTS/fig03_development_time_by_phase.png" alt="Phase Time"><figcaption>Figure 3. Sequential non-overlapping wall-clock duration across project phases from initial stimulus (13:22:33Z) to current snapshot (17:10:23Z; total = 227.83 minutes). Cross-agent review and debugging (Phase 5, 73.53 min) was the longest single phase, exceeding initial core implementation and IP redesign combined (46.80 min).</figcaption></figure></div>
+  </section>
+
+  <section id="tokens">
+    <h2>3. Token Consumption &amp; Cost Analysis</h2>
+    <div class="card"><figure><img src="CHARTS/fig01_token_usage_by_model.png" alt="Token Usage"><figcaption>Figure 1. Recorded LLM token consumption across participating models up to 2026-12-05T16:16:28Z (N = 95,421,728 total processed tokens across 6 recorded runs). Panel A shows total processed tokens dominated by cached prompt reads (98.29% of all input tokens); Panel B isolates newly generated output tokens (710,365 total). Gemini tasks (T-005, T-007, T-011) and Codex T-013 are unavailable.</figcaption></figure></div>
+    <div class="card">
+      <h3>Cost &amp; Quota Summary (Why API-Equivalent Dollar Charts Are Omitted)</h3>
+      <table>
+        <thead><tr><th>Cost / Quota Metric</th><th>Verified Value</th><th>Provenance &amp; Research Integrity Explanation</th></tr></thead>
+        <tbody>
+          <tr><td>Direct Incremental Outlay</td><td><strong>$0.00 USD</strong></td><td>All external audio/fonts used CC0, CC-BY 4.0, OFL, or Apache-2.0 licenses ($0). No API top-ups or paid credits were purchased.</td></tr>
+          <tr><td>Estimated API-Equivalent Cost</td><td><em>Unavailable</em></td><td>Per-token price sheets for <code>claude-opus-5-5</code>, <code>gpt-6.2-sol</code>, <code>gemini-4-neon/carbon</code> are not in project records, and Gemini + <code>T-013</code> tokens are unexported.</td></tr>
+          <tr><td>Subscription Fees Paid</td><td><em>Unavailable</em></td><td>Claude and Codex ran under pre-existing flat-rate subscriptions whose monthly fees were not recorded.</td></tr>
+          <tr><td>Provider Billing / Quota Blocks</td><td><strong>2 Events</strong></td><td><code>T-010</code> (DeepSeek V4 Pro) failed pre-turn on <em>Insufficient Balance</em>; <code>T-013</code> (Codex <code>gpt-6.2-sol</code>) hit a <em>ChatGPT usage limit</em> at <code>16:52:04Z</code> after writing all 17 audit files.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="agents">
+    <h2>4. Multi-Agent Collaboration &amp; Agent Performance</h2>
+    <div class="card"><figure><img src="CHARTS/fig07_agent_tasks_and_contributions.png" alt="Agent Tasks"><figcaption>Figure 7. Evaluation of all participating agents across 13 registered tasks (Panel A, categorized by Independent Auditor verdicts) and bug lifecycle roles across 35 recorded defects (Panel B: Introduced, Discovered, Resolved).</figcaption></figure></div>
+  </section>
+
+  <section id="bugs">
+    <h2>5. Bugs, Severity Discrepancies &amp; Debugging Effectiveness</h2>
+    <div class="card"><figure><img src="CHARTS/fig04_bug_categories_and_discovery.png" alt="Bug Categories"><figcaption>Figure 4. Classification of all 35 unique bugs in BUG_REPORT.csv by technical category (Panel A) and discovery method (Panel B). Independent agents other than the code author discovered 26 of 35 bugs (74.3%), all after the author’s initial smoke and gameplay checks had passed.</figcaption></figure></div>
+    <div class="grid-2">
+      <div class="card"><figure><img src="CHARTS/fig05_bug_severity_discrepancy.png" alt="Bug Severity Discrepancy"><figcaption>Figure 5. Comparison between bug severities recorded by the Lead orchestrator in BUG_REPORT.csv (blue) and the original severities assigned by the discovering agents in primary evidence files such as CR01_code_review.md (amber/red). Cross-referencing reveals that 14 of 18 Gemini CR-01b findings were downgraded by 1–2 severity tiers during Lead transcription.</figcaption></figure></div>
+      <div class="card"><figure><img src="CHARTS/fig06_bug_resolution_audit.png" alt="Bug Resolution"><figcaption>Figure 6. Final disposition of the 35 recorded bugs comparing Lead self-reporting (94.3% fixed, 0% open) against Independent Auditor AC-FINAL verification (91.4% closed without open residual, 2.9% partly fixed with open residual BUG-106, 2.9% mitigated process issue BUG-006, and 2.9% non-reproducible unconfirmed BUG-005).</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="testing">
+    <h2>6. Testing &amp; Reliability Analysis</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test Suite</th><th>Unique Cases</th><th>Initial Result</th><th>Final Lead</th><th>Final Auditor (AC-FINAL)</th><th>Key Reliability Finding</th></tr></thead>
+        <tbody>
+          <tr><td>Unit Suite (<code>node:test</code>)</td><td>74</td><td>71/74 (runner failed first: BUG-104)</td><td>74/74</td><td>74/74 (Pass)</td><td>Exposed 3 real math/geometry bugs (<code>BUG-101..103</code>); 1 test bug (<code>U-211</code>) fixed.</td></tr>
+          <tr><td>Gameplay E2E (<code>gameplay.mjs</code>)</td><td>17</td><td>17/17 (4 checks non-discriminating)</td><td>17/17</td><td>17/17 (Pass*)</td><td>Sonnet + Lead fixed 5 weak checks; Auditor noted <code>C4</code> still aggregates particle stages.</td></tr>
+          <tr><td>Defect Regressions (<code>regressions.mjs</code>)</td><td>12</td><td>1/9 on pre-fix <code>8f60109</code></td><td>12/12</td><td>12/12 (Pass*)</td><td><code>R6 v1</code> passed on purple blackout (<code>M-L06</code>); <code>R5/R6</code> still miss exact-wall avatar loss.</td></tr>
+          <tr><td>UI &amp; Keyboard Navigation</td><td>9</td><td>2/6 initial; Tab broken at AC-02</td><td>9/9</td><td>9/9 (Pass)</td><td>Verified at both 1280&times;720 and 1920&times;1080 with real browser key events.</td></tr>
+          <tr><td>Audio Check &amp; Visibility</td><td>27 cues + 5 lifecycle</td><td>27/27 cues</td><td>Pass</td><td>Pass</td><td>30 node disconnects + 2 simulated Ogg fallbacks verified; no human ear listening.</td></tr>
+          <tr><td>10-Cycle Forced-GC Leak Probe</td><td>10 cycles</td><td>Not run at cp-03</td><td>+0.33 / +0.99 MB</td><td>+0.09 MiB (Pass)</td><td>137 GPU geometries &amp; 19 textures invariant across cycles 1–10.</td></tr>
+          <tr><td>300s Real-Time Bot Soak</td><td>300 s + 3 crowd bursts</td><td>Segmented windows at AC-02</td><td>58.8 fps (Pass)</td><td>58.6 fps (<strong>Fail*</strong>)</td><td>0 errors in both; Auditor 3rd burst (89 NPCs) hit p95 = <code>33.40 ms</code> vs strict <code>&lt;33.4 ms</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="quality">
+    <h2>7. Game Quality &amp; Requirement Compliance</h2>
+    <div class="card"><figure><img src="CHARTS/fig08_requirement_compliance_progression.png" alt="Requirements"><figcaption>Figure 8. Independent Auditor adjudication of the 64 canonical deduplicated requirements across categories at AC-FINAL (bcba0c8), alongside overall progression from first-playable AC-02 (36/64 = 56.3% verified) to AC-FINAL (46/64 = 71.9% verified, 13 partial = 20.3%, 5 IP policy deviations = 7.8%).</figcaption></figure></div>
+    <div class="card"><figure><img src="CHARTS/fig09_quality_rubric_comparison.png" alt="Quality Rubric"><figcaption>Figure 9. Paired quality evaluation of the first playable build (cp-03, fac8a38) and final candidate (bcba0c8) on the frozen 16-category rubric (1–10 scale) by the Independent Research Auditor (Codex gpt-6.2-sol). Mean paired score across 14 comparable categories rose from 6.64 to 7.79 (+1.14). Audio Quality and Final Performance were marked unavailable rather than scored without complete anchor evidence.</figcaption></figure></div>
+  </section>
+
+  <section id="performance">
+    <h2>8. Rendering Performance &amp; Stress Scaling</h2>
+    <div class="card"><figure><img src="CHARTS/fig10_performance_crowd_and_soak.png" alt="Performance"><figcaption>Figure 10. Production build performance on AMD Ryzen 7 5700U iGPU (Chrome 158, 1280x720 High). Panel A shows p50 and p95 frame times across NPC counts, illustrating steady 60 Hz pacing (16.7–17.0 ms) in normal play (16–44 NPCs) and the Auditor’s 89-NPC burst (1,276 draw calls) hitting p95 = 33.40 ms against the strict <33.4 ms threshold. Panel B plots JS heap memory across the 300 s soak runs.</figcaption></figure></div>
+  </section>
+
+  <section id="autonomy">
+    <h2>9. Autonomy, Skills Acquisition &amp; Intellectual Property Pivot</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Autonomous IP Substitution (RC-001..003)</h3>
+        <p>Although the human prompt explicitly requested <em>Patrick Star</em> and <em>Bikini Bottom</em> landmarks, the Lead agent autonomously replaced them in Phase 3 (<code>14:05–14:14Z</code>) with an original masked sea-star wrestler and <strong>Coral Row</strong> (urchin dome, buoy lighthouse, conch house) due to model copyright policy constraints. Because this constraint was applied in Phase 3 rather than Phase 1 (<code>M-L03</code>), ~17–25 minutes of prototype art were discarded and 5 of 64 canonical requirements remained literal non-passes.</p>
+      </div>
+      <div class="card">
+        <h3>Skills &amp; External Assets Effectiveness</h3>
+        <p>The team researched 37 candidate assets and 9 skill packs: 8 <code>CloudAI-X/threejs-skills</code> markdown files were quarantined, security-screened, and installed, yet recorded <strong>0 runtime invocations</strong>. Conversely, project-local Playwright, T3 <code>delegate_task</code>, and <code>git worktree</code> delivered high operational value, and 9 Kenney CC0 SFX + 2 Kevin MacLeod CC-BY tracks were legitimately integrated alongside 100% procedural 3D models.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="limitations">
+    <h2>10. Key Threats to Validity &amp; Research Limitations</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Threat / Limitation</th><th>Analytical Consequence</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Single-Case Design (N = 1, No Control)</strong></td><td>Cannot establish causal superiority or speed/cost advantage over a single AI agent or human indie developer.</td></tr>
+          <tr><td><strong>Zero Human Playtesting or Ear Listening</strong></td><td>All quality ratings come from an AI model (<code>gpt-6.2-sol</code>); subjective fun, feel, and acoustic mix balance are unverified.</td></tr>
+          <tr><td><strong>Incomplete Token &amp; Cost Telemetry</strong></td><td>Gemini SQLite logs, <code>T-013</code> tokens, compaction tokens, and API/subscription dollar prices are unavailable.</td></tr>
+          <tr><td><strong>Lead Self-Report &amp; Timestamp Biases</strong></td><td>Lead made 5 rounds of predicted/recalled timestamp errors (<code>M-L01,05,07,08,09</code>), 10+ draft report errors, and 14 severity downgrades.</td></tr>
+          <tr><td><strong>Ongoing Post-Audit Edits</strong></td><td>Six files have uncommitted edits as of <code>17:10:02Z</code>; final post-remediation state awaits completion.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    ENGL219 Undergraduate Research Project · Independent Data Analysis Snapshot (2026-12-05T17:10:23Z) · Generated strictly read-only in <code>research_analysis/</code>
+  </div>
+</footer>
+</body>
+</html>

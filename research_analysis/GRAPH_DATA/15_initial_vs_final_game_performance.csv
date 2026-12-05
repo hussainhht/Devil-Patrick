@@ -1,0 +1,10 @@
+metric,unit,initial_cp03_dev_p01,initial_cp03_prod_ac02,final_ce6a8da_prod_p02,final_auditor_ac_final,comparability_note,source
+"Average FPS (Normal Play, 16 NPCs, Vsync 60Hz)",fps,60.0,,60.0,58.6,"P01 (dev, 12s) vs P02 (dist, 30s) both vsync-capped at 60Hz; Auditor 58.6 fps is across 300s mixed/crowded soak",P01_perf_baseline_dev.json; P02_perf_final_dist.json; AC-FINAL/soak.json
+"Frame Time p50 (Normal Play, Vsync On)",ms,16.7,16.7,16.7,16.7,Comparable 1280x720 DPR 1 High preset on AMD Radeon D3D11,P01; AC02/soak.json; P02; AC-FINAL/soak.json
+"Frame Time p95 (Normal Play, Vsync On)",ms,16.9,17.0,17,17.0,Comparable 60Hz vsync frame pacing,P01; AC02/soak.json; P02; AC-FINAL/soak.json
+"Frame Time p99 (Normal Play, Vsync On)",ms,17.2,,17.3,33.4,P01/P02 are 16-NPC normal play; Auditor 33.40ms includes 89-NPC crowd bursts in 300s soak (Lead 300s soak p99=33.3ms),P01; P02; soak_final/soak.json; AC-FINAL/soak.json
+"Draw Calls per Frame (16 NPCs, incl. Shadows)",calls,264,220,248,,View-dependent culling causes minor variation (220-265 calls for 16 NPCs),P01; AC02/smoke.json; P02
+"Triangles per Frame (16 NPCs, incl. Shadows & Outlines)",triangles,513218,521888,504996,,Inverted-hull outlines roughly double triangle counts on props/houses,P01; AC02/smoke.json; P02
+Cold Load-to-Playable Time,ms,5286,5345,3377,4768,P01 used Vite dev server (5286ms); production builds ranged 2547-7044ms across runs depending on cache/harness,P01; AC02/soak.json; P02; FINAL_INDEPENDENT_AUDIT.md
+JS Heap Memory (Normal 16-NPC Play),MB,47.39,34.62,37.49,28.13,Dev server HMR client adds ~10 MB overhead in P01 vs production dist builds,P01; AC02/soak.json; P02; AC-FINAL/leak.json
+Production Bundle Total Size (27 files),MB (10^6 B),,,7.45,7.45,"Exact 7,447,320 bytes = 7.45 MB decimal (7.10 MiB binary; Lead reported rounded 7.2 MB); music is 6.45 MB (86.7%)",build_ce6a8da_files.tsv; AC-FINAL/build-manifest.json

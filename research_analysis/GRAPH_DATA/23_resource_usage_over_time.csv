@@ -1,0 +1,32 @@
+sample_index,lead_soak_elapsed_sec,lead_soak_js_heap_mb,auditor_soak_elapsed_sec,auditor_soak_js_heap_mb,crowd_burst_note,unit,source
+1,5,36.6,4,37.2,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+2,15,42.3,14,41.5,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+3,25,51.4,24,47.3,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+4,35,34.4,34,32.4,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+5,45,36.9,44,43.1,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+6,55,44,54,35.7,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+7,65,46.9,64,45.4,+20 NPCs spawned at 60s,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+8,75,49.2,74,39,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+9,85,53.2,84,49.2,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+10,95,48.7,94,50.4,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+11,105,59.2,104,52.8,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+12,115,58.5,114,41.3,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+13,125,55.8,124,53.3,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+14,135,58.4,134,51.2,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+15,145,51.4,144,54.4,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+16,155,58.1,154,50.9,+20 NPCs spawned at 150s,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+17,165,68.2,164,65.7,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+18,175,67.9,174,71.3,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+19,185,72.7,184,75.9,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+20,195,64.1,194,82.9,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+21,205,61,204,88.9,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+22,215,65,214,93.1,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+23,225,67.2,224,69.4,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+24,235,59.9,234,67.2,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+25,245,66.1,244,75.3,+20 NPCs spawned at 240s,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+26,255,74.1,254,73.3,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+27,265,96.7,265,67.3,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+28,275,88.7,275,81.7,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+29,285,74.8,285,68.7,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+30,295,90.5,295,75.4,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json
+31,305,79.4,305,72.4,,MB,soak_final/soak.json; audit/evidence/AC-FINAL/soak/soak.json

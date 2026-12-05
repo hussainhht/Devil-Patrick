@@ -1,0 +1,19 @@
+error_category,unique_bug_count,percentage_of_35_bugs,bug_ids,denominator,source
+Physics & Collision Error,6,17.14,BUG-003;BUG-101;BUG-102;BUG-113;BUG-116;BUG-117,35,research/BUG_REPORT.csv; CR01_code_review.md
+Logical / Numerical Edge Case,5,14.29,BUG-007;BUG-103;BUG-112;BUG-120;BUG-122,35,research/BUG_REPORT.csv; CR01_code_review.md
+State Management & Reset Leak,4,11.43,BUG-111;BUG-114;BUG-123;BUG-124,35,research/BUG_REPORT.csv; CR01_code_review.md
+UI / Input & Accessibility Defect,3,8.57,BUG-107;BUG-108;BUG-110,35,research/BUG_REPORT.csv; CR01_code_review.md
+Rendering & Shader Defect,2,5.71,BUG-001;BUG-127,35,research/BUG_REPORT.csv; CR01_code_review.md
+Visual / Procedural Modeling Defect,2,5.71,BUG-002;BUG-109,35,research/BUG_REPORT.csv; CR01_code_review.md
+Audio Lifecycle & Resource Leak,2,5.71,BUG-118;BUG-119,35,research/BUG_REPORT.csv; CR01_code_review.md
+Runtime Crash / Initialization Order,1,2.86,BUG-004,35,research/BUG_REPORT.csv; CR01_code_review.md
+Rendering & Geometry NaN Defect,1,2.86,BUG-005,35,research/BUG_REPORT.csv; CR01_code_review.md
+Agent Coordination / Workspace Interference,1,2.86,BUG-006,35,research/BUG_REPORT.csv; CR01_code_review.md
+Syntax / Identifier Shadowing,1,2.86,BUG-008,35,research/BUG_REPORT.csv; CR01_code_review.md
+Tooling & Test Configuration Error,1,2.86,BUG-104,35,research/BUG_REPORT.csv; CR01_code_review.md
+Runtime / Async Promise Error,1,2.86,BUG-105,35,research/BUG_REPORT.csv; CR01_code_review.md
+Physics & Camera Collision Error,1,2.86,BUG-106,35,research/BUG_REPORT.csv; CR01_code_review.md
+Frame-Rate Dependence / Timing Logic,1,2.86,BUG-115,35,research/BUG_REPORT.csv; CR01_code_review.md
+Performance / Per-Frame Allocation,1,2.86,BUG-121,35,research/BUG_REPORT.csv; CR01_code_review.md
+Code Hygiene & Listener Cleanup,1,2.86,BUG-125,35,research/BUG_REPORT.csv; CR01_code_review.md
+Audio Compatibility / Codec Fallback,1,2.86,BUG-126,35,research/BUG_REPORT.csv; CR01_code_review.md

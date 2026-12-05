@@ -1,0 +1,8 @@
+intervention_category,confirmed_count,unverified_possible_count,ai_requested,notes,source
+Initial Experiment Prompt (Stimulus),1,0,n/a,Single 23-section brief at 2026-12-05T13:22:29.893Z / 13:22:33Z,HUMAN_INTERVENTIONS.md; audit/HUMAN_INTERVENTIONS.csv
+Technical Assistance / Debugging,0,0,no,"Zero human code edits, config fixes, or technical answers",HUMAN_INTERVENTIONS.md
+Creative / Requirement Corrections,0,0,no,IP redesign pivot (RC-001..003) made autonomously without consulting human,REQUIREMENT_CHANGES.csv; HUMAN_INTERVENTIONS.md
+Permission / Tool Approvals,0,0,no,T3 Code ran in full-access mode; 0 approval prompts recorded,HUMAN_INTERVENTIONS.md
+Continuation / Resume Messages,0,1,no,'Continue where you left off.' at 15:23:58Z; origin ambiguous between human click vs T3 auto-resume,HUMAN_INTERVENTIONS.md #2; HI-ACF-002
+Administrative / Formatting Touches,0,1,no,Formatting-only save on README.md at 16:19:54Z (likely editor Markdown auto-formatter),HUMAN_INTERVENTIONS.md #3; HI-ACF-003
+Experiment Termination Instructions,0,0,no,None as of snapshot; lead agent still active post-AC-FINAL,HUMAN_INTERVENTIONS.md; git status

@@ -1,0 +1,23 @@
+[run-all] npm run build
+[run-all] unit tests
+[run-all] smoke (--dist)
+[run-all] gameplay (--dist)
+[run-all] ui-screens (--dist)
+[run-all] regressions (--dist)
+[run-all] leak (--dist)
+[run-all] audio-check (dev server)
+[run-all] audio-visibility (dev server)
+
+[run-all] 2026-12-05T17-27-53-946Z  source 01bebb7
+  PASS  build     3.2s  
+  PASS  unit      0.5s  74 pass, 0 fail
+  PASS  smoke     9.5s  ok=true, state=playing, loadMs=3125, 0 console errors
+  PASS  gameplay  11.9s  18/18 checks, 0 console errors
+  PASS  ui-screens 18.9s  9/9 checks, 0 console errors
+  PASS  regressions 55.9s  14/14 checks, 0 console errors
+  PASS  leak      15.7s  10 cycles, orphan geometries=0, textures stable=true, GPU geometries 100/101, heap +0.2 MB, 0 errors
+  PASS  audio-check 14.1s  ok=true, 0 errors
+  PASS  audio-visibility 16.4s  PASS menu, game pause, game over, rapid visibility changes, 30 node disconnects, and both Ogg fallback paths
+  summary: research/evidence/test-outputs/run-all_2026-12-05T17-27-53-946Z_summary.json
+  screenshots: research/evidence/screenshots/test-runs/2026-12-05T17-27-53-946Z
+[run-all] PASSED

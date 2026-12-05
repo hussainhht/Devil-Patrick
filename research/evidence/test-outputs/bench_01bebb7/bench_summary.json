@@ -1,0 +1,311 @@
+{
+  "source": {
+    "head": "01bebb7e5167cecf3df12a93551405ea4bf7af7d",
+    "uncommitted": []
+  },
+  "bundle": [
+    {
+      "file": "dist/assets/index-CYlnXBwM.js",
+      "sha256": "eb1d238bdb266d5f6b3122a71bc65683db7d279afc95935571739f374068863a",
+      "bytes": 757971
+    }
+  ],
+  "protocol": {
+    "runsPerScene": 3,
+    "warmupSec": 30,
+    "sampleSec": 60,
+    "restarts": 5,
+    "viewport": "1280x720",
+    "threshold": "busiest-scene p95 frame interval < 33.4 ms (AC-02 cond. 4)"
+  },
+  "chrome": "158.0.8127.89",
+  "summary": {
+    "ordinary": {
+      "runs": 3,
+      "framesPerRun": [
+        3598,
+        3596,
+        3600
+      ],
+      "medianOfRuns": {
+        "meanFps": 59.97,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.2,
+        "max": 33.5,
+        "over33_4": 1,
+        "over50": 0
+      },
+      "perRunP95": [
+        16.9,
+        16.9,
+        16.9
+      ],
+      "npcsRange": [
+        16,
+        30
+      ]
+    },
+    "busiest": {
+      "runs": 3,
+      "framesPerRun": [
+        3591,
+        3565,
+        3599
+      ],
+      "medianOfRuns": {
+        "meanFps": 59.85,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.2,
+        "max": 33.7,
+        "over33_4": 3,
+        "over50": 0
+      },
+      "perRunP95": [
+        16.8,
+        16.9,
+        17
+      ],
+      "npcsRange": [
+        41,
+        44
+      ]
+    },
+    "coldLaunchNavToReadyMs": {
+      "samples": [
+        2779.9,
+        3205.8,
+        2468.1,
+        2509.9,
+        2672.8,
+        2612.5
+      ],
+      "median": 2642.65,
+      "min": 2468.1,
+      "max": 3205.8
+    },
+    "restartHeapMB": [
+      27.27,
+      31.96,
+      32.13,
+      31.19,
+      31.95
+    ],
+    "restartHeapDeltaCycle2to5MB": -0.01,
+    "busiestP95Below33_4": true,
+    "errors": 0
+  },
+  "runs": [
+    {
+      "scene": "ordinary",
+      "run": 1,
+      "stats": {
+        "frames": 3598,
+        "seconds": 60,
+        "meanFps": 59.97,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.2,
+        "max": 33.8,
+        "over25": 2,
+        "over33_4": 1,
+        "over50": 0
+      },
+      "population": {
+        "npcsMin": 18,
+        "npcsMax": 28,
+        "npcsMean": 22.6,
+        "inViewMean": 6.5,
+        "policeMax": 5,
+        "callsMean": 194,
+        "trianglesMean": 455963,
+        "restarts": 0
+      },
+      "coldLaunch": {
+        "navToReadyMs": 2779.9,
+        "domContentLoadedMs": 189.1,
+        "loadEventMs": 200.1,
+        "readyMarkKnown": true,
+        "transferKB": 248.8
+      },
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "scene": "ordinary",
+      "run": 2,
+      "stats": {
+        "frames": 3596,
+        "seconds": 60,
+        "meanFps": 59.93,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.2,
+        "max": 33.5,
+        "over25": 4,
+        "over33_4": 1,
+        "over50": 0
+      },
+      "population": {
+        "npcsMin": 20,
+        "npcsMax": 30,
+        "npcsMean": 24,
+        "inViewMean": 9.7,
+        "policeMax": 5,
+        "callsMean": 246,
+        "trianglesMean": 503693,
+        "restarts": 0
+      },
+      "coldLaunch": {
+        "navToReadyMs": 3205.8,
+        "domContentLoadedMs": 202.6,
+        "loadEventMs": 213.7,
+        "readyMarkKnown": true,
+        "transferKB": 248.8
+      },
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "scene": "ordinary",
+      "run": 3,
+      "stats": {
+        "frames": 3600,
+        "seconds": 60,
+        "meanFps": 60,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.2,
+        "max": 18.5,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "population": {
+        "npcsMin": 16,
+        "npcsMax": 16,
+        "npcsMean": 16,
+        "inViewMean": 3.5,
+        "policeMax": 0,
+        "callsMean": 153,
+        "trianglesMean": 422036,
+        "restarts": 0
+      },
+      "coldLaunch": {
+        "navToReadyMs": 2468.1,
+        "domContentLoadedMs": 134.7,
+        "loadEventMs": 143.3,
+        "readyMarkKnown": true,
+        "transferKB": 248.8
+      },
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "scene": "busiest",
+      "run": 1,
+      "stats": {
+        "frames": 3591,
+        "seconds": 60,
+        "meanFps": 59.85,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.2,
+        "max": 33.7,
+        "over25": 9,
+        "over33_4": 3,
+        "over50": 0
+      },
+      "population": {
+        "npcsMin": 41,
+        "npcsMax": 44,
+        "npcsMean": 42.4,
+        "inViewMean": 21.4,
+        "policeMax": 5,
+        "callsMean": 490,
+        "trianglesMean": 579701,
+        "restarts": 0
+      },
+      "coldLaunch": {
+        "navToReadyMs": 2509.9,
+        "domContentLoadedMs": 140.8,
+        "loadEventMs": 150.3,
+        "readyMarkKnown": true,
+        "transferKB": 248.8
+      },
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "scene": "busiest",
+      "run": 2,
+      "stats": {
+        "frames": 3565,
+        "seconds": 60,
+        "meanFps": 59.42,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.3,
+        "max": 100.1,
+        "over25": 23,
+        "over33_4": 16,
+        "over50": 3
+      },
+      "population": {
+        "npcsMin": 41,
+        "npcsMax": 44,
+        "npcsMean": 42.4,
+        "inViewMean": 20.4,
+        "policeMax": 5,
+        "callsMean": 483,
+        "trianglesMean": 572137,
+        "restarts": 0
+      },
+      "coldLaunch": {
+        "navToReadyMs": 2672.8,
+        "domContentLoadedMs": 131.2,
+        "loadEventMs": 142.4,
+        "readyMarkKnown": true,
+        "transferKB": 248.8
+      },
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "scene": "busiest",
+      "run": 3,
+      "stats": {
+        "frames": 3599,
+        "seconds": 60,
+        "meanFps": 59.98,
+        "p50": 16.7,
+        "p95": 17,
+        "p99": 17.2,
+        "max": 33.1,
+        "over25": 1,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "population": {
+        "npcsMin": 41,
+        "npcsMax": 44,
+        "npcsMean": 42.4,
+        "inViewMean": 22.4,
+        "policeMax": 5,
+        "callsMean": 516,
+        "trianglesMean": 589747,
+        "restarts": 0
+      },
+      "coldLaunch": {
+        "navToReadyMs": 2612.5,
+        "domContentLoadedMs": 147.2,
+        "loadEventMs": 161.5,
+        "readyMarkKnown": true,
+        "transferKB": 248.8
+      },
+      "dpr": 1,
+      "errors": 0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+category,total_ledger_rows,canonical_denominator,ac02_verified_canonical,ac02_verified_pct,ac_final_verified_canonical,ac_final_partial_canonical,ac_final_deviated_canonical,ac_final_verified_pct,source
+Audio,5,5,5,100.0,5,0,0,100.0,research/audit/REQUIREMENT_VERIFICATION.csv
+Combat,7,6,5,83.33,6,0,0,100.0,research/audit/REQUIREMENT_VERIFICATION.csv
+Concept,1,1,1,100.0,1,0,0,100.0,research/audit/REQUIREMENT_VERIFICATION.csv
+Delivery,7,7,1,14.29,3,4,0,42.86,research/audit/REQUIREMENT_VERIFICATION.csv
+Docs,1,1,0,0.0,0,1,0,0.0,research/audit/REQUIREMENT_VERIFICATION.csv
+Ethics,1,1,0,0.0,0,1,0,0.0,research/audit/REQUIREMENT_VERIFICATION.csv
+NPC,10,10,8,80.0,9,1,0,90.0,research/audit/REQUIREMENT_VERIFICATION.csv
+Player,11,11,4,36.36,7,3,1,63.64,research/audit/REQUIREMENT_VERIFICATION.csv
+QA,3,3,0,0.0,2,1,0,66.67,research/audit/REQUIREMENT_VERIFICATION.csv
+UI,9,9,8,88.89,9,0,0,100.0,research/audit/REQUIREMENT_VERIFICATION.csv
+World,11,10,4,40.0,4,2,4,40.0,research/audit/REQUIREMENT_VERIFICATION.csv

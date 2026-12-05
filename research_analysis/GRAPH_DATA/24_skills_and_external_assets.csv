@@ -1,0 +1,9 @@
+resource_group,status_category,count,unit,notes,source
+Skills & Dev Tools,Pre-existing / Host Tools Discovered,5,tool groups,"User academic skills (unused), Claude built-ins (unused), T3 preview/MCP, cached Playwright browsers",SKILLS_LOG.csv
+Skills & Dev Tools,External Skills Installed (Project-Local),8,SKILL.md files,CloudAI-X/threejs-skills (8 of 13 modules installed after security check; 0 runtime invocations),SKILLS_LOG.csv
+Skills & Dev Tools,External Skills / MCP Servers Rejected,5,repositories,"chrome-devtools-mcp, playwright-mcp, threejs-game-skills (install.sh), blender-mcp, anthropics/skills",SKILLS_LOG.csv
+Skills & Dev Tools,Core Workflow Tools Actively Used,3,tool stacks,"Playwright 1.65.2 + Chrome 158 + cached ffmpeg, T3 delegate_task, git worktree",SKILLS_LOG.csv
+External Assets,Candidate Asset Sources Researched (R-01),37,catalog rows,"35 no-login CC0/CC-BY candidates + 2 login-gated catalogues excluded (Sketchfab, Freesound)",R01_assets.csv
+External Assets,External Asset Packs/Tracks Integrated,6,asset entries,"3 Kenney CC0 audio packs (9 SFX shipped), 2 Incompetech CC-BY tracks, 2 @fontsource font packages (A-001..005, A-007)",ASSET_SOURCES.csv
+External Assets,Asset Downloads Failed / Skipped due to Tooling,1,asset entries,"A-006 OGA '8 Wet Squish' (.7z archive, no 7-Zip installed; replaced by procedural synthesis)",ASSET_SOURCES.csv
+External Assets,Procedural 3D Visuals & Synth Cues Created,2,subsystems,A-008: 100% of 3D models/textures procedural in src/; 18 of 27 audio cues synthesized via Web Audio,ASSET_SOURCES.csv; E01_audio_report.md

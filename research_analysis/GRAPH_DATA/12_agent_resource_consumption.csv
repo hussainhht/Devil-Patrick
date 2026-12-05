@@ -1,0 +1,15 @@
+task_id,agent_name,provider,model,duration_seconds,duration_minutes,input_tokens,cached_input_tokens,output_tokens,total_tokens,verified_incremental_cost_usd,estimated_api_cost_usd,token_status,source
+LEAD-SESSION,Lead (Full Session to 16:16:28Z),claudeAgent,claude-opus-5-5,10435,173.92,82940907,81849259,553601,83494508,0.0,,measured (to 16:16:28Z; excludes later close-out & post-audit),token_usage_2026-12-05.json; EXPERIMENT_METRICS.csv
+T-001,Lead,claudeAgent,claude-opus-5-5,60,1.0,,,,,0.0,,included in LEAD-SESSION aggregate,AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-002,Lead,claudeAgent,claude-opus-5-5,10,0.17,,,,,0.0,,included in LEAD-SESSION aggregate,AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-003,Lead,claudeAgent,claude-opus-5-5,135,2.25,,,,,0.0,,included in LEAD-SESSION aggregate,AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-004,Auditor,codex,gpt-6.2-sol (high),731,12.18,1124002,1064704,30646,1154648,0.0,,measured,AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-005,Researcher,antigravity,gemini-4-neon (high),450,7.5,,,,,0.0,,unavailable (shared Gemini SQLite or post-16:16Z T-013),AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-006,Engineer-Audio,codex,gpt-6.2-astra (high),514,8.57,953527,868352,17726,971253,0.0,,measured,AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-007,Modeller,antigravity,gemini-4-neon (high),1813,30.22,,,,,0.0,,unavailable (shared Gemini SQLite or post-16:16Z T-013),AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-008,Test-Engineer,claudeAgent,claude-sonnet-5-5,358,5.97,2204434,2067470,47832,2252266,0.0,,measured,AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-009,Auditor,codex,gpt-6.2-sol (high),1566,26.1,6459027,6260736,50817,6509844,0.0,,measured,AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-010,Code-Reviewer,deepseek-harness,"DeepSeek-V4-Pro (high) [model id: [""deepseek-account"",""deepseek-v4-pro""]]",21,0.35,0,0,0,0,0.0,,measured (0 tokens; failed pre-turn on balance),AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-011,Code-Reviewer,antigravity,gemini-4-carbon (high),1053,17.55,,,,,0.0,,unavailable (shared Gemini SQLite or post-16:16Z T-013),AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-012,Engineer-Audio,codex,gpt-6.2-astra (high),354,5.9,1029466,983552,9743,1039209,0.0,,measured,AGENT_TASKS.csv; token_usage_2026-12-05.json
+T-013,Auditor,codex,gpt-6.2-sol (high),1496,24.93,,,,,0.0,,unavailable (shared Gemini SQLite or post-16:16Z T-013),AGENT_TASKS.csv; token_usage_2026-12-05.json

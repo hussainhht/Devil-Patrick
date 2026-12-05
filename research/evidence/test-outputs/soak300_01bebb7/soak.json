@@ -1,0 +1,288 @@
+{
+  "secs": 300,
+  "dist": true,
+  "startedUtc": "2026-12-05T17:42:48.446Z",
+  "crowded": [
+    {
+      "atSec": 60,
+      "frames": 200,
+      "p50": 16.7,
+      "p95": 17.2,
+      "p99": 50,
+      "max": 83.3,
+      "npcs": 36,
+      "alive": 34,
+      "perf": {
+        "fps": 60.05404864234634,
+        "frameMs": 16.400000005960464,
+        "pixelRatio": 1,
+        "calls": 209,
+        "triangles": 419556,
+        "geometries": 399,
+        "textures": 27,
+        "buildTimeMs": 818.9000000059605,
+        "heapMB": 44.82368278503418
+      }
+    },
+    {
+      "atSec": 150,
+      "frames": 193,
+      "p50": 16.7,
+      "p95": 17.6,
+      "p99": 50,
+      "max": 66.7,
+      "npcs": 63,
+      "alive": 52,
+      "perf": {
+        "fps": 49.313717431674355,
+        "frameMs": 16.700000017881393,
+        "pixelRatio": 1,
+        "calls": 240,
+        "triangles": 415490,
+        "geometries": 702,
+        "textures": 36,
+        "buildTimeMs": 818.9000000059605,
+        "heapMB": 62.421298027038574
+      }
+    },
+    {
+      "atSec": 240,
+      "frames": 211,
+      "p50": 16.7,
+      "p95": 17,
+      "p99": 17.3,
+      "max": 33.3,
+      "npcs": 92,
+      "alive": 67,
+      "perf": {
+        "fps": 59.994000600297596,
+        "frameMs": 16.900000005960464,
+        "pixelRatio": 1,
+        "calls": 277,
+        "triangles": 435620,
+        "geometries": 1045,
+        "textures": 39,
+        "buildTimeMs": 818.9000000059605,
+        "heapMB": 88.6472978591919
+      }
+    }
+  ],
+  "frames": 17792,
+  "avgFps": 59.3,
+  "p50": 16.7,
+  "p95": 17,
+  "p99": 18.5,
+  "max": 83.3,
+  "over50ms": 11,
+  "heap": [
+    {
+      "t": 4,
+      "mb": 37
+    },
+    {
+      "t": 14,
+      "mb": 42.4
+    },
+    {
+      "t": 24,
+      "mb": 39.7
+    },
+    {
+      "t": 34,
+      "mb": 41
+    },
+    {
+      "t": 44,
+      "mb": 42.1
+    },
+    {
+      "t": 54,
+      "mb": 44.3
+    },
+    {
+      "t": 64,
+      "mb": 38.3
+    },
+    {
+      "t": 74,
+      "mb": 53.7
+    },
+    {
+      "t": 84,
+      "mb": 45
+    },
+    {
+      "t": 94,
+      "mb": 47.3
+    },
+    {
+      "t": 104,
+      "mb": 48
+    },
+    {
+      "t": 114,
+      "mb": 40.4
+    },
+    {
+      "t": 124,
+      "mb": 49.3
+    },
+    {
+      "t": 134,
+      "mb": 46.9
+    },
+    {
+      "t": 144,
+      "mb": 44.3
+    },
+    {
+      "t": 154,
+      "mb": 58.1
+    },
+    {
+      "t": 164,
+      "mb": 64.2
+    },
+    {
+      "t": 174,
+      "mb": 62.4
+    },
+    {
+      "t": 184,
+      "mb": 72
+    },
+    {
+      "t": 195,
+      "mb": 80.8
+    },
+    {
+      "t": 205,
+      "mb": 79.8
+    },
+    {
+      "t": 215,
+      "mb": 96.5
+    },
+    {
+      "t": 225,
+      "mb": 58.7
+    },
+    {
+      "t": 235,
+      "mb": 60.5
+    },
+    {
+      "t": 245,
+      "mb": 65.9
+    },
+    {
+      "t": 255,
+      "mb": 85.8
+    },
+    {
+      "t": 265,
+      "mb": 75.7
+    },
+    {
+      "t": 275,
+      "mb": 89.9
+    },
+    {
+      "t": 285,
+      "mb": 76.5
+    },
+    {
+      "t": 295,
+      "mb": 72.3
+    },
+    {
+      "t": 305,
+      "mb": 85.7
+    }
+  ],
+  "restarts": 0,
+  "actions": {
+    "jump": 76,
+    "move": 1101,
+    "spin": 27,
+    "jumpslam": 12,
+    "attack": 83,
+    "devil": 8
+  },
+  "states": {
+    "playing": 1307
+  },
+  "maxNpcs": 93,
+  "maxParticles": 271,
+  "maxDecals": 160,
+  "rules": {
+    "score": 33650,
+    "defeats": {
+      "citizen": 11,
+      "tough": 2,
+      "police": 28,
+      "total": 41
+    },
+    "heat": 5,
+    "multiplier": 5,
+    "devilMeter": 54.76719999980929,
+    "devilActive": true,
+    "challenges": [
+      {
+        "id": "defeat5",
+        "done": true
+      },
+      {
+        "id": "combo3",
+        "done": true
+      },
+      {
+        "id": "slam3",
+        "done": false
+      },
+      {
+        "id": "heat3",
+        "done": true
+      },
+      {
+        "id": "police",
+        "done": true
+      },
+      {
+        "id": "devil",
+        "done": true
+      },
+      {
+        "id": "defeat30",
+        "done": true
+      }
+    ]
+  },
+  "fxStats": {
+    "bloodBursts": 164,
+    "bloodParticles": 3468,
+    "decalsPlaced": 637,
+    "comics": 104,
+    "fireGlows": 3508,
+    "particles": 4,
+    "decals": 160,
+    "liveBlood": 0
+  },
+  "finalState": "playing",
+  "perf": {
+    "fps": 56.81818181818185,
+    "frameMs": 17.599999994039536,
+    "pixelRatio": 1,
+    "calls": 791,
+    "triangles": 673700,
+    "geometries": 1090,
+    "textures": 39,
+    "buildTimeMs": 818.9000000059605,
+    "heapMB": 97.69960975646973
+  },
+  "heapGrowthMB": 37.1,
+  "pass": true,
+  "endedUtc": "2026-12-05T17:47:53.383Z",
+  "errors": [],
+  "warnings": []
+}
