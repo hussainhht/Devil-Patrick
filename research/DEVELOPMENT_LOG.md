@@ -244,3 +244,11 @@ Fields per entry: phase · agent · task id · action · tools · reason · expe
   Both were caught at once by the `date -u` in the same command, and fixed. Since then, every time written goes through a shell variable taken from `date -u` in the same command.
 - **External change detected.** At commit time `README.md` showed a formatting-only diff (mtime 16:19:54Z) that the lead did not make (HUMAN_INTERVENTIONS #3).
   It was kept. The README was then updated for R10-R12, the leak probe and the record tool.
+
+### LOG-020 · 2026-12-05T16:23–16:26:16Z · Phase 7 · Lead · Final candidate verification
+- **run-all at the final candidate source commit f3d2652** (16:23:08–16:25:45Z): 9/9 suites pass (TR-024). The production bundle is still `index-01cdXtmz.js`, so the game code is unchanged since ce6a8da.
+  The leak probe shows heap growth of +0.99 MB in this run (+0.33 MB at 15:58Z), both under the 3 MB threshold. This shows the run-to-run variation of that metric.
+- **Evidence overwrite found.** `tests/e2e/audio-check.mjs` always writes `research/evidence/test-outputs/E01_audio_check.json`. Every run-all therefore replaced Codex's original
+  T-006 output, and the overwritten versions were committed in fdc428c and ce6a8da. The original is preserved in git at fac8a38. It is now also saved as
+  `E01_audio_check_T006_original_fac8a38.json`. The working-copy overwrite from this run was reverted; each run-all keeps its own copy (`run-all_<ts>_audio-check.json`).
+  The test script was not changed after the final run.

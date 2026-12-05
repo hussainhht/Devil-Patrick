@@ -1,0 +1,105 @@
+{
+  "tag": "ui-screens",
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "id": "U-controls",
+      "desc": "controls screen opens and has a Back button",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "id": "U-controls-back",
+      "desc": "Back returns to menu",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "id": "U-settings",
+      "desc": "settings screen opens and has a Back button",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "id": "U-settings-back",
+      "desc": "Back returns to menu",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "id": "U-credits",
+      "desc": "credits screen opens and has a Back button",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "id": "U-credits-back",
+      "desc": "Back returns to menu",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "id": "U-realtime",
+      "desc": "Real-time attacks (no manual stepping) defeat fish and raise the score",
+      "pass": true,
+      "actual": {
+        "score": 3150,
+        "defeats": {
+          "citizen": 3,
+          "tough": 1,
+          "police": 0,
+          "total": 4
+        },
+        "heat": 3,
+        "multiplier": 5,
+        "devilMeter": 100,
+        "devilActive": false,
+        "challenges": [
+          {
+            "id": "defeat5",
+            "done": false
+          },
+          {
+            "id": "combo3",
+            "done": true
+          },
+          {
+            "id": "slam3",
+            "done": false
+          },
+          {
+            "id": "heat3",
+            "done": true
+          },
+          {
+            "id": "police",
+            "done": false
+          },
+          {
+            "id": "devil",
+            "done": false
+          },
+          {
+            "id": "defeat30",
+            "done": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "U-pause-key",
+      "desc": "P key opens the pause menu",
+      "pass": true,
+      "actual": null
+    },
+    {
+      "id": "U-to-menu",
+      "desc": "Pause -> Main menu returns to the title screen",
+      "pass": true,
+      "actual": null
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

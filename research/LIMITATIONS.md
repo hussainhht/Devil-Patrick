@@ -56,6 +56,7 @@ All other requirements are implemented. Their final verification status is decid
   - Several records were first written with estimated times and later corrected against `date -u` or the transcript (mistakes M-L01, M-L05, M-L07, M-L08).
   - Other times marked "≈" in the CSVs remain approximate.
   Phase durations overlap because agents worked in parallel. Active versus idle time cannot be separated.
+- **Overwritten evidence:** `E01_audio_check.json` was overwritten by later audio-check runs. The original Codex T-006 output is kept as `E01_audio_check_T006_original_fac8a38.json` (LOG-020).
 - **One machine:** all performance numbers come from one laptop (Ryzen 7 5700U iGPU, Chrome 158 headless, 1280×720).
 - **Self-assessment bias:** the lead's quality reports rate its own work. The independent auditor is itself an AI model and was not given human judgements.
 - **No control condition:** there is no single-agent or human baseline, so no claim is made that the multi-agent setup is faster or better than alternatives.

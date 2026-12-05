@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "tag": "smoke",
+  "loadMs": 6795,
+  "title": "Devil Patrick",
+  "stateAfterPlay": "playing",
+  "player": {
+    "x": -1.1369315125691595,
+    "y": 0,
+    "z": -3.095726661383423,
+    "yaw": 3.254292631306411,
+    "hp": 100,
+    "grounded": true,
+    "action": null,
+    "speed": 0,
+    "dead": false,
+    "vy": 0
+  },
+  "npcs": 16,
+  "perf": {
+    "fps": 55.78800557725467,
+    "frameMs": 17.200000017881393,
+    "pixelRatio": 1,
+    "calls": 246,
+    "triangles": 527634,
+    "geometries": 146,
+    "textures": 16,
+    "buildTimeMs": 1918,
+    "heapMB": 34.13529586791992
+  },
+  "errors": [],
+  "warnings": []
+}
