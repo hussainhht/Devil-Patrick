@@ -1,0 +1,20 @@
+[2m5:01:48 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTypeError: Cannot set properties of undefined (setting 'aspect')
+    at Game.resize (http://localhost:64241/src/core/Game.js:113:24)
+    at Game.applyQuality (http://localhost:64241/src/core/Game.js:103:39)
+    at new Game (http://localhost:64241/src/core/Game.js:36:10)
+    at boot (http://localhost:64241/src/main.js:15:12)
+[2m5:02:53 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTypeError: Cannot set properties of undefined (setting 'aspect')
+    at Game.resize (http://localhost:64241/src/core/Game.js?t=1796479373350:113:24)
+    at Game.applyQuality (http://localhost:64241/src/core/Game.js?t=1796479373350:103:39)
+    at new Game (http://localhost:64241/src/core/Game.js?t=1796479373350:36:10)
+    at boot (http://localhost:64241/src/main.js?t=1796479373256:15:12)
+{
+  "ok": false,
+  "tag": "first",
+  "exception": "TimeoutError: page.waitForFunction: Timeout 90000ms exceeded.",
+  "errors": [
+    "TypeError: Cannot set properties of undefined (setting 'aspect')\n    at Game.resize (http://localhost:64241/src/core/Game.js:113:24)\n    at Game.applyQuality (http://localhost:64241/src/core/Game.js:103:39)\n    at new Game (http://localhost:64241/src/core/Game.js:36:10)\n    at boot (http://localhost:64241/src/main.js:15:12)",
+    "TypeError: Cannot set properties of undefined (setting 'aspect')\n    at Game.resize (http://localhost:64241/src/core/Game.js?t=1796479373350:113:24)\n    at Game.applyQuality (http://localhost:64241/src/core/Game.js?t=1796479373350:103:39)\n    at new Game (http://localhost:64241/src/core/Game.js?t=1796479373350:36:10)\n    at boot (http://localhost:64241/src/main.js?t=1796479373256:15:12)"
+  ],
+  "warnings": []
+}

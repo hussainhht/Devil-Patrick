@@ -78,3 +78,10 @@ Interiors, missions with dialogue, vehicles, multiplayer, save games (only best 
 * **v1.1 · 2026-12-05T13:40Z** — House order corrected per research R-01: viewed from the road (looking north), west→east =
   **Patrick's rock, Squidward's stone-head house, SpongeBob's pineapple**. The pineapple gets a curved metal smokestack.
   Patrick's rock has no windows, and a weathervane on top.
+
+- **v1.2 · 2026-12-05T14:14Z · Lead** — ORIGINAL-DESIGN PIVOT (see DEVELOPMENT_LOG LOG-014, REQUIREMENT_CHANGES.csv). Sections 2 and 5 are superseded as follows:
+  **Player:** masked sea-star wrestler (tangerine speckled sea star, V-shaped torso, crimson luchador-style mask with white trim and centre stripe,
+  purple trunks with orange flames and a gold waistband, red boxing gloves, red boots; devil mode adds horns and tail and darkens the mask). Boxer idle stance.
+  **World:** the town is "Coral Row". Hero houses, from west to east along the north side of the road: spiny purple **urchin dome** (player's home, igloo porch),
+  red/white **buoy lighthouse** (rotating lamp beam), spiral **conch-shell house** (knobbed spiral ridge, flared door lip). The sky shows the water surface's
+  caustic light network (no flower clouds). Street sign "CORAL ROW". Diner "Barnacle Burgers", towers, barrel houses and tiki huts unchanged (generic).

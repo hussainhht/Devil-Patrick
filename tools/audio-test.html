@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="data:,">
+    <title>Devil Patrick · Audio test</title>
+    <style>
+      body { font: 1rem/1.5 system-ui, sans-serif; max-width: 60rem; margin: auto; padding: 1rem 1.5rem 3rem; background: #102329; color: #e9f7f5; }
+      h1 { margin-bottom: .5rem; }
+      section { margin-top: 1.75rem; }
+      h2 { font-size: 1.2rem; margin-bottom: .6rem; }
+      .row { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+      #sounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem,1fr)); gap: .45rem; }
+      button, select { font: inherit; padding: .35rem .65rem; border: 1px solid #50808a; border-radius: .35rem; background: #18363d; color: inherit; }
+      button { cursor: pointer; }
+      button:hover, button:focus-visible { background: #29535a; }
+      pre { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Devil Patrick audio test</h1>
+      <button id="init" type="button">Enable audio</button>
+      <section><h2>Sound effects</h2><div id="sounds"></div></section>
+      <section>
+        <h2>Music and ambience</h2>
+        <div class="row">
+          <label>Track <select id="track"><option value="">Off</option><option>menu</option><option>game</option></select></label>
+          <label>Mood <select id="mood"><option>normal</option><option>danger</option><option>devil</option></select></label>
+          <label><input type="checkbox" id="bed"> Underwater ambience</label>
+          <label><input type="checkbox" id="pause"> Pause mix</label>
+          <label><input type="checkbox" id="mute"> Mute</label>
+        </div>
+      </section>
+      <section><h2>Engine status</h2><pre id="info"></pre></section>
+    </main>
+    <script type="module" src="./audio-test.js"></script>
+  </body>
+</html>

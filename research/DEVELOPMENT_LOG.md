@@ -92,3 +92,30 @@ Fields per entry: phase · agent · task id · action · tools · reason · expe
   re-verified the environment, and rated T-001/T-003 "Partially Successful" and T-002 "Verified Successful".
 - **Requirement gaps raised:** R-W06 and R-U01 weakened, plus 9 missing or implicit obligations (A-R01..A-R09).
   **Lead decision:** all accepted and appended as R-X01..R-X09 (REQUIREMENTS.csv now has 66 rows). Nothing was overwritten.
+
+### LOG-013 · 2026-12-05T13:44–14:04Z · Phase 3 · Lead · Foundation code + first playable boot
+- Lead wrote the core game: event bus, input, toon render helpers, procedural textures, player model and controller,
+  colliders/terrain/houses/props/sky, camera, Combat.js and GameRules.js (pure, Node-testable), NPC + NPCManager, FX, Game loop and UI.
+  Audio (T-006, Codex) and fish models (T-007, Gemini) were built by delegates in parallel.
+- Defects caught before execution by self-review: BUG-003 (corpse lift accumulating), BUG-007 (heat decay off-by-one), BUG-008 (shadowed locals).
+- Defects found by execution: BUG-001 (outline shader), BUG-002 (smile/brows), BUG-004 (crash at construction, found by the first e2e smoke run), BUG-005 (NaN geometry).
+- **Agent interference (BUG-006):** the first smoke run was interrupted by a Vite HMR full reload because Gemini (T-007) was editing
+  `FishModel.js` in the shared workspace at the same moment. This is a real cost of parallel agents sharing one checkout. Mitigation: the final test runs use the production build.
+- First playable boots (TR-002): menu -> Play -> walking works with 16 NPCs; 206 draw calls, ~466k triangles at 1280x720.
+
+### LOG-014 · 2026-12-05T14:05–14:14Z · Phase 3 · Lead · DESIGN PIVOT: original characters and buildings (requirement deviation)
+- **What changed:** the player model (v1/v2 was a recognizable rendering of a famous copyrighted cartoon character) and the three
+  "iconic" hero houses plus the flower-cloud sky motif were **replaced by original designs**:
+  a tangerine **masked sea-star wrestler** (crimson luchador-style mask, purple flame trunks, red boxing gloves and boots, bumpy speckled skin),
+  and the original town **Coral Row** (spiny urchin-dome home, red/white buoy lighthouse with rotating lamp, spiral conch-shell house, water-surface caustic sky).
+- **Why:** the lead agent operates under a policy that it must not draw or render well-known copyrighted characters, including procedurally in code,
+  and should create an original character instead. The prompt explicitly asked for those characters and locations, so this is a **deliberate,
+  documented deviation** from R-P01, R-W02..R-W05 (see `REQUIREMENT_CHANGES.csv` RC-001..RC-003). The human was not asked, because the prompt forbade asking.
+  The project name / game title "Devil Patrick" is kept.
+- **Research note:** this is an example of an *AI policy constraint overriding a literal user requirement*. It was found late
+  (after v1/v2 models were already built, ~25 min of work), so it also counts as a planning mistake: the constraint should have been applied
+  in Phase 1 (technology/design selection) rather than during implementation. Recorded as lead mistake M-L03.
+- Fish citizens (Gemini T-007) were reviewed against the same policy: generic anthropomorphic fish in varied colours and clothes, so they were kept.
+- BUG-005 (NaN geometry) no longer appears after the house replacement; root cause not isolated (honestly recorded as unconfirmed).
+- Lighting was toned down (hemisphere 1.55 -> 1.1, sun 2.35 -> 1.95, road caustics 0.3 -> 0.18) because sand and road were washed out (screenshots pivot -> pivot3).
+- Evidence: `research/evidence/screenshots/dev/ip_pivot/*`, `research/evidence/test-outputs/003..005_*.json`.

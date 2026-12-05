@@ -1,0 +1,36 @@
+[2m5:03:29 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTHREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. { isBufferGeometry: true, uuid: "2e46e7e6-c254-429b-89d7-54cc1303268f", name: "", type: "BufferGeometry", index: null, indirect: null, indirectOffset: 0, attributes: { position: { isBufferAttribute: true, name: "", array: [Object], itemSize: 3, count: 8928, normalized: false, usage: 35044, updateRanges: [Array], gpuType: 1015, version: 0, _normalizationScale: undefined }, normal: { isBufferAttribute: true, name: "", array: [Object], itemSize: 3, count: 8928, normalized: false, usage: 35044, updateRanges: [Array], gpuType: 1015, version: 0, _normalizationScale: undefined }, color: { isBufferAttribute: true, name: "", array: [Object], itemSize: 3, count: 8928, normalized: false, usage: 35044, updateRanges: [Array], gpuType: 1015, version: 0, _normalizationScale: undefined } }, morphAttributes: {}, morphTargetsRelative: false, groups: [], boundingBox: null, boundingSphere: { isSphere: true, center: { x: NaN, y: NaN, z: NaN }, radius: NaN }, drawRange: { start: 0, count: Infinity }, userData: {}, _transformed: false }
+{
+  "ok": true,
+  "tag": "first",
+  "loadMs": 4543,
+  "title": "Devil Patrick",
+  "stateAfterPlay": "playing",
+  "player": {
+    "x": 0,
+    "y": 0,
+    "z": -3.1600000000000037,
+    "yaw": 3.141592653589793,
+    "hp": 100,
+    "grounded": true,
+    "action": null,
+    "speed": 0,
+    "dead": false,
+    "vy": 0
+  },
+  "npcs": 16,
+  "perf": {
+    "fps": 46.443223159473035,
+    "frameMs": 16.69999998807907,
+    "pixelRatio": 1,
+    "calls": 206,
+    "triangles": 465806,
+    "geometries": 134,
+    "textures": 18,
+    "buildTimeMs": 440.69999998807907,
+    "heapMB": 43.207326889038086
+  },
+  "errors": [
+    "THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The \"position\" attribute is likely to have NaN values. BufferGeometry"
+  ],
+  "warnings": []
+}

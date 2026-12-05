@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "tag": "pivot2",
+  "loadMs": 4446,
+  "title": "Devil Patrick",
+  "stateAfterPlay": "playing",
+  "player": {
+    "x": 0,
+    "y": 0,
+    "z": -3.1600000000000037,
+    "yaw": 3.141592653589793,
+    "hp": 100,
+    "grounded": true,
+    "action": null,
+    "speed": 0,
+    "dead": false,
+    "vy": 0
+  },
+  "npcs": 16,
+  "perf": {
+    "fps": 46.34636181187819,
+    "frameMs": 16.599999994039536,
+    "pixelRatio": 1,
+    "calls": 220,
+    "triangles": 521888,
+    "geometries": 146,
+    "textures": 16,
+    "buildTimeMs": 469.59999999403954,
+    "heapMB": 45.723365783691406
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -18,22 +18,9 @@ function canvasTex(key, w, h, draw, { repeat = null, srgb = true, mipmaps = true
   return t;
 }
 
-function flower(g, x, y, r, petals, petalColor, centerColor, rot = 0, outline = null) {
-  g.save(); g.translate(x, y); g.rotate(rot);
-  for (let i = 0; i < petals; i++) {
-    g.save(); g.rotate((i / petals) * Math.PI * 2);
-    g.beginPath(); g.ellipse(0, -r * 0.55, r * 0.34, r * 0.55, 0, 0, Math.PI * 2);
-    g.fillStyle = petalColor; g.fill();
-    if (outline) { g.strokeStyle = outline; g.lineWidth = Math.max(1, r * 0.06); g.stroke(); }
-    g.restore();
-  }
-  g.beginPath(); g.arc(0, 0, r * 0.3, 0, Math.PI * 2); g.fillStyle = centerColor; g.fill();
-  g.restore();
-}
-
 export function sandTexture() {
   return canvasTex('sand', 512, 512, (g, w, h) => {
-    g.fillStyle = '#efd9a0'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ebd193'; g.fillRect(0, 0, w, h);
     const rng = new RNG(11);
     // soft blotches
     for (let i = 0; i < 90; i++) {
@@ -61,7 +48,7 @@ export function sandTexture() {
 
 export function roadTexture() {
   return canvasTex('road', 256, 512, (g, w, h) => {
-    g.fillStyle = '#b8b6c4'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#9894ab'; g.fillRect(0, 0, w, h);
     const rng = new RNG(5);
     for (let i = 0; i < 1800; i++) {
       g.fillStyle = rng.chance(0.5) ? 'rgba(140,138,155,0.5)' : 'rgba(215,214,225,0.55)';
@@ -76,84 +63,75 @@ export function roadTexture() {
   }, { repeat: [1, 1] });
 }
 
-export function shortsTexture() {
-  return canvasTex('shorts', 512, 256, (g, w, h) => {
-    g.fillStyle = '#5cc84b'; g.fillRect(0, 0, w, h);
+/** Wrestling trunks: deep purple with orange flames along the hem and a gold waistband. */
+export function trunksTexture() {
+  return canvasTex('trunks', 512, 256, (g, w, h) => {
+    g.fillStyle = '#3b1f5e'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 8) { g.fillStyle = 'rgba(255,255,255,0.04)'; g.fillRect(x, 0, 3, h); }
+    // flames licking up from the hem (texture v = 0 is the hem)
     const rng = new RNG(3);
-    // subtle fabric stripes
-    for (let x = 0; x < w; x += 6) { g.fillStyle = 'rgba(40,120,40,0.08)'; g.fillRect(x, 0, 2, h); }
-    for (let i = 0; i < 26; i++) {
-      const x = (i % 9) * (w / 9) + rng.float(-8, 8) + (Math.floor(i / 9) % 2) * 28;
-      const y = Math.floor(i / 9) * (h / 3) + 42 + rng.float(-10, 10);
-      for (const ox of [-w, 0, w]) flower(g, x + ox, y, rng.float(17, 23), 5, '#9d5bd2', '#e6c3ff', rng.float(0, 6), '#5a2a86');
+    for (const [col, scale] of [['#ff5a1f', 1], ['#ffb020', 0.62]]) {
+      g.fillStyle = col; g.beginPath(); g.moveTo(0, h);
+      for (let x = 0; x <= w; x += 32) {
+        const tip = h - (70 + rng.float(0, 60)) * scale;
+        g.quadraticCurveTo(x + 8, h - 20 * scale, x + 16, tip);
+        g.quadraticCurveTo(x + 22, h - 26 * scale, x + 32, h - 6 * scale);
+      }
+      g.lineTo(w, h); g.closePath(); g.fill();
     }
+    // gold waistband + white piping
+    g.fillStyle = '#f2b630'; g.fillRect(0, 0, w, 40);
+    g.fillStyle = '#fff4c9'; g.fillRect(0, 40, w, 6);
+    g.fillStyle = '#c98a10'; for (let x = 10; x < w; x += 64) g.fillRect(x, 12, 30, 14);
   });
 }
 
-export function pineappleTexture() {
-  return canvasTex('pineapple', 512, 512, (g, w, h) => {
+/** Conch-shell house skin: cream to peach with diagonal coral bands (spirals on a lathe). */
+export function shellTexture() {
+  return canvasTex('shell', 512, 512, (g, w, h) => {
     const grd = g.createLinearGradient(0, 0, 0, h);
-    grd.addColorStop(0, '#ffb43a'); grd.addColorStop(1, '#f59a1b');
+    grd.addColorStop(0, '#f4b49a'); grd.addColorStop(1, '#fff0dc');
     g.fillStyle = grd; g.fillRect(0, 0, w, h);
-    const n = 8, cell = w / n;
-    g.strokeStyle = '#b8621a'; g.lineWidth = 7; g.lineCap = 'round';
-    for (let i = -n; i <= n * 2; i++) {
-      g.beginPath(); g.moveTo(i * cell, 0); g.lineTo(i * cell + h, h); g.stroke();
-      g.beginPath(); g.moveTo(i * cell, 0); g.lineTo(i * cell - h, h); g.stroke();
+    g.lineCap = 'round';
+    for (let i = -6; i < 12; i++) {
+      g.strokeStyle = i % 2 ? 'rgba(232,120,98,0.55)' : 'rgba(250,196,160,0.6)';
+      g.lineWidth = i % 2 ? 22 : 10;
+      g.beginPath(); g.moveTo(i * 64, h); g.lineTo(i * 64 + h * 0.75, 0); g.stroke();
     }
-    // small spikes / dots in each diamond
-    g.fillStyle = '#8a4410';
-    for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
-      const x = i * cell, y = j * cell + cell / 2;
-      g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.arc(x + cell / 2, y - cell / 2, 6, 0, Math.PI * 2); g.fill();
-    }
-    g.fillStyle = 'rgba(255,240,170,0.35)';
-    for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
-      g.beginPath(); g.arc(i * cell + 9, j * cell + cell / 2 - 7, 5, 0, Math.PI * 2); g.fill();
-    }
-  }, { repeat: [3, 2] });
-}
-
-export function stoneTexture() {
-  return canvasTex('stone', 256, 256, (g, w, h) => {
-    g.fillStyle = '#8fb1c2'; g.fillRect(0, 0, w, h);
-    const rng = new RNG(21);
-    for (let i = 0; i < 900; i++) {
-      g.fillStyle = rng.chance(0.5) ? 'rgba(90,120,140,0.35)' : 'rgba(200,225,235,0.35)';
-      const r = rng.float(1, 4);
-      g.beginPath(); g.arc(rng.float(0, w), rng.float(0, h), r, 0, Math.PI * 2); g.fill();
-    }
+    const rng = new RNG(9);
+    for (let i = 0; i < 260; i++) { g.fillStyle = rng.chance(0.5) ? 'rgba(255,255,255,0.35)' : 'rgba(190,100,80,0.18)'; g.beginPath(); g.arc(rng.float(0, w), rng.float(0, h), rng.float(1.5, 4), 0, Math.PI * 2); g.fill(); }
   }, { repeat: [2, 2] });
 }
 
-export function rockTexture() {
-  return canvasTex('rock', 256, 256, (g, w, h) => {
-    g.fillStyle = '#a0622f'; g.fillRect(0, 0, w, h);
-    const rng = new RNG(8);
-    for (let i = 0; i < 60; i++) {
-      const x = rng.float(0, w), y = rng.float(0, h), r = rng.float(6, 26);
-      g.fillStyle = rng.chance(0.5) ? 'rgba(110,60,25,0.35)' : 'rgba(190,130,80,0.3)';
-      g.beginPath(); g.ellipse(x, y, r, r * rng.float(0.5, 1), rng.float(0, 3), 0, Math.PI * 2); g.fill();
-    }
-    for (let i = 0; i < 700; i++) { g.fillStyle = 'rgba(70,40,20,0.35)'; g.fillRect(rng.float(0, w), rng.float(0, h), 2, 2); }
-  }, { repeat: [2, 1] });
-}
-
-/** Transparent sky texture with the iconic "sky flower" shapes (tileable horizontally). */
-export function skyFlowersTexture() {
-  return canvasTex('skyflowers', 2048, 1024, (g, w, h) => {
+/** Transparent sky layer: the water surface seen from below - soft caustic light network and glints. */
+export function skySurfaceTexture() {
+  return canvasTex('skysurface', 2048, 1024, (g, w, h) => {
     g.clearRect(0, 0, w, h);
     const rng = new RNG(77);
-    const cols = [['#bff5e8', '#7fe0c9'], ['#f9c6e8', '#f08fca'], ['#d2c6ff', '#a593f5'], ['#fff3a6', '#ffd85c'], ['#b8ecff', '#6fd0f5']];
-    for (let i = 0; i < 46; i++) {
-      const [pc, cc] = rng.pick(cols);
-      const x = rng.float(0, w), y = rng.float(h * 0.06, h * 0.9);
-      const r = rng.float(40, 110) * (0.6 + (y / h) * 0.6);
-      g.globalAlpha = rng.float(0.55, 0.85);
-      for (const ox of [-w, 0, w]) flower(g, x + ox, y, r, rng.pick([5, 6, 6, 7]), pc, cc, rng.float(0, 6));
+    // soft drifting light pools
+    for (let i = 0; i < 70; i++) {
+      const x = rng.float(0, w), y = rng.float(0, h * 0.85), r = rng.float(60, 190);
+      for (const ox of [-w, 0, w]) {
+        const grd = g.createRadialGradient(x + ox, y, 0, x + ox, y, r);
+        grd.addColorStop(0, 'rgba(225,255,255,0.32)'); grd.addColorStop(1, 'rgba(225,255,255,0)');
+        g.fillStyle = grd; g.fillRect(x + ox - r, y - r, r * 2, r * 2);
+      }
     }
-    g.globalAlpha = 1;
+    // caustic cell network (jittered grid, wobbly polylines)
+    g.lineJoin = 'round'; g.lineCap = 'round';
+    const cols = 26, rows = 12, cw = w / cols, ch = h / rows;
+    const pts = [];
+    for (let j = 0; j <= rows; j++) { pts.push([]); for (let i = 0; i <= cols; i++) pts[j].push([i * cw + rng.float(-cw * 0.35, cw * 0.35), j * ch + rng.float(-ch * 0.35, ch * 0.35)]); }
+    for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) { if (i === cols) pts[j][i][0] = pts[j][0][0] + w; }
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const a = pts[j][i], b = pts[j][i + 1], c = pts[j + 1][i];
+      const fade = 1 - j / rows;
+      g.strokeStyle = `rgba(240,255,255,${0.45 * fade})`; g.lineWidth = rng.float(3, 7) * (0.6 + fade);
+      g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo((a[0] + b[0]) / 2 + rng.float(-14, 14), (a[1] + b[1]) / 2 + rng.float(-14, 14), b[0], b[1]); g.stroke();
+      g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo((a[0] + c[0]) / 2 + rng.float(-14, 14), (a[1] + c[1]) / 2 + rng.float(-14, 14), c[0], c[1]); g.stroke();
+    }
+    // a few bright glints
+    for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.arc(rng.float(0, w), rng.float(0, h * 0.6), rng.float(1.5, 4), 0, Math.PI * 2); g.fill(); }
   }, { repeat: [1, 1] });
 }
 

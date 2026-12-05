@@ -1,1 +1,9 @@
 attempt_id,bug_id,timestamp_utc,agent,model,change_description,files,outcome,verification,duration_min
+FA-001,BUG-001,2026-12-05T13:46:30Z,lead,claude-opus-5-5,Use normalize(normal) instead of objectNormal in the outline vertex injection,src/render/toon.js,success,Model viewer screenshot shows outlines,1 (est.)
+FA-002,BUG-002,2026-12-05T13:47:00Z,lead,claude-opus-5-5,Smile rebuilt as TubeGeometry along surfacePoint(); brows moved up and shortened,src/characters/PatrickModel.js,success,patrick_v2_front.png,1 (est.)
+FA-003,BUG-003,2026-12-05T13:58:00Z,lead,claude-opus-5-5,Separate phys vector for corpse physics; root.position = phys + lift,src/entities/NPC.js,applied (runtime verification pending),pending combat e2e,<1
+FA-004,BUG-004,2026-12-05T14:03:25Z,lead,claude-opus-5-5,Guard resize() in applyQuality with `if (this.camera && this.canvas.clientWidth)`,src/core/Game.js,success,002_first_smoke_run_b.json ok:true,<1
+FA-005,BUG-005,2026-12-05T14:12:09Z,lead,claude-opus-5-5,No targeted fix. The old hero-house geometry was replaced for IP reasons (LOG-014) and the error no longer appears,src/world/houses.js,error gone; cause unconfirmed,003/004/005 smoke runs errors: [],n/a
+FA-006,BUG-006,2026-12-05T14:14:00Z,lead,claude-opus-5-5,Mitigation plan: final e2e/perf runs use the production build (vite build + preview) so delegate edits cannot trigger HMR,tests/e2e/lib.mjs (startServer dist option),planned,pending,n/a
+FA-007,BUG-007,2026-12-05T13:55:00Z,lead,claude-opus-5-5,Floor-based decay boundary,src/game/GameRules.js,applied (unit test pending),pending tests/unit,<1
+FA-008,BUG-008,2026-12-05T13:45:00Z,lead,claude-opus-5-5,Renamed locals to tLegL/tLegR,src/characters/PatrickModel.js,success,walk pose screenshot,<1
