@@ -1,0 +1,528 @@
+
+> devil-patrick@0.1.0 test:unit
+> node --test tests/unit/*.test.mjs
+
+TAP version 13
+# Subtest: U-401 a point inside a circle is pushed out along the radius
+ok 1 - U-401 a point inside a circle is pushed out along the radius
+  ---
+  duration_ms: 3.3738
+  type: 'test'
+  ...
+# Subtest: U-402 no contact when apart or exactly touching a circle
+ok 2 - U-402 no contact when apart or exactly touching a circle
+  ---
+  duration_ms: 0.6845
+  type: 'test'
+  ...
+# Subtest: U-403 a point at the exact centre of a circle is also pushed out
+not ok 3 - U-403 a point at the exact centre of a circle is also pushed out
+  ---
+  duration_ms: 1.5043
+  type: 'test'
+  location: 'C:\\Users\\hanwd\\Desktop\\01_Projects\\Active\\Devil-Patrick\\tests\\unit\\colliders.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: 'entity still 0.0000 m from the centre (needs >= 2.5)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/hanwd/Desktop/01_Projects/Active/Devil-Patrick/tests/unit/colliders.test.mjs:36:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: U-404 box: contact from outside and push-out of a centre that is inside
+ok 4 - U-404 box: contact from outside and push-out of a centre that is inside
+  ---
+  duration_ms: 0.8335
+  type: 'test'
+  ...
+# Subtest: U-405 rotated boxes use the three.js rotation.y convention
+ok 5 - U-405 rotated boxes use the three.js rotation.y convention
+  ---
+  duration_ms: 1.0601
+  type: 'test'
+  ...
+# Subtest: U-406 vertical filtering: standing on top or passing underneath is not pushed
+ok 6 - U-406 vertical filtering: standing on top or passing underneath is not pushed
+  ---
+  duration_ms: 0.6055
+  type: 'test'
+  ...
+# Subtest: U-407 boundary circle keeps entities inside the map
+ok 7 - U-407 boundary circle keeps entities inside the map
+  ---
+  duration_ms: 0.6485
+  type: 'test'
+  ...
+# Subtest: U-408 resolving between two overlapping colliders ends outside both
+ok 8 - U-408 resolving between two overlapping colliders ends outside both
+  ---
+  duration_ms: 0.4414
+  type: 'test'
+  ...
+# Subtest: U-409 spatial hash finds large, negative-coordinate and far colliders without duplicates
+ok 9 - U-409 spatial hash finds large, negative-coordinate and far colliders without duplicates
+  ---
+  duration_ms: 2.2303
+  type: 'test'
+  ...
+# Subtest: U-410 groundAt returns terrain height and standable tops only
+ok 10 - U-410 groundAt returns terrain height and standable tops only
+  ---
+  duration_ms: 1.1802
+  type: 'test'
+  ...
+# Subtest: U-411 groundAt ignores tall buildings and picks the highest standable top
+ok 11 - U-411 groundAt ignores tall buildings and picks the highest standable top
+  ---
+  duration_ms: 0.5798
+  type: 'test'
+  ...
+# Subtest: U-412 blocked respects the margin
+ok 12 - U-412 blocked respects the margin
+  ---
+  duration_ms: 0.3237
+  type: 'test'
+  ...
+# Subtest: U-413 segmentT returns 1 with nothing in the way and the entry t on a circle
+ok 13 - U-413 segmentT returns 1 with nothing in the way and the entry t on a circle
+  ---
+  duration_ms: 2.152
+  type: 'test'
+  ...
+# Subtest: U-414 segmentT hits boxes, including rotated ones
+ok 14 - U-414 segmentT hits boxes, including rotated ones
+  ---
+  duration_ms: 0.3767
+  type: 'test'
+  ...
+# Subtest: U-415 segmentT: nearest hit wins, non-camera colliders and clear overhead lines are ignored
+ok 15 - U-415 segmentT: nearest hit wins, non-camera colliders and clear overhead lines are ignored
+  ---
+  duration_ms: 0.2592
+  type: 'test'
+  ...
+# Subtest: U-416 segmentT returns 0 when the segment starts inside a prism
+ok 16 - U-416 segmentT returns 0 when the segment starts inside a prism
+  ---
+  duration_ms: 0.2326
+  type: 'test'
+  ...
+# Subtest: U-417 segmentT detects a segment that enters a prism through its top face
+not ok 17 - U-417 segmentT detects a segment that enters a prism through its top face
+  ---
+  duration_ms: 0.3757
+  type: 'test'
+  location: 'C:\\Users\\hanwd\\Desktop\\01_Projects\\Active\\Devil-Patrick\\tests\\unit\\colliders.test.mjs:185:1'
+  failureType: 'testCodeFailure'
+  error: 'segment ends inside the prism but segmentT returned 1'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/hanwd/Desktop/01_Projects/Active/Devil-Patrick/tests/unit/colliders.test.mjs:191:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: U-101 ATTACKS table holds the designed damage values and is frozen
+ok 18 - U-101 ATTACKS table holds the designed damage values and is frozen
+  ---
+  duration_ms: 4.091
+  type: 'test'
+  ...
+# Subtest: U-102 combo is jab, jab2, haymaker with a positive queue window
+ok 19 - U-102 combo is jab, jab2, haymaker with a positive queue window
+  ---
+  duration_ms: 0.4007
+  type: 'test'
+  ...
+# Subtest: U-103 computeDamage returns base damage without context
+ok 20 - U-103 computeDamage returns base damage without context
+  ---
+  duration_ms: 0.5799
+  type: 'test'
+  ...
+# Subtest: U-104 devil mode multiplies damage by exactly 2
+ok 21 - U-104 devil mode multiplies damage by exactly 2
+  ---
+  duration_ms: 0.4411
+  type: 'test'
+  ...
+# Subtest: U-105 slam height bonus is 6 per metre, capped at +20, never negative
+ok 22 - U-105 slam height bonus is 6 per metre, capped at +20, never negative
+  ---
+  duration_ms: 0.587
+  type: 'test'
+  ...
+# Subtest: U-106 slam damage falls off linearly to 60 % at the edge and is clamped
+ok 23 - U-106 slam damage falls off linearly to 60 % at the edge and is clamped
+  ---
+  duration_ms: 0.3881
+  type: 'test'
+  ...
+# Subtest: U-107 slam bonus, falloff and devil multiplier combine, result is rounded
+ok 24 - U-107 slam bonus, falloff and devil multiplier combine, result is rounded
+  ---
+  duration_ms: 0.5458
+  type: 'test'
+  ...
+# Subtest: U-108 non-slam attacks ignore fall height and distance
+ok 25 - U-108 non-slam attacks ignore fall height and distance
+  ---
+  duration_ms: 0.3272
+  type: 'test'
+  ...
+# Subtest: U-109 wrapAngle maps arbitrary angles to an equivalent angle within one half turn
+ok 26 - U-109 wrapAngle maps arbitrary angles to an equivalent angle within one half turn
+  ---
+  duration_ms: 1.962
+  type: 'test'
+  ...
+# Subtest: U-110 wrapAngle honours its documented half-open interval (-PI, PI] at the seam
+not ok 27 - U-110 wrapAngle honours its documented half-open interval (-PI, PI] at the seam
+  ---
+  duration_ms: 1.8306
+  type: 'test'
+  location: 'C:\\Users\\hanwd\\Desktop\\01_Projects\\Active\\Devil-Patrick\\tests\\unit\\combat.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: 'expected 3.141592653589793, got -3.141592653589793'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    close (file:///C:/Users/hanwd/Desktop/01_Projects/Active/Devil-Patrick/tests/unit/combat.test.mjs:12:44)
+    TestContext.<anonymous> (file:///C:/Users/hanwd/Desktop/01_Projects/Active/Devil-Patrick/tests/unit/combat.test.mjs:104:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: U-111 range limit is inclusive of the target radius
+ok 28 - U-111 range limit is inclusive of the target radius
+  ---
+  duration_ms: 2.5128
+  type: 'test'
+  ...
+# Subtest: U-112 arc boundary is half-arc plus the angular size of the target, on both sides
+ok 29 - U-112 arc boundary is half-arc plus the angular size of the target, on both sides
+  ---
+  duration_ms: 0.5863
+  type: 'test'
+  ...
+# Subtest: U-113 yaw convention: yaw 0 faces +Z, yaw PI/2 faces +X
+ok 30 - U-113 yaw convention: yaw 0 faces +Z, yaw PI/2 faces +X
+  ---
+  duration_ms: 0.297
+  type: 'test'
+  ...
+# Subtest: U-114 arc test wraps correctly across the +/-PI seam and for unwrapped yaw
+ok 31 - U-114 arc test wraps correctly across the +/-PI seam and for unwrapped yaw
+  ---
+  duration_ms: 0.3627
+  type: 'test'
+  ...
+# Subtest: U-115 vertical limit: |dy| up to maxDy hits, beyond misses
+ok 32 - U-115 vertical limit: |dy| up to maxDy hits, beyond misses
+  ---
+  duration_ms: 0.3824
+  type: 'test'
+  ...
+# Subtest: U-116 overlapping targets are hit from any facing; 360-degree attacks hit behind
+ok 33 - U-116 overlapping targets are hit from any facing; 360-degree attacks hit behind
+  ---
+  duration_ms: 0.2981
+  type: 'test'
+  ...
+# Subtest: U-117 findTargets skips dead and out-of-arc targets and sorts by distance
+ok 34 - U-117 findTargets skips dead and out-of-arc targets and sorts by distance
+  ---
+  duration_ms: 0.6333
+  type: 'test'
+  ...
+# Subtest: U-118 findTargets honours rangeOverride and a default radius of 0.5
+ok 35 - U-118 findTargets honours rangeOverride and a default radius of 0.5
+  ---
+  duration_ms: 0.3531
+  type: 'test'
+  ...
+# Subtest: U-119 spin (360 degrees) hits targets on every side
+ok 36 - U-119 spin (360 degrees) hits targets on every side
+  ---
+  duration_ms: 0.3376
+  type: 'test'
+  ...
+# Subtest: U-120 knockback pushes away from the origin with the attack strength
+ok 37 - U-120 knockback pushes away from the origin with the attack strength
+  ---
+  duration_ms: 0.3385
+  type: 'test'
+  ...
+# Subtest: U-121 devil knockback is stronger (x1.35 horizontal, x1.2 vertical)
+ok 38 - U-121 devil knockback is stronger (x1.35 horizontal, x1.2 vertical)
+  ---
+  duration_ms: 0.2202
+  type: 'test'
+  ...
+# Subtest: U-122 knockback with coincident positions is finite (no NaN)
+ok 39 - U-122 knockback with coincident positions is finite (no NaN)
+  ---
+  duration_ms: 0.2126
+  type: 'test'
+  ...
+# Subtest: U-301 mulberry32 is deterministic per seed and differs between seeds
+ok 40 - U-301 mulberry32 is deterministic per seed and differs between seeds
+  ---
+  duration_ms: 5.0383
+  type: 'test'
+  ...
+# Subtest: U-302 mulberry32 matches an independent reference implementation
+ok 41 - U-302 mulberry32 matches an independent reference implementation
+  ---
+  duration_ms: 0.6821
+  type: 'test'
+  ...
+# Subtest: U-303 mulberry32 output is in [0,1) with a plausible mean
+ok 42 - U-303 mulberry32 output is in [0,1) with a plausible mean
+  ---
+  duration_ms: 10.0501
+  type: 'test'
+  ...
+# Subtest: U-304 RNG.float and RNG.int stay in bounds; int reaches both ends
+ok 43 - U-304 RNG.float and RNG.int stay in bounds; int reaches both ends
+  ---
+  duration_ms: 2.963
+  type: 'test'
+  ...
+# Subtest: U-305 RNG.pick, chance and sign behave at their limits
+ok 44 - U-305 RNG.pick, chance and sign behave at their limits
+  ---
+  duration_ms: 1.407
+  type: 'test'
+  ...
+# Subtest: U-306 clamp, lerp, smoothstep, damp
+ok 45 - U-306 clamp, lerp, smoothstep, damp
+  ---
+  duration_ms: 0.5841
+  type: 'test'
+  ...
+# Subtest: U-307 angleDiff returns the shortest signed difference in (-PI, PI]
+ok 46 - U-307 angleDiff returns the shortest signed difference in (-PI, PI]
+  ---
+  duration_ms: 0.497
+  type: 'test'
+  ...
+# Subtest: U-308 dampAngle turns the short way across the seam
+ok 47 - U-308 dampAngle turns the short way across the seam
+  ---
+  duration_ms: 0.3024
+  type: 'test'
+  ...
+# Subtest: U-201 initial state is empty and the default emitter is optional
+ok 48 - U-201 initial state is empty and the default emitter is optional
+  ---
+  duration_ms: 4.7063
+  type: 'test'
+  ...
+# Subtest: U-202 score per NPC type; unknown types score as citizens
+ok 49 - U-202 score per NPC type; unknown types score as citizens
+  ---
+  duration_ms: 0.785
+  type: 'test'
+  ...
+# Subtest: U-203 multiplier grows every 3 chained hits and caps at x5
+ok 50 - U-203 multiplier grows every 3 chained hits and caps at x5
+  ---
+  duration_ms: 0.9876
+  type: 'test'
+  ...
+# Subtest: U-204 defeat points are multiplied by the current multiplier
+ok 51 - U-204 defeat points are multiplied by the current multiplier
+  ---
+  duration_ms: 0.4573
+  type: 'test'
+  ...
+# Subtest: U-205 combo survives just under the timeout and resets after it
+ok 52 - U-205 combo survives just under the timeout and resets after it
+  ---
+  duration_ms: 0.6424
+  type: 'test'
+  ...
+# Subtest: U-206 each hit restarts the combo timer; timeout also fires at exactly 3 s
+ok 53 - U-206 each hit restarts the combo timer; timeout also fires at exactly 3 s
+  ---
+  duration_ms: 0.3831
+  type: 'test'
+  ...
+# Subtest: U-207 heat thresholds: level rises at whole numbers, with type-dependent gain
+ok 54 - U-207 heat thresholds: level rises at whole numbers, with type-dependent gain
+  ---
+  duration_ms: 1.0481
+  type: 'test'
+  ...
+# Subtest: U-208 heat level is capped at 5 and raw heat stays below 6
+ok 55 - U-208 heat level is capped at 5 and raw heat stays below 6
+  ---
+  duration_ms: 0.595
+  type: 'test'
+  ...
+# Subtest: U-209 heat does not decay until strictly more than 15 s without violence
+ok 56 - U-209 heat does not decay until strictly more than 15 s without violence
+  ---
+  duration_ms: 0.8009
+  type: 'test'
+  ...
+# Subtest: U-210 BUG-007 regression: decay from an exact integer heat drops exactly one level
+ok 57 - U-210 BUG-007 regression: decay from an exact integer heat drops exactly one level
+  ---
+  duration_ms: 1.1145
+  type: 'test'
+  ...
+# Subtest: U-211 after the first drop, further levels drop one at a time every 5 s
+not ok 58 - U-211 after the first drop, further levels drop one at a time every 5 s
+  ---
+  duration_ms: 3.859
+  type: 'test'
+  location: 'C:\\Users\\hanwd\\Desktop\\01_Projects\\Active\\Devil-Patrick\\tests\\unit\\rules.test.mjs:136:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0.999999999 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0.999999999
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/hanwd/Desktop/01_Projects/Active/Devil-Patrick/tests/unit/rules.test.mjs:147:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: U-212 violence resets the heat decay delay
+ok 59 - U-212 violence resets the heat decay delay
+  ---
+  duration_ms: 0.3117
+  type: 'test'
+  ...
+# Subtest: U-213 sub-level heat decays to zero without a level event
+ok 60 - U-213 sub-level heat decays to zero without a level event
+  ---
+  duration_ms: 0.2701
+  type: 'test'
+  ...
+# Subtest: U-214 devil meter fills from hits and defeats and is capped at 100
+ok 61 - U-214 devil meter fills from hits and defeats and is capped at 100
+  ---
+  duration_ms: 0.4197
+  type: 'test'
+  ...
+# Subtest: U-215 devil mode activates only with a full meter and only once
+ok 62 - U-215 devil mode activates only with a full meter and only once
+  ---
+  duration_ms: 0.3753
+  type: 'test'
+  ...
+# Subtest: U-216 devil mode drains over 12 s, blocks meter gain, then expires
+ok 63 - U-216 devil mode drains over 12 s, blocks meter gain, then expires
+  ---
+  duration_ms: 0.4846
+  type: 'test'
+  ...
+# Subtest: U-217 challenge defeat5 completes on the 5th defeat
+ok 64 - U-217 challenge defeat5 completes on the 5th defeat
+  ---
+  duration_ms: 0.34
+  type: 'test'
+  ...
+# Subtest: U-218 challenge combo3 completes only on a finisher hit
+ok 65 - U-218 challenge combo3 completes only on a finisher hit
+  ---
+  duration_ms: 0.3408
+  type: 'test'
+  ...
+# Subtest: U-219 challenge slam3 needs at least 3 fish in one slam
+ok 66 - U-219 challenge slam3 needs at least 3 fish in one slam
+  ---
+  duration_ms: 0.2736
+  type: 'test'
+  ...
+# Subtest: U-220 challenge heat3 completes when heat level 3 is reached through violence
+ok 67 - U-220 challenge heat3 completes when heat level 3 is reached through violence
+  ---
+  duration_ms: 0.2826
+  type: 'test'
+  ...
+# Subtest: U-221 challenge police completes only for a police fish
+ok 68 - U-221 challenge police completes only for a police fish
+  ---
+  duration_ms: 0.2062
+  type: 'test'
+  ...
+# Subtest: U-222 challenge devil completes on activation, not on a full meter
+ok 69 - U-222 challenge devil completes on activation, not on a full meter
+  ---
+  duration_ms: 0.1966
+  type: 'test'
+  ...
+# Subtest: U-223 challenge defeat30 completes on the 30th defeat
+ok 70 - U-223 challenge defeat30 completes on the 30th defeat
+  ---
+  duration_ms: 0.26
+  type: 'test'
+  ...
+# Subtest: U-224 each challenge pays its bonus once and emits progress
+ok 71 - U-224 each challenge pays its bonus once and emits progress
+  ---
+  duration_ms: 0.389
+  type: 'test'
+  ...
+# Subtest: U-225 score event carries the new total, the points and the type
+ok 72 - U-225 score event carries the new total, the points and the type
+  ---
+  duration_ms: 0.2139
+  type: 'test'
+  ...
+# Subtest: U-226 summary reports the run and returns a copy of the defeat counters
+ok 73 - U-226 summary reports the run and returns a copy of the defeat counters
+  ---
+  duration_ms: 0.418
+  type: 'test'
+  ...
+# Subtest: U-227 reset() restores a fresh state and does not leak into the CHALLENGES template
+ok 74 - U-227 reset() restores a fresh state and does not leak into the CHALLENGES template
+  ---
+  duration_ms: 0.6845
+  type: 'test'
+  ...
+1..74
+# tests 74
+# suites 0
+# pass 70
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 304.876
+exit=1
