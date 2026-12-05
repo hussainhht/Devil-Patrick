@@ -1,4 +1,4 @@
-import { noiseSource, sampleFallback, synthesize } from './synth.js';
+import { disconnectOnEnd, noiseSource, sampleFallback, synthesize } from './synth.js';
 
 export { synthesize };
 
@@ -61,16 +61,20 @@ export class AudioEngine {
     this.listener = { x: 0, y: 0, z: 0 };
     this.forward = { x: 0, z: -1 };
     this.track = null;
-    this.musicRevision = 0;
+    this.musicUnsupported = false;
     this.decks = new Map();
     this.mood = 'normal';
     this.ambienceWanted = false;
+    this.hiddenSuspended = Boolean(globalThis.document?.hidden);
+    globalThis.document?.addEventListener('visibilitychange', () => this._syncVisibility());
   }
 
   get ready() { return this._ready; }
   get muted() { return this._muted; }
 
   async init() {
+    this.initRequested = true;
+    if (this.hiddenSuspended) return;
     if (this.initializing) return this.initializing;
     this.initializing = this._initialize();
     try {
@@ -104,12 +108,12 @@ export class AudioEngine {
         this.master.connect(compressor).connect(ctx.destination);
       }
       if (this.ctx.state !== 'running') await this.ctx.resume();
-      if (this._ready || this.ctx.state !== 'running') return;
+      if (this._ready || this.hiddenSuspended || this.ctx.state !== 'running') return;
       this._ready = true;
       this._mix(true);
       for (const [name, [file]] of Object.entries(samples)) void this._load(name, file);
       this._applyMood();
-      if (this.track) void this._switchMusic(this.track, ++this.musicRevision);
+      if (this.track) this._switchMusic(this.track);
       if (this.ambienceWanted) this.startAmbience();
     } catch {
       this._ready = false;
@@ -152,6 +156,44 @@ export class AudioEngine {
     if (this.paused === Boolean(value)) return;
     this.paused = Boolean(value);
     this._mix();
+    this._syncVisibility();
+    this._scheduleBubble();
+  }
+
+  _syncVisibility() {
+    // A game pause can outlast the hide that triggered it. Keep its suspension
+    // until the player resumes, while preserving the usual visible pause mix.
+    const suspend = Boolean(globalThis.document?.hidden) || (this.hiddenSuspended && this.paused);
+    if (suspend === this.hiddenSuspended) return;
+    this.hiddenSuspended = suspend;
+    if (suspend) {
+      this._scheduleBubble();
+      for (const deck of this.decks.values()) {
+        deck.resumePlayback ||= !deck.element.paused;
+        this._pauseDeck(deck);
+      }
+      if (this.ctx) void this.ctx.suspend().catch(() => {});
+    } else if (this.initRequested) {
+      void this._restorePlayback();
+    }
+  }
+
+  async _restorePlayback() {
+    // Queue resume even when a preceding suspend has not settled yet.
+    if (this.ctx) {
+      try { await this.ctx.resume(); } catch { return; }
+    }
+    if (this.hiddenSuspended) return;
+    if (!this.ready) await this.init();
+    if (!this.ready || this.hiddenSuspended) return;
+    for (const deck of this.decks.values()) {
+      if (deck.resumePlayback) this._playDeck(deck);
+    }
+    if (this.pendingMusicChange) {
+      this.pendingMusicChange = false;
+      this._switchMusic(this.track);
+    }
+    if (this.ambienceWanted) this.startAmbience();
   }
 
   _mix(immediate = false) {
@@ -198,7 +240,7 @@ export class AudioEngine {
   }
 
   _play(name, opts, bus) {
-    if (!this.ready || this.ctx.state !== 'running' || this.muted) return;
+    if (!this.ready || this.hiddenSuspended || this.ctx.state !== 'running' || this.muted) return;
     let output, panner;
     try {
       const ctx = this.ctx;
@@ -226,6 +268,7 @@ export class AudioEngine {
         const trim = ctx.createGain();
         trim.gain.value = sample.gain;
         source.connect(trim).connect(output);
+        disconnectOnEnd(source, trim);
         source.start(now);
         duration = sample.buffer.duration / rate;
       } else {
@@ -245,41 +288,76 @@ export class AudioEngine {
     if (track !== null && !Object.hasOwn(tracks, track)) return;
     if (this.track === track) return;
     this.track = track;
-    if (this.ready) void this._switchMusic(track, ++this.musicRevision);
-  }
-
-  async _switchMusic(track, revision) {
-    try {
-      if (track) {
-        let deck = this.decks.get(track);
-        if (!deck) {
-          const element = new Audio(audioRoot + 'music/' + tracks[track] + '.ogg');
-          element.loop = true;
-          element.preservesPitch = false;
-          const gain = this.ctx.createGain();
-          gain.gain.value = 0;
-          this.ctx.createMediaElementSource(element).connect(gain).connect(this.musicFilter);
-          deck = { element, gain, from: 0, to: 0, start: 0 };
-          this.decks.set(track, deck);
-        }
-        clearTimeout(deck.timer);
-        deck.element.playbackRate = this.mood === 'devil' ? 0.963 : 1;
-        await deck.element.play();
-        if (revision !== this.musicRevision) return;
-      }
-      for (const [key, deck] of this.decks) this._fadeDeck(deck, key === track ? 1 : 0);
-      this._tension();
-    } catch {
-      if (revision === this.musicRevision) {
-        this.track = null;
-        for (const deck of this.decks.values()) this._fadeDeck(deck, 0);
-        this._tension();
-      }
+    if (this.ready) {
+      if (this.hiddenSuspended) this.pendingMusicChange = true;
+      else this._switchMusic(track);
     }
   }
 
+  _switchMusic(track) {
+    if (this.musicUnsupported) return;
+    if (track) {
+      let deck = this.decks.get(track);
+      if (!deck) {
+        const element = new Audio();
+        if (!element.canPlayType('audio/ogg; codecs="vorbis"')) {
+          this._disableMusic();
+          return;
+        }
+        element.loop = true;
+        element.preservesPitch = false;
+        element.src = audioRoot + 'music/' + tracks[track] + '.ogg';
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0;
+        const source = this.ctx.createMediaElementSource(element);
+        source.connect(gain).connect(this.musicFilter);
+        deck = { track, element, source, gain, from: 0, to: 0, start: 0, playRevision: 0 };
+        this.decks.set(track, deck);
+      }
+      deck.element.playbackRate = this.mood === 'devil' ? 0.963 : 1;
+      this._playDeck(deck);
+    } else {
+      for (const deck of this.decks.values()) this._fadeDeck(deck, 0);
+    }
+    this._tension();
+  }
+
+  _playDeck(deck) {
+    deck.resumePlayback = false;
+    const revision = ++deck.playRevision;
+    void deck.element.play().then(() => {
+      if (revision !== deck.playRevision || this.track !== deck.track) return;
+      // Keep the outgoing music audible until its replacement can play.
+      for (const other of this.decks.values()) {
+        const target = other === deck ? 1 : 0;
+        if (other.to !== target) this._fadeDeck(other, target);
+      }
+    }).catch((error) => {
+      if (revision !== deck.playRevision || this.track !== deck.track) return;
+      if (error.name === 'NotSupportedError') this._disableMusic();
+      else this.playMusic(null);
+    });
+  }
+
+  _pauseDeck(deck) {
+    deck.playRevision++;
+    deck.element.pause();
+  }
+
+  _disableMusic() {
+    if (this.musicUnsupported) return;
+    this.musicUnsupported = true;
+    console.info('Ogg Vorbis music is unavailable. Continuing with sound effects and ambience.');
+    for (const deck of this.decks.values()) {
+      this._pauseDeck(deck);
+      deck.source.disconnect();
+      deck.gain.disconnect();
+    }
+    this.decks.clear();
+    this._tension();
+  }
+
   _fadeDeck(deck, target) {
-    clearTimeout(deck.timer);
     const now = this.ctx.currentTime;
     const current = deck.from + (deck.to - deck.from) * clamp((now - deck.start) / fadeSeconds, 0, 1);
     const param = deck.gain.gain;
@@ -287,7 +365,6 @@ export class AudioEngine {
     param.setValueAtTime(current, now);
     param.linearRampToValueAtTime(target, now + fadeSeconds);
     Object.assign(deck, { from: current, to: target, start: now });
-    if (!target) deck.timer = setTimeout(() => deck.element.pause(), fadeSeconds * 1000 + 30);
   }
 
   setMusicMood(mood) {
@@ -304,7 +381,7 @@ export class AudioEngine {
   }
 
   _tension() {
-    const active = this.mood === 'danger' && this.track !== null;
+    const active = this.mood === 'danger' && this.track !== null && !this.musicUnsupported;
     if (active === Boolean(this.tension)) return;
     const ctx = this.ctx;
     const now = ctx.currentTime;
@@ -322,6 +399,8 @@ export class AudioEngine {
       gain.gain.value = 0;
       pulse.connect(depth).connect(tremolo.gain);
       bass.connect(tremolo).connect(gain).connect(this.music);
+      disconnectOnEnd(bass, tremolo, gain);
+      disconnectOnEnd(pulse, depth);
       gain.gain.setTargetAtTime(0.17, now, 0.18);
       bass.start();
       pulse.start();
@@ -337,7 +416,11 @@ export class AudioEngine {
 
   startAmbience() {
     this.ambienceWanted = true;
-    if (!this.ready || this.bed) return;
+    if (!this.ready || this.hiddenSuspended) return;
+    if (this.bed) {
+      this._scheduleBubble();
+      return;
+    }
     const ctx = this.ctx;
     const noise = noiseSource(ctx);
     const filter = ctx.createBiquadFilter();
@@ -352,32 +435,49 @@ export class AudioEngine {
     gain.gain.value = 0;
     tide.connect(depth).connect(filter.frequency);
     noise.connect(filter).connect(gain).connect(this.ambience);
+    disconnectOnEnd(noise, filter, gain);
+    disconnectOnEnd(tide, depth);
     gain.gain.setTargetAtTime(0.22, ctx.currentTime, 0.19);
     tide.start();
     noise.start();
     this.bed = { gain, noise, tide };
-    const bubble = () => {
-      if (!this.bed) return;
-      if (!this.paused) this._play('bubble', { rate: 0.65 + Math.random(), volume: 0.18 }, this.ambience);
-      this.bubbleTimer = setTimeout(bubble, 900 + Math.random() * 2500);
-    };
-    this.bubbleTimer = setTimeout(bubble, 800 + Math.random() * 1000);
+    this._scheduleBubble();
+  }
+
+  _scheduleBubble() {
+    if (!this.bed || this.paused || this.hiddenSuspended) {
+      clearTimeout(this.bubbleTimer);
+      this.bubbleTimer = null;
+      return;
+    }
+    if (this.bubbleTimer != null) return;
+    this.bubbleTimer = setTimeout(() => {
+      this.bubbleTimer = null;
+      this._play('bubble', { rate: 0.65 + Math.random(), volume: 0.18 }, this.ambience);
+      this._scheduleBubble();
+    }, 900 + Math.random() * 2500);
   }
 
   stopAmbience() {
     this.ambienceWanted = false;
     if (!this.bed) return;
-    clearTimeout(this.bubbleTimer);
     const now = this.ctx.currentTime;
     const { gain, noise, tide } = this.bed;
     smooth(gain.gain, 0, now, 0.055);
     noise.stop(now + 0.35);
     tide.stop(now + 0.35);
     this.bed = null;
+    this._scheduleBubble();
   }
 
   update(dt) {
     if (!this.ready) return;
+    // The audio clock freezes while hidden, including an outgoing track's fade.
+    for (const deck of this.decks.values()) {
+      if (this.track !== deck.track && !deck.element.paused && deck.to === 0 && this.ctx.currentTime >= deck.start + fadeSeconds) {
+        this._pauseDeck(deck);
+      }
+    }
     for (const voice of this.voices) {
       if (voice.end > this.ctx.currentTime) continue;
       voice.output.disconnect();
@@ -390,6 +490,8 @@ export class AudioEngine {
     this.update();
     return {
       contextState: this.ctx?.state ?? 'uninitialized',
+      hiddenSuspended: this.hiddenSuspended,
+      bubbleScheduled: this.bubbleTimer != null,
       loadedSamples: this.buffers.size,
       failedSamples: [...this.failed],
       activeVoices: this.voices.size,

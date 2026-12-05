@@ -1,6 +1,14 @@
 // Each context owns its noise buffer, including contexts used for offline rendering.
 const noiseBuffers = new WeakMap();
 
+// The source and its private processing nodes share an audio-clock lifetime.
+export function disconnectOnEnd(source, ...nodes) {
+  source.onended = () => {
+    source.disconnect();
+    for (const node of nodes) node.disconnect();
+  };
+}
+
 export function noiseSource(ctx) {
   let buffer = noiseBuffers.get(ctx);
   if (!buffer) {
@@ -55,6 +63,7 @@ function render(ctx, destination, name, when, { rate = 1, volume = 1 } = {}) {
     lfo.frequency.value = hz;
     amount.gain.value = depth * pitch;
     lfo.connect(amount).connect(param);
+    disconnectOnEnd(lfo, amount);
     lfo.start(start);
     lfo.stop(start + length);
   }
@@ -66,7 +75,9 @@ function render(ctx, destination, name, when, { rate = 1, volume = 1 } = {}) {
     osc.frequency.setValueAtTime(from * pitch, start);
     osc.frequency.exponentialRampToValueAtTime(to * pitch, start + length);
     if (vibrato) wobble(osc.frequency, start, length, 9, vibrato);
-    osc.connect(envelope(start, length, gain, attack));
+    const env = envelope(start, length, gain, attack);
+    osc.connect(env);
+    disconnectOnEnd(osc, env);
     osc.start(start);
     osc.stop(start + length);
   }
@@ -79,7 +90,9 @@ function render(ctx, destination, name, when, { rate = 1, volume = 1 } = {}) {
     filter.Q.value = q;
     filter.frequency.setValueAtTime(from * pitch, start);
     filter.frequency.exponentialRampToValueAtTime(to * pitch, start + length);
-    noise.connect(filter).connect(envelope(start, length, gain, attack));
+    const env = envelope(start, length, gain, attack);
+    noise.connect(filter).connect(env);
+    disconnectOnEnd(noise, filter, env);
     noise.start(start, Math.random());
     noise.stop(start + length);
   }
@@ -94,13 +107,15 @@ function render(ctx, destination, name, when, { rate = 1, volume = 1 } = {}) {
     reed.frequency.exponentialRampToValueAtTime(to * pitch, start + length);
     wobble(reed.frequency, start, length, 12, vibrato);
     const env = envelope(start, length, gain, 0.018, length * 0.44);
-    for (const hz of formants) {
+    const filters = formants.map((hz) => {
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
       filter.frequency.value = hz;
       filter.Q.value = 3;
       reed.connect(filter).connect(env);
-    }
+      return filter;
+    });
+    disconnectOnEnd(reed, env, ...filters);
     reed.start(start);
     reed.stop(start + length);
   }
