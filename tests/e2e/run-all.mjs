@@ -73,8 +73,8 @@ for (const { name, dist, plain } of SUITES) {
     detail = `${json.passed}/${json.total} checks${failed.length ? `, failed: ${failed.join(' ')}` : ''}, ${json.errors.length} console errors`;
   } else if (json && 'stateAfterPlay' in json) {
     detail = `ok=${json.ok}, state=${json.stateAfterPlay}, loadMs=${json.loadMs}, ${json.errors.length} console errors${json.exception ? `, ${json.exception}` : ''}`;
-  } else if (json && 'geoStable' in json) {
-    detail = `${json.cycles} cycles, geometries stable=${json.geoStable}, heap +${json.heapGrowthFromCycle2MB} MB, ${json.errors.length} errors`;
+  } else if (json && 'noOrphans' in json) {
+    detail = `${json.cycles} cycles, orphan geometries=${Math.max(...json.rows.map((r) => r.orphanGeometries))}, textures stable=${json.texStable}, GPU geometries ${[...new Set(json.rows.map((r) => r.geometries))].join('/')}, heap +${json.heapGrowthFromCycle2MB} MB, ${json.errors.length} errors`;
   } else if (json) {
     detail = `ok=${json.ok}, ${(json.errors || []).length} errors`;
   }

@@ -869,5 +869,7 @@ export function createFish({ seed = 1, archetype = 'citizen' } = {}) {
     archetype: arch,
     seed,
     dispose,
+    /** Geometries this fish owns, including cached face expressions not currently shown (leak probe). */
+    ownedGeometries: () => ownedGeos,
   };
 }
