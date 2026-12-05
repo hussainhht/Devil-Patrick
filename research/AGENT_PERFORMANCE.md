@@ -5,22 +5,36 @@ and the agents' own reports in `evidence/agent-outputs/`. This file is the **lea
 AI self-assessment in part, because the lead rates its own work. The independent auditor's reviews of the same agents are in
 `audit/AGENT_REVIEWS.csv` and `audit/AGENT_COMPARISON.csv`.
 
-**Not available:** token usage and cost per task. The T3 `delegate_task` interface does not report tokens or cost to the lead, and the
-lead cannot see its own token counter. No paid API was called directly. The DeepSeek task failed on the provider's account balance and
-was **not** topped up. Durations are wall-clock times from tool-call timestamps in the session transcript (± about 1 min where noted in AGENT_TASKS).
+**Token usage (partly available).** The T3 `delegate_task` interface does not report tokens. At 16:16Z the lead found usage counters in the
+local session logs and read only those counters, not the message content: [evidence/agent-usage/token_usage_2026-12-05.json](evidence/agent-usage/token_usage_2026-12-05.json).
+
+| Task | Model | Output tokens | Input tokens (of which cached) |
+|---|---|---|---|
+| Lead, to 16:16Z | claude-opus-5-5 | 553,601 (incl. thinking) | 82.9 M (81.8 M cache reads) |
+| T-004 AC-01 | gpt-6.2-sol | 30,646 | 1.12 M (1.06 M) |
+| T-006 E-01 | gpt-6.2-astra | 17,726 | 0.95 M (0.87 M) |
+| T-008 tests | claude-sonnet-5-5 | 47,832 | 2.20 M (2.07 M cache reads) |
+| T-009 AC-02 | gpt-6.2-sol | 50,817 | 6.46 M (6.26 M) |
+| T-012 E-01b | gpt-6.2-astra | 9,743 | 1.03 M (0.98 M) |
+
+Gemini tasks (T-005, T-007, T-011) are **not available**. Their logs are SQLite stores shared with unrelated conversations, so they were not opened.
+Token schemes differ by provider, so the rows are not directly comparable.
+**Cost:** no new charges. Claude and Codex ran under existing subscription logins, and no paid API was called directly. The DeepSeek task failed on the provider's account balance,
+which was **not** topped up. Durations run from the `delegate_task` call to the completion notice. Both timestamps come from the lead session transcript and are exact to the second.
+The AGENT_TASKS times were corrected to these values at 16:18Z (LOG-019).
 
 ## 1. Who did what
 
 | Agent (role) | Provider / model | Tasks | Wall-clock | Outcome |
 |---|---|---|---|---|
 | Lead (orchestrator, main developer) | Claude Code / claude-opus-5-5 | T-001..T-003 + all integration. Most game code: core, player + model, NPC behaviour, world + houses, camera, collisions, rules, FX, UI. E2E tests (smoke, gameplay, UI, regressions, soak), tools, records | whole session (≈13:23Z–) | Working game. Introduced 31 of 35 recorded bugs (it wrote most of the code) |
-| Research Auditor (AC-01, AC-02) | codex / gpt-6.2-sol (high) | T-004, T-009 | 9 m 57 s; 26 m 06 s | Both done. Rubric, requirement review (9 additions adopted), independent dist build + e2e, verdict *accept with conditions*, found 4 real defects (BUG-106..109) |
-| Researcher (R-01) | antigravity / gemini-4-neon (high) | T-005 | 6 m 45 s | Done. Licences and sources correct. One wrong claim about how Kenney download URLs work |
-| Audio Engineer (E-01, E-01b) | codex / gpt-6.2-astra (high) | T-006, T-012 | ≈8 m 55 s; 5 m 54 s | Both done. Exact API, 27 sounds, offline-render test. Its code had 3 issues found later by the reviewer, which it then fixed itself (T-012) |
-| Modeller (E-02 fish) | antigravity / gemini-4-neon (high) | T-007 | 29 m 28 s | Done. 7 fish archetypes with rigs and expressions. Caused an interference incident (edited files during a lead test run, BUG-006). Needed a small IP guard from the lead |
-| Test Engineer | claudeAgent / claude-sonnet-5-5 | T-008 | 5 m 37 s | Done. 74 unit tests, run-all runner, TEST_PLAN. Found 3 real bugs in lead code and 1 tooling bug, and correctly criticised 4 weak lead e2e checks |
-| Code Reviewer (CR-01) | deepseek-harness / deepseek-v4-pro | T-010 | ≈30 s | **Failed (provider):** "Insufficient Balance". 3 delegate calls failed before that on the model-id format |
-| Code Reviewer (CR-01b) | antigravity / gemini-4-carbon (high) | T-011 | 17 m 34 s | Done. 16 confirmed + 2 suspected findings, all with file:line and a failure scenario. None were false positives on lead review |
+| Research Auditor (AC-01, AC-02) | codex / gpt-6.2-sol (high) | T-004, T-009 | 12 m 11 s; 26 m 06 s | Both done. Rubric, requirement review (9 additions adopted), independent dist build + e2e, verdict *accept with conditions*, found 4 real defects (BUG-106..109) |
+| Researcher (R-01) | antigravity / gemini-4-neon (high) | T-005 | 7 m 30 s | Done. Licences and sources correct. One wrong claim about how Kenney download URLs work |
+| Audio Engineer (E-01, E-01b) | codex / gpt-6.2-astra (high) | T-006, T-012 | 8 m 34 s; 5 m 54 s | Both done. Exact API, 27 sounds, offline-render test. Its code had 3 issues found later by the reviewer, which it then fixed itself (T-012) |
+| Modeller (E-02 fish) | antigravity / gemini-4-neon (high) | T-007 | 30 m 13 s | Done. 6 citizen body types + tough + police variants, with rigs and expressions. Caused an interference incident (edited files during a lead test run, BUG-006). Needed a small IP guard from the lead |
+| Test Engineer | claudeAgent / claude-sonnet-5-5 | T-008 | 5 m 58 s | Done. 74 unit tests, run-all runner, TEST_PLAN. Found 3 real bugs in lead code and 1 tooling bug, and correctly criticised 4 weak lead e2e checks |
+| Code Reviewer (CR-01) | deepseek-harness / deepseek-v4-pro | T-010 | 21 s | **Failed (provider):** "Insufficient Balance". 3 delegate calls failed before that on the model-id format |
+| Code Reviewer (CR-01b) | antigravity / gemini-4-carbon (high) | T-011 | 17 m 33 s | Done. 16 confirmed + 2 suspected findings, all with file:line and a failure scenario. None were false positives on lead review |
 
 **Task success rate (delegated):** 8 of 9 delegated tasks done (T-004..T-012) = **88.9 %**. The failure, T-010, was caused by the environment
 (provider billing), not model output. There were 12 `delegate_task` calls in total: 3 were rejected before any task started (model-id format), 9 started a task, and 8 of those succeeded.
@@ -45,7 +59,14 @@ Cases where one agent corrected another:
 - **Reviewer (Gemini) -> lead and Codex:** 18 findings. The lead fixed 15. The 3 in Codex's audio code went back to Codex, which fixed them.
 - **Lead -> Gemini modeller:** added a guard against one fish accessory combination (puffer body + sailor hat) that read as too close to an existing franchise character.
 - **Lead -> Gemini researcher:** corrected the claimed Kenney download URL pattern. Downloads go through a signed endpoint.
-- **Lead -> itself:** mistakes M-L01..M-L06 (future-dated timestamps twice; model-id transcription; a test that aimed away from its target; an inverted soak-bot aim; a regression check that did not discriminate). Each was found by the lead and recorded in DEVELOPMENT_LOG.
+- **Lead -> itself:** numbered mistakes M-L01..M-L08:
+  - wrong timestamps four times: three future-dated (M-L01, M-L05, M-L07), plus one set of run times written from memory (M-L08);
+  - mental arithmetic in totals (M-L02);
+  - the copyright decision taken in Phase 3 instead of Phase 1 (M-L03);
+  - a model id copied wrongly from the capability listing (M-L04);
+  - a regression check that did not discriminate (M-L06).
+
+  Unnumbered slips of the same kind: an e2e check that aimed away from its target, and an inverted soak-bot aim. The lead found each one itself and recorded it in DEVELOPMENT_LOG.
 
 ## 3. Disagreements and how they were resolved
 
@@ -87,4 +108,4 @@ Cases where one agent corrected another:
 | Gemini gemini-4-neon (research) | 4 | 4 | 4 | 4 | One unverified technical claim presented as verified |
 | Gemini gemini-4-neon (fish) | 4 | 3 | 4 | 5 | Good models. Edited files while the lead was testing, which caused BUG-006; its brief did not forbid that, which was partly the lead's fault |
 | DeepSeek v4-pro (reviewer) | – | – | – | 0 | No output (provider billing) |
-| Claude Opus 5.5 (lead, self) | 3 | 4 | 4 | – | Most bugs, as main author. 6 recorded own mistakes. Self-rating; see the auditor for an independent view |
+| Claude Opus 5.5 (lead, self) | 3 | 4 | 4 | – | Most bugs, as main author. 8 recorded own mistakes (4 of them timestamp errors). Self-rating; see the auditor for an independent view |

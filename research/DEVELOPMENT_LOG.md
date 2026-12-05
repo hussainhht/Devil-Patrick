@@ -173,3 +173,72 @@ Fields per entry: phase · agent · task id · action · tools · reason · expe
 - **Soak harness.** `tests/e2e/soak.mjs` is a seeded in-page bot that plays in real time and fights, plus 3 crowded samples of +20 NPCs. A first 40 s trial showed the bot's aim was inverted
   (yaw + PI; lead mistake, fixed). A 45 s trial gave 59.4 fps avg and p99 17.3 ms. Three frames went over 50 ms, during NPC spawn bursts. A noted limitation: each fish builds its own geometry.
 - Bugs: BUG-105..BUG-127 recorded (BUG-110..127 = CR-001..CR-018). Fix attempts FA-104..FA-111.
+
+### LOG-018 · 2026-12-05T15:45–16:13Z · Phase 6 · Lead · Final polish, game-code freeze, acceptance runs, final reports
+- **Visual tuning (screenshot-driven).** The sand read as near-white in the final screenshots. The terrain material now uses a warmer base colour, and
+  the caustic strength on the terrain is reduced by 25 % through a new `gain` parameter of `applyCaustics`. Before/after: `evidence/screenshots/dev/visual-tuning/`.
+- **Shader warm-up.** A probe (`spawncost`) showed that the first appearance of a fish type caused a 41–107 ms frame (shader compilation).
+  At boot the game now spawns one citizen, one tough and one police fish, calls `renderer.compile`, and removes them. After this change a probe showed 0 new
+  shader programs when fish spawn. There was no A/B run of the warm-up on its own (LIMITATIONS §3).
+- **Test runner.** `run-all.mjs` now also runs the regression suite, the audio checks and (after 55d48c4) the leak probe.
+  - **Tooling problem:** the Bash tool turned the two characters backslash + `n` inside a Python heredoc into a real newline. That newline was written into
+    `split('\n')` in run-all.mjs and broke the file. Fixed by building the backslash with `chr(92)`. Edits that contain backslashes should be made with the Edit tool.
+    It happened once more while this entry was being written (16:13Z): the same text came out as a line break. It was fixed with the Edit tool.
+- **Game code frozen at `ce6a8da` (15:51:31Z).** Later commits change only tests, tools and documents. The production bundle hash is the same on every rebuild (PERFORMANCE_REPORT).
+- **Acceptance runs on the frozen code (TR-017..TR-023):**
+  - run-all pass (15:49:54Z, run on the same code just before the commit);
+  - 300 s soak on the production build: avg 58.8 fps, p99 33.3 ms, 0 errors; AC-02 condition 4 met;
+  - regressions R10–R12 added (proximity notice, corpse re-hit, corpse cap); 12/12;
+  - leak probe over 10 forced-GC cycles: GPU resources stable, heap +0.33 MB;
+  - perf probe P02 (60.0 fps) and uncapped probe P03 (94.2 fps normal; 56.4 fps with 56 NPCs);
+  - 48 s gameplay video with 6 extracted frames; final fixed-view screenshots.
+- **Frame extraction hang.** The first frame-extraction script seeked a `<video>` served from a local file server. It did not finish within 120 s, so the lead stopped it (16:04:23Z).
+  The likely cause, not confirmed, is that the server did not support HTTP range requests, so seeking never completed. The second version loaded the file as a blob URL and finished in 12 s.
+- **Process lapse: ad-hoc scripts deleted after use.** The uncapped-fps and frame-extraction scripts were run from the repo root and deleted.
+  They were recovered verbatim from the session transcript into `evidence/scripts/` so the method can be checked.
+- **Reports written:** PERFORMANCE_REPORT, VISUAL_QUALITY_REPORT, CODE_QUALITY_REPORT, LIMITATIONS, TECHNICAL_DECISIONS, README. Checking each claim
+  against the code or the evidence before committing found 10+ factual errors in the lead's own drafts. Examples:
+  - "7 fish archetypes" (actually 6 body types + tough + police);
+  - collider test count 26 (actually 17);
+  - "about 10 % of frames" missed a vsync (actually 1 %);
+  - a "no stuck NPC in soak" claim that no test measured.
+  All were corrected before commit.
+- **AI MISTAKE M-L07 (record-keeping, third time).** Six SKILLS_LOG rows were first written with the time 16:12:00Z, but `date -u` showed 16:09:38Z, so the time was in the future.
+  They were corrected to 16:09:38Z before commit.
+- **AI MISTAKE M-L08 (record-keeping).** In TEST_RESULTS, the `executed_utc` values for TR-019..TR-022 were first written from memory. They were 36–51 s later than the real times.
+  Before commit they were checked against the tool-call times in the transcript and corrected.
+  **Lesson:** "always run `date -u`" is not enough. Every time written into a record must be copied from a primary source (tool output, file timestamp, transcript), never recalled.
+
+### LOG-019 · 2026-12-05T16:13–16:20:03Z · Phase 7 · Lead · Record audit against primary sources; token data found
+- **Records checked against primary sources (transcript, git, file times).**
+  - The `executed_utc` values for TR-019..TR-022 were corrected (M-L08, LOG-018).
+  - The AGENT_TASKS `assigned_utc`/`completed_utc` values for 7 tasks were replaced with the `delegate_task` call time and the T3 completion-notice time from the
+    transcript. Old values, which differed by 1 s to 107 s:
+    - T-004 13:27:49/13:37:46;
+    - T-005 13:27:49/13:34:34;
+    - T-006 13:44:05/13:53:00;
+    - T-007 13:44:05/14:13:33;
+    - T-008 14:18:25/14:24:02;
+    - T-010 14:29:30/14:30:00;
+    - T-011 assigned 14:30:10.
+
+    Two rows (T-010, T-011) had the task assigned *before* the call was made. The durations in AGENT_PERFORMANCE were recomputed; the sum is 114.3 min.
+- **Token usage is partly measurable.** The local session logs hold usage counters for the lead and T-008 (Claude Code transcripts) and for the four Codex tasks (Codex rollouts).
+  Only the counters were read, not the content. They are saved to `evidence/agent-usage/token_usage_2026-12-05.json`. The Gemini logs are SQLite stores shared with unrelated
+  conversations, so they were not opened. This replaces the earlier "tokens unavailable" statements in AGENT_PERFORMANCE and LIMITATIONS.
+  EXPERIMENT_PROTOCOL §5 predicted that tokens would be unavailable. That was only true of the T3 interface.
+- **Human-interventions search.** The transcript has one more user-role message: "Continue where you left off." at 15:23:58Z. It may be human or a T3 auto-resume,
+  so it is recorded as a *possible* human message (HUMAN_INTERVENTIONS #2). It gave no direction.
+- **Stale records closed.**
+  - FA-112..FA-114 close the fix attempts left as "pending" or "planned" (BUG-003, BUG-007, BUG-006).
+  - The A-007 font licences were confirmed against the package LICENSE files: Luckiest Guy Apache-2.0, Fredoka OFL-1.1.
+  - Two CSV fields with stray quotes in ASSET_SOURCES were made RFC-4180 valid. The text is unchanged.
+- **AC-02 condition 3, first half (notifications must not cover the avatar or target).** No explicit check had been recorded.
+  The final run-all screenshots `gameplay_devil.png` (HEAT + CHALLENGE + DEVIL toasts together) and `gameplay_slam.png` (HEAT + POLICE + HEAT) show the toast stack in the top band.
+  It does not overlap the avatar or the target fish. The code caps the stack at 3 messages, anchored at 12 % from the top. This is screenshot evidence only; there is no automated assertion.
+- **EXPERIMENT_METRICS.csv filled** (55 rows). Every value is computed from the CSVs, git, the evidence files or the transcript.
+- **AI MISTAKE M-L09 (record-keeping, fourth time).** The lead again wrote unmeasured times while making the corrections above.
+  - The HUMAN_INTERVENTIONS heading said 16:18Z, but `date -u` showed 16:17:08Z.
+  - AGENT_PERFORMANCE said "corrected at 16:19Z", but it was 16:18:17Z.
+
+  Both were caught at once by the `date -u` in the same command, and fixed. Since then, every time written goes through a shell variable taken from `date -u` in the same command.

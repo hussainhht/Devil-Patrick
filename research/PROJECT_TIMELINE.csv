@@ -28,3 +28,16 @@ timestamp_utc,phase,event_id,agent,model,event,status,evidence
 2026-12-05T15:33:31Z,5,EV-026,lead,claude-opus-5-5,"Full suite pass on merged build: unit 74/74, gameplay 17/17, smoke, UI 9/9, audio-check, audio-visibility",success,research/evidence/test-outputs/lead-dev/010_summary.txt
 2026-12-05T15:39:30Z,5,EV-027,lead,claude-opus-5-5,"Regression e2e run on pre-fix code: 1/9 (R6 v1 non-discriminating, mistake M-L06); post-fix 9/9",success,research/evidence/test-outputs/lead-dev/010_regressions_prefix_8f60109.json
 2026-12-05T15:43:03Z,5,EV-028,lead,claude-opus-5-5,main fast-forwarded to b796b5d (all review fixes + regression/soak tests),milestone,git log
+2026-12-05T15:49:54Z,6,EV-029,lead,claude-opus-5-5,run-all on production build of the final game-code candidate: all suites pass,success,research/evidence/test-outputs/run-all_2026-12-05T15-49-54-798Z_summary.json
+2026-12-05T15:51:31Z,6,EV-030,lead,claude-opus-5-5,"Game code frozen (ce6a8da): sand/caustic tuning, NPC shader warm-up, run-all extension",milestone,git log
+2026-12-05T15:57:17Z,6,EV-031,lead,claude-opus-5-5,"Acceptance soak 300 s on production build: pass, 0 errors (AC-02 condition 4)",success,research/evidence/test-outputs/soak_final/soak.json
+2026-12-05T15:58:04Z,6,EV-032,lead,claude-opus-5-5,Regression suite R1-R12: 12/12,success,research/evidence/test-outputs/lead-dev/011_regressions_12.json
+2026-12-05T15:58:39Z,6,EV-033,lead,claude-opus-5-5,"Leak probe 10 cycles: GPU resources stable, heap +0.33 MB",success,research/evidence/test-outputs/lead-dev/011_leak_probe_dev.json
+2026-12-05T15:59:11Z,6,EV-034,lead,claude-opus-5-5,Tests/tools (55d48c4) and docs (6effebc) committed; dev-polish merged into main (b9424d5),milestone,git log
+2026-12-05T15:59:55Z,6,EV-035,lead,claude-opus-5-5,Performance probe P02 (production build): 60.0 fps,success,research/evidence/performance-data/P02_perf_final_dist.json
+2026-12-05T16:00:52Z,6,EV-036,lead,claude-opus-5-5,"Uncapped frame-rate probe P03: 94.2 fps normal, 56.4 fps with 56 NPCs",success,research/evidence/performance-data/P03_uncapped_dist.json
+2026-12-05T16:02:03Z,6,EV-037,lead,claude-opus-5-5,"Gameplay video recorded (48.4 s WebM, 0 page errors)",success,research/evidence/recordings/
+2026-12-05T16:04:23Z,6,EV-038,lead,claude-opus-5-5,Frame extraction v1 hung (>120 s) and was stopped; v2 (blob URL) extracted 6 frames at 16:04:44Z,repeat,research/evidence/scripts/extract_frames.mjs
+2026-12-05T16:05:10Z,6,EV-039,lead,claude-opus-5-5,"Final fixed-view screenshots (street, homes, dunes, crowd) on production build",success,research/evidence/screenshots/final/
+2026-12-05T16:08:41Z,7,EV-040,lead,claude-opus-5-5,"Final reports drafted: PERFORMANCE, VISUAL_QUALITY, CODE_QUALITY, LIMITATIONS (claims checked against code/evidence; 10+ corrections)",success,research/
+2026-12-05T16:13:41Z,7,EV-041,lead,claude-opus-5-5,LOG-018 written; record-keeping mistakes M-L07 and M-L08 logged and corrected,success,research/DEVELOPMENT_LOG.md

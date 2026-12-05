@@ -1,1 +1,55 @@
 metric,category,value,unit,data_type,denominator,notes,timestamp_utc
+experiment_start,time,2026-12-05T13:22:33Z,UTC,measured,,First (only confirmed) human prompt; transcript timestamp,2026-12-05T16:19:33Z
+time_to_first_playable,time,55.2,min,measured,,Start -> cp-03-first-playable commit fac8a38 (14:17:42Z),2026-12-05T16:19:33Z
+time_to_game_code_freeze,time,149.0,min,measured,,Start -> ce6a8da (15:51:31Z); later commits change tests/tools/records only,2026-12-05T16:19:33Z
+delegated_task_wall_clock_sum,time,114.3,min,measured,9 tasks,"Sum of delegate_task call -> completion notice (AGENT_TASKS); tasks overlapped, so this is not elapsed time",2026-12-05T16:19:33Z
+longest_delegated_task,time,30.2,min,measured,,T-007 fish models (Gemini gemini-4-neon),2026-12-05T16:19:33Z
+requirements_total,requirements,66,count,measured,,"REQUIREMENTS.csv: 57 lead rows + 9 auditor additions (R-X01..R-X09); 65 Must, 1 Should",2026-12-05T16:19:33Z
+requirements_deviated_policy,requirements,5,count,measured,66,"R-P01, R-W02..R-W05 replaced by original designs (RC-001, RC-002); count as non-passes",2026-12-05T16:19:33Z
+requirements_adapted,requirements,2,count,measured,66,"R-U01, R-X01 show-specific text replaced by neutral text (RC-003)",2026-12-05T16:19:33Z
+requirements_verified_AC02,requirements,36,count,auditor,64,Auditor AC-02 at cp-03: 36 verified / 15 partial / 5 deviated / 8 pending (56.25 %); final figure in audit/REQUIREMENT_VERIFICATION.csv,2026-12-05T16:19:33Z
+bugs_total,bugs,35,count,measured,,BUG_REPORT.csv,2026-12-05T16:19:33Z
+bugs_fixed,bugs,33,count,measured,35,Verified by test or re-run (verification_evidence column),2026-12-05T16:19:33Z
+bugs_not_reproducible,bugs,1,count,measured,35,BUG-005 NaN bounding sphere; root cause unconfirmed,2026-12-05T16:19:33Z
+bugs_mitigated,bugs,1,count,measured,35,BUG-006 dev-server reload during concurrent edits (process),2026-12-05T16:19:33Z
+bugs_open,bugs,0,count,measured,35,,2026-12-05T16:19:33Z
+bugs_by_severity,bugs,critical 1; high 3; medium 8; low 18; nit 5,count,measured,35,Severity assigned by the finder,2026-12-05T16:19:33Z
+bugs_introduced_by_lead,bugs,31,count,measured,35,Plus 3 by the Codex audio engineer and 1 process bug,2026-12-05T16:19:33Z
+bugs_found_by_other_agent,bugs,26,count,measured,35,"74.3 %: found by an agent other than the one that introduced them (Gemini reviewer 18, Sonnet tester 4, Codex auditor 4)",2026-12-05T16:19:33Z
+bug_fix_attempt_records,bugs,22,count,measured,,BUG_FIX_ATTEMPTS.csv incl. 3 closure records (FA-112..114),2026-12-05T16:19:33Z
+regression_checks_failing_on_prefix_code,bugs,8,count,measured,9,"R1-R9 on pre-fix commit 8f60109: 1/9 pass (after fixing non-discriminating R6, mistake M-L06)",2026-12-05T16:19:33Z
+unit_tests,tests,74,count,measured,74 pass,node:test; written by T-008 (Sonnet); 71/74 at first run = 3 real bugs,2026-12-05T16:19:33Z
+e2e_gameplay_checks,tests,17,count,measured,17 pass,tests/e2e/gameplay.mjs,2026-12-05T16:19:33Z
+e2e_ui_checks,tests,9,count,measured,9 pass,tests/e2e/ui-screens.mjs,2026-12-05T16:19:33Z
+e2e_regression_checks,tests,12,count,measured,12 pass,tests/e2e/regressions.mjs,2026-12-05T16:19:33Z
+audio_cues_checked,tests,27,count,measured,27 pass,"audio-check.mjs (+9 decoded samples, 18 offline renders); audio-visibility 5 scenarios pass",2026-12-05T16:19:33Z
+soak_duration,tests,300,s,measured,,"Production build, real-time bot; 0 page/console errors",2026-12-05T16:19:33Z
+test_result_records,tests,31,count,measured,,"TEST_RESULTS.csv: PASS 22, FAIL 5 (first runs that exposed defects in code, a test or the test config; all later re-run to pass), INFO 2, PARTIAL 1, EXPECTED FAIL 1 (pre-fix regression run)",2026-12-05T16:19:33Z
+human_prompts_confirmed,autonomy,1,count,measured,,The experiment stimulus,2026-12-05T16:19:33Z
+human_messages_possible,autonomy,1,count,measured,,"""Continue where you left off."" 15:23:58Z; may be a T3 auto-resume; origin unverified",2026-12-05T16:19:33Z
+human_approvals,autonomy,0,count,measured,,No permission prompts; full-access mode,2026-12-05T16:19:33Z
+delegate_task_calls,autonomy,12,count,measured,,Before the final audit gate,2026-12-05T16:19:33Z
+delegated_tasks_started,autonomy,9,count,measured,12 calls,3 calls rejected (DeepSeek model-id format),2026-12-05T16:19:33Z
+delegated_tasks_succeeded,autonomy,8,count,measured,9,88.9 %; T-010 failed on provider balance,2026-12-05T16:19:33Z
+providers_used,autonomy,codex; antigravity; claudeAgent (+deepseek-harness attempted),list,measured,,"Models: gpt-6.2-sol, gpt-6.2-astra, gemini-4-neon, gemini-4-carbon, claude-sonnet-5-5; lead claude-opus-5-5",2026-12-05T16:19:33Z
+lead_tool_calls,autonomy,408,count,measured,,"Unique tool_use ids in the lead transcript at ~16:15Z; Bash 297, Read 41, Write 35, delegate_task 12",2026-12-05T16:19:33Z
+lead_recorded_mistakes,autonomy,8,count,measured,,M-L01..M-L08 in DEVELOPMENT_LOG; 4 are timestamp errors,2026-12-05T16:19:33Z
+tokens_lead_output,resources,553601,tokens,measured,,"claude-opus-5-5, to ~16:16Z, incl. thinking; evidence/agent-usage/token_usage_2026-12-05.json",2026-12-05T16:19:33Z
+tokens_lead_input,resources,82940907,tokens,measured,,"768 uncached + 1,090,880 cache-write + 81,849,259 cache-read",2026-12-05T16:19:33Z
+tokens_codex_total,resources,9674954,tokens,measured,4 tasks,"T-004 1,154,648; T-006 971,253; T-009 6,509,844; T-012 1,039,209 (input incl. cached + output)",2026-12-05T16:19:33Z
+tokens_sonnet_output,resources,47832,tokens,measured,,"T-008; input 2,204,434 (mostly cache reads)",2026-12-05T16:19:33Z
+tokens_gemini,resources,unavailable,tokens,unavailable,,SQLite logs shared with unrelated conversations; not opened,2026-12-05T16:19:33Z
+new_monetary_cost,resources,0,USD,measured,,No purchases or top-ups; existing subscriptions only; API-price equivalent not computed,2026-12-05T16:19:33Z
+source_files,resources,26,count,measured,,"src/**/*.js, 6,668 lines; tests 1,840 lines",2026-12-05T16:19:33Z
+git_commits,resources,21,count,measured,,"At HEAD b9424d5 before close-out commits; local only, no push",2026-12-05T16:19:33Z
+build_size_total,resources,7.2,MB,measured,,dist/: music 6.45 MB; JS 752 kB (204 kB gzip),2026-12-05T16:19:33Z
+evidence_files,resources,160,count,measured,,research/evidence before close-out additions; 91 screenshots,2026-12-05T16:19:33Z
+fps_normal_play,performance,60.0,fps,measured,,"P02, production build, vsync 60 Hz, 1280x720, high quality",2026-12-05T16:19:33Z
+frame_time_p95,performance,17.0,ms,measured,,P02,2026-12-05T16:19:33Z
+fps_uncapped_normal,performance,94.2,fps,measured,,"P03, vsync and frame limit off",2026-12-05T16:19:33Z
+fps_uncapped_56_npcs,performance,56.4,fps,measured,,"P03, 666 draw calls",2026-12-05T16:19:33Z
+soak_avg_fps,performance,58.8,fps,measured,17643 frames,"300 s soak, up to 97 NPCs; p99 33.3 ms",2026-12-05T16:19:33Z
+load_to_playable,performance,3.4,s,measured,,P02 production build (dev server cp-03: 5.3 s),2026-12-05T16:19:33Z
+heap_growth_10_cycles,performance,0.33,MB,measured,,Leak probe cycle 2 -> 10; GPU geometries/textures constant,2026-12-05T16:19:33Z
+initial_quality_scores_AC02,quality,visual 6; character 8; environment 7; gameplay 7; movement 6; animation 6; combat 8; NPC 7; physics 6; UI 6; audio unavailable; performance 7; stability 7; code 7; maintainability 5; compliance 5,score 1-10,auditor,16 categories,"audit/INITIAL_QUALITY_ASSESSMENT.md (Codex gpt-6.2-sol, cp-03)",2026-12-05T16:19:33Z
+final_quality_scores,quality,pending final audit gate,score 1-10,auditor,16 categories,audit/FINAL_QUALITY_ASSESSMENT.md,2026-12-05T16:19:33Z

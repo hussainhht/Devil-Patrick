@@ -1,0 +1,29 @@
+{
+  "note": "Uncapped frame rate: Chrome --disable-gpu-vsync --disable-frame-rate-limit, production build, 1280x720, quality high",
+  "scenes": [
+    {
+      "name": "town, 16 NPCs, running",
+      "crowd": 0,
+      "frames": 905,
+      "avgFps": 94.2,
+      "p50": 9.4,
+      "p95": 17.2,
+      "p99": 33.5,
+      "npcs": 16,
+      "calls": 265,
+      "triangles": 498670
+    },
+    {
+      "name": "crowd: +40 NPCs around player, fighting",
+      "crowd": 40,
+      "frames": 515,
+      "avgFps": 56.4,
+      "p50": 16.8,
+      "p95": 34.7,
+      "p99": 35.9,
+      "npcs": 56,
+      "calls": 666,
+      "triangles": 638430
+    }
+  ]
+}

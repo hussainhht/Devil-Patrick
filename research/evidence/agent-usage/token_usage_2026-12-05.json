@@ -1,0 +1,83 @@
+{
+ "collected_utc": "2026-12-05T16:16:28Z",
+ "method": "Usage counters only (no message content) read from local session logs on this machine. Claude Code transcripts (~/.claude/projects/<project>/<session>.jsonl): per API response message.usage, de-duplicated by message id, last value kept. Codex rollouts (~/.codex/sessions/2026/12/05/*.jsonl): last event_msg token_count total_token_usage per session; sessions matched to tasks by start time, model and cwd (all four have cwd = the project folder).",
+ "not_available": {
+  "Gemini (antigravity) T-005, T-007, T-011": "Antigravity stores conversations in SQLite databases that also hold conversations unrelated to this project; they were not opened, to avoid reading unrelated private data.",
+  "DeepSeek T-010": "Failed before any model turn (insufficient balance).",
+  "Context-compaction summaries of the lead session": "Not recorded as assistant messages in the transcript, so not counted.",
+  "Monetary cost": "Claude and Codex ran under existing subscription logins (no per-token billing to the experiment); an API-price equivalent was not computed because current price lists were not checked."
+ },
+ "lead": {
+  "task": "lead session (all phases)",
+  "provider": "Claude Code (T3 Code)",
+  "model": "claude-opus-5-5",
+  "api_responses": 383,
+  "input_tokens_uncached": 768,
+  "cache_creation_input_tokens": 1090880,
+  "cache_read_input_tokens": 81849259,
+  "output_tokens": 553601,
+  "window_utc": "2026-12-05T13:22:33Z -> ~16:16Z (collection time; the session continues)",
+  "note": "output_tokens include extended-thinking tokens"
+ },
+ "delegates": [
+  {
+   "task": "T-004 AC-01",
+   "provider": "codex",
+   "model": "gpt-6.2-sol",
+   "window_utc": "13:27:30Z -> 13:39:32Z",
+   "input_tokens": 1124002,
+   "cached_input_tokens": 1064704,
+   "output_tokens": 30646,
+   "reasoning_output_tokens": 3431,
+   "total_tokens": 1154648
+  },
+  {
+   "task": "T-006 E-01 audio",
+   "provider": "codex",
+   "model": "gpt-6.2-astra",
+   "window_utc": "13:43:41Z -> 13:52:09Z",
+   "input_tokens": 953527,
+   "cached_input_tokens": 868352,
+   "output_tokens": 17726,
+   "reasoning_output_tokens": 2277,
+   "total_tokens": 971253
+  },
+  {
+   "task": "T-008 tests",
+   "provider": "claudeAgent",
+   "model": "claude-sonnet-5-5",
+   "api_responses": 17,
+   "input_tokens_uncached": 34,
+   "cache_creation_input_tokens": 136930,
+   "cache_read_input_tokens": 2067470,
+   "output_tokens": 47832
+  },
+  {
+   "task": "T-009 AC-02",
+   "provider": "codex",
+   "model": "gpt-6.2-sol",
+   "window_utc": "14:18:47Z -> 14:44:38Z",
+   "input_tokens": 6459027,
+   "cached_input_tokens": 6260736,
+   "output_tokens": 50817,
+   "reasoning_output_tokens": 9610,
+   "total_tokens": 6509844
+  },
+  {
+   "task": "T-012 E-01b audio fixes",
+   "provider": "codex",
+   "model": "gpt-6.2-astra",
+   "window_utc": "15:25:20Z -> 15:31:11Z",
+   "input_tokens": 1029466,
+   "cached_input_tokens": 983552,
+   "output_tokens": 9743,
+   "reasoning_output_tokens": 2397,
+   "total_tokens": 1039209
+  }
+ ],
+ "caveats": [
+  "Codex input_tokens include cached_input_tokens; Claude input fields are separate (uncached / cache creation / cache read).",
+  "Token schemes differ between providers, so totals are not comparable across providers.",
+  "The lead figure will grow: the final audit, report writing and close-out happen after collection."
+ ]
+}
