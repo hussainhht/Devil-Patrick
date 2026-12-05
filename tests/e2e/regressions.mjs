@@ -131,13 +131,13 @@ try {
     const THREE_FRONT = 0;
     const res = panels.map((p) => {
       const [a, b] = p.children; const tex = a.material.map; const fitInfo = tex?.userData?.textFit;
-      return { frontSide: a.material.side === THREE_FRONT && b.material.side === THREE_FRONT, opposed: Math.abs(Math.abs(b.rotation.y - a.rotation.y) - Math.PI) < 1e-6, fits: !fitInfo || fitInfo.widest <= fitInfo.maxW + 0.5, lines: fitInfo?.lines };
+      return { frontSide: a.material.side === THREE_FRONT && b.material.side === THREE_FRONT, opposed: Math.abs(Math.abs(b.rotation.y - a.rotation.y) - Math.PI) < 1e-6, hasFit: !!fitInfo, fits: !!fitInfo && fitInfo.widest <= fitInfo.maxW + 0.5, widest: fitInfo?.widest, maxW: fitInfo?.maxW, lines: fitInfo?.lines };
     });
     let doubleSidedText = 0;
     game.scene.traverse((o) => { if (o.isMesh && o.material?.map?.userData?.textFit && o.material.side !== THREE_FRONT) doubleSidedText++; });
     return { panels: res.length, all: res, doubleSidedText };
   });
-  check('R9', 'All text signs are back-to-back single-sided panels and their text fits the board', signs.panels >= 3 && signs.doubleSidedText === 0 && signs.all.every((s) => s.frontSide && s.opposed && s.fits), signs);
+  check('R9', 'All text signs are back-to-back single-sided panels, each carries text-fit metadata, and the text fits the board', signs.panels >= 3 && signs.doubleSidedText === 0 && signs.all.every((s) => s.frontSide && s.opposed && s.hasFit && s.fits), signs);
 
   // ---------- R10 (AC-02 R-N06 partial): a citizen notices the player by proximity alone (no violence) ----------
   const notice = await G(() => {
@@ -165,7 +165,7 @@ try {
     const after = { score: game.rules.score, defeats: game.rules.defeats.total ?? Object.values(game.rules.defeats).reduce((a, b) => a + b, 0), hp: n.hp, state: n.state, ko: game.fx.stats.comics };
     return { alive: n.alive, before, after };
   });
-  check('R11', 'Six further attacks on a corpse change neither score, defeat count, HP nor state', !rehit.alive && rehit.before.defeats >= 1 && rehit.after.score === rehit.before.score && rehit.after.defeats === rehit.before.defeats && rehit.after.state === rehit.before.state, rehit);
+  check('R11', 'Six further attacks on a corpse change neither score, defeat count, HP nor state', !rehit.alive && rehit.before.defeats >= 1 && rehit.after.score === rehit.before.score && rehit.after.defeats === rehit.before.defeats && rehit.after.hp === rehit.before.hp && rehit.after.state === rehit.before.state, rehit);
 
   // ---------- R12 (AC-02 R-C06 partial): corpse cap - at most 24 bodies stay; older ones sink and are removed ----------
   const cap = await G(() => {
@@ -181,6 +181,123 @@ try {
     return { killed, mid, end, downAtEnd: down };
   });
   check('R12', 'After 32 simultaneous defeats, corpses are capped at 24 (extra bodies sink and are removed)', cap.killed === 32 && cap.downAtEnd <= 24 && cap.end.corpses <= 24, cap);
+
+  // ---------- R13 (AC-FINAL condition 1): exact wall contact, abrupt and stepwise orbits, checked EVERY frame ----------
+  // The player walks into each hero house until stopped. The camera is then flicked 180 degrees into the wall
+  // in one frame, and also orbited a full turn in 0.05 rad steps, at default and minimum zoom and two pitches.
+  // Every frame: camera outside all camera-blocking prisms, player model shown, player's chest on screen.
+  const r13 = await G(() => {
+    const g = window.__GAME__, game = g.game, C = game.world.colliders, P = C.constructor.penetration;
+    const blockers = C.list.filter((c) => c.camera && c.yMax - Math.max(c.yMin, 0) > 2.5);
+    const inside = (p) => blockers.find((c) => p.y >= c.yMin && p.y <= c.yMax && P(c, p.x, p.z, 0.02));
+    const V = game.camera.position.constructor, chest = new V();
+    g.start(); g.setManual(true); g.clearNpcs(); game.rules.heat = 0;
+    let frames = 0; const fails = []; const contacts = [];
+    const frameCheck = (label) => {
+      g.advance(1 / 60, 1 / 60); frames++;
+      const cam = game.camera.position, hit = inside(cam);
+      game.camera.updateMatrixWorld(); // manual stepping renders nothing, so refresh the view matrix
+      const p = game.player.pos; chest.set(p.x, p.y + 1.0, p.z).project(game.camera);
+      const onScreen = chest.z < 1 && Math.abs(chest.x) <= 1 && Math.abs(chest.y) <= 1;
+      const shown = game.player.model.root.visible;
+      if (hit || !onScreen || !shown) fails.push({ label, cam: cam.toArray().map((v) => +v.toFixed(2)), inside: hit?.tag, onScreen, shown });
+    };
+    for (const [name, h] of Object.entries(g.houses)) {
+      for (let k = 0; k < 4; k++) {
+        const a = k * Math.PI / 2 + 0.3;
+        const sx = h.x + Math.sin(a) * 11, sz = h.z + Math.cos(a) * 11;
+        if (C.blocked(sx, sz, 0.6)) continue;
+        // walk straight at the house centre until the player stops (exact contact)
+        const yawIn = Math.atan2(sx - h.x, sz - h.z); // camera behind the player, looking at the house
+        g.teleport(sx, sz, 0); g.setCamera(yawIn, 0.3, 6.8);
+        g.setInput({ forward: 1, right: 0 });
+        let last = 1e9;
+        for (let i = 0; i < 400; i++) { g.advance(1 / 30, 1 / 30); const d = Math.hypot(game.player.pos.x - h.x, game.player.pos.z - h.z); if (Math.abs(last - d) < 1e-3) break; last = d; }
+        g.setInput({ forward: 0 }); g.advance(0.3);
+        contacts.push({ house: name, side: k, dist: +Math.hypot(game.player.pos.x - h.x, game.player.pos.z - h.z).toFixed(2) });
+        for (const dist of [6.8, 3.2]) for (const pitch of [0.3, 0.9]) {
+          // abrupt: camera swung straight into the wall in one frame
+          g.setCamera(yawIn + Math.PI, pitch, dist); g.setCamera(yawIn, pitch, dist); g.advance(0.6);
+          g.setCamera(yawIn + Math.PI, pitch);
+          for (let f = 0; f < 30; f++) frameCheck(`${name}/${k} abrupt d${dist} p${pitch}`);
+          // stepwise: a full turn in 0.05 rad per frame
+          for (let s = 0; s < 126; s++) { g.setCamera(yawIn + Math.PI + s * 0.05, pitch); frameCheck(`${name}/${k} step d${dist} p${pitch}`); }
+        }
+      }
+    }
+    // leave the camera pressed into the buoy-house wall for the screenshot
+    const b = g.houses.buoy; const yb = 0;
+    g.teleport(b.x, b.z + 9, 0); g.setCamera(yb, 0.3, 6.8); g.setInput({ forward: 1 });
+    for (let i = 0; i < 300; i++) g.advance(1 / 30, 1 / 30);
+    g.setInput({ forward: 0 }); g.setCamera(yb + Math.PI, 0.3); g.advance(0.8);
+    return { frames, failures: fails.length, firstFails: fails.slice(0, 8), contacts };
+  });
+  await page.screenshot({ path: `${outDir}/${tag}_camera_wall_contact.png` });
+  check('R13', 'At exact wall contact, every frame of abrupt and stepwise orbits keeps the camera out of walls and the player shown on screen', r13.frames >= 1000 && r13.failures === 0 && r13.contacts.length >= 6, r13);
+
+  // ---------- R14 (AC-FINAL condition 3): comic words never cover the player, their target or the notices ----------
+  // Measured independently of the game's own guard: player and target boxes come from the real mesh bounds,
+  // notices from the DOM, the word from its sprite. Every frame of a fight to a KO, at default and minimum zoom.
+  const r14 = await G(() => {
+    const g = window.__GAME__, game = g.game, cam = game.camera;
+    const V = cam.position.constructor, v = new V(), w = new V(), fwd = new V();
+    const boxOf = (root) => { // NDC rect of all visible meshes' world-space bounding boxes
+      const r = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }; root.updateMatrixWorld(true);
+      root.traverse((o) => {
+        if (!o.isMesh || !o.visible || o.userData.isOutline) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const bb = o.geometry.boundingBox;
+        for (let i = 0; i < 8; i++) {
+          v.set(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z).applyMatrix4(o.matrixWorld).project(cam);
+          r.x0 = Math.min(r.x0, v.x); r.x1 = Math.max(r.x1, v.x); r.y0 = Math.min(r.y0, v.y); r.y1 = Math.max(r.y1, v.y);
+        }
+      });
+      return r;
+    };
+    const cr = game.renderer.domElement.getBoundingClientRect();
+    const dom = (b) => ({ x0: (b.left - cr.left) / cr.width * 2 - 1, x1: (b.right - cr.left) / cr.width * 2 - 1, y0: 1 - (b.bottom - cr.top) / cr.height * 2, y1: 1 - (b.top - cr.top) / cr.height * 2 });
+    const tanH = Math.tan(cam.fov * Math.PI / 360);
+    const words = () => game.fx.comics.filter((c) => c.sprite.visible && c.sprite.material.opacity > 0.2).map((c) => {
+      const s = c.sprite; cam.getWorldDirection(fwd); const depth = w.copy(s.position).sub(cam.position).dot(fwd);
+      v.copy(s.position).project(cam);
+      const hh = s.scale.y / (2 * depth * tanH), hw = s.scale.x / (2 * depth * tanH * cam.aspect);
+      return { c, r: { x0: v.x - hw, x1: v.x + hw, y0: v.y - hh, y1: v.y + hh }, hh };
+    });
+    const ov = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    const out = {};
+    for (const dist of [6.8, 3.2]) {
+      g.clearNpcs(); game.rules.heat = 0; g.teleport(0, 7, Math.PI);
+      const id = g.spawn('citizen', 0, 5.6); const n = game.npcs.list.find((m) => m.id === id);
+      n.setState('idle', 5);
+      const stats = { frames: 0, wordFrames: 0, maxHalfH: 0, playerHits: 0, targetHits: 0, noticeHits: 0, examples: [] };
+      for (let a = 0; a < 16 && (n.alive || a < 99); a++) {
+        if (!n.alive && stats.afterKill >= 50) break;
+        g.teleport(n.pos.x, n.pos.z + 1.3, Math.PI); g.setCamera(0, 0.3, dist);
+        if (a === 1) { game.ui.toast('HEAT LEVEL 1', '', '#ff7a3d'); game.ui.toast('CHALLENGE COMPLETE: Defeat 5 fish', '+500'); game.ui.toast('POLICE FISH INBOUND!', '', '#7ec8ff'); }
+        if (n.alive) g.setInput({ attack: true });
+        for (let f = 0; f < 18; f++) {
+          g.advance(1 / 60, 1 / 60); stats.frames++; cam.updateMatrixWorld();
+          if (!n.alive) stats.afterKill = (stats.afterKill || 0) + 1;
+          const ws = words(); if (!ws.length) continue;
+          stats.wordFrames++;
+          const pr = boxOf(game.player.model.root), tr = boxOf(n.root);
+          const notices = [...game.ui.refs.toasts.children].filter((e) => !e.classList.contains('out')).map((e) => dom(e.getBoundingClientRect()));
+          for (const { r, hh } of ws) {
+            stats.maxHalfH = Math.max(stats.maxHalfH, +hh.toFixed(3));
+            const a1 = ov(r, pr), a2 = ov(r, tr), a3 = notices.reduce((s, b) => s + ov(r, b), 0);
+            if (a1 > 0) stats.playerHits++; if (a2 > 0) stats.targetHits++; if (a3 > 0) stats.noticeHits++;
+            if ((a1 || a2 || a3) && stats.examples.length < 3) stats.examples.push({ word: r, player: pr, target: tr, alive: n.alive });
+          }
+        }
+      }
+      stats.killed = !n.alive;
+      out['d' + dist] = stats;
+    }
+    return out;
+  });
+  check('R14', 'Comic words never overlap the player, their target or the notices (every frame of a fight to KO, default and minimum zoom)',
+    Object.values(r14).every((s) => s.killed && s.wordFrames >= 20 && s.playerHits === 0 && s.targetHits === 0 && s.noticeHits === 0 && s.maxHalfH <= 0.15), r14);
+  await G(() => { const g = window.__GAME__; g.setCamera(0, 0.3, 3.2); });
 } catch (e) {
   errors.push('test exception: ' + (e.stack || e.message));
 } finally {

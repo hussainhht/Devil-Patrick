@@ -12,33 +12,54 @@ const { browser, page, errors, warnings } = await launch();
 const checks = [];
 const check = (id, desc, pass, actual) => { checks.push({ id, desc, pass: !!pass, actual }); };
 const G = (fn, arg) => page.evaluate(fn, arg);
+// --mutate=burst|blood|decal disables one FX emission path, to show that the FX checks (C4h, C4) fail
+// without it (used by tests/e2e/fx-mutation.mjs; never by run-all).
+const mutate = (process.argv.find((a) => a.startsWith('--mutate=')) || '').slice(9) || null;
 
 try {
   await openGame(page, srv.url);
   await page.click('[data-testid=btn-play]');
   await page.waitForTimeout(300);
   await G(() => { const g = window.__GAME__; g.setManual(true); g.clearNpcs(); g.teleport(0, 7, Math.PI); g.advance(0.3); });
+  if (mutate) await G((m) => {
+    const fx = window.__GAME__.game.fx;
+    if (m === 'burst') fx.blood = () => {};                                   // no burst at all
+    if (m === 'blood') fx.blood = function () { this.stats.bloodBursts++; };  // burst counted, but no particles
+    if (m === 'decal') fx.splat = () => {};                                   // no ground decals
+  }, mutate);
+  const fxAt = () => G(() => window.__GAME__.fxStats());
+  const fxStage = (a, b, c) => ({ bursts: b.bloodBursts - a.bloodBursts, particles: b.bloodParticles - a.bloodParticles, liveBlood: b.liveBlood, decalsPlaced: c.decalsPlaced - a.decalsPlaced, decalsShown: c.decals - a.decals });
+  const fxStageOk = (s) => s.bursts >= 1 && s.particles >= 1 && s.liveBlood >= 1 && s.decalsPlaced >= 1 && s.decalsShown >= 1;
 
   // ---------- C1: punch hits a citizen standing in front ----------
   const id1 = await G(() => window.__GAME__.spawn('citizen', 0, 5.6));
   const before = await G((id) => window.__GAME__.npcs().find((n) => n.id === id), id1);
+  const h0 = await fxAt();
   await G(() => { const g = window.__GAME__; g.teleport(0, 7, Math.PI); g.setInput({ attack: true }); g.advance(0.35); });
+  const h1 = await fxAt();
   const after1 = await G((id) => window.__GAME__.npcs().find((n) => n.id === id), id1);
   check('C1', 'Jab damages an NPC in front of the player', after1 && after1.hp < before.hp, { hpBefore: before.hp, hpAfter: after1?.hp, state: after1?.state });
+  await G(() => window.__GAME__.advance(0.9)); // let the drops land
+  const h2 = await fxAt();
+  const hitFx = fxStage(h0, h1, h2);
+  check('C4h', 'A non-lethal hit produces a blood burst, live blood particles and ground decals (per-stage)', after1?.alive && fxStageOk(hitFx), hitFx);
 
   // ---------- C2: keep attacking (combo) until defeated ----------
-  let n = after1, swings = 1;
+  let n = after1, swings = 1, k0 = null, k1 = null;
   for (let i = 0; i < 14 && n && n.alive; i++) {
+    k0 = await fxAt();
     await G((id) => { const g = window.__GAME__; const t = g.npcs().find((m) => m.id === id); if (t) { const p = g.player(); const yaw = Math.atan2(t.x - p.x, t.z - p.z); g.teleport(t.x - Math.sin(yaw) * 1.3, t.z - Math.cos(yaw) * 1.3, yaw); } g.setInput({ attack: true }); g.advance(0.3); }, id1);
     swings++;
     n = await G((id) => window.__GAME__.npcs().find((m) => m.id === id), id1);
+    k1 = await fxAt();
   }
   const rulesAfterKill = await G(() => window.__GAME__.rules());
   check('C2', 'Repeated attacks defeat the NPC', n && !n.alive, { swings, state: n?.state, hp: n?.hp });
   check('C3', 'Defeat increases score and defeat counter', rulesAfterKill.score > 0 && (rulesAfterKill.defeats.total ?? Object.values(rulesAfterKill.defeats).reduce((a, b) => a + (typeof b === 'number' ? b : 0), 0)) >= 1, rulesAfterKill);
   await G(() => window.__GAME__.advance(1.0));
-  const fx = await G(() => window.__GAME__.fxStats());
-  check('C4', 'Blood bursts and splat decals were produced', fx.bloodBursts >= 1 && fx.decalsPlaced >= 1 && fx.decals >= 1, fx);
+  const k2 = await fxAt();
+  const killFx = k0 && k1 ? fxStage(k0, k1, k2) : null;
+  check('C4', 'The defeating blow produces a blood burst, live blood particles and ground decals (per-stage)', n && !n.alive && killFx && fxStageOk(killFx), killFx);
   await page.screenshot({ path: `${outDir}/${tag}_defeat_blood.png` });
 
   // ---------- C5: corpse falls and rests on the ground (BUG-003 runtime check) ----------

@@ -1,0 +1,39 @@
+Devil Patrick - third-party notices
+===================================
+
+This build contains or loads the following third-party material. The full licence
+texts are in this folder (licenses/). All 3D models, textures, characters and
+buildings are original procedural work for this project (no third-party art).
+
+Code
+----
+three.js (r187)                        MIT          Copyright (c) 2010-2026 three.js authors
+                                                    -> three.js-MIT.txt
+Vite module-preload helper             MIT          Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
+  (small runtime snippet added by the build)        -> vite-MIT.txt
+
+Fonts (bundled as .woff2 / .woff via @fontsource)
+-------------------------------------------------
+Fredoka                                OFL-1.1      Copyright 2016 The Fredoka Project Authors
+                                                    -> Fredoka-OFL-1.1.txt
+Luckiest Guy                           Apache-2.0   Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
+                                                    -> LuckiestGuy-Apache-2.0.txt
+                                                    (the package ships no NOTICE file)
+
+Sound effects (audio/sfx/)
+--------------------------
+Kenney "Impact Sounds", "Interface Sounds", "RPG Audio"   CC0 1.0 (public domain dedication)
+  by Kenney (www.kenney.nl). Credit is optional; given here with thanks.
+                                                    -> Kenney-impact-sounds-CC0.txt
+                                                    -> Kenney-interface-sounds-CC0.txt
+                                                    -> Kenney-rpg-audio-CC0.txt
+  The 9 .ogg files in audio/sfx/ are byte-identical copies of the published files, original names.
+
+Music (audio/music/)
+--------------------
+"Carefree" and "Daily Beetle" by Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0 License
+  http://creativecommons.org/licenses/by/4.0/
+  Changes: re-encoded from MP3 to Ogg Vorbis (q2); metadata stripped. No other change.
+  (Attribution and the licence URI, as CC BY 4.0 section 3(a) allows; see also
+  audio/music/CREDITS.txt.)

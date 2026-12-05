@@ -8,6 +8,11 @@ const MAX_P = 900;
 const MAX_DECALS = 160;
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _c = new THREE.Color();
 const _up = new THREE.Vector3(0, 1, 0), _dir = new THREE.Vector3();
+const _ndc = new THREE.Vector3(), _fwd = new THREE.Vector3(), _rel = new THREE.Vector3();
+// Comic words: largest on-screen half-height in NDC (0.12 = 12 % of the view height) and gap kept to
+// the rectangles they must not cover (player, their target, notices). AC-FINAL condition 3.
+const COMIC_MAX_HALF_H = 0.12, COMIC_GAP = 0.03;
+const overlaps = (x, y, hw, hh, r) => x + hw > r.x0 - COMIC_GAP && x - hw < r.x1 + COMIC_GAP && y + hh > r.y0 - COMIC_GAP && y - hh < r.y1 + COMIC_GAP;
 
 /** Mark only the first n instances of an InstancedMesh for GPU upload (no upload when n = 0). */
 function uploadLive(mesh, n) {
@@ -66,9 +71,14 @@ export class FX {
       const sm = new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, fog: false });
       const sp = new THREE.Sprite(sm); sp.visible = false; sp.renderOrder = 20;
       scene.add(sp);
-      this.comics.push({ sprite: sp, life: 0, max: 0.8, base: 1 });
+      this.comics.push({ sprite: sp, life: 0, max: 0.8, base: 1, anchor: new THREE.Vector3(), rise: 0, owner: null, side: 0 });
     }
     this.comicNext = 0;
+    /** Optional (out) => out: screen rectangles {x0,y0,x1,y1} in NDC that comic words must not cover. Set by Game. */
+    this.screenGuard = null;
+    this._guardRects = [];
+    this._ownerRect = { x0: 0, y0: 0, x1: 0, y1: 0 };
+    this._avoid = []; this._xs = []; this._ys = [];
 
     // ---- shockwave rings ----
     const rg = new THREE.RingGeometry(0.85, 1, 48); rg.rotateX(-Math.PI / 2);
@@ -79,7 +89,7 @@ export class FX {
       this.rings.push({ mesh: r, life: 0, max: 0.5, radius: 4 });
     }
     this.ringNext = 0;
-    this.stats = { bloodBursts: 0, decalsPlaced: 0, comics: 0, fireGlows: 0 };
+    this.stats = { bloodBursts: 0, bloodParticles: 0, decalsPlaced: 0, comics: 0, fireGlows: 0 };
   }
 
   _spawn(px, py, pz, vx, vy, vz, life, size, color, g, drag, kind = 0, stretch = 0) {
@@ -102,6 +112,7 @@ export class FX {
     this.stats.bloodBursts++;
     const r = this.rng;
     const n = Math.round(amount * this.quality);
+    this.stats.bloodParticles += n;
     for (let i = 0; i < n; i++) {
       const sp = big ? r.float(2, 7) : r.float(1.5, 5);
       const vx = dir.x * sp * 0.8 + r.float(-2.2, 2.2), vz = dir.z * sp * 0.8 + r.float(-2.2, 2.2);
@@ -157,14 +168,88 @@ export class FX {
     this.dmesh.count = Math.max(this.dmesh.count, i + 1);
   }
 
-  comic(word, pos, scale = 1.6, color = '#ffe14d', burst = '#ff4d4d') {
+  /** Comic word above `pos`. `owner` (optional, an object with `pos`) is the hit target, kept uncovered. */
+  comic(word, pos, scale = 1.6, color = '#ffe14d', burst = '#ff4d4d', owner = null) {
     this.stats.comics++;
     const c = this.comics[this.comicNext]; this.comicNext = (this.comicNext + 1) % this.comics.length;
     c.sprite.material.map = comicTexture(word, color, '#3a0d0d', burst);
     c.sprite.material.needsUpdate = true;
-    c.sprite.position.set(pos.x + this.rng.float(-0.4, 0.4), pos.y + 0.6, pos.z + this.rng.float(-0.4, 0.4));
+    c.anchor.set(pos.x + this.rng.float(-0.4, 0.4), pos.y + 0.6, pos.z + this.rng.float(-0.4, 0.4));
+    c.sprite.position.copy(c.anchor);
     c.sprite.material.rotation = this.rng.float(-0.25, 0.25);
-    c.base = scale; c.life = 0; c.max = 0.75; c.sprite.visible = true;
+    c.base = scale; c.life = 0; c.max = 0.75; c.rise = 0; c.owner = owner; c.side = 0; c.sprite.visible = true;
+  }
+
+  /** Project a vertical box (centre x/z, half-width r, from y0 to y1) to an NDC rectangle. False if behind the camera. */
+  screenBox(camera, x, z, y0, y1, r, out) {
+    out.x0 = out.y0 = Infinity; out.x1 = out.y1 = -Infinity;
+    for (let i = 0; i < 8; i++) {
+      _ndc.set(x + (i & 1 ? r : -r), i & 2 ? y1 : y0, z + (i & 4 ? r : -r)).project(camera);
+      if (_ndc.z > 1) return false;
+      if (_ndc.x < out.x0) out.x0 = _ndc.x; if (_ndc.x > out.x1) out.x1 = _ndc.x;
+      if (_ndc.y < out.y0) out.y0 = _ndc.y; if (_ndc.y > out.y1) out.y1 = _ndc.y;
+    }
+    return true;
+  }
+
+  /**
+   * Keep live comic words legible without hiding the action: cap their on-screen size and nudge them in
+   * screen space off the rectangles from `screenGuard` and off their own target (AC-FINAL condition 3).
+   * Positions are rebuilt from the anchor every frame, so nudges never accumulate. Game calls this after
+   * the camera has moved for the frame.
+   */
+  placeComics(camera) {
+    if (!this._liveComics || !this.screenGuard) return;
+    camera.updateMatrixWorld(); // the camera has moved this frame; projections need fresh matrices
+    const rects = this.screenGuard(this._guardRects);
+    const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), aspect = camera.aspect;
+    camera.getWorldDirection(_fwd);
+    for (const c of this.comics) {
+      if (!c.sprite.visible) continue;
+      const sp = c.sprite;
+      const depth = _rel.copy(sp.position).sub(camera.position).dot(_fwd);
+      if (depth < 0.2) continue;
+      let hh = sp.scale.y / (2 * depth * tanH);
+      if (hh > COMIC_MAX_HALF_H) { const f = COMIC_MAX_HALF_H / hh; sp.scale.x *= f; sp.scale.y *= f; hh = COMIC_MAX_HALF_H; }
+      _ndc.copy(sp.position).project(camera);
+      const x0 = _ndc.x, y0 = _ndc.y, z = _ndc.z;
+      const avoid = this._avoid; avoid.length = 0;
+      for (const r of rects) avoid.push(r);
+      if (c.owner && c.owner.pos && this.screenBox(camera, c.owner.pos.x, c.owner.pos.z, c.owner.pos.y, c.owner.pos.y + 1.9, 0.55, this._ownerRect)) avoid.push(this._ownerRect);
+      // Search: x from {current, beside each rectangle} x y from {current, above/below each rectangle};
+      // take the nearest on-screen spot that clears every rectangle (sticking to the side used before).
+      // If nothing fits, shrink the word and search again.
+      let x = x0, y = y0, placed = false;
+      for (let shrink = 0; shrink < 3 && !placed; shrink++) {
+        const f = shrink ? 0.75 : 1;
+        if (shrink) { sp.scale.x *= f; sp.scale.y *= f; hh *= f; }
+        const hw = sp.scale.x / (2 * depth * tanH * aspect) * 1.1 + 0.01; // +10 % for the sprite tilt
+        const hhP = hh * 1.1 + 0.01;
+        const xs = this._xs, ys = this._ys; xs.length = 0; ys.length = 0; xs.push(x0); ys.push(y0);
+        for (const r of avoid) { xs.push(r.x1 + hw + COMIC_GAP, r.x0 - hw - COMIC_GAP); ys.push(r.y0 - hhP - COMIC_GAP, r.y1 + hhP + COMIC_GAP); }
+        let bestCost = Infinity;
+        for (const cx of xs) {
+          if (Math.abs(cx) > 1 - hw) continue;
+          for (const cy of ys) {
+            if (Math.abs(cy) > 1 - hhP) continue;
+            let clear = true;
+            for (const r of avoid) if (overlaps(cx, cy, hw, hhP, r)) { clear = false; break; }
+            if (!clear) continue;
+            const side = Math.sign(cx - x0);
+            const cost = Math.abs(cx - x0) + Math.abs(cy - y0) + (c.side && side && side !== c.side ? 0.3 : 0);
+            if (cost < bestCost) { bestCost = cost; x = cx; y = cy; }
+          }
+        }
+        if (bestCost < Infinity) { placed = true; const side = Math.sign(x - x0); if (side) c.side = side; }
+      }
+      // nowhere clear even when small: fade it so it cannot hide the action
+      if (!placed) sp.material.opacity = Math.min(sp.material.opacity, 0.35);
+      const hw = sp.scale.x / (2 * depth * tanH * aspect) * 1.1 + 0.01;
+      hh = hh * 1.1 + 0.01;
+      if (x !== x0 || y !== y0) sp.position.copy(_ndc.set(x, y, z).unproject(camera));
+      c.ndc = c.ndc || { x: 0, y: 0, hw: 0, hh: 0 };
+      c.ndc.x = x; c.ndc.y = y; c.ndc.hw = hw; c.ndc.hh = hh; // exposed for tests
+    }
   }
 
   shockwave(pos, radius = 4.2) {
@@ -244,16 +329,20 @@ export class FX {
     if (dirty) this.dmesh.instanceMatrix.needsUpdate = true;
 
     // comics
+    let liveComics = 0;
     for (const c of this.comics) {
       if (!c.sprite.visible) continue;
       c.life += dt;
       const k = c.life / c.max;
-      if (k >= 1) { c.sprite.visible = false; continue; }
+      if (k >= 1) { c.sprite.visible = false; c.owner = null; continue; }
       const pop = k < 0.18 ? (k / 0.18) * 1.25 : 1.25 - (k - 0.18) * 0.3;
       c.sprite.scale.set(c.base * pop * 1.6, c.base * pop, 1);
-      c.sprite.position.y += dt * 0.9;
+      c.rise += dt * 0.9;
+      c.sprite.position.set(c.anchor.x, c.anchor.y + c.rise, c.anchor.z);
       c.sprite.material.opacity = k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1;
+      liveComics++;
     }
+    this._liveComics = liveComics;
     // rings
     for (const r of this.rings) {
       if (!r.mesh.visible) continue;
@@ -270,7 +359,7 @@ export class FX {
     for (const p of this.parts) p.alive = false;
     for (const g of this.glows) g.alive = false;
     this.decals.length = 0; this.dNext = 0; this.dmesh.count = 0;
-    for (const c of this.comics) c.sprite.visible = false;
+    for (const c of this.comics) { c.sprite.visible = false; c.owner = null; }
     for (const r of this.rings) r.mesh.visible = false;
     this.pmesh.count = 0; this.gmesh.count = 0;
   }

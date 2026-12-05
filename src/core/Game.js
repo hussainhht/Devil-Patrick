@@ -46,6 +46,7 @@ export class Game {
     this.scene.add(this.player.root);
     this.npcs = new NPCManager(this);
     this.fx = new FX(this.scene, this.world.heightAt);
+    this.fx.screenGuard = (out) => this._comicGuard(out);
     this.audio = new AudioEngine();
     this.buildTimeMs = performance.now() - t0;
 
@@ -231,7 +232,7 @@ export class Game {
       const kd = npc.fallDir || { x: 0, z: 0 };
       this.fx.blood(p, { x: kd.x, y: 0, z: kd.z }, 44, true);
       this.fx.splat(npc.pos.x, npc.pos.z, 1.6, 0.15);
-      this.fx.comic(this.rng.pick(['K.O.!', 'SPLAT!', 'FWOOMP!', 'BYE!']), { x: p.x, y: p.y + 0.8, z: p.z }, 1.9, '#ffffff', '#c0102a');
+      this.fx.comic(this.rng.pick(['K.O.!', 'SPLAT!', 'FWOOMP!', 'BYE!']), { x: p.x, y: p.y + 0.8, z: p.z }, 1.9, '#ffffff', '#c0102a', npc);
       A().play('splat', { pos: npc.pos }); A().play('scream', { pos: npc.pos, volume: 0.8, rate: 1.25 });
       this.npcs.alert(npc.pos, 18, npc);
       void from;
@@ -247,6 +248,25 @@ export class Game {
   }
 
   hitStop(sec) { this.hitStopT = Math.max(this.hitStopT, sec); }
+
+  /**
+   * Screen rectangles (NDC) that comic words must not cover: the player, the visible notices and the
+   * challenge panel (AC-FINAL condition 3). Called by FX only while a comic word is on screen.
+   */
+  _comicGuard(out) {
+    const pool = this._guardPool || (this._guardPool = [0, 1, 2, 3, 4, 5, 6, 7].map(() => ({ x0: 0, y0: 0, x1: 0, y1: 0 })));
+    out.length = 0;
+    const p = this.player.pos;
+    if (this.player.model.root.visible && this.fx.screenBox(this.camera, p.x, p.z, p.y, p.y + (this.rules.devilActive ? 2.75 : 2.45), 0.75, pool[0])) out.push(pool[0]);
+    const cr = this.renderer.domElement.getBoundingClientRect();
+    if (!cr.width || !cr.height) return out;
+    const toNdc = (b, r) => { r.x0 = (b.left - cr.left) / cr.width * 2 - 1; r.x1 = (b.right - cr.left) / cr.width * 2 - 1; r.y0 = 1 - (b.bottom - cr.top) / cr.height * 2; r.y1 = 1 - (b.top - cr.top) / cr.height * 2; return r; };
+    const refs = this.ui?.refs;
+    let k = 1;
+    if (refs?.toasts) for (const el of refs.toasts.children) { if (k >= pool.length - 1) break; if (!el.classList.contains('out')) out.push(toNdc(el.getBoundingClientRect(), pool[k++])); }
+    if (refs?.challenges && refs.challenges.offsetParent !== null) out.push(toNdc(refs.challenges.getBoundingClientRect(), pool[k++]));
+    return out;
+  }
 
   /** Resolve a player attack; defeats are scored after the hits that caused them (CR-011). */
   _resolve(attack, origin, yaw, opts) {
@@ -267,7 +287,7 @@ export class Game {
       const kl = Math.hypot(r.knock.x, r.knock.z) || 1;
       this.fx.blood(hp, { x: r.knock.x / kl, y: 0, z: r.knock.z / kl }, heavy ? 22 : 12);
       this.fx.sparks(hp, 5, 0xffffff);
-      if (i === 0 && !r.killed) this.fx.comic(this.rng.pick(attack.comic), hp, heavy ? 1.8 : 1.3);
+      if (i === 0 && !r.killed) this.fx.comic(this.rng.pick(attack.comic), hp, heavy ? 1.8 : 1.3, undefined, undefined, r.npc);
       this.rules.onHit({ damage: r.damage, finisher: finisher && heavy });
     });
     this._flushDefeats();
@@ -302,7 +322,7 @@ export class Game {
       this.trackPerf(dt);
       if (!this.manual) this.update(dt);
       this.render();
-      if (!window.__READY__) window.__READY__ = true;
+      if (!window.__READY__) { window.__READY__ = true; window.__READY_AT__ = performance.now(); } // first rendered frame (bench: cold launch)
     };
     loop();
   }
@@ -348,6 +368,8 @@ export class Game {
     else if (this.state === 'menu' || this.state === 'loading') this.camCtl.orbit(rawDt, { x: HOUSES.buoy.x, z: HOUSES.buoy.z + 8 }, 30, 9);
     // when walls squeeze the camera right up to the player, hide the model instead of filling the screen with it
     this.player.model.root.visible = !(playing || this.state === 'gameover') || this.camera.position.distanceTo(this.camCtl.target) > 1.9;
+    this.fx.placeComics(this.camera); // after the camera and player visibility are final for this frame
+    if (simulate) this.npcs.updateLod(this.camera);
     this.world.update(rawDt, globalUniforms.uTime.value, this.player.pos, this.camera);
     this.world.sky.material.uniforms.uDevil.value += ((this.rules.devilActive ? 1 : 0) - this.world.sky.material.uniforms.uDevil.value) * Math.min(1, rawDt * 2);
     const f = this.camCtl.forward;
@@ -388,7 +410,7 @@ export class Game {
       spawn: (type, x, z) => { const n = game.npcs.spawn(type, x, z); return n.id; },
       clearNpcs: () => game.npcs.clear(),
       perf: () => ({ fps: game.perf.fps, frameMs: game.perf.frameMs, pixelRatio: game.perf.pixelRatio, calls: game.renderer.info.render.calls, triangles: game.renderer.info.render.triangles, geometries: game.renderer.info.memory.geometries, textures: game.renderer.info.memory.textures, buildTimeMs: game.buildTimeMs, heapMB: performance.memory ? performance.memory.usedJSHeapSize / 1048576 : null }),
-      fxStats: () => ({ ...game.fx.stats, particles: game.fx.pmesh.count, decals: game.fx.dmesh.count }),
+      fxStats: () => ({ ...game.fx.stats, particles: game.fx.pmesh.count, decals: game.fx.dmesh.count, liveBlood: game.fx.parts.reduce((k, p) => k + (p.alive && p.kind === 1 ? 1 : 0), 0) }),
       audio: () => game.audio.getDebugInfo(),
       colliderCount: () => game.world.colliders.list.length,
       blocked: (x, z, m) => game.world.colliders.blocked(x, z, m),

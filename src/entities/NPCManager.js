@@ -3,6 +3,17 @@ import { NPC } from './NPC.js';
 import { findTargets, computeDamage, knockback, wrapAngle } from '../combat/Combat.js';
 import { RNG } from '../core/rng.js';
 import { MAP_RADIUS } from '../world/terrain.js';
+import * as THREE from 'three';
+
+// Render detail by view (performance, AC-FINAL condition 4). Fish are drawn as ~9 rig parts + outlines,
+// and every part also drew into the 68 m sun shadow map, also for fish behind the camera.
+//   0 near (< 16 m): all parts cast shadows (except the face, which sits inside the head's shadow)
+//   1 mid  (16-30 m): head, torso and hips cast shadows
+//   2 far  (> 30 m): head and torso cast shadows, no outlines
+//   3 out of view (camera frustum widened by 3.5 m for shadows that fall into view): no shadow casting
+const LOD_NEAR = 16, LOD_FAR = 30, LOD_HYST = 1.5, LOD_SHADOW_MARGIN = 3.5;
+const LOD_CASTERS = [null, new Set(['head', 'torso', 'hips']), new Set(['head', 'torso']), new Set()];
+const _frustum = new THREE.Frustum(), _pv = new THREE.Matrix4(), _sphere = new THREE.Sphere();
 
 export const NPC_CONFIG = Object.freeze({
   initialCitizens: 14, initialToughs: 2, minCitizens: 12, maxCorpses: 24,
@@ -161,6 +172,37 @@ export class NPCManager {
       if (score < bestScore) { bestScore = score; best = a; }
     }
     return best;
+  }
+
+  /** Choose each fish's render detail from its distance to the camera and whether it is in view. */
+  updateLod(camera) {
+    camera.updateMatrixWorld();
+    _frustum.setFromProjectionMatrix(_pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    const cx = camera.position.x, cz = camera.position.z;
+    for (const n of this.list) {
+      _sphere.center.set(n.pos.x, n.pos.y + 1, n.pos.z); _sphere.radius = LOD_SHADOW_MARGIN;
+      let level;
+      if (!_frustum.intersectsSphere(_sphere)) level = 3;
+      else {
+        const d = Math.hypot(n.pos.x - cx, n.pos.z - cz);
+        const prev = n.lod ?? 0, h = prev === 3 ? 0 : LOD_HYST;
+        level = d < LOD_NEAR + (prev <= 0 ? h : -h) ? 0 : d < LOD_FAR + (prev <= 1 ? h : -h) ? 1 : 2;
+      }
+      if (level !== n.lod) this.applyLod(n, level);
+    }
+  }
+
+  applyLod(n, level) {
+    if (!n._lodParts) {
+      n._lodParts = [];
+      n.root.traverse((o) => { if (o.isMesh && !o.userData.isOutline && o.castShadow !== undefined) n._lodParts.push({ mesh: o, name: o.name || o.parent?.name || '', cast: o.castShadow, outline: o.children.find((c) => c.userData.isOutline) || null }); });
+    }
+    const casters = LOD_CASTERS[level];
+    for (const p of n._lodParts) {
+      p.mesh.castShadow = p.cast && p.name !== 'face' && (casters === null || casters.has(p.name));
+      if (p.outline) p.outline.visible = level < 2 || level === 3; // off-screen fish are culled anyway
+    }
+    n.lod = level;
   }
 
   counts() {
