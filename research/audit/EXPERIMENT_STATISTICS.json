@@ -321,5 +321,380 @@
       "method": "Requires provider or billing evidence for priced usage and external resources.",
       "evidence_ids": []
     }
+  },
+  "AC-02": {
+    "checkpoint": "AC-02",
+    "snapshot_utc": "2026-12-05T14:40:17Z",
+    "candidate_sha": "fac8a38f62563ecc258eceba114e14412e0c39bb",
+    "scope": "AC-02 snapshot appended. AC-01 top-level values are historical. Project-wide elapsed time, cost and model tokens remain unavailable.",
+    "metrics": {
+      "tagged_tracked_files_checked": {
+        "value": 53,
+        "status": "measured",
+        "unit": "blobs",
+        "method": "All requested implementation/build fixture files matched tagged Git blob identities.",
+        "evidence_ids": [
+          "E-AC02-01"
+        ]
+      },
+      "total_assigned_tasks_snapshot": {
+        "value": 9,
+        "status": "measured",
+        "unit": "task IDs",
+        "method": "Distinct IDs in captured lead register, snapshot time stored in records.json. Later work outside the snapshot is not counted.",
+        "evidence_ids": [
+          "E-AC02-01",
+          "E-AC02-10"
+        ]
+      },
+      "reviewed_registered_tasks": {
+        "value": 6,
+        "status": "measured",
+        "unit": "tasks",
+        "method": "Latest audit eligibility includes T-001, T-002, T-003 and T-005–T-007. T-004 auditor self-work, T-008 concurrent handoff, T-009 current audit excluded.",
+        "evidence_ids": [
+          "E-AC02-01",
+          "E-AC02-10",
+          "E-AC02-11"
+        ]
+      },
+      "registered_task_verdict_counts": {
+        "value": {
+          "Verified Successful": 2,
+          "Partially Successful": 4
+        },
+        "status": "measured",
+        "unit": "tasks",
+        "method": "Latest task-level verdicts in AC-02; excludes unregistered lead core (separate Partially Successful review).",
+        "evidence_ids": [
+          "E-AC02-10",
+          "E-AC02-11"
+        ]
+      },
+      "lead_handoff_bug_records": {
+        "value": 8,
+        "status": "measured",
+        "unit": "bug IDs",
+        "method": "BUG-001–008 inclusive; seven product reports and one separately classified reported process event. This is not total confirmed software defects.",
+        "evidence_ids": [
+          "E-AC02-20",
+          "E-AC02-21"
+        ]
+      },
+      "lead_handoff_attempt_rows": {
+        "value": 8,
+        "status": "measured",
+        "unit": "rows",
+        "method": "FA-001–008, of which six describe direct product fixes, one absence of a targeted fix and one test-process mitigation.",
+        "evidence_ids": [
+          "E-AC02-20",
+          "E-AC02-21"
+        ]
+      },
+      "additional_tag_case_failures": {
+        "value": 3,
+        "status": "measured",
+        "unit": "cases",
+        "method": "Center contact, top entry and angle seam cases independently reproduced on cp-03, after lead/tester report.",
+        "evidence_ids": [
+          "E-AC02-51",
+          "E-AC02-53"
+        ]
+      },
+      "confirmed_new_audit_findings": {
+        "value": 5,
+        "status": "measured",
+        "unit": "issues",
+        "method": "Independently observed product and harness findings: Tab focus, weak C4 predicate, signage, lighthouse camera and Controls Back clipping.",
+        "evidence_ids": [
+          "E-AC02-03",
+          "E-AC02-06",
+          "E-AC02-07",
+          "E-AC02-29",
+          "E-AC02-44",
+          "E-AC02-50",
+          "E-AC02-55"
+        ]
+      },
+      "audited_formal_decisions_this_checkpoint": {
+        "value": 3,
+        "status": "measured",
+        "unit": "decisions",
+        "method": "Technology stack, original-design pivot and immutable production acceptance inputs.",
+        "evidence_ids": [
+          "E-AC02-11",
+          "E-AC02-12",
+          "E-AC02-19",
+          "E-AC02-21"
+        ]
+      },
+      "reported_HMR_events_in_scope": {
+        "value": 1,
+        "status": "measured",
+        "unit": "event",
+        "method": "One event reported in BUG-006. No matching reload line in cited first smoke artifact; occurrence and person attribution not independently verified.",
+        "evidence_ids": [
+          "E-AC02-01",
+          "E-AC02-11",
+          "E-AC02-20",
+          "E-AC02-22"
+        ]
+      },
+      "audio_sample_bytes_matched": {
+        "value": 61928,
+        "status": "measured",
+        "unit": "bytes",
+        "method": "Nine shipped sample byte counts and SHA-256 match to local vendor pack equivalents.",
+        "evidence_ids": [
+          "E-AC02-01",
+          "E-AC02-08",
+          "E-AC02-15"
+        ]
+      },
+      "committed_project_skill_files": {
+        "value": 8,
+        "status": "measured",
+        "unit": "SKILL.md files",
+        "method": "Count of threejs project-local skill files present at tag; runtime activation reported by lead.",
+        "evidence_ids": [
+          "E-AC02-01",
+          "E-AC02-11"
+        ]
+      },
+      "production_gameplay_passes": {
+        "value": 17,
+        "status": "measured",
+        "unit": "assertions",
+        "method": "Passing C1–C17 in supplied gameplay suite. C4 oracle weakness retained.",
+        "evidence_ids": [
+          "E-AC02-03",
+          "E-AC02-05",
+          "E-AC02-29"
+        ]
+      },
+      "production_gameplay_pass_rate": {
+        "value": 1.0,
+        "status": "measured",
+        "unit": "fraction",
+        "method": "17 supplied gameplay checks; smoke, follow-up and deliberate edge probes reported separately.",
+        "evidence_ids": [
+          "E-AC02-03",
+          "E-AC02-05",
+          "E-AC02-29"
+        ]
+      },
+      "canonical_requirements_count": {
+        "value": 64,
+        "status": "measured",
+        "unit": "checks",
+        "method": "66 current ledger checks minus R-W06 and R-C07 overlaps. R-X01–09 replace A-R01–09 IDs. Prompt scope and same denominator retained for final.",
+        "evidence_ids": [
+          "E-001",
+          "E-AC02-18",
+          "E-AC02-19"
+        ]
+      },
+      "canonical_requirement_status_counts": {
+        "value": {
+          "partially": 15,
+          "deviated (policy)": 5,
+          "verified": 36,
+          "not yet": 8
+        },
+        "status": "measured",
+        "unit": "checks",
+        "method": "Latest AC-02 status by canonical requirement; all final-only gates count in denominator and remain pending.",
+        "evidence_ids": [
+          "E-AC02-01",
+          "E-AC02-18",
+          "E-AC02-19",
+          "E-AC02-44",
+          "E-AC02-50",
+          "E-AC02-51"
+        ]
+      },
+      "independently_verified_canonical_requirements_fraction": {
+        "value": 0.5625,
+        "status": "measured",
+        "unit": "fraction",
+        "method": "Verified AC-02 checks divided by canonical denominator. Excludes partial and policy deviations from numerator.",
+        "evidence_ids": [
+          "E-AC02-01",
+          "E-AC02-18",
+          "E-AC02-19"
+        ]
+      },
+      "canonical_checks_examined": {
+        "value": 56,
+        "status": "measured",
+        "unit": "checks",
+        "method": "Checks with corroborated status through execution, artifact/source examination or documented policy deviation.",
+        "evidence_ids": [
+          "E-AC02-01",
+          "E-AC02-18",
+          "E-AC02-19",
+          "E-AC02-44",
+          "E-AC02-50"
+        ]
+      },
+      "canonical_checks_with_direct_probe_or_frame": {
+        "value": 48,
+        "status": "measured",
+        "unit": "checks",
+        "method": "Distinct requirements with an executable outcome or directly inspected game frame. This is an explicit audit-attempt count and includes partial cases.",
+        "evidence_ids": [
+          "E-AC02-03",
+          "E-AC02-04",
+          "E-AC02-06",
+          "E-AC02-07",
+          "E-AC02-08",
+          "E-AC02-09",
+          "E-AC02-41",
+          "E-AC02-44",
+          "E-AC02-47",
+          "E-AC02-50"
+        ]
+      },
+      "canonical_direct_probe_ids": {
+        "value": [
+          "R-A01",
+          "R-A02",
+          "R-A03",
+          "R-A04",
+          "R-A05",
+          "R-C01",
+          "R-C02",
+          "R-C03",
+          "R-C04",
+          "R-C05",
+          "R-C06",
+          "R-D01",
+          "R-D04",
+          "R-N01",
+          "R-N02",
+          "R-N03",
+          "R-N04",
+          "R-N05",
+          "R-N07",
+          "R-N08",
+          "R-N09",
+          "R-N10",
+          "R-P02",
+          "R-P03",
+          "R-P04",
+          "R-P05",
+          "R-P06",
+          "R-P07",
+          "R-P08",
+          "R-P09",
+          "R-P10",
+          "R-P11",
+          "R-U01",
+          "R-U02",
+          "R-U03",
+          "R-U04",
+          "R-U05",
+          "R-U06",
+          "R-U07",
+          "R-U08",
+          "R-W01",
+          "R-W07",
+          "R-W08",
+          "R-W09",
+          "R-W10",
+          "R-X01",
+          "R-X02",
+          "R-X03"
+        ],
+        "status": "measured",
+        "unit": "requirement IDs",
+        "method": "Mapping used for count of requirements with direct probe or frame.",
+        "evidence_ids": [
+          "E-AC02-03",
+          "E-AC02-04",
+          "E-AC02-06",
+          "E-AC02-07",
+          "E-AC02-08",
+          "E-AC02-09",
+          "E-AC02-41",
+          "E-AC02-44",
+          "E-AC02-47",
+          "E-AC02-50"
+        ]
+      },
+      "frame_p50_p95_by_scene": {
+        "value": {
+          "ordinary": [
+            16.7,
+            17
+          ],
+          "crowded": [
+            16.7,
+            17
+          ]
+        },
+        "status": "measured",
+        "unit": "ms",
+        "method": "Medians of per-window rAF p50 and p95. Third crowd window ended in game-over and contributes late frames.",
+        "evidence_ids": [
+          "E-AC02-41",
+          "E-AC02-42"
+        ]
+      },
+      "sampled_frame_intervals": {
+        "value": 21552,
+        "status": "measured",
+        "unit": "intervals",
+        "method": "Six measured windows; excludes their warm-ups. Last crowded window transitions to game over.",
+        "evidence_ids": [
+          "E-AC02-41",
+          "E-AC02-42"
+        ]
+      },
+      "cold_ready": {
+        "value": 5345,
+        "status": "measured",
+        "unit": "ms",
+        "method": "Navigation to test helper openGame ready marker in new Chrome context, one benchmark run.",
+        "evidence_ids": [
+          "E-AC02-41",
+          "E-AC02-42"
+        ]
+      },
+      "restart_heap": {
+        "value": [
+          34.62,
+          34.75,
+          43.04,
+          42.76,
+          43.29
+        ],
+        "status": "measured",
+        "unit": "MiB",
+        "method": "Five restart samples, no forced GC; describes drift, cannot establish retention/leak.",
+        "evidence_ids": [
+          "E-AC02-41",
+          "E-AC02-42"
+        ]
+      },
+      "fish_sample_mesh_budgets": {
+        "value": {
+          "models": 180,
+          "expression_selections": 1080,
+          "max_base_triangles": 2424,
+          "max_base_meshes": 9,
+          "max_outline_meshes": 8,
+          "max_base_plus_outline_triangles": 4380
+        },
+        "status": "measured",
+        "unit": "counts",
+        "method": "Seeds 1–60 across citizen, tough, police; six selected expressions each.",
+        "evidence_ids": [
+          "E-AC02-09",
+          "E-AC02-35",
+          "E-AC02-47"
+        ]
+      }
+    }
   }
 }

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "tag": "sm2",
+  "loadMs": 4566,
+  "title": "Devil Patrick",
+  "stateAfterPlay": "playing",
+  "player": {
+    "x": -1.3049928210097523,
+    "y": 0,
+    "z": -3.075842085757052,
+    "yaw": 3.2703926319664944,
+    "hp": 100,
+    "grounded": true,
+    "action": null,
+    "speed": 0,
+    "dead": false,
+    "vy": 0
+  },
+  "npcs": 16,
+  "perf": {
+    "fps": 43.98826979472142,
+    "frameMs": 16.900000005960464,
+    "pixelRatio": 1,
+    "calls": 157,
+    "triangles": 497016,
+    "geometries": 145,
+    "textures": 16,
+    "buildTimeMs": 485.2999999821186,
+    "heapMB": 45.01573657989502
+  },
+  "errors": [],
+  "warnings": []
+}

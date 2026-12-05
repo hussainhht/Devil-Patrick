@@ -7,3 +7,6 @@ FA-005,BUG-005,2026-12-05T14:12:09Z,lead,claude-opus-5-5,No targeted fix. The ol
 FA-006,BUG-006,2026-12-05T14:14:00Z,lead,claude-opus-5-5,Mitigation plan: final e2e/perf runs use the production build (vite build + preview) so delegate edits cannot trigger HMR,tests/e2e/lib.mjs (startServer dist option),planned,pending,n/a
 FA-007,BUG-007,2026-12-05T13:55:00Z,lead,claude-opus-5-5,Floor-based decay boundary,src/game/GameRules.js,applied (unit test pending),pending tests/unit,<1
 FA-008,BUG-008,2026-12-05T13:45:00Z,lead,claude-opus-5-5,Renamed locals to tLegL/tLegR,src/characters/PatrickModel.js,success,walk pose screenshot,<1
+FA-101,BUG-101,2026-12-05T14:25:30Z,lead,claude-opus-5-5,"Circle penetration: when the point is exactly at the centre, push along +X by the full radius sum (was a zero normal)",src/world/Colliders.js,success,U-403 passes; 74/74,2
+FA-102,BUG-102,2026-12-05T14:25:30Z,lead,claude-opus-5-5,"segmentT rewritten as interval intersection: the XZ footprint interval (circle or box slabs) is intersected with the vertical slab [yMin, yMax+pad], so entries through the top face count",src/world/Colliders.js,success,U-417 passes; gameplay e2e 17/17,4
+FA-103,BUG-103,2026-12-05T14:25:30Z,lead,claude-opus-5-5,"wrapAngle maps -PI to +PI (half-open interval (-PI, PI] as documented)",src/combat/Combat.js,success,U-110 passes,1

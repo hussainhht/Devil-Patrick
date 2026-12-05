@@ -1,0 +1,4 @@
+﻿START 2026-12-05T14:20:49Z node tests/e2e/gameplay.mjs ../AC02 ac02 --dist
+END 2026-12-05T14:21:03Z exit=0
+START 2026-12-05T14:21:04Z node tests/e2e/smoke.mjs ../AC02 ac02smoke --dist
+END 2026-12-05T14:21:15Z exit=0

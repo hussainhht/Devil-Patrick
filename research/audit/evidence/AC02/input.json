@@ -1,0 +1,540 @@
+{
+  "mode": "input",
+  "chrome": "158.0.8127.89",
+  "checks": {
+    "tab-1280": {
+      "pass": false,
+      "result": "<body"
+    },
+    "ui-1280": {
+      "pass": true,
+      "result": {
+        "playLock": "game-canvas",
+        "paused": "paused",
+        "resumed": "playing",
+        "resumedLock": "game-canvas",
+        "rows": [
+          "W A S D",
+          "Shift",
+          "Space",
+          "Left click",
+          "Left click in air / F",
+          "Right click / E",
+          "Q",
+          "Mouse",
+          "Mouse wheel",
+          "Esc / P",
+          "M",
+          "F3"
+        ]
+      }
+    },
+    "restart-1280": {
+      "pass": true,
+      "result": {
+        "state": "playing",
+        "player": {
+          "x": 0,
+          "y": 0.052436744704297746,
+          "z": 7,
+          "yaw": 3.141592653589793,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 0,
+          "dead": false,
+          "vy": 0
+        }
+      }
+    },
+    "tab-1920": {
+      "pass": false,
+      "result": "<body"
+    },
+    "ui-1920": {
+      "pass": true,
+      "result": {
+        "playLock": "game-canvas",
+        "paused": "paused",
+        "resumed": "playing",
+        "resumedLock": "game-canvas",
+        "rows": [
+          "W A S D",
+          "Shift",
+          "Space",
+          "Left click",
+          "Left click in air / F",
+          "Right click / E",
+          "Q",
+          "Mouse",
+          "Mouse wheel",
+          "Esc / P",
+          "M",
+          "F3"
+        ]
+      }
+    },
+    "restart-1920": {
+      "pass": true,
+      "result": {
+        "state": "playing",
+        "player": {
+          "x": 0,
+          "y": 0.052436744704297746,
+          "z": 7,
+          "yaw": 3.141592653589793,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 0,
+          "dead": false,
+          "vy": 0
+        }
+      }
+    },
+    "movement": {
+      "pass": true,
+      "result": {
+        "spawn": {
+          "x": 0,
+          "y": 0.052436744704297746,
+          "z": 7,
+          "yaw": 3.141592653589793,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 0,
+          "dead": false,
+          "vy": 0
+        },
+        "walk": {
+          "x": 0,
+          "y": 0,
+          "z": 5.215000000000001,
+          "yaw": 3.141592653589793,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 4.399999999999995,
+          "dead": false,
+          "vy": 0
+        },
+        "run": {
+          "x": 0,
+          "y": 0,
+          "z": 1.666666666666666,
+          "yaw": 3.141592653589793,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 8.200000000000003,
+          "dead": false,
+          "vy": 0
+        },
+        "diag": {
+          "x": 1.4419422059333162,
+          "y": 0,
+          "z": 0.2547514395207927,
+          "yaw": 2.0651093185524543,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 4.399999999999999,
+          "dead": false,
+          "vy": 0
+        },
+        "jump": {
+          "x": 2.0188273611167684,
+          "y": 1.3000000000000003,
+          "z": -0.05369230819788261,
+          "yaw": 2.0651093185524543,
+          "hp": 100,
+          "grounded": false,
+          "action": null,
+          "speed": 1.3333333333333428,
+          "dead": false,
+          "vy": 3.1000000000000023
+        },
+        "land": {
+          "x": 2.080557747149137,
+          "y": 0,
+          "z": -0.08669775381363888,
+          "yaw": 2.0651093185524543,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 0,
+          "dead": false,
+          "vy": 0
+        },
+        "npcBefore": [
+          {
+            "id": 33,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 41,
+            "maxHp": 41,
+            "x": -49.999999999999986,
+            "y": 0.0006303927214265424,
+            "z": 33.200000000000024,
+            "phys": null,
+            "rootY": 0.0006303927214265424,
+            "radius": 0.48206387137770645
+          },
+          {
+            "id": 34,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 37,
+            "maxHp": 37,
+            "x": 23.600000000000023,
+            "y": 0,
+            "z": -56.39999999999999,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.42313275014031676
+          },
+          {
+            "id": 35,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 37,
+            "maxHp": 37,
+            "x": 46.000000000000036,
+            "y": 0,
+            "z": -1.999999999999977,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.6142347706854344
+          },
+          {
+            "id": 36,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 39,
+            "maxHp": 39,
+            "x": 55.600000000000044,
+            "y": 0.5109690723459346,
+            "z": 30.00000000000002,
+            "phys": null,
+            "rootY": 0.5109690723459346,
+            "radius": 0.5733381115844473
+          },
+          {
+            "id": 37,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 36,
+            "maxHp": 36,
+            "x": -53.19999999999999,
+            "y": 0,
+            "z": -17.999999999999975,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.410427070222795
+          },
+          {
+            "id": 38,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 36,
+            "maxHp": 36,
+            "x": -43.59999999999998,
+            "y": 0,
+            "z": 14.000000000000025,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.4426974796254188
+          }
+        ],
+        "npcAfter": [
+          {
+            "id": 33,
+            "type": "citizen",
+            "alive": true,
+            "state": "wander",
+            "hp": 41,
+            "maxHp": 41,
+            "x": -49.73307302069558,
+            "y": 0.00009891988137406605,
+            "z": 33.40019523447833,
+            "phys": null,
+            "rootY": 0.00009891988137406605,
+            "radius": 0.48206387137770645
+          },
+          {
+            "id": 34,
+            "type": "citizen",
+            "alive": true,
+            "state": "wander",
+            "hp": 37,
+            "maxHp": 37,
+            "x": 23.9719940667992,
+            "y": 0,
+            "z": -56.214002966600404,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.42313275014031676
+          },
+          {
+            "id": 35,
+            "type": "citizen",
+            "alive": true,
+            "state": "wander",
+            "hp": 37,
+            "maxHp": 37,
+            "x": 48.647222616580684,
+            "y": 0,
+            "z": -2.4412037694300914,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.6142347706854344
+          },
+          {
+            "id": 36,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 39,
+            "maxHp": 39,
+            "x": 55.600000000000044,
+            "y": 0.5109690723459346,
+            "z": 30.00000000000002,
+            "phys": null,
+            "rootY": 0.5109690723459346,
+            "radius": 0.5733381115844473
+          },
+          {
+            "id": 37,
+            "type": "citizen",
+            "alive": true,
+            "state": "wander",
+            "hp": 36,
+            "maxHp": 36,
+            "x": -52.78089839365563,
+            "y": 0.018369596941125225,
+            "z": -18.523877007930405,
+            "phys": null,
+            "rootY": 0.018369596941125225,
+            "radius": 0.410427070222795
+          },
+          {
+            "id": 38,
+            "type": "citizen",
+            "alive": true,
+            "state": "wander",
+            "hp": 36,
+            "maxHp": 36,
+            "x": -43.59999999999998,
+            "y": 0,
+            "z": 15.531958501033928,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.4426974796254188
+          }
+        ]
+      }
+    },
+    "mouse-arc": {
+      "pass": true,
+      "result": {
+        "lock": "game-canvas",
+        "before": [
+          {
+            "id": 50,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 45,
+            "maxHp": 45,
+            "x": 5,
+            "y": 0.0881355671073594,
+            "z": 7.2,
+            "phys": null,
+            "rootY": 0.0881355671073594,
+            "radius": 0.42313275014031676
+          },
+          {
+            "id": 51,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 32,
+            "maxHp": 32,
+            "x": 5,
+            "y": 0.4084801015438961,
+            "z": 11,
+            "phys": null,
+            "rootY": 0.4084801015438961,
+            "radius": 0.6142347706854344
+          },
+          {
+            "id": 52,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 43,
+            "maxHp": 43,
+            "x": 5,
+            "y": 0,
+            "z": 5.6,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.5733381115844473
+          },
+          {
+            "id": 53,
+            "type": "citizen",
+            "alive": true,
+            "state": "idle",
+            "hp": 39,
+            "maxHp": 39,
+            "x": 9.2,
+            "y": 0.420485587426356,
+            "z": 9,
+            "phys": null,
+            "rootY": 0.420485587426356,
+            "radius": 0.410427070222795
+          }
+        ],
+        "after": [
+          {
+            "id": 50,
+            "type": "citizen",
+            "alive": true,
+            "state": "stagger",
+            "hp": 33,
+            "maxHp": 45,
+            "x": 5,
+            "y": 0.07923657325650081,
+            "z": 7.1356865673190795,
+            "phys": null,
+            "rootY": 0.07923657325650081,
+            "radius": 0.42313275014031676
+          },
+          {
+            "id": 51,
+            "type": "citizen",
+            "alive": true,
+            "state": "flee",
+            "hp": 32,
+            "maxHp": 32,
+            "x": 5,
+            "y": 0.4036469327583406,
+            "z": 11.02344119097869,
+            "phys": null,
+            "rootY": 0.4036469327583406,
+            "radius": 0.6142347706854344
+          },
+          {
+            "id": 52,
+            "type": "citizen",
+            "alive": true,
+            "state": "flee",
+            "hp": 43,
+            "maxHp": 43,
+            "x": 5,
+            "y": 0,
+            "z": 5.574915303963718,
+            "phys": null,
+            "rootY": 0,
+            "radius": 0.5733381115844473
+          },
+          {
+            "id": 53,
+            "type": "citizen",
+            "alive": true,
+            "state": "flee",
+            "hp": 39,
+            "maxHp": 39,
+            "x": 9.224877231872318,
+            "y": 0.42052700101945384,
+            "z": 9,
+            "phys": null,
+            "rootY": 0.42052700101945384,
+            "radius": 0.410427070222795
+          }
+        ]
+      }
+    },
+    "wall-jump": {
+      "pass": false,
+      "result": {
+        "faceHouse": {
+          "x": 0,
+          "y": 0,
+          "z": -10,
+          "yaw": 3.141592653589793,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 0,
+          "dead": false,
+          "vy": 0
+        },
+        "wall": {
+          "x": -9.805696232225083,
+          "y": 0.2926278561169747,
+          "z": -22.218512884719548,
+          "yaw": 3.817792653586361,
+          "hp": 100,
+          "grounded": true,
+          "action": null,
+          "speed": 8.200000000000012,
+          "dead": false,
+          "vy": 0
+        },
+        "wallJump": {
+          "x": -11.258722851100401,
+          "y": 1.7976278561169752,
+          "z": -24.6838523104481,
+          "yaw": 3.636207419677354,
+          "hp": 100,
+          "grounded": false,
+          "action": null,
+          "speed": 8.200000000000022,
+          "dead": false,
+          "vy": 1.3000000000000027
+        },
+        "player": {
+          "x": -11.258722851100401,
+          "y": 1.7976278561169752,
+          "z": -24.6838523104481,
+          "yaw": 3.636207419677354,
+          "hp": 100,
+          "grounded": false,
+          "action": null,
+          "speed": 8.200000000000022,
+          "dead": false,
+          "vy": 1.3000000000000027
+        },
+        "camera": [
+          -8.104613996825792,
+          4.606194265223723,
+          -18.802126847433577
+        ],
+        "center": {
+          "x": 0,
+          "z": -17,
+          "name": "Buoy Lighthouse"
+        }
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "loadMs": 5533,
+  "environment": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": "high"
+  }
+}

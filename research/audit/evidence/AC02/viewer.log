@@ -1,0 +1,40 @@
+﻿START 2026-12-05T14:35:48Z node tools/shot.mjs /tools/model-viewer.html?what=fish&count=10&cam=front ../AC02/fish-lineup.png 1280 720 500
+{
+  "ok": true,
+  "out": "../AC02/fish-lineup.png",
+  "url": "/tools/model-viewer.html?what=fish&count=10&cam=front",
+  "errors": [
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
+END 2026-12-05T14:35:53Z exit=0
+START 2026-12-05T14:35:53Z node tools/shot.mjs /tools/model-viewer.html?what=patrick&cam=close ../AC02/wrestler-front.png 1280 720 500
+{
+  "ok": true,
+  "out": "../AC02/wrestler-front.png",
+  "url": "/tools/model-viewer.html?what=patrick&cam=close",
+  "errors": [
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
+END 2026-12-05T14:35:58Z exit=0
+START 2026-12-05T14:35:58Z node tools/shot.mjs /tools/model-viewer.html?what=patrick&cam=side ../AC02/wrestler-side.png 1280 720 500
+{
+  "ok": true,
+  "out": "../AC02/wrestler-side.png",
+  "url": "/tools/model-viewer.html?what=patrick&cam=side",
+  "errors": [
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
+END 2026-12-05T14:36:04Z exit=0
+START 2026-12-05T14:36:04Z node tools/shot.mjs /tools/model-viewer.html?what=fish&count=1&cam=close&pose=dead ../AC02/fish-defeat-pose.png 1280 720 500
+{
+  "ok": true,
+  "out": "../AC02/fish-defeat-pose.png",
+  "url": "/tools/model-viewer.html?what=fish&count=1&cam=close&pose=dead",
+  "errors": [
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
+END 2026-12-05T14:36:09Z exit=0

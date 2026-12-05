@@ -1,0 +1,281 @@
+{
+  "command": "Python stdin inspection using git rev-parse, git ls-tree, git remote -v, git show and SHA/CSV reads",
+  "utc": "2026-12-05T14:28:33Z",
+  "tag": "cp-03-first-playable",
+  "candidate": "fac8a38f62563ecc258eceba114e14412e0c39bb",
+  "head": "ebd311297f23a8f7bf4f86d292197a308cc82f8b",
+  "tag_committed_utc": "2026-12-05T17:17:42+03:00",
+  "node": "v22.19.0",
+  "os": "Windows-10-10.0.26300-SP0",
+  "git_remotes": [],
+  "fixture": {
+    "tested_files": 53,
+    "matching_git_blobs": 53,
+    "command": "git archive --format=tar cp-03-first-playable index.html package.json package-lock.json public src tests tools"
+  },
+  "prompt_sha256": "069a1cacc9511de030c5a9d40fa41d742e218ad5c90bf98a042f97aedf10b131",
+  "records_hashes": {
+    "TECHNOLOGY_SELECTION.md": "afc9e2c3ee4a1496f286e0591d85f49d52fcbca00bbcc1c2e6013abade1dab4d",
+    "DEVELOPMENT_LOG.md": "9fe91d1247721fe1f2fb130691df77f92e153ff82356d761940585417b78ed23",
+    "BUG_REPORT.csv": "a4b4a7ec0f322e517f74da2307fd7dc41b4276b5282bedb8a11ac1261b3e0d1b",
+    "BUG_FIX_ATTEMPTS.csv": "f9a6ffe7775f004a7f6d330eb96c52963c2b79769cbde1cef6c9000c8f3c9231",
+    "REQUIREMENTS.csv": "0044cd8b384adacbe39daccdfe1cfb0ca7a09a7a1e069d1c9e2d948dcef4da04",
+    "REQUIREMENT_CHANGES.csv": "1c9d933ca3648a3625d93730875f8cf28b878c502ae9601e0b05813e36e0fbd7",
+    "PROJECT_TIMELINE.csv": "07816d638dbe34d4f89f7d623014b74c14f948cdabc8154c2c6b79a32e76145c",
+    "evidence/test-outputs/001_first_smoke_run.json": "7275124d9c942c619326a7efaf4ddd844d940b4aa918d7f3e5456d45ffe539fc",
+    "evidence/test-outputs/002_first_smoke_run_b.json": "b0b60db72a09dd1c85959ce01656959aaa4d1328869111b02974a32c7e8e1a26",
+    "evidence/test-outputs/003_smoke_after_ip_pivot.json": "697866a1e6708c9619de054576c6e124fbdf9283462618d129cb25bba2c8611e"
+  },
+  "assigned_tasks": [
+    {
+      "id": "T-001",
+      "status": "done"
+    },
+    {
+      "id": "T-002",
+      "status": "done"
+    },
+    {
+      "id": "T-003",
+      "status": "done"
+    },
+    {
+      "id": "T-004",
+      "status": "done"
+    },
+    {
+      "id": "T-005",
+      "status": "done"
+    },
+    {
+      "id": "T-006",
+      "status": "done"
+    },
+    {
+      "id": "T-007",
+      "status": "done"
+    },
+    {
+      "id": "T-008",
+      "status": "done"
+    },
+    {
+      "id": "T-009",
+      "status": "running"
+    }
+  ],
+  "requirements_count": 66,
+  "lead_test_ids": [
+    "TR-001",
+    "TR-002",
+    "TR-003",
+    "TR-004",
+    "TR-005",
+    "TR-101",
+    "TR-102",
+    "TR-103",
+    "TR-104",
+    "TR-105",
+    "TR-106",
+    "TR-107",
+    "TR-108",
+    "TR-006",
+    "TR-007",
+    "TR-008",
+    "TR-009",
+    "TR-010",
+    "TR-011"
+  ],
+  "bug_ids": [
+    "BUG-001",
+    "BUG-002",
+    "BUG-003",
+    "BUG-004",
+    "BUG-005",
+    "BUG-006",
+    "BUG-007",
+    "BUG-008",
+    "BUG-101",
+    "BUG-102",
+    "BUG-103",
+    "BUG-104"
+  ],
+  "attempt_ids": [
+    "FA-001",
+    "FA-002",
+    "FA-003",
+    "FA-004",
+    "FA-005",
+    "FA-006",
+    "FA-007",
+    "FA-008",
+    "FA-101",
+    "FA-102",
+    "FA-103"
+  ],
+  "legacy_image_metadata_only": [
+    "research/evidence/screenshots/dev/ip_pivot/player_v3_side_walk.png",
+    "research/evidence/screenshots/dev/patrick_v1_front.png",
+    "research/evidence/screenshots/dev/patrick_v1_side.png",
+    "research/evidence/screenshots/dev/patrick_v2_front.png"
+  ],
+  "committed_release_docs": [],
+  "committed_three_skills": [
+    ".claude/skills/threejs-animation/SKILL.md",
+    ".claude/skills/threejs-fundamentals/SKILL.md",
+    ".claude/skills/threejs-geometry/SKILL.md",
+    ".claude/skills/threejs-lighting/SKILL.md",
+    ".claude/skills/threejs-materials/SKILL.md",
+    ".claude/skills/threejs-performance/SKILL.md",
+    ".claude/skills/threejs-shaders/SKILL.md",
+    ".claude/skills/threejs-textures/SKILL.md"
+  ],
+  "technology": {
+    "rows": 11,
+    "weights_total": 24,
+    "scores": [
+      64,
+      105,
+      87
+    ]
+  },
+  "first_smoke_log": {
+    "constructor_aspect_error_count": 4,
+    "page_reload_line_present": false,
+    "hmr_word_present": false,
+    "fish_model_filename_present": false
+  },
+  "kenney_reported_downloads": [
+    {
+      "name": "impact-sounds",
+      "ok": true,
+      "url_shape": "/download/<pack>/<signature>",
+      "license_display": "CC0 License"
+    },
+    {
+      "name": "interface-sounds",
+      "ok": true,
+      "url_shape": "/download/<pack>/<signature>",
+      "license_display": "CC0 License"
+    },
+    {
+      "name": "rpg-audio",
+      "ok": true,
+      "url_shape": "/download/<pack>/<signature>",
+      "license_display": "CC0 License"
+    }
+  ],
+  "copied_audio_files": [
+    {
+      "name": "back_002.ogg",
+      "bytes": 7029,
+      "matches": [
+        "vendor-assets/kenney/interface-sounds/back_002.ogg"
+      ]
+    },
+    {
+      "name": "click_002.ogg",
+      "bytes": 4275,
+      "matches": [
+        "vendor-assets/kenney/interface-sounds/click_002.ogg"
+      ]
+    },
+    {
+      "name": "footstep_concrete_001.ogg",
+      "bytes": 6308,
+      "matches": [
+        "vendor-assets/kenney/impact-sounds/footstep_concrete_001.ogg"
+      ]
+    },
+    {
+      "name": "footstep_snow_002.ogg",
+      "bytes": 7694,
+      "matches": [
+        "vendor-assets/kenney/impact-sounds/footstep_snow_002.ogg"
+      ]
+    },
+    {
+      "name": "impactPunch_heavy_003.ogg",
+      "bytes": 10029,
+      "matches": [
+        "vendor-assets/kenney/impact-sounds/impactPunch_heavy_003.ogg"
+      ]
+    },
+    {
+      "name": "impactPunch_medium_000.ogg",
+      "bytes": 8800,
+      "matches": [
+        "vendor-assets/kenney/impact-sounds/impactPunch_medium_000.ogg"
+      ]
+    },
+    {
+      "name": "impactSoft_heavy_001.ogg",
+      "bytes": 6689,
+      "matches": [
+        "vendor-assets/kenney/impact-sounds/impactSoft_heavy_001.ogg"
+      ]
+    },
+    {
+      "name": "impactWood_medium_002.ogg",
+      "bytes": 6607,
+      "matches": [
+        "vendor-assets/kenney/impact-sounds/impactWood_medium_002.ogg"
+      ]
+    },
+    {
+      "name": "tick_001.ogg",
+      "bytes": 4497,
+      "matches": [
+        "vendor-assets/kenney/interface-sounds/tick_001.ogg"
+      ]
+    }
+  ],
+  "copied_audio_total_bytes": 61928,
+  "licenses": {
+    "impact-sounds": {
+      "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db",
+      "firstLines": [
+        "Impact Sounds (1.0)",
+        "Created/distributed by Kenney (www.kenney.nl)",
+        "Creation date: 19-12-2019",
+        "------------------------------"
+      ]
+    },
+    "interface-sounds": {
+      "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "firstLines": [
+        "Interface Sounds (1.0)",
+        "Created/distributed by Kenney (www.kenney.nl)",
+        "Creation date: 11-02-2020",
+        "------------------------------"
+      ]
+    },
+    "rpg-audio": {
+      "sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539",
+      "firstLines": [
+        "RPG Audio",
+        "by  Kenney Vleugels (Kenney.nl)",
+        "------------------------------",
+        "License (Creative Commons Zero, CC0)"
+      ]
+    },
+    "fredoka": {
+      "sha256": "9bbd4f5f107895d5a213579b73821fadd05105241cf4360e86050199fcfd6034",
+      "firstLines": [
+        "Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)",
+        "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "This license is copied below, and is also available with a FAQ at:",
+        "http://scripts.sil.org/OFL"
+      ]
+    },
+    "luckiest-guy": {
+      "sha256": "537aa64935057b48bf55502bb5662230aa2914fc8fd1d5955a786a3bb2056894",
+      "firstLines": [
+        "Apache License",
+        "Version 2.0, January 2004",
+        "http://www.apache.org/licenses/",
+        "TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION"
+      ]
+    }
+  }
+}

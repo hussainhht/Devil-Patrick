@@ -1,0 +1,10 @@
+﻿START 2026-12-05T14:23:57Z node research/audit/evidence/AC02/browser-probes.mjs input
+END 2026-12-05T14:24:22Z exit=0
+START 2026-12-05T14:24:22Z node research/audit/evidence/AC02/browser-probes.mjs soak
+{ run: 1, p50Ms: 16.7, p95Ms: 17, state: 'playing' }
+{ run: 2, p50Ms: 16.7, p95Ms: 17, state: 'playing' }
+{ run: 3, p50Ms: 16.7, p95Ms: 16.9, state: 'playing' }
+{ run: 4, p50Ms: 16.7, p95Ms: 17, state: 'playing' }
+{ run: 5, p50Ms: 16.7, p95Ms: 17, state: 'playing' }
+{ run: 6, p50Ms: 16.7, p95Ms: 16.9, state: 'gameover' }
+END 2026-12-05T14:33:36Z exit=0

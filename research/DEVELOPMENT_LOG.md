@@ -119,3 +119,30 @@ Fields per entry: phase · agent · task id · action · tools · reason · expe
 - BUG-005 (NaN geometry) no longer appears after the house replacement; root cause not isolated (honestly recorded as unconfirmed).
 - Lighting was toned down (hemisphere 1.55 -> 1.1, sun 2.35 -> 1.95, road caustics 0.3 -> 0.18) because sand and road were washed out (screenshots pivot -> pivot3).
 - Evidence: `research/evidence/screenshots/dev/ip_pivot/*`, `research/evidence/test-outputs/003..005_*.json`.
+
+### LOG-015 · 2026-12-05T14:17–14:28Z · Phase 4 · Lead + Test Engineer (claude-sonnet-5-5) · Checkpoint, independent tests, fixes
+- Tagged **cp-03-first-playable** (fac8a38). Delegated **T-008** (unit tests, run-all, TEST_PLAN) to Claude Sonnet 5.5 and **T-009 / AC-02** (checkpoint audit) to Codex gpt-6.2-sol, in parallel.
+- **Isolation to avoid repeating BUG-006:** the lead moved its own coding into a separate git worktree (branch `dev-polish`, in the session scratchpad,
+  with a node_modules junction), so the agents testing the main checkout could not see half-finished edits. Research records are still written in the main checkout.
+- **T-008 result (lead-verified by re-running):** 74 unit tests, 71 pass. The 3 failures were real defects (BUG-101 centre push-out, BUG-102 camera
+  segment through the top face, BUG-103 wrapAngle seam), kept failing on purpose as instructed. It also found BUG-104: the `test:unit` script did not work on Node 22, and fixed it.
+  The test engineer also criticised four of the lead's e2e checks as weak (C4 had an always-true clause, C8 needed only 1 of 2 hits, C13 read heat after it had decayed,
+  smoke asserted nothing). **The criticism was correct.** In addition, the lead found C10 was not testing the boundary at all (the player ran *away* from the edge). All five were strengthened. An instance of
+  *independent testing catching test-quality problems that the implementer's own tests hid*.
+- Lead fixed BUG-101..103 -> **74/74**; strengthened gameplay e2e **17/17**; new UI-flow e2e **9/9**. The UI test first failed 2/6 for two reasons: menu buttons had no test ids,
+  and the lead's own test aimed the camera away from the target (attacks follow the camera forward). Both were lead mistakes in tests and were fixed.
+- **Real-time camera defect found visually:** when walls squeeze the camera to ~1.3 m, the camera ends up inside the player model and the screen fills with it (screenshot ui1_realtime_fight).
+  Fix: hide the player model when the camera is closer than 1.9 m to the look target.
+- Perf baseline (real-time, dev server): avg 60 fps (vsync-capped), p99 17.2 ms, 264 draw calls, 513k triangles including the shadow pass.
+
+### LOG-016 · 2026-12-05T14:28–14:30Z · Phase 5 · Lead · Code-review delegate (DeepSeek); orchestration friction
+- Started **T-010 / CR-01** read-only code review with DeepSeek-V4-Pro (a third model family, independent of the implementer).
+- **Tooling friction (measured):** 3 failed `delegate_task` calls before success: model "DeepSeek-V4-Pro" was rejected, then "deepseek-v4-pro" was rejected,
+  then provider "deepseek-account" did not exist. Re-running `orchestrator_capabilities` showed that this ACP-registry provider needs the model id as the
+  literal JSON pair `["deepseek-account","deepseek-v4-pro"]`. The Phase-1 capability snapshot (002_orchestrator_capabilities.json) had transcribed display labels, not ids.
+  That transcription was the lead's mistake (M-L04, minor). About 2 min lost.
+- ~14:30Z: **T-010 failed** on the provider side: "Internal error: turn failed: Insufficient Balance" (DeepSeek account). Per the cost rule, the lead did not
+  top up or switch to another possibly-billed DeepSeek route. Replaced by **T-011** (same brief) on Gemini `gemini-4-carbon`. Recorded as an agent failure
+  caused by the environment, not by model quality.
+- **AI MISTAKE M-L05 (record-keeping, repeat of M-L01):** the lead first wrote T-010/T-011 timestamps by estimating forward (14:30:30, 14:32, 14:33),
+  but `date -u` showed 14:30:21Z. Those times were in the future. Corrected to approximate real times and marked approximate. Rule re-affirmed: always run `date -u` before writing a time.

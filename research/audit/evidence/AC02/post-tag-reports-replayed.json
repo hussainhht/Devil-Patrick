@@ -1,0 +1,47 @@
+﻿{
+  "candidate": "fac8a38f62563ecc258eceba114e14412e0c39bb",
+  "center": {
+    "expectedDistanceMin": 2.5,
+    "distance": 0,
+    "pos": {
+      "x": 3,
+      "y": 0,
+      "z": 4
+    },
+    "contact": {
+      "nx": 0,
+      "nz": 0,
+      "collider": {
+        "type": "circle",
+        "x": 3,
+        "z": 4,
+        "r": 2,
+        "yMin": -5,
+        "yMax": 3,
+        "tag": "",
+        "camera": true,
+        "bound": 2
+      }
+    }
+  },
+  "topEntry": {
+    "expectedT": 0.6785714285714286,
+    "circleT": 1,
+    "boxT": 1,
+    "a": {
+      "x": -5,
+      "y": 8,
+      "z": 0
+    },
+    "b": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    }
+  },
+  "wrapSeam": {
+    "documentedEndpoint": 3.141592653589793,
+    "positive": -3.141592653589793,
+    "negative": -3.141592653589793
+  }
+}
