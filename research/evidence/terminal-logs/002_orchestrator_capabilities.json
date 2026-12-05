@@ -1,0 +1,16 @@
+{
+  "_note": "Transcribed by lead agent from the T3 mcp orchestrator_capabilities tool result at 2026-12-05T13:24:30Z (model option lists abbreviated).",
+  "parentThreadId": "1344c681-bc8b-4947-b987-c723e9393680",
+  "inheritedProviderInstanceId": "claudeAgent",
+  "inheritedModel": "claude-opus-5-5",
+  "runtimeMode": "full-access",
+  "providers_enabled": {
+    "codex": ["gpt-6.1-sol","gpt-6-astra","gpt-6.1-terra","gpt-6-sol","gpt-6-luna","gpt-5.6-luna","gpt-6.2-sol","gpt-6.2-astra"],
+    "claudeAgent": ["claude-opus-5-5","claude-sonnet-5-5","claude-fable-5-2","claude-haiku-5-5","(+10 omitted)"],
+    "antigravity": ["gemini-4-neon","gemini-4-carbon","gemini-4-hydrogen","gemini-pro-orchestrator-neon","gemini-pro-orchestrator","gemini-pro-orchestrator-argon","claude-opus-5-5","claude-sonnet-5-5"],
+    "deepseek-harness": ["deepseek-v4-flash","DeepSeek-V4.1-Flash","DeepSeek-V4-Pro"]
+  },
+  "providers_disabled": ["cursor","grok","opencode","fx","kiro","acpRegistry_deepagents","muse","pi"],
+  "features": {"appOwnedSubagents": true, "asyncPolling": true, "cancellation": true, "batchThreadCreation": true, "threadManagement": true, "maxBatchThreads": 20},
+  "other_native": "Claude Code Agent tool (subagent types: general-purpose, Explore, Plan, claude, web-fetch); Workflow tool (multi-agent scripts)."
+}

@@ -1,0 +1,58 @@
+req_id,category,requirement,source_section,priority,acceptance_criteria
+R-W01,World,Fully navigable 3D underwater environment,8/21,Must,Player can walk to every area inside the playable boundary without getting stuck; boundary prevents leaving the map
+R-W02,World,Recognizable Bikini Bottom neighbourhood,4/8,Must,Screenshot shows sandy road layout with the three iconic houses in a row plus flower-cloud sky motif and underwater haze
+R-W03,World,Patrick's rock house,4/8,Must,Brown dome rock with weathervane/antenna exists and is collidable
+R-W04,World,SpongeBob's pineapple house,4/8,Must,Orange pineapple with leaf crown + door + porthole windows exists and is collidable
+R-W05,World,Squidward's house,4/8,Must,Blue-grey stone-head (moai-style) house with brow nose and door exists and is collidable
+R-W06,World,Environmental details (roads sand coral rocks plants buildings),4/8,Must,At least 6 distinct prop types visible (coral kelp rocks road/paths fences/signs extra buildings bubbles)
+R-W07,World,Lighting and shadows,8,Must,Directional light casts real-time shadows of player NPCs and houses
+R-W08,World,Underwater atmosphere,8,Must,Fog/tint + caustics or light rays + rising bubbles + swaying plants
+R-W09,World,Cartoon-style visual presentation,8,Must,Toon/flat shading or outlines with saturated palette (subjective; screenshot reviewed)
+R-W10,World,Functional environmental collisions,8,Must,Player and NPCs cannot pass through houses rocks or other solid props (automated probe test)
+R-P01,Player,Recognizable Patrick Star character,4/8,Must,Pink five-point star body + green shorts with purple flowers + eyes/brows/mouth
+R-P02,Player,Third-person camera,8,Must,Orbit camera follows player; mouse controls yaw/pitch; does not clip deep into houses
+R-P03,Player,Responsive movement,8,Must,Input-to-movement latency of 1 frame; acceleration/deceleration feels snappy (subjective + measured speed)
+R-P04,Player,Walking,8,Must,WASD moves player relative to camera at walk speed
+R-P05,Player,Running,8,Must,Shift increases speed measurably (automated speed test)
+R-P06,Player,Jumping,8,Must,Space jumps; player returns to ground; no double jump exploit unless designed
+R-P07,Player,Character rotation,8,Must,Player model turns smoothly to face movement direction
+R-P08,Player,Movement animations,8,Must,Distinct idle / walk / run / jump / fall poses
+R-P09,Player,Attack animations,8,Must,Each attack type has a visible animation (also covers combat 'attack animations')
+R-P10,Player,Reliable collision detection,8,Must,No tunnelling through walls at run speed or after jump (automated probe test)
+R-P11,Player,Stable physics,8,Must,No jitter/NaN/falling through floor over a 5-minute automated soak
+R-N01,NPC,Multiple fish citizens,4/8,Must,>=10 fish citizens present at start
+R-N02,NPC,Visual variety between characters,8,Must,>=4 visually distinct body types/colour schemes/clothing
+R-N03,NPC,Independent movement,8,Must,Each NPC moves on its own (wander) without player input
+R-N04,NPC,Idle behaviour,8,Must,NPCs pause/idle with idle animation between wander targets
+R-N05,NPC,Environmental navigation,8,Must,NPCs avoid houses/props and stay inside map
+R-N06,NPC,Reactions to Patrick,8,Must,NPCs notice nearby Patrick (look/exclaim/keep distance)
+R-N07,NPC,Reactions to attacks,8,Must,Hit NPC flinches/knockback and changes state
+R-N08,NPC,Fleeing / context-sensitive behaviour,8,Must,Witnesses flee from Patrick after violence; some NPC types may fight back or call for help
+R-N09,NPC,Health and damage system,8,Must,NPC has HP; HP decreases by attack damage; health bar or indicator shown
+R-N10,NPC,Defeat and falling animation,4/8,Must,At HP<=0 NPC falls to ground (physics/animated) and stays down
+R-C01,Combat,Functional attack controls,8,Must,Mouse/keys trigger attacks reliably
+R-C02,Combat,Accurate hit detection,8,Must,Only NPCs inside the attack arc/range are hit (automated test)
+R-C03,Combat,Damage calculation,8,Must,Damage values per attack type; combo/heavy multipliers deterministic (unit test)
+R-C04,Combat,Impact feedback,8,Must,Hit-stop / camera shake / flash / knockback on hit
+R-C05,Combat,Cartoon-style blood effects,4/8,Must,Particle splatter + ground decals on hit and on defeat
+R-C06,Combat,Consistent handling of defeated characters,8,Must,Defeated NPCs remain as bodies (with cap/cleanup policy) are not counted twice and cannot be re-killed
+R-C07,Combat,Combat sound effects,8,Must,Distinct swing / hit / defeat sounds
+R-U01,UI,Main menu,8,Must,Title screen with Start / Controls
+R-U02,UI,Start game functionality,8,Must,Start button begins gameplay and locks pointer
+R-U03,UI,Pause menu,8,Must,Esc/P pauses simulation; resume/restart/controls/quit-to-menu options
+R-U04,UI,Controls information,8,Must,Controls panel lists all inputs
+R-U05,UI,Relevant gameplay indicators,8,Must,HUD shows player HP or rage/combo/objective info
+R-U06,UI,Score or defeated-character counter,8,Must,Counter increments exactly once per defeat
+R-U07,UI,Restart functionality,8,Must,Restart resets NPCs/score/player without page reload leaks (repeated-restart stress test)
+R-U08,UI,Appropriate visual styling,8,Must,Themed fonts/colours consistent with cartoon style
+R-A01,Audio,Environmental ambience,8,Must,Looping underwater ambience/music
+R-A02,Audio,Movement sounds,8,Must,Footsteps / jump / land sounds
+R-A03,Audio,Attack sounds,8,Must,Swing sounds per attack
+R-A04,Audio,Impact sounds,8,Must,Hit/splat sounds
+R-A05,Audio,Additional audio where useful,8,Should,NPC screams / UI clicks / music
+R-D01,Delivery,Game can be launched locally,20/21,Must,Documented one-command launch works on a clean checkout
+R-D02,Delivery,Launch instructions and controls documented,20,Must,README contains run + controls
+R-D03,Delivery,Source code and legitimately usable assets included,20,Must,Repo contains all source; ASSET_SOURCES.csv covers every external asset
+R-D04,Delivery,Performance measured,9/16,Must,FPS + frame time + load time + memory recorded in PERFORMANCE_REPORT.md
+R-D05,Delivery,Experimental records complete,10-17,Must,All files listed in section 17 exist and are filled
+R-D06,Delivery,Independent audit final gate,23.13,Must,FINAL_INDEPENDENT_AUDIT.md completed by auditor

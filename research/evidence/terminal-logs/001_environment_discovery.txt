@@ -1,0 +1,47 @@
+# Environment discovery — captured 2026-12-05T13:24:11Z by lead agent (claude-opus-5-5)
+## OS
+
+Microsoft Windows [Version 10.0.26300.10075]
+MINGW64_NT-10.0-26300 hht 3.5.7-463ebcdc.x86_64 2025-03-03 17:26 UTC x86_64 Msys
+## CPU/RAM
+AMD Ryzen 7 5700U with Radeon Graphics         
+RAM GB: 15.34
+AMD Radeon(TM) Graphics
+## Disk
+C:              395G  324G   72G  82% /c
+## Tools
+node     v22.19.0
+npm      10.9.3
+npx      10.9.3
+git      git version 2.49.0.windows.1
+python   Python 3.11.9
+py       Python 3.13.2
+godot    NOT FOUND
+godot4   NOT FOUND
+blender  NOT FOUND
+ffmpeg   ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers
+gh       NOT FOUND
+code     1.148.0
+## Browsers
+Edge: 158.0.4370.45 158.0.4370.61 
+Chrome: 158.0.8127.89 
+## Blender
+C:/Program Files/Blender Foundation/Blender 4.2 contains only '4.2/python/lib' leftovers — no blender.exe => Blender NOT usable
+## Playwright browser cache (pre-existing)
+chromium-1255
+chromium_headless_shell-1255
+ffmpeg-1013
+firefox-1555
+winldd-1007
+## Global npm
+C:\Users\hanwd\AppData\Roaming\npm
++-- @deepseek-ai/dsh@0.2.1-rc.5
++-- @openai/codex@0.166.0
+`-- cline@3.0.74
+
+## Claude skills dir (~/.claude/skills)
+citation-management
+humanizer
+literature-review
+nurs305-research-workflow
+synced

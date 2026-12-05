@@ -1,0 +1,6 @@
+timestamp_utc,skill_or_tool,source,version,action,purpose,security_review,effectiveness,notes
+2026-12-05T13:24:11Z,citation-management / humanizer / literature-review / nurs305-research-workflow,~/.claude/skills (pre-installed by user),n/a,discovered,Pre-existing user skills — academic writing; not relevant to game dev,n/a (not executed),n/a,Unrelated NURS305 project skill must NOT be used for this project
+2026-12-05T13:24:11Z,anthropic-skills:find-skills,Claude Code built-in plugin,n/a,discovered,Skill discovery helper,built-in,pending,
+2026-12-05T13:24:11Z,run / code-review / simplify / dataviz / artifact-design,Claude Code built-in,n/a,discovered,App launch / code review / charts,built-in,pending,
+2026-12-05T13:24:11Z,T3 preview_* browser tools + html_render,T3 Code MCP,n/a,discovered,In-app browser automation & screenshots,host-provided,pending,
+2026-12-05T13:24:11Z,Playwright browsers (chromium-1255 headless_shell firefox),pre-existing %LOCALAPPDATA%/ms-playwright cache,1255,discovered,Headless browser for automated tests/screenshots,pre-existing on machine,pending,

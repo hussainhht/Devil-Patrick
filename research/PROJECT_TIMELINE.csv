@@ -1,0 +1,6 @@
+timestamp_utc,phase,event_id,agent,model,event,status,evidence
+2026-12-05T12:59:00Z,0,EV-000,human,n/a,Project directory created (empty) — taken from directory mtime 15:59 local (UTC+3),measured,research/evidence/terminal-logs/001_environment_discovery.txt
+2026-12-05T13:23:11Z,1,EV-001,lead,claude-opus-5-5,Human prompt #1 received; experiment clock started,measured,research/evidence/terminal-logs/001_environment_discovery.txt
+2026-12-05T13:24:11Z,1,EV-002,lead,claude-opus-5-5,Environment discovery: Win11 / Ryzen 7 5700U iGPU / 15.3GB RAM / Node 22 / Python 3.11 / git / ffmpeg / Chrome+Edge 158; Godot absent; Blender install broken (no exe),success,research/evidence/terminal-logs/001_environment_discovery.txt
+2026-12-05T13:24:30Z,1,EV-003,lead,claude-opus-5-5,Multi-agent discovery via T3 orchestrator_capabilities: Codex (gpt-6.x) / Claude (Opus Sonnet Fable Haiku 5.x) / Antigravity (Gemini 4 Neon Carbon Hydrogen) / DeepSeek available; Cursor Grok OpenCode Kiro Pi Muse fx disabled,success,research/evidence/terminal-logs/002_orchestrator_capabilities.json
+2026-12-05T13:24:45Z,1,EV-004,lead,claude-opus-5-5,git init (local only; no remote),success,.git
