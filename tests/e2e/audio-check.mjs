@@ -6,6 +6,9 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
+// The report goes to stdout. It is written to a file only with --out=<file>: the default used to overwrite the
+// archived T-006 evidence E01_audio_check.json on every run (LOG-020, BUG-132).
+const outFile = (process.argv.find((a) => a.startsWith('--out=')) || '').slice(6) || null;
 const required = ('footstep footstep_road jump land whoosh whoosh_heavy punch punch_heavy slam spin splat ' +
   'body_fall scream yelp gasp police_whistle baton_hit player_hurt devil_on devil_off combo challenge ' +
   'ui_click ui_hover ui_back game_over bubble').split(' ');
@@ -167,5 +170,5 @@ try {
   await server?.close();
   const json = JSON.stringify(report, null, 2);
   console.log(json);
-  await writeFile(path.join(root, 'research/evidence/test-outputs/E01_audio_check.json'), json + '\n');
+  if (outFile) await writeFile(path.resolve(root, outFile), json + '\n');
 }
