@@ -1,0 +1,45 @@
+AC-01 independent environment observations
+Sampled UTC 2026-12-05T13:29:05Z to 13:29:51Z
+Selected values from independent PowerShell commands. Identifying paths and unrelated entries omitted.
+
+PATH and version commands
+node --version: v22.19.0
+npm.cmd --version: 10.9.3
+npx.cmd --version: 10.9.3
+git --version: git version 2.49.0.windows.1
+python --version: Python 3.11.9
+py --version: Python 3.13.2
+ffmpeg -version: ffmpeg version 7.1.1-essentials_build-www.gyan.dev
+code.cmd --version first line: 1.148.0
+Get-Command -All for godot, godot4, blender, gh: no results
+where.exe Godot*.exe: 0 hits
+where.exe blender.exe: 0 hits
+Project executable filename search via rg: 0 *[Gg]odot*.exe hits
+
+CIM and registry
+Win32_OperatingSystem: Microsoft Windows 11 Home; version 10.0.26300; build 26300
+CurrentBuild and UBR: 26300.10075
+Win32_Processor: AMD Ryzen 7 5700U with Radeon Graphics; 8 cores; 16 logical processors
+Win32_VideoController: AMD Radeon(TM) Graphics
+Win32_ComputerSystem.TotalPhysicalMemory: 15.34 GiB
+Win32_LogicalDisk for C: free 73.45 GiB; total 394.50 GiB
+DisplayName matching Godot or Blender in x64/x86 machine and current-user Uninstall registry keys: 0
+Godot-named directories immediately below three standard installation roots (Program Files, Program Files (x86), local Programs): 0 each
+
+Browser file metadata, standard application roots
+Chrome executable: 158.0.8127.89; version directory 158.0.8127.89
+Edge executable: 158.0.4370.61; version directories 158.0.4370.45 and 158.0.4370.61
+Local Playwright cache: chromium-1255, chromium_headless_shell-1255, ffmpeg-1013, firefox-1555, winldd-1007
+
+Blender filesystem inspection
+Test-Path C:\Program Files\Blender Foundation\Blender 4.2: directory exists
+Get-ChildItem -Force at versioned install root: 4.2
+Get-ChildItem -Force at nested 4.2: python, scripts
+Get-ChildItem -Force at nested 4.2\python: lib
+Get-ChildItem -Recurse -Force -File -Filter blender.exe in named install tree: 0 hits, 0 scan errors
+
+Independent npm global inventory via npm.cmd ls -g --depth=0 --json
+@deepseek-ai/dsh 0.2.1-rc.5; @openai/codex 0.166.0; cline 3.0.74
+Presence of all five named entries from lead's skill directory listing was confirmed with Test-Path. Skill behavior and install provenance were not tested.
+
+Godot results support absence from the inspected paths, registry and project. Portable binaries in unsearched directories remain possible.

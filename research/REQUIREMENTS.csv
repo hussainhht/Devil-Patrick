@@ -56,3 +56,12 @@ R-D03,Delivery,Source code and legitimately usable assets included,20,Must,Repo 
 R-D04,Delivery,Performance measured,9/16,Must,FPS + frame time + load time + memory recorded in PERFORMANCE_REPORT.md
 R-D05,Delivery,Experimental records complete,10-17,Must,All files listed in section 17 exist and are filled
 R-D06,Delivery,Independent audit final gate,23.13,Must,FINAL_INDEPENDENT_AUDIT.md completed by auditor
+R-X01,UI,Main menu shows the exact title "Devil Patrick" (adopted from auditor A-R01; strengthens R-U01),4/23-AC01,Must,Title text "Devil Patrick" visible on main menu screenshot and in document title
+R-X02,World,All named scenery types present: roads + sand + coral + rocks + underwater plants + buildings (adopted A-R02; supersedes the 'at least 6 of N' criterion of R-W06),4/23-AC01,Must,Screenshot evidence of each of the 6 named types
+R-X03,Concept,Colourful cheerful underwater presentation combined with a darkly humorous action concept (adopted A-R03),4/23-AC01,Must,Bright saturated palette + comedic violence presentation (comic text / cartoon blood / X-eyes) — subjective review with screenshots
+R-X04,Ethics,Project limited to private academic experimentation (adopted A-R04),4/23-AC01,Must,README + protocol state non-commercial private use; nothing published or pushed
+R-X05,QA,Evidenced visual review of the final playable build (adopted A-R05),21/23-AC01,Must,VISUAL_QUALITY_REPORT.md cites final-build screenshots
+R-X06,QA,Final integrated gameplay test of the final build (adopted A-R06),21/23-AC01,Must,End-to-end scripted play session on final build passes; results in TEST_RESULTS.csv
+R-X07,QA,Major detected bugs triaged and addressed where possible (adopted A-R07),21/23-AC01,Must,No open Critical/Major bug without documented justification
+R-X08,Docs,Remaining limitations documented and reconciled with bug list (adopted A-R08),21/23-AC01,Must,LIMITATIONS.md lists every unresolved bug + incomplete requirement
+R-X09,Delivery,Final build and corresponding source available together and identified (adopted A-R09),20/21/23-AC01,Must,Final git tag + build folder produced from that commit

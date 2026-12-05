@@ -1,0 +1,1 @@
+event_id,regression_id,checkpoint,observed_utc,bug_id,attributed_task_id,prior_candidate_sha,changed_candidate_sha,area,test_case_id,prior_result,changed_result,causality_scope,severity,status,evidence_ids,follow_up,supersedes_id

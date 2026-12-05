@@ -1,0 +1,1 @@
+event_id,bug_id,team_bug_ids,checkpoint,verified_utc,phase,candidate_sha,introduced_by,discovered_by,resolved_by,classification,severity,reproduction_inputs,expected,actual,reproducibility,fix_candidate_sha,resolution_status,test_run_ids,evidence_ids,notes,supersedes_id

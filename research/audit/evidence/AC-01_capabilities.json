@@ -1,0 +1,67 @@
+{
+  "checkpoint": "AC-01",
+  "source": "Independent T3 orchestrator_capabilities call",
+  "captured_utc_approx": "2026-12-05T13:29:51Z",
+  "runtime_mode": "full-access",
+  "reported_inherited_model": "gpt-6.2-sol",
+  "reported_inherited_options": [
+    {
+      "id": "reasoningEffort",
+      "value": "high"
+    }
+  ],
+  "enabled_drivers": [
+    {
+      "id": "codex",
+      "cross_provider": true,
+      "models_selected_for_review": [
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "id": "claudeAgent",
+      "cross_provider": true,
+      "models_selected_for_review": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "id": "antigravity",
+      "cross_provider": true,
+      "models_selected_for_review": [
+        "gemini-4-neon",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "id": "acpRegistry",
+      "cross_provider": true,
+      "models_selected_for_review": [
+        "deepseek-v4-pro"
+      ]
+    }
+  ],
+  "disabled_drivers": [
+    "cursor",
+    "grok",
+    "opencode",
+    "fx",
+    "kiro",
+    "acpRegistry (DeepAgents)",
+    "muse",
+    "pi"
+  ],
+  "features": {
+    "appOwnedSubagents": true,
+    "asyncPolling": true,
+    "cancellation": true,
+    "batchThreadCreation": true,
+    "threadManagement": true,
+    "incrementalThreadRead": true,
+    "scheduledTasks": true,
+    "maxBatchThreads": 20
+  },
+  "scope": "Selected capability metadata. Auditor harness also reports gpt-6.2-sol with high reasoning effort. Catalog capability alone does not establish each provider's task execution or lead-native tool availability."
+}

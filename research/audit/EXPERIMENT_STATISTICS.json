@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "experiment": "Devil Patrick",
+  "checkpoint": "AC-01",
+  "snapshot_utc": "2026-12-05T13:32:21Z",
+  "scope": "AC-01 provisional counts, limited to identified snapshots and completed audit checks.",
+  "status_values": [
+    "measured",
+    "estimated",
+    "assumed",
+    "subjective",
+    "unavailable"
+  ],
+  "metrics": {
+    "total_development_time": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "seconds",
+      "method": "Compute elapsed from separately identified start convention to final delivery; project ongoing.",
+      "evidence_ids": [
+        "E-009",
+        "E-016"
+      ]
+    },
+    "summed_agent_task_time": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "seconds",
+      "method": "Sum durations for task intervals with trustworthy endpoints; do not treat as elapsed project duration.",
+      "evidence_ids": [
+        "E-014"
+      ]
+    },
+    "total_participating_agents": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "agents",
+      "method": "Final total requires execution evidence for each distinct participant; listed and enabled models are not participants.",
+      "evidence_ids": [
+        "E-008",
+        "E-014"
+      ]
+    },
+    "independently_confirmed_participant_lower_bound": {
+      "value": 2,
+      "status": "measured",
+      "unit": "agents",
+      "method": "Lead execution corroborated by thread run and bootstrap artifacts; auditor evidenced by this run. Other tasks await review.",
+      "evidence_ids": [
+        "E-005",
+        "E-007",
+        "E-008",
+        "E-014"
+      ]
+    },
+    "total_assigned_tasks": {
+      "value": 5,
+      "status": "measured",
+      "unit": "tasks",
+      "method": "Distinct IDs T-001 through T-005 in the lead register at the read snapshot; excludes a log-only receipt event T-000.",
+      "evidence_ids": [
+        "E-007",
+        "E-014"
+      ]
+    },
+    "reviewed_tasks": {
+      "value": 3,
+      "status": "measured",
+      "unit": "tasks",
+      "method": "Count task-level reviews of T-001 through T-003; omit the phase summary.",
+      "evidence_ids": [
+        "E-017"
+      ]
+    },
+    "successfully_completed_tasks": {
+      "value": 1,
+      "status": "measured",
+      "unit": "tasks",
+      "method": "Verified Successful task verdicts in this checkpoint scope.",
+      "evidence_ids": [
+        "E-017"
+      ]
+    },
+    "partially_successful_tasks": {
+      "value": 2,
+      "status": "measured",
+      "unit": "tasks",
+      "method": "Partially Successful task verdicts in this checkpoint scope.",
+      "evidence_ids": [
+        "E-017"
+      ]
+    },
+    "failed_tasks": {
+      "value": 0,
+      "status": "measured",
+      "unit": "tasks",
+      "method": "Failed verdicts among the three reviewed tasks only.",
+      "evidence_ids": [
+        "E-017"
+      ]
+    },
+    "blocked_tasks": {
+      "value": 0,
+      "status": "measured",
+      "unit": "tasks",
+      "method": "Blocked verdicts among the three reviewed tasks only.",
+      "evidence_ids": [
+        "E-017"
+      ]
+    },
+    "unverified_tasks": {
+      "value": 0,
+      "status": "measured",
+      "unit": "tasks",
+      "method": "Unverified verdicts among reviewed completed tasks. Pending/running tasks are counted separately.",
+      "evidence_ids": [
+        "E-017"
+      ]
+    },
+    "tasks_outside_review_scope": {
+      "value": 2,
+      "status": "measured",
+      "unit": "tasks",
+      "method": "Running or pending review in the read snapshot; T-004 and T-005.",
+      "evidence_ids": [
+        "E-014"
+      ]
+    },
+    "total_unique_bugs": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "bugs",
+      "method": "No gameplay candidate tested. Count verified software bugs separately from record-quality observations.",
+      "evidence_ids": [
+        "E-007"
+      ]
+    },
+    "bugs_introduced_by_agent": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "bugs by agent",
+      "method": "Attribute only where a bug origin is traceable.",
+      "evidence_ids": []
+    },
+    "bugs_discovered_by_agent": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "bugs by agent",
+      "method": "Count distinct bug discoveries; preserve primary discovery attribution.",
+      "evidence_ids": []
+    },
+    "bugs_resolved_by_agent": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "bugs by agent",
+      "method": "Count independently verified resolutions per agent.",
+      "evidence_ids": []
+    },
+    "unresolved_bugs": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "bugs",
+      "method": "Count current verified open software bugs.",
+      "evidence_ids": []
+    },
+    "regression_bugs": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "bugs",
+      "method": "Compare prior and changed builds under repeatable endpoints.",
+      "evidence_ids": []
+    },
+    "total_correction_attempts": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "attempts",
+      "method": "Count unique correction attempts from the project-wide reconciled records.",
+      "evidence_ids": []
+    },
+    "average_measurable_bug_resolution_time": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "seconds per resolved bug",
+      "method": "Use valid discovery-to-resolution durations, with sample size.",
+      "evidence_ids": []
+    },
+    "audit_record_findings": {
+      "value": 5,
+      "status": "measured",
+      "unit": "findings",
+      "method": "Distinct M-001 through M-005. These concern bootstrap claims, evidence and matrix quality.",
+      "evidence_ids": [
+        "E-018"
+      ]
+    },
+    "bootstrap_check_passes": {
+      "value": 5,
+      "status": "measured",
+      "unit": "checks",
+      "method": "Pass only among six independent bootstrap check runs. One partial check remains.",
+      "evidence_ids": [
+        "E-019"
+      ]
+    },
+    "test_pass_rate": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "fraction",
+      "method": "Game tests pending. Bootstrap inventory checks are outside the gameplay denominator.",
+      "evidence_ids": []
+    },
+    "requirement_completion_rate": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "fraction",
+      "method": "Determine reported completed applicable canonical obligations divided by all applicable canonical obligations.",
+      "evidence_ids": []
+    },
+    "verified_requirement_completion_rate": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "fraction",
+      "method": "No playable candidate tested. Report current verified numerator and canonical applicable denominator once substantiated.",
+      "evidence_ids": []
+    },
+    "lead_requirement_baseline_rows": {
+      "value": 57,
+      "status": "measured",
+      "unit": "rows",
+      "method": "Distinct lead IDs in strict CSV read.",
+      "evidence_ids": [
+        "E-004",
+        "E-013"
+      ]
+    },
+    "auditor_added_requirement_checks": {
+      "value": 9,
+      "status": "measured",
+      "unit": "rows",
+      "method": "Proposed checks that make omissions or implicit gates explicit. Do not add overlap to canonical denominators.",
+      "evidence_ids": [
+        "E-001",
+        "E-013"
+      ]
+    },
+    "human_intervention_count": {
+      "value": 1,
+      "status": "measured",
+      "unit": "events",
+      "method": "One initial stimulus in recorded human interventions and visible parent messages; coverage restricted to available sources.",
+      "evidence_ids": [
+        "E-009",
+        "E-010"
+      ]
+    },
+    "human_approval_count": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "approvals",
+      "method": "Zero approvals documented in the read source, but exact total cannot be established with present visibility.",
+      "evidence_ids": [
+        "E-010"
+      ]
+    },
+    "autonomous_decision_count": {
+      "value": 1,
+      "status": "measured",
+      "unit": "decisions",
+      "method": "One formally identified decision (D-001) in checkpoint review scope.",
+      "evidence_ids": [
+        "E-005",
+        "E-020"
+      ]
+    },
+    "agent_coordination_failures": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "events",
+      "method": "Count independently evidenced communication/coordination failures; no project census yet.",
+      "evidence_ids": []
+    },
+    "external_resources_used": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "resources",
+      "method": "Count unique actually used external resources with verified provenance and usage.",
+      "evidence_ids": []
+    },
+    "skills_installed": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "skills",
+      "method": "Bootstrap skill entries are discovery observations; no independently attributed installation counts yet.",
+      "evidence_ids": []
+    },
+    "auditor_tokens_input": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "tokens",
+      "method": "Auditor runtime did not report actual model input usage. Tool output token estimates do not measure model use.",
+      "evidence_ids": []
+    },
+    "auditor_tokens_output": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "tokens",
+      "method": "Auditor runtime did not report actual model output usage.",
+      "evidence_ids": []
+    },
+    "total_token_consumption": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "tokens",
+      "method": "Collect provider-reported usage where available; avoid project estimates from partial logs.",
+      "evidence_ids": []
+    },
+    "total_development_cost": {
+      "value": null,
+      "status": "unavailable",
+      "unit": "currency",
+      "method": "Requires provider or billing evidence for priced usage and external resources.",
+      "evidence_ids": []
+    }
+  }
+}

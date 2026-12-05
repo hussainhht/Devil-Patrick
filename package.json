@@ -1,0 +1,24 @@
+{
+  "name": "devil-patrick",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Devil Patrick - a small 3D cartoon underwater rampage sandbox (private academic AI-development experiment)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test:unit": "node --test tests/unit/",
+    "test:e2e": "node tests/e2e/run-all.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.0",
+    "@fontsource/luckiest-guy": "^5.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "vite": "^8.4.1"
+  }
+}

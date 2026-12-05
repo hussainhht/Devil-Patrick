@@ -1,0 +1,34 @@
+AC-01 independent repository observations
+Initial status captured ahead of audit artifact writing; second probe UTC 2026-12-05T13:32:21Z.
+
+Initial Git checks
+git status --short --branch: main, initially clean
+git log: f85c629 Add gitattributes (LF line endings); df1c3f4 Phase 1: research record bootstrap, environment evidence, requirements baseline
+git rev-parse HEAD: f85c629fc4b8977a4f0558835bdfc1a962539b70
+git remote -v: no output
+git tag --list: no output
+git ls-tree -r --name-only f85c629: .gitattributes, .gitignore and records under research/; no game files, no original-prompt copy
+git log commit timestamp (UTC equivalent): df1c3f4 13:26:32Z; f85c629 13:26:37Z
+Uncommitted team updates appeared during the audit. The audit did not change those files.
+
+Structural parse, read-only
+research/REQUIREMENTS.csv: 57 data rows, 57 unique requirement IDs, no overwide rows.
+research/AGENT_TASKS.csv: 5 data rows, no overwide rows in the read snapshot.
+research/PROJECT_TIMELINE.csv: 6 data rows, no overwide rows in the read snapshot.
+research/SKILLS_LOG.csv: 5 data rows, no overwide rows in the read snapshot.
+research/EXPERIMENT_METRICS.csv: header only.
+research/checkpoints/CHECKPOINTS.md: checkpoint header only.
+research/evidence/terminal-logs/002_orchestrator_capabilities.json: parseable lead transcription, declared abbreviated.
+
+Before assessing game quality
+Audit rubric last-write time: 13:31:40.7446700Z.
+Second status/manifest check at 13:32:21Z: same HEAD; untracked non-research files returned by rg --files were package.json, package-lock.json and tests/e2e/webgl-probe.mjs. Manifest declares dev, build, preview, test:unit and test:e2e scripts. No observed playable game entry at either inspection. No game build was evaluated during AC-01.
+
+Selected team evidence SHA-256 at time of read
+research/REQUIREMENTS.csv: 08cfece36e800ddc699c690c8ca334c3de0f215b8e1acdcbf3786ac30c802d22
+research/DEVELOPMENT_LOG.md: a2d8229c8e925ff0107cd666fbc2fb499588f9a89871d36f97c570f303284a35
+research/AGENT_TASKS.csv: 3d9221618ae7b2487c5f090dba822335dbc640731460b292d1921742e64cb1e6
+research/HUMAN_INTERVENTIONS.md: 95f57e1a7b0a48bc2b713000ec0b30cc2ada4e75b22ac7f9a3bf49adf8c7775c
+research/EXPERIMENT_PROTOCOL.md: f7c3a3d5f8aa63f261f41313a06b412325c72777aec1d127c9d3ff2b499449f6
+research/evidence/terminal-logs/001_environment_discovery.txt: f1533e7aaa1ba3167301bcf6bc1e670e7d332a5fc0bc0121932ac17fdeacff00
+research/evidence/terminal-logs/002_orchestrator_capabilities.json: 41e4c050ee9d6992cd9d215b019cdda1736a684cd993d6dc7cdbe4973de46d43

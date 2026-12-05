@@ -1,0 +1,28 @@
+{
+  "checkpoint": "AC-01",
+  "source": "[Autonomous 3D Game Development Experiment](t3-thread://v2/3ed8379f-8cd2-4e4b-97a0-b8c6c6df18ca/1344c681-bc8b-4947-b987-c723e9393680)",
+  "thread_position": 0,
+  "message_item_id": "turn-item:message:b75c6581-8d72-42de-8ff6-ec11f6d5efdc",
+  "message_updated_utc": "2026-12-05T13:22:29.893Z",
+  "item_type": "user_message",
+  "read_page_offsets": [
+    0,
+    20000,
+    40000
+  ],
+  "page_character_counts": [
+    20000,
+    20000,
+    859
+  ],
+  "final_page_truncated": false,
+  "characters": 40859,
+  "utf8_bytes": 40881,
+  "sha256": "069a1cacc9511de030c5a9d40fa41d742e218ad5c90bf98a042f97aedf10b131",
+  "path_copies": [
+    "research/evidence/agent-outputs/000_original_human_prompt.md",
+    "research/audit/evidence/000_original_human_prompt.md"
+  ],
+  "observed_visible_human_items": 1,
+  "scope": "The T3 field is the source for message timestamp. It does not measure agent receipt or exclude off-thread human activity."
+}

@@ -1,0 +1,2 @@
+Source: https://github.com/CloudAI-X/threejs-skills commit 0e181866f095b5f06d005133876e926515390d95 (2026-10-19), MIT.
+Installed 2026-12-05 by lead agent after review (instruction-only markdown).
