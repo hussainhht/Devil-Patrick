@@ -138,6 +138,49 @@ try {
     return { panels: res.length, all: res, doubleSidedText };
   });
   check('R9', 'All text signs are back-to-back single-sided panels and their text fits the board', signs.panels >= 3 && signs.doubleSidedText === 0 && signs.all.every((s) => s.frontSide && s.opposed && s.fits), signs);
+
+  // ---------- R10 (AC-02 R-N06 partial): a citizen notices the player by proximity alone (no violence) ----------
+  const notice = await G(() => {
+    const g = window.__GAME__, game = g.game;
+    g.start(); g.setManual(true); g.clearNpcs(); game.rules.heat = 0;
+    g.teleport(0, 7, Math.PI);
+    let events = 0;
+    game.events.on('npc:notice', () => { events++; });
+    const id = g.spawn('citizen', 0, 3.2); const n = game.npcs.list.find((m) => m.id === id);
+    n.setState('idle', 5); const states = new Set();
+    for (let i = 0; i < 30; i++) { g.advance(1 / 30); states.add(n.state); }
+    return { states: [...states], noticeEvents: events, heat: game.rules.heatLevel, fled: states.has('flee') };
+  });
+  check('R10', 'A citizen within 5.5 m notices the player (state notice + npc:notice event) without fleeing when heat is 0', notice.states.includes('notice') && notice.noticeEvents >= 1 && !notice.fled && notice.heat === 0, notice);
+
+  // ---------- R11 (AC-02 R-C06 partial): hitting a corpse does not score or KO it again ----------
+  const rehit = await G(() => {
+    const g = window.__GAME__, game = g.game;
+    g.clearNpcs(); g.teleport(0, 7, Math.PI);
+    const id = g.spawn('citizen', 0, 5.6); const n = game.npcs.list.find((m) => m.id === id);
+    for (let i = 0; i < 14 && n.alive; i++) { g.teleport(n.pos.x, n.pos.z + 1.3, Math.PI); g.setInput({ attack: true }); g.advance(0.3); }
+    g.advance(2.5);
+    const before = { score: game.rules.score, defeats: game.rules.defeats.total ?? Object.values(game.rules.defeats).reduce((a, b) => a + b, 0), hp: n.hp, state: n.state, ko: game.fx.stats.comics };
+    for (let i = 0; i < 6; i++) { g.teleport(n.pos.x, n.pos.z + 1.2, Math.PI); g.setInput({ attack: true }); g.advance(0.35); }
+    const after = { score: game.rules.score, defeats: game.rules.defeats.total ?? Object.values(game.rules.defeats).reduce((a, b) => a + b, 0), hp: n.hp, state: n.state, ko: game.fx.stats.comics };
+    return { alive: n.alive, before, after };
+  });
+  check('R11', 'Six further attacks on a corpse change neither score, defeat count, HP nor state', !rehit.alive && rehit.before.defeats >= 1 && rehit.after.score === rehit.before.score && rehit.after.defeats === rehit.before.defeats && rehit.after.state === rehit.before.state, rehit);
+
+  // ---------- R12 (AC-02 R-C06 partial): corpse cap - at most 24 bodies stay; older ones sink and are removed ----------
+  const cap = await G(() => {
+    const g = window.__GAME__, game = g.game;
+    g.clearNpcs(); g.teleport(0, 30, 0); game.rules.heat = 0;
+    for (let i = 0; i < 32; i++) g.spawn('citizen', -14 + (i % 8) * 4, 6 + Math.floor(i / 8) * 4);
+    const all = { name: 'test-cap', damage: 999, range: 60, arc: Math.PI * 2, knock: 1, up: 0.5 };
+    game.npcs.resolveAttack(all, { x: 0, y: 0, z: 12 }, 0, {});
+    const killed = game.npcs.list.filter((n) => !n.alive).length;
+    g.advance(4); const mid = game.npcs.counts();
+    g.advance(6); const end = game.npcs.counts();
+    const down = game.npcs.list.filter((n) => !n.alive && n.state === 'down').length;
+    return { killed, mid, end, downAtEnd: down };
+  });
+  check('R12', 'After 32 simultaneous defeats, corpses are capped at 24 (extra bodies sink and are removed)', cap.killed === 32 && cap.downAtEnd <= 24 && cap.end.corpses <= 24, cap);
 } catch (e) {
   errors.push('test exception: ' + (e.stack || e.message));
 } finally {

@@ -48,14 +48,15 @@ console.log('[run-all] unit tests');
 // Browser suites. Game suites run against the production build (--dist). The audio suites need the
 // dev server because they use tools/audio-test.html, which is not part of the build.
 const SUITES = [
-  { name: 'smoke', dist: true }, { name: 'gameplay', dist: true }, { name: 'ui-screens', dist: true }, { name: 'regressions', dist: true },
+  { name: 'smoke', dist: true }, { name: 'gameplay', dist: true }, { name: 'ui-screens', dist: true }, { name: 'regressions', dist: true }, { name: 'leak', dist: true, leak: true },
   { name: 'audio-check', dist: false }, { name: 'audio-visibility', dist: false, plain: true },
 ];
 for (const { name, dist, plain } of SUITES) {
   if (dist && !buildOk) { results.push({ name, pass: false, detail: 'skipped: build failed' }); continue; }
   console.log(`[run-all] ${name}${dist ? ' (--dist)' : ' (dev server)'}`);
   const start = Date.now();
-  const p = run(process.execPath, [`tests/e2e/${name}.mjs`, shotDir, name, ...(dist ? ['--dist'] : [])], { timeout: 600000 });
+  const args = name === 'leak' ? [`tests/e2e/${name}.mjs`, '10'] : [`tests/e2e/${name}.mjs`, shotDir, name];
+  const p = run(process.execPath, [...args, ...(dist ? ['--dist'] : [])], { timeout: 600000 });
   if (plain) {
     const last = (p.stdout || '').trim().split(/\r?\n/).pop();
     const file = save(name, { exitCode: p.status, stdout: p.stdout, stderr: p.stderr });
@@ -72,6 +73,8 @@ for (const { name, dist, plain } of SUITES) {
     detail = `${json.passed}/${json.total} checks${failed.length ? `, failed: ${failed.join(' ')}` : ''}, ${json.errors.length} console errors`;
   } else if (json && 'stateAfterPlay' in json) {
     detail = `ok=${json.ok}, state=${json.stateAfterPlay}, loadMs=${json.loadMs}, ${json.errors.length} console errors${json.exception ? `, ${json.exception}` : ''}`;
+  } else if (json && 'geoStable' in json) {
+    detail = `${json.cycles} cycles, geometries stable=${json.geoStable}, heap +${json.heapGrowthFromCycle2MB} MB, ${json.errors.length} errors`;
   } else if (json) {
     detail = `ok=${json.ok}, ${(json.errors || []).length} errors`;
   }
