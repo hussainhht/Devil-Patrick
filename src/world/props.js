@@ -1,6 +1,6 @@
 // Instanced environment props (coral trees, kelp, sea grass, rocks, shells) and street furniture.
 import * as THREE from 'three';
-import { toonMat, addOutline, mergeColored, applySway } from '../render/toon.js';
+import { toonMat, addOutline, mergeColored, applySway, twoSidedPanel } from '../render/toon.js';
 import { RNG } from '../core/rng.js';
 
 const OUT = 0x2a1830;
@@ -92,8 +92,6 @@ function tubeCoralGeometry(color) {
   for (let i = 0; i < 5; i++) {
     const h = rng.float(0.6, 1.6), r = rng.float(0.12, 0.22);
     parts.push({ geo: new THREE.CylinderGeometry(r, r * 0.8, h, 10, 1, true), color, pos: [rng.float(-0.4, 0.4), h / 2, rng.float(-0.4, 0.4)] });
-    parts.push({ geo: new THREE.TorusGeometry(r, 0.04, 6, 12), color: 0xffffff, pos: [0, 0, 0] }); // placeholder replaced below
-    parts.pop();
   }
   return mergeColored(parts);
 }
@@ -114,8 +112,9 @@ export function buildProps(scene, colliders, heightAt, rng, { avoid }) {
       const x = Math.cos(a) * d, z = Math.sin(a) * d;
       if (!ok(x, z, 3)) continue;
       const s = rng.float(1.1, 1.9);
-      ts.push({ x, z, y: heightAt(x, z), ry: rng.float(0, 6.28), s });
-      colliders.addCircle(x, z, 0.45 * s, { yMax: 3 * s, tag: 'coral', camera: false });
+      const y = heightAt(x, z);
+      ts.push({ x, z, y, ry: rng.float(0, 6.28), s });
+      colliders.addCircle(x, z, 0.45 * s, { yMax: y + 3 * s, tag: 'coral', camera: false }); // CR-004: tops are terrain-relative
     }
     groups.add(instanced(geo, coralMat, ts, { outline: 0.035 }));
   });
@@ -146,13 +145,13 @@ export function buildProps(scene, colliders, heightAt, rng, { avoid }) {
     const x = Math.cos(a) * d, z = Math.sin(a) * d;
     if (!ok(x, z, 1.5)) continue;
     const s = rng.float(0.5, 1.0);
-    brains.push({ x, z, y: heightAt(x, z) - 0.05, s });
-    if (s > 0.7) colliders.addCircle(x, z, s * 0.9, { yMax: s * 0.9, tag: 'brain', camera: false });
+    const y = heightAt(x, z) - 0.05;
+    brains.push({ x, z, y, s });
+    if (s > 0.7) colliders.addCircle(x, z, s * 0.9, { yMax: y + s * 0.9, tag: 'brain', camera: false });
   }
   groups.add(instanced(brainGeo, toonMat(0xe98aa8), brains, { outline: 0.03 }));
 
   // ---- rocks ----
-  const rockMat = toonMat(0xffffff, { vertexColors: false });
   for (const [seed, col] of [[1, 0x8d8aa8], [2, 0x9a8f86], [3, 0x7f7a9a]]) {
     const ts = [];
     for (let i = 0; i < 16; i++) {
@@ -160,13 +159,13 @@ export function buildProps(scene, colliders, heightAt, rng, { avoid }) {
       const x = Math.cos(a) * d, z = Math.sin(a) * d;
       if (!ok(x, z, 2)) continue;
       const s = d > 62 ? rng.float(1.8, 3.4) : rng.float(0.5, 1.5);
-      ts.push({ x, z, y: heightAt(x, z) + s * 0.1, ry: rng.float(0, 6), s });
-      if (s > 0.8) colliders.addCircle(x, z, s * 0.9, { yMax: s * 0.75, tag: 'rock', camera: s > 2 });
+      const y = heightAt(x, z) + s * 0.1;
+      ts.push({ x, z, y, ry: rng.float(0, 6), s });
+      if (s > 0.8) colliders.addCircle(x, z, s * 0.9, { yMax: y + s * 0.65, tag: 'rock', camera: s > 2 });
     }
     const m = toonMat(col);
     groups.add(instanced(rockGeometry(seed), m, ts, { outline: 0.04 }));
   }
-  void rockMat;
 
   // ---- kelp (swaying) ----
   const kelpMat = applySway(toonMat(0xffffff, { vertexColors: true, side: THREE.DoubleSide, unique: true }), 0.11, 1.1);
@@ -249,11 +248,11 @@ export function buildStreetFurniture(scene, colliders, { signTex, busTex }) {
   const mesh = new THREE.Mesh(mergeColored(parts), toonMat(0xffffff, { vertexColors: true }));
   mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); addOutline(mesh, 0.025, OUT);
   if (signTex) {
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.7), toonMat(0xffffff, { map: signTex, side: THREE.DoubleSide }));
+    const s = twoSidedPanel(new THREE.PlaneGeometry(2.6, 0.7), toonMat(0xffffff, { map: signTex })); // reads correctly from both sides
     s.position.set(-9, 3.25, 6.2); group.add(s);
   }
   if (busTex) {
-    const b = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), toonMat(0xffffff, { map: busTex, side: THREE.DoubleSide }));
+    const b = twoSidedPanel(new THREE.CircleGeometry(0.55, 24), toonMat(0xffffff, { map: busTex }));
     b.position.set(12, 3.2, 6.25); group.add(b);
   }
   scene.add(group);

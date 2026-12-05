@@ -117,17 +117,25 @@ export class UI {
     this.refreshSettings();
   }
 
-  async onAction(act) {
+  onAction(act) {
     const g = this.game;
     g.audio.play(act === 'back' ? 'ui_back' : 'ui_click');
     switch (act) {
-      case 'play': await g.ensureAudio(); g.start(); break;
+      case 'play': this._startWithAudio(() => g.start()); break;
       case 'resume': g.resume(); break;
-      case 'restart': await g.ensureAudio(); g.restart(); break;
+      case 'restart': this._startWithAudio(() => g.restart()); break;
       case 'menu': g.enterMenu(); break;
       case 'controls': case 'settings': case 'credits': this.returnTo = this.current; this.show(act); break;
       case 'back': this.show(this.returnTo || 'menu'); break;
     }
+  }
+
+  /** CR-001: start synchronously (keeps the click's user activation for pointer lock) and unlock audio in parallel. */
+  _startWithAudio(startFn) {
+    const g = this.game;
+    const ready = g.ensureAudio().catch(() => {});
+    startFn();
+    ready.then(() => { if (g.state === 'playing') g.audio.playMusic('game'); });
   }
 
   show(name, data) {
@@ -137,7 +145,7 @@ export class UI {
     this.current = name;
     if (name === 'menu') { const b = this.game.bestScore; this.refs.best.textContent = b ? `Best rampage: ${b.toLocaleString()} pts` : ''; }
     if (name === 'gameover' && data) this.renderStats(data);
-    if (name === 'hud') { this.renderChallenges(); this.refs.toasts.innerHTML = ''; }
+    if (name === 'hud') { this.renderChallenges(); this.refs.toasts.innerHTML = ''; document.activeElement?.blur?.(); }
     this.refreshSettings();
   }
 

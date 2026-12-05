@@ -141,7 +141,9 @@ float causticAt(vec2 p, float t) {
   for (int n = 0; n < 3; n++) {
     float tt = t * (1.0 - (3.5 / float(n + 1)));
     i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
-    c += 1.0 / length(vec2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten)));
+    float sx = sin(i.x + tt), cy = cos(i.y + tt);
+    sx = abs(sx) < 1e-4 ? 1e-4 : sx; cy = abs(cy) < 1e-4 ? 1e-4 : cy; // CR-018: avoid 0/0 -> NaN
+    c += 1.0 / max(length(vec2(p.x * inten / sx, p.y * inten / cy)), 1e-4);
   }
   c /= 3.0;
   c = 1.17 - pow(c, 1.4);
@@ -198,6 +200,17 @@ export function applySway(material, amount = 0.08, speed = 1.3) {
 }
 
 /** Utility: enable shadows on every mesh in a subtree (outline meshes excluded). */
+/** A flat panel (sign) built from two back-to-back front-facing copies, so its texture reads
+ *  left-to-right from both sides instead of appearing mirrored from behind (AC-02 condition 3). */
+export function twoSidedPanel(geometry, material) {
+  const g = new THREE.Group();
+  const front = new THREE.Mesh(geometry, material);
+  const back = new THREE.Mesh(geometry, material);
+  back.rotation.y = Math.PI; back.position.z = -0.01;
+  g.add(front, back);
+  return g;
+}
+
 export function setShadows(obj, cast = true, receive = true) {
   obj.traverse((o) => {
     if (o.isMesh && !o.userData.isOutline) { o.castShadow = cast; o.receiveShadow = receive; }

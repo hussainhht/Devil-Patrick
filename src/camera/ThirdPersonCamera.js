@@ -19,6 +19,7 @@ export class ThirdPersonCamera {
     this.invertY = false;
     this._desired = new THREE.Vector3();
     this._look = new THREE.Vector3();
+    this._pos = new THREE.Vector3();
     this.fovBase = 62; this.fovKick = 0;
   }
 
@@ -57,13 +58,17 @@ export class ThirdPersonCamera {
   _place(dt) {
     const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
     const off = this._desired.set(Math.sin(this.yaw) * cp, sp, Math.cos(this.yaw) * cp);
-    const desiredPos = off.clone().multiplyScalar(this.dist).add(this.target);
-    // collision pull-in against camera-blocking prisms
+    const desiredPos = this._pos.copy(off).multiplyScalar(this.dist).add(this.target);
+    // collision pull-in against camera-blocking prisms. The floor is small (0.35 m) so the camera
+    // never ends up inside a wall when the player hugs one (AC-02 blackout); Game hides the player
+    // model when the camera is this close.
     const t = this.colliders.segmentT(this.target, desiredPos, 0.35);
-    const want = Math.max(1.3, this.dist * t - 0.25);
+    const want = Math.max(0.35, this.dist * t - 0.2);
     // snap in fast, ease out slowly
     this.effDist = want < this.effDist ? damp(this.effDist, want, 30, dt) : damp(this.effDist, want, 3.5, dt);
-    const pos = off.multiplyScalar(this.effDist).add(this.target);
+    const pos = this._pos.copy(off).multiplyScalar(this.effDist).add(this.target);
+    // when squeezed against a wall, rise a little so the view looks down over the player
+    if (this.effDist < 1.6) pos.y += (1.6 - this.effDist) * 0.35;
     const g = this.heightAt(pos.x, pos.z) + 0.45;
     if (pos.y < g) pos.y = g;
     // shake

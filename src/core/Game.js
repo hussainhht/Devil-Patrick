@@ -23,6 +23,7 @@ export class Game {
     this.time = 0;
     this.timeScale = 1; this.hitStopT = 0;
     this.manual = false;
+    this._resolving = false; this._pendingDefeats = []; this.fireAcc = 0;
     this.settings = { quality: 'high', master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false };
     this.perf = { frames: 0, fpsWindow: [], fps: 0, frameMs: 0, lowFpsT: 0, pixelRatio: 1 };
     this.rng = new RNG(99);
@@ -49,8 +50,11 @@ export class Game {
     this.buildTimeMs = performance.now() - t0;
 
     this.wireEvents();
+    this.applySettings(); // CR-005: persisted sensitivity / invertY / quality now take effect at boot
     this.resize();
     window.addEventListener('resize', () => this.resize());
+    // CR-001: clicking the game view while playing (pointer not locked) re-captures the mouse
+    canvas.addEventListener('mousedown', () => { if (this.state === 'playing' && !this.input.locked) this.input.requestLock(); });
     this.input.onLockChange = (locked) => {
       if (locked) this.hadLock = true;
       if (!locked && this.state === 'playing' && this.hadLock) this.pause();
@@ -122,8 +126,10 @@ export class Game {
   }
 
   enterMenu() {
+    const fromRun = this.state !== 'menu' && this.state !== 'loading';
     this.state = 'menu';
     this.input.exitLock();
+    if (fromRun) { this.resetRun(); this.runs--; } // CR-002: no corpses, police or heat behind the title screen
     this.audio.setPaused(false);
     this.audio.playMusic('menu');
     this.audio.setMusicMood('normal');
@@ -147,7 +153,10 @@ export class Game {
     this.player.reset({ x: PLAYER_START.x, z: PLAYER_START.z, yaw: PLAYER_START.yaw });
     this.camCtl.reset(this.player.pos, 0);
     this.npcs.spawnInitial();
-    this.timeScale = 1; this.hitStopT = 0; this.gameOverT = 0;
+    this.timeScale = 1; this.hitStopT = 0; this.gameOverT = 0; this.fireAcc = 0;
+    this._resolving = false; this._pendingDefeats = [];
+    this.ui?.onDevil(false); // CR-002: clear the devil overlay left by the previous run
+    this.audio.setMusicMood('normal');
     this.runs = (this.runs || 0) + 1;
   }
 
@@ -211,7 +220,7 @@ export class Game {
     E.on('rules:challenge', (c) => { A().play('challenge'); this.ui?.toast(`CHALLENGE COMPLETE: ${c.text}`, `+${c.bonus}`); });
     E.on('rules:score', (s) => this.ui?.onScore(s));
     E.on('npc:defeated', ({ npc, from }) => {
-      this.rules.onDefeat(npc.type);
+      if (this._resolving) this._pendingDefeats.push(npc.type); else this.rules.onDefeat(npc.type); // CR-011
       const p = { x: npc.pos.x, y: npc.pos.y + 1.1, z: npc.pos.z };
       const kd = npc.fallDir || { x: 0, z: 0 };
       this.fx.blood(p, { x: kd.x, y: 0, z: kd.z }, 44, true);
@@ -233,9 +242,16 @@ export class Game {
 
   hitStop(sec) { this.hitStopT = Math.max(this.hitStopT, sec); }
 
+  /** Resolve a player attack; defeats are scored after the hits that caused them (CR-011). */
+  _resolve(attack, origin, yaw, opts) {
+    this._resolving = true; this._pendingDefeats = [];
+    try { return this.npcs.resolveAttack(attack, origin, yaw, opts); } finally { this._resolving = false; }
+  }
+  _flushDefeats() { for (const t of this._pendingDefeats) this.rules.onDefeat(t); this._pendingDefeats = []; }
+
   onPlayerHitframe(attack, origin, yaw, finisher) {
-    const res = this.npcs.resolveAttack(attack, origin, yaw, { devil: this.rules.devilActive });
-    if (!res.length) return;
+    const res = this._resolve(attack, origin, yaw, { devil: this.rules.devilActive });
+    if (!res.length) { this._flushDefeats(); return; }
     const heavy = attack.name === 'haymaker';
     this.hitStop(heavy ? 0.09 : 0.05);
     this.camCtl.addTrauma(heavy ? 0.42 : 0.2);
@@ -248,11 +264,12 @@ export class Game {
       if (i === 0 && !r.killed) this.fx.comic(this.rng.pick(attack.comic), hp, heavy ? 1.8 : 1.3);
       this.rules.onHit({ damage: r.damage, finisher: finisher && heavy });
     });
+    this._flushDefeats();
     this.npcs.alert(origin, 15);
   }
 
   onPlayerSlam(pos, fallHeight) {
-    const res = this.npcs.resolveAttack(ATTACKS.slam, pos, 0, { devil: this.rules.devilActive, fallHeight });
+    const res = this._resolve(ATTACKS.slam, pos, 0, { devil: this.rules.devilActive, fallHeight });
     this.audio.play('slam', { pos });
     this.camCtl.addTrauma(0.75);
     this.fx.shockwave(pos, ATTACKS.slam.range + 0.5);
@@ -263,6 +280,7 @@ export class Game {
       this.fx.blood({ x: r.npc.pos.x, y: r.npc.pos.y + 1, z: r.npc.pos.z }, { x: r.knock.x / kl, y: 0, z: r.knock.z / kl }, 16);
       this.rules.onHit({ damage: r.damage });
     }
+    this._flushDefeats();
     if (res.length) this.fx.comic(this.rng.pick(ATTACKS.slam.comic), { x: pos.x, y: pos.y + 1.5, z: pos.z }, 2.2, '#ffffff', '#ff8a00');
     this.rules.onSlam(res.length);
     this.npcs.alert(pos, 20);
@@ -318,7 +336,7 @@ export class Game {
       }
       this.npcs.update(dt);
       this.fx.update(dt, this.camera);
-      if (this.rules.devilActive && playing && this.rng.chance(0.6)) this.fx.fire(this.player.pos, 1);
+      if (this.rules.devilActive && playing) { this.fireAcc = (this.fireAcc || 0) + dt * 36; while (this.fireAcc >= 1) { this.fx.fire(this.player.pos, 1); this.fireAcc -= 1; } } // CR-006
     }
     if (playing || this.state === 'gameover') this.camCtl.update(rawDt, playing ? this.input : null, this.player.pos, { speed: this.player.speed, devil: this.rules.devilActive });
     else if (this.state === 'menu' || this.state === 'loading') this.camCtl.orbit(rawDt, { x: HOUSES.buoy.x, z: HOUSES.buoy.z + 8 }, 30, 9);

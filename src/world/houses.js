@@ -1,7 +1,7 @@
 // Three original hero houses on Coral Row plus generic underwater-town buildings.
 // All geometry is procedural and original (no imported models).
 import * as THREE from 'three';
-import { toonMat, addOutline, mergeColored } from '../render/toon.js';
+import { toonMat, addOutline, mergeColored, twoSidedPanel } from '../render/toon.js';
 import { shellTexture, rayTexture } from '../render/textures.js';
 import { RNG } from '../core/rng.js';
 
@@ -22,7 +22,7 @@ function latheRadiusFn(points) {
 function onSurface(rFn, a, y, out = 0) {
   const r = rFn(y) + out;
   const slope = (rFn(y + 0.1) - rFn(y - 0.1)) / 0.2; // dr/dy
-  return { pos: new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r), rot: new THREE.Euler(-Math.atan(slope) * -1 * -1, a, 0, 'YXZ'), tilt: Math.atan(slope) };
+  return { pos: new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r), tilt: Math.atan(slope) };
 }
 
 function archShape(w, h) {
@@ -208,7 +208,8 @@ export function buildUrchinHouse(colliders, x, z, rotY = 0) {
   group.add(details); addOutline(details, 0.03, OUT);
   place(group, x, z, rotY);
   colliders.addCircle(x, z, 4.7, { yMax: R * SY, tag: 'urchinhouse' });
-  colliders.addBox(x, z + R + 0.1, 1.45, 0.9, rotY, { yMax: 3.2, tag: 'urchinporch' });
+  // porch sits at local +Z; rotate its centre with the house (CR-015)
+  colliders.addBox(x + Math.sin(rotY) * (R + 0.1), z + Math.cos(rotY) * (R + 0.1), 1.45, 0.9, rotY, { yMax: 3.2, tag: 'urchinporch' });
   return group;
 }
 
@@ -271,7 +272,7 @@ export function buildDiner(colliders, x, z, rotY, signTex) {
   const mesh = new THREE.Mesh(mergeColored(parts), toonMat(0xffffff, { vertexColors: true }));
   group.add(mesh); addOutline(mesh, 0.05, OUT);
   if (signTex) {
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.6), toonMat(0xffffff, { map: signTex, side: THREE.DoubleSide }));
+    const sign = twoSidedPanel(new THREE.PlaneGeometry(6, 1.6), toonMat(0xffffff, { map: signTex }));
     sign.position.set(0, 6.9, 0.05); group.add(sign);
   }
   place(group, x, z, rotY);

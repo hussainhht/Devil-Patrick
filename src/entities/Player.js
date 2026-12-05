@@ -4,6 +4,13 @@ import { createPatrick } from '../characters/PatrickModel.js';
 import { ATTACKS, COMBO_SEQUENCE, COMBO_WINDOW } from '../combat/Combat.js';
 import { clamp, dampAngle } from '../core/rng.js';
 
+import { ROAD, CROSS_ROAD } from '../world/terrain.js';
+
+/** CR-013: both roads count as pavement for footsteps. */
+function onRoadAt(x, z) {
+  return Math.abs(z - ROAD.z) < ROAD.halfWidth || (Math.abs(x - CROSS_ROAD.x) < CROSS_ROAD.halfWidth && z >= CROSS_ROAD.zMin && z <= CROSS_ROAD.zMax);
+}
+
 export const PLAYER = Object.freeze({
   walk: 4.4, run: 8.2, devilSpeedMult: 1.25,
   accelGround: 42, accelAir: 11, decel: 30,
@@ -53,7 +60,7 @@ export class Player {
     const world = this.game.world;
     if (this.dead) {
       this.deadT += dt;
-      this.vel.x *= 0.9; this.vel.z *= 0.9;
+      const fr = Math.pow(0.9, dt * 60); this.vel.x *= fr; this.vel.z *= fr; // CR-006: frame-rate independent
       this._integrateVertical(dt);
       this.model.animate(dt, { speed: 0, grounded: true, vy: 0, dead: true, hurtT: 0 });
       return;
@@ -148,7 +155,8 @@ export class Player {
     // facing: movement direction, or attack direction (camera forward when attacking without moving)
     if (ml > 0.05 && moveMult > 0.1) {
       this.yaw = dampAngle(this.yaw, Math.atan2(mx, mz), PLAYER.turnRate, dt);
-    } else if (act && act.attack && act.t < 0.05 && ml < 0.05) {
+    } else if (act && act.attack && !act.aimed && ml < 0.05) {
+      act.aimed = true; // CR-006: once per action, independent of dt
       // snap to aim towards the nearest target in front of the camera, else camera forward
       const aim = this.game.npcs?.aimAssist?.(this.pos, Math.atan2(f.x, f.z));
       this.yaw = aim ?? Math.atan2(f.x, f.z);
@@ -179,7 +187,7 @@ export class Player {
     if (this.grounded && this.speed > 0.5) {
       this.stepAcc += moved;
       const stride = running ? 1.35 : 0.95;
-      if (this.stepAcc > stride) { this.stepAcc = 0; ev.emit('player:footstep', { pos: this.pos, run: running, onRoad: Math.abs(this.pos.z) < 4.6 }); }
+      if (this.stepAcc > stride) { this.stepAcc = 0; ev.emit('player:footstep', { pos: this.pos, run: running, onRoad: onRoadAt(this.pos.x, this.pos.z) }); }
     }
 
     // ---------------- animation ----------------
@@ -207,8 +215,9 @@ export class Player {
     else this.vel.y -= PLAYER.gravity * dt;
     this.pos.y += this.vel.y * dt;
     if (!this.grounded) { this.airTime += dt; this.peakY = Math.max(this.peakY, this.pos.y); }
-    const ground = world.colliders.groundAt(this.pos.x, this.pos.z, this.pos.y + 0.05, PLAYER.radius * 0.6);
-    if (this.pos.y <= ground) {
+    // CR-007: probe with the full body radius (same as resolve) and only land while falling
+    const ground = world.colliders.groundAt(this.pos.x, this.pos.z, this.pos.y + 0.05, PLAYER.radius * 2);
+    if (this.pos.y <= ground && (this.vel.y <= 0 || ground - this.pos.y > 0.3)) {
       const wasAir = !this.grounded;
       this.pos.y = ground;
       if (wasAir) {
@@ -222,7 +231,7 @@ export class Player {
           this.model.impulse('land');
         }
       }
-      this.vel.y = 0;
+      this.vel.y = 0; this.slamQueued = false;
       this.grounded = true; this.airTime = 0; this.peakY = this.pos.y;
     } else if (this.grounded) {
       // walking down a slope: stick to the ground if the drop is small

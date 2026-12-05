@@ -22,8 +22,12 @@ function textTexture(lines, { w = 512, h = 128, bg = '#2f8f4e', fg = '#fff', bor
   if (circle) { g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 6, 0, Math.PI * 2); g.fillStyle = bg; g.fill(); g.lineWidth = 10; g.strokeStyle = border; g.stroke(); }
   else { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.lineWidth = 12; g.strokeStyle = border; g.strokeRect(6, 6, w - 12, h - 12); }
   g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const size = Math.floor((h * 0.62) / lines.length);
+  let size = Math.floor((h * 0.62) / lines.length);
   g.font = `${size}px "${font}", Impact, sans-serif`;
+  // shrink the font until the widest line fits inside the border (AC-02 condition 3)
+  const maxW = (circle ? 0.72 : 0.86) * w;
+  const widest = Math.max(...lines.map((l) => g.measureText(l).width));
+  if (widest > maxW) { size = Math.floor(size * maxW / widest); g.font = `${size}px "${font}", Impact, sans-serif`; }
   lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.05 + size * 0.06));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
@@ -61,6 +65,7 @@ export class World {
     const lots = [[HOUSES.urchin, 9], [HOUSES.buoy, 8], [HOUSES.shell, 9],
       [{ x: 6, z: 22 }, 8], [{ x: -22, z: 21 }, 5], [{ x: -8, z: 25 }, 5], [{ x: 25, z: 22 }, 5], [{ x: 41, z: 21 }, 5],
       [{ x: -57, z: -15 }, 5], [{ x: -57, z: 16 }, 5], [{ x: 50, z: -14 }, 6], [{ x: 30, z: 33 }, 7]];
+    flatZones.length = 0; // CR-015: module-level list; a rebuilt world must not inherit stale zones
     for (const [p, r] of lots) flatZones.push({ x: p.x, z: p.z, r });
 
     this.terrain = buildTerrain();
@@ -154,7 +159,8 @@ export class World {
   update(dt, t, focus, camera) {
     // shadow camera follows the focus, snapped to texels to avoid shimmering
     const sun = this.sun;
-    const texel = (34 * 2) / 2048;
+    const sc = sun.shadow.camera;
+    const texel = (sc.right - sc.left) / sun.shadow.mapSize.x; // CR-016: derived, not hard-coded
     const fx = Math.round(focus.x / texel) * texel, fz = Math.round(focus.z / texel) * texel;
     sun.position.set(fx + this.sunOffset.x, this.sunOffset.y, fz + this.sunOffset.z);
     sun.target.position.set(fx, 0, fz);

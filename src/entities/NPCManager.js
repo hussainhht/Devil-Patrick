@@ -1,6 +1,6 @@
 // Owns all NPCs: spawning/respawning, police dispatch by heat, separation, witnesses, combat resolution.
 import { NPC } from './NPC.js';
-import { findTargets, computeDamage, knockback } from '../combat/Combat.js';
+import { findTargets, computeDamage, knockback, wrapAngle } from '../combat/Combat.js';
 import { RNG } from '../core/rng.js';
 import { MAP_RADIUS } from '../world/terrain.js';
 
@@ -62,8 +62,15 @@ export class NPCManager {
     for (const n of this.list) n.update(dt, ctx);
 
     // separation between living NPCs and from the player (O(n^2), n <= ~30)
-    const live = this.list.filter((n) => n.alive && !n.airborne);
+    const live = this._live || (this._live = []); live.length = 0;
+    let citizens = 0, police = 0;
+    for (const n of this.list) {
+      if (!n.alive) continue;
+      if (n.type === 'citizen') citizens++; else if (n.type === 'police') police++;
+      if (!n.airborne) live.push(n);
+    }
     const pp = game.player.pos;
+    const colliders = game.world.colliders;
     for (let i = 0; i < live.length; i++) {
       const a = live[i];
       for (let j = i + 1; j < live.length; j++) {
@@ -77,13 +84,15 @@ export class NPCManager {
           b.pos.x += (dx / d) * push; b.pos.z += (dz / d) * push;
         }
       }
-      if (game.player.alive) {
+      if (game.player.alive && Math.abs(pp.y - a.pos.y) < 1.6) { // CR-008: no shove when the player is above (jump/slam)
         const dx = a.pos.x - pp.x, dz = a.pos.z - pp.z;
         const min = a.radius + 0.58;
         const d2 = dx * dx + dz * dz;
         if (d2 < min * min && d2 > 1e-6) { const d = Math.sqrt(d2); a.pos.x += (dx / d) * (min - d); a.pos.z += (dz / d) * (min - d); }
       }
     }
+    // CR-008: separation must not push anyone into a wall
+    for (const a of live) colliders.resolve(a.pos, a.radius, 2);
 
     // corpse cap: oldest bodies sink into the sand
     const down = this.list.filter((n) => !n.alive && n.state === 'down');
@@ -97,7 +106,6 @@ export class NPCManager {
 
     // respawn citizens at the edge so the street stays busy
     this.respawnT -= dt;
-    const citizens = this.list.filter((n) => n.alive && n.type === 'citizen').length;
     if (citizens < NPC_CONFIG.minCitizens && this.respawnT <= 0) {
       const sp = this.randomSpawnPoint(26, true);
       if (sp) { const n = this.spawn('citizen', sp.x, sp.z); n._pickWander(game.world); }
@@ -106,8 +114,7 @@ export class NPCManager {
     // police dispatch
     this.policeT -= dt;
     const heat = game.rules.heatLevel;
-    const police = this.list.filter((n) => n.alive && n.type === 'police').length;
-    if (heat > 0 && police < Math.min(NPC_CONFIG.maxPolice, heat) && this.policeT <= 0) {
+    if (game.state === 'playing' && heat > 0 && police < Math.min(NPC_CONFIG.maxPolice, heat) && this.policeT <= 0) {
       const sp = this.randomSpawnPoint(24, true);
       if (sp) { const n = this.spawn('police', sp.x, sp.z); n.aggro = true; n.setState('chase'); game.events.emit('npc:police', { npc: n }); }
       this.policeT = NPC_CONFIG.policeInterval;
@@ -148,7 +155,7 @@ export class NPCManager {
       const d = Math.hypot(dx, dz);
       if (d > 4.5) continue;
       const a = Math.atan2(dx, dz);
-      let diff = Math.abs(((a - yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+      const diff = Math.abs(wrapAngle(a - yaw));
       if (diff > 0.9) continue;
       const score = d + diff * 3;
       if (score < bestScore) { bestScore = score; best = a; }

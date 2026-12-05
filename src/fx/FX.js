@@ -9,6 +9,15 @@ const MAX_DECALS = 160;
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _c = new THREE.Color();
 const _up = new THREE.Vector3(0, 1, 0), _dir = new THREE.Vector3();
 
+/** Mark only the first n instances of an InstancedMesh for GPU upload (no upload when n = 0). */
+function uploadLive(mesh, n) {
+  if (n <= 0) return;
+  const m = mesh.instanceMatrix;
+  m.clearUpdateRanges(); m.addUpdateRange(0, n * 16); m.needsUpdate = true;
+  const c = mesh.instanceColor;
+  if (c) { c.clearUpdateRanges(); c.addUpdateRange(0, n * 3); c.needsUpdate = true; }
+}
+
 export class FX {
   constructor(scene, heightAt) {
     this.scene = scene;
@@ -198,8 +207,7 @@ export class FX {
       n++;
     }
     this.pmesh.count = n;
-    this.pmesh.instanceMatrix.needsUpdate = true;
-    if (this.pmesh.instanceColor) this.pmesh.instanceColor.needsUpdate = true;
+    uploadLive(this.pmesh, n); // CR-012: only upload the live range, and nothing when idle
 
     // glows (camera-facing)
     let gn = 0;
@@ -217,8 +225,7 @@ export class FX {
       gn++;
     }
     this.gmesh.count = gn;
-    this.gmesh.instanceMatrix.needsUpdate = true;
-    if (this.gmesh.instanceColor) this.gmesh.instanceColor.needsUpdate = true;
+    uploadLive(this.gmesh, gn);
 
     // decals (grow in)
     let dirty = false;

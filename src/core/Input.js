@@ -10,13 +10,16 @@ export class Input {
     this.locked = false;
     this.enabled = true;
     this.virtual = null; // { forward, right, run, jump, attack, spin, slam, devil }
-    this.sensitivity = 1;
-    this.invertY = false;
 
     this._onKeyDown = (e) => {
       if (e.repeat) return;
       this.keys.add(e.code); this.pressed.add(e.code);
-      if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) e.preventDefault();
+      // Keep Tab / Space / arrows for keyboard navigation of menus; only swallow them during play
+      // (pointer locked) or when focus is not on a form control (AC-02 condition 2).
+      const t = e.target;
+      const onControl = t && t !== document.body && /^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(t.tagName || '');
+      if (this.locked ? ['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)
+        : (!onControl && ['Space', 'ArrowUp', 'ArrowDown'].includes(e.code))) e.preventDefault();
     };
     this._onKeyUp = (e) => this.keys.delete(e.code);
     this._onMouseDown = (e) => {
@@ -97,5 +100,6 @@ export class Input {
     window.removeEventListener('wheel', this._onWheel);
     window.removeEventListener('blur', this._onBlur);
     document.removeEventListener('pointerlockchange', this._onLockChange);
+    this.canvas.removeEventListener('contextmenu', this._onContext);
   }
 }

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { createFish } from '../characters/FishModel.js';
 import { emoteTexture } from '../render/textures.js';
 import { clamp, dampAngle, RNG } from '../core/rng.js';
+import { wrapAngle } from '../combat/Combat.js';
 
 const TYPES = {
   citizen: { hp: [30, 55], walk: [1.3, 2.0], run: [4.6, 5.6], aggressive: false },
@@ -96,6 +97,7 @@ export class NPC {
       if (this.state !== 'flee' && this.state !== 'stagger') {
         this.setState('flee', this.rng.float(7, 11));
         this.target = null;
+        this.rig.setExpression?.('scared'); // CR-014
         if (this.rng.chance(0.75)) this.showEmote(this.rng.pick(['AAH!', 'HELP!', 'EEK!', '!!']), '#ffe3e3', 1.4);
         if (this.screamCD <= 0 && this.rng.chance(0.6 * severity)) { this.game.events.emit('npc:scream', { npc: this }); this.screamCD = this.rng.float(2, 4); }
       } else this.stateDur = Math.max(this.stateDur, this.stateT + 6);
@@ -187,8 +189,8 @@ export class NPC {
       }
       case 'chase': {
         if (!player.alive) { this.setState('idle', 2); break; }
-        if (dP > 34 && this.type === 'tough') { this.aggro = false; this.setState('idle', 2); break; }
-        if (this.type === 'police' && heat === 0 && this.stateT > 4) { this.aggro = false; this.setState('idle', 2); break; }
+        if (dP > 34 && this.type === 'tough') { this.aggro = false; this.setState('idle', 2); this.rig.setExpression?.('normal'); break; }
+        if (this.type === 'police' && heat === 0 && this.stateT > 4) { this.aggro = false; this.setState('idle', 2); this.rig.setExpression?.('normal'); break; }
         faceYaw = Math.atan2(toP.x, toP.z);
         if (dP > this.def.range * 0.85) { moveDir = this._steer(world, toP.x / dP, toP.z / dP); desiredSpeed = this.runSpeed; }
         if (dP < this.def.range && this.attackCD <= 0) { this.setState('windup', this.def.windup); this.rig.setExpression?.('angry'); }
@@ -200,7 +202,7 @@ export class NPC {
           this.setState('strike', 0.3);
           this.game.events.emit('npc:strike', { npc: this });
           // resolve the hit now: in range + roughly in front
-          const ang = Math.abs(((Math.atan2(toP.x, toP.z) - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+          const ang = Math.abs(wrapAngle(Math.atan2(toP.x, toP.z) - this.yaw)); // CR-003: yaw is unbounded
           if (dP < this.def.range + 0.45 && ang < 1.1 && player.alive) player.takeDamage(this.def.damage, this.pos);
           this.attackCD = this.def.cooldown;
         }
