@@ -1,0 +1,34 @@
+{
+  "stamp": "2026-12-05T14-22-02-960Z",
+  "passed": true,
+  "source": {
+    "head": "fac8a38",
+    "uncommitted": []
+  },
+  "seconds": 25.139,
+  "screenshots": "research/evidence/screenshots/test-runs/2026-12-05T14-22-02-960Z",
+  "results": [
+    {
+      "name": "build",
+      "pass": true,
+      "seconds": 2.508,
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T14-22-02-960Z_build.json"
+    },
+    {
+      "name": "smoke",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 10.15,
+      "detail": "ok=true, state=playing, loadMs=3785, 0 console errors",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T14-22-02-960Z_smoke.json"
+    },
+    {
+      "name": "gameplay",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 12.48,
+      "detail": "17/17 checks, 0 console errors",
+      "file": "research/evidence/test-outputs/run-all_2026-12-05T14-22-02-960Z_gameplay.json"
+    }
+  ]
+}
