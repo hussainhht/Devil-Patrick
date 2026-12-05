@@ -5,6 +5,8 @@ import { emoteTexture } from '../render/textures.js';
 import { clamp, dampAngle, RNG } from '../core/rng.js';
 import { wrapAngle } from '../combat/Combat.js';
 
+const STEER_OFFSETS = [0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.4, -2.4]; // probe angles for _steer (hoisted, CR-012)
+
 const TYPES = {
   citizen: { hp: [30, 55], walk: [1.3, 2.0], run: [4.6, 5.6], aggressive: false },
   tough:   { hp: [90, 90], walk: [1.2, 1.5], run: [5.4, 5.4], aggressive: true, damage: 10, range: 1.7, cooldown: 1.25, windup: 0.38 },
@@ -153,7 +155,8 @@ export class NPC {
 
     if (!this.alive) { this._updateDead(dt, world); this.rig.update?.(dt, this.game.time); return; }
 
-    const toP = { x: player.pos.x - this.pos.x, z: player.pos.z - this.pos.z };
+    const toP = this._toP || (this._toP = { x: 0, z: 0 }); // scratch objects: no per-frame allocation (CR-012)
+    toP.x = player.pos.x - this.pos.x; toP.z = player.pos.z - this.pos.z;
     const dP = Math.hypot(toP.x, toP.z);
     let desiredSpeed = 0, faceYaw = null, moveDir = null;
     const heat = this.game.rules.heatLevel;
@@ -170,7 +173,7 @@ export class NPC {
         const dx = this.target.x - this.pos.x, dz = this.target.y - this.pos.z;
         const d = Math.hypot(dx, dz);
         if (d < 0.8) { this.setState('idle', this.rng.float(1.5, 4.5)); this.target = null; break; }
-        moveDir = { x: dx / d, z: dz / d }; desiredSpeed = this.walkSpeed;
+        moveDir = this._dirOut(dx / d, dz / d); desiredSpeed = this.walkSpeed;
         break;
       }
       case 'notice': {
@@ -275,13 +278,16 @@ export class NPC {
     const bias = this.fleeBias || 1;
     const a0 = Math.atan2(dx, dz);
     const probe = 2.2;
-    for (const off of [0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.4, -2.4]) {
+    for (const off of STEER_OFFSETS) {
       const a = a0 + off * bias;
       const x = this.pos.x + Math.sin(a) * probe, z = this.pos.z + Math.cos(a) * probe;
-      if (!world.colliders.blocked(x, z, this.radius * 0.9)) return { x: Math.sin(a), z: Math.cos(a) };
+      if (!world.colliders.blocked(x, z, this.radius * 0.9)) return this._dirOut(Math.sin(a), Math.cos(a));
     }
-    return { x: dx, z: dz };
+    return this._dirOut(dx, dz);
   }
+
+  /** Per-NPC scratch direction (valid until the next call; consumed within the same update). */
+  _dirOut(x, z) { const o = this._mv || (this._mv = { x: 0, z: 0 }); o.x = x; o.z = z; return o; }
 
   _vertical(dt, world) {
     const g = world.heightAt(this.pos.x, this.pos.z);
