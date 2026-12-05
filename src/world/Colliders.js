@@ -56,7 +56,8 @@ export class Colliders {
       const dx = x - c.x, dz = z - c.z;
       const d2 = dx * dx + dz * dz, rr = c.r + rad;
       if (d2 >= rr * rr) return null;
-      const d = Math.sqrt(d2) || 1e-4;
+      if (d2 < 1e-10) return { nx: 1, nz: 0, depth: rr }; // exactly at the centre: pick +X (BUG-101)
+      const d = Math.sqrt(d2);
       return { nx: dx / d, nz: dz / d, depth: rr - d };
     }
     // box: to local space (rotation about Y). Local axes: X' = (cos, -sin), Z' = (sin, cos) for three.js rotY.
@@ -146,22 +147,26 @@ export class Colliders {
     const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
     for (const c of this.list) {
       if (!c.camera) continue;
-      let t = null;
+      // XZ interval [tmin, tmax] where the segment is inside the prism footprint, then intersected with the
+      // vertical slab [yMin, yMax + pad], so entries through the top face are found too (BUG-102).
+      let tmin = 0, tmax = 1;
       if (c.type === 'circle') {
         const fx = a.x - c.x, fz = a.z - c.z;
         const r = c.r + pad;
         const A = dx * dx + dz * dz, B = 2 * (fx * dx + fz * dz), C = fx * fx + fz * fz - r * r;
-        if (C < 0) t = 0;
-        else if (A > 1e-8) {
+        if (A < 1e-8) { if (C >= 0) continue; }
+        else {
           const disc = B * B - 4 * A * C;
-          if (disc >= 0) { const t0 = (-B - Math.sqrt(disc)) / (2 * A); if (t0 >= 0 && t0 <= 1) t = t0; }
+          if (disc < 0) continue;
+          const sq = Math.sqrt(disc);
+          tmin = Math.max(0, (-B - sq) / (2 * A)); tmax = Math.min(1, (-B + sq) / (2 * A));
+          if (tmin > tmax) continue;
         }
       } else {
         // slab test in box local space (XZ), y handled after
         const ox = a.x - c.x, oz = a.z - c.z;
         const lox = ox * c.cos - oz * c.sin, loz = ox * c.sin + oz * c.cos;
         const ldx = dx * c.cos - dz * c.sin, ldz = dx * c.sin + dz * c.cos;
-        let tmin = 0, tmax = 1;
         for (const [o, d, h] of [[lox, ldx, c.hw + pad], [loz, ldz, c.hd + pad]]) {
           if (Math.abs(d) < 1e-8) { if (o < -h || o > h) { tmin = 2; break; } }
           else {
@@ -171,12 +176,17 @@ export class Colliders {
             if (tmin > tmax) { tmin = 2; break; }
           }
         }
-        if (tmin <= 1) t = tmin;
+        if (tmin > 1) continue;
       }
-      if (t !== null && t < best) {
-        const y = a.y + dy * t;
-        if (y >= c.yMin && y <= c.yMax + pad) best = t;
+      const top = c.yMax + pad;
+      if (Math.abs(dy) < 1e-8) { if (a.y < c.yMin || a.y > top) continue; }
+      else {
+        let ty1 = (c.yMin - a.y) / dy, ty2 = (top - a.y) / dy;
+        if (ty1 > ty2) [ty1, ty2] = [ty2, ty1];
+        tmin = Math.max(tmin, ty1); tmax = Math.min(tmax, ty2);
+        if (tmin > tmax) continue;
       }
+      if (tmin < best) best = tmin;
     }
     return best;
   }
