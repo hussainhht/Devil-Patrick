@@ -1,129 +1,277 @@
+<div align="center">
+
+<img src="research/evidence/screenshots/test-runs/2026-12-05T17-27-53-946Z/smoke_menu.png" alt="Devil Patrick main menu" width="860">
+
 # Devil Patrick
 
-A small 3D third-person cartoon "rampage sandbox" that runs in the browser. You play a masked sea-star wrestler
-loose in **Coral Row**, an underwater cartoon neighbourhood. You punch, spin and belly-slam the fish citizens, who
-fall over with cartoon blood splats. Violence raises your Heat level and police fish come after you. Filling the
-Devil Meter turns you into **Devil Patrick** for a while: double damage and a fire aura.
+**A small 3D cartoon rampage sandbox for the browser, built autonomously by a team of AI agents as an academic experiment.**
 
-The game was built autonomously by AI agents as an academic case study. The full research record is in [`research/`](research/).
+[![License: MIT](https://img.shields.io/badge/license-MIT%20(project%20code%20only)-blue.svg)](#license)
+[![Three.js](https://img.shields.io/badge/Three.js-r187-black?logo=threedotjs)](https://threejs.org)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)](#technology-stack)
+[![Academic research](https://img.shields.io/badge/academic%20research-ENGL219-8A2BE2)](#academic-research)
 
-> **Original designs.** The original brief asked for a well-known cartoon character and that show's houses. Those were
-> replaced with original designs: the masked sea-star wrestler, an urchin-dome house, a striped buoy/lighthouse house and a
-> conch-shell house. The game is not affiliated with any existing franchise. See `research/REQUIREMENT_CHANGES.csv`
-> (RC-001..RC-003). The game contains cartoon violence.
+</div>
 
-## Requirements
+---
 
-- **Node.js 20.19+ or 22.12+** (the range required by the locked Vite 8: `^20.19.0 || >=22.12.0`; developed and tested with Node 22.19.0) and npm.
-- A desktop browser with **WebGL 2** (tested with Google Chrome 158 on Windows 11, AMD GPU). A mouse is recommended.
+## Overview
 
-## Run it
+You play a masked sea-star wrestler loose in **Coral Row**, an underwater cartoon neighbourhood. You punch, spin and belly-slam the fish citizens, who flee, fight back or fall over with cartoon blood splats. Violence raises your **Heat** level and police fish come after you. Filling the **Devil Meter** turns you into **Devil Patrick** for a while: double damage and a fire aura. The game contains cartoon violence.
 
-```bash
-npm install          # project-local dependencies only (three, vite, fonts, playwright)
-npm run dev          # development server -> http://localhost:5173
-```
+Devil Patrick is the case-study artifact of a university research project, *The Impact of Generative AI on Indie Game Development*. It was **not written by hand**. One human prompt asked an AI lead agent (Claude Opus 5.5) to plan, build, test and document the game and to orchestrate other AI models while doing so. The code, tests and research records in this repository are the output of that run, and the repository preserves the complete development history as research evidence.
 
-Production build:
+**Original concept and design change.** The original brief asked for a well-known copyrighted cartoon character and that show's houses. The lead agent replaced them with original designs: a masked sea-star wrestler and three original houses (an urchin dome, a striped buoy-lighthouse and a conch shell). The game is not affiliated with any existing franchise. The change was made by the agent without asking the human, and it is recorded as a deviation in [`REQUIREMENT_CHANGES.csv`](research/REQUIREMENT_CHANGES.csv) (RC-001 to RC-003).
 
-```bash
-npm run build        # writes dist/
-npm run preview      # serves dist/ -> http://localhost:4173
-```
+## Game Features
 
-`dist/` is a static site. Any static file server can serve it. Opening `index.html` straight from disk (`file://`) is not supported
-because browsers block module scripts and audio loading there.
+Every item below is implemented in `src/` and covered by the project's test records.
 
-## Controls
+- **Combat:** three-hit punch combo (jab, jab, haymaker), belly slam, Star Spin that hits everything around you, and a timed Devil Mode with double damage.
+- **Rules:** score with a combo multiplier, a five-level Heat system, police fish whose number grows with Heat, HP that regenerates slowly, and a game-over screen with run stats.
+- **Challenges:** seven Rampage Challenges on the HUD that award bonus points.
+- **NPCs:** fish citizens that witness violence and flee, tougher fish and police that fight back, with several body types and colour variants.
+- **3D world:** Coral Row, an original underwater town with roads, three landmark houses, props, seaweed, coral, water caustics and a procedural sky. All models and textures are generated at runtime from code.
+- **Visuals and effects:** toon materials with outlines, a third-person orbit camera with wall collision pull-in, blood particles and decals, and comic-style hit text.
+- **Animation:** procedural character animation, including walk, attack and defeat poses.
+- **Audio:** two music tracks, 27 sound cues (sampled and synthesised) and a Web Audio engine.
+- **UI:** main menu, controls screen, settings (volume, mouse sensitivity, invert Y, graphics quality, saved in the browser), credits, pause screen, HUD, and keyboard menu navigation.
 
-| Key / mouse                 | Action                                                 |
-| --------------------------- | ------------------------------------------------------ |
-| W A S D (or arrow keys)     | Move (camera-relative)                                 |
-| Shift                       | Run                                                    |
-| Space                       | Jump                                                   |
-| Left click                  | Punch combo: jab, jab, HAYMAKER                        |
-| Left click in the air, or F | Belly slam                                             |
-| Right click, or E           | Star Spin (hits all around you)                        |
-| Q                           | Devil Mode (when the Devil Meter is full)              |
-| Mouse                       | Look around (click the game view to capture the mouse) |
-| Mouse wheel                 | Zoom                                                   |
-| Esc / P                     | Pause                                                  |
-| M                           | Mute                                                   |
-| F3                          | Performance overlay                                    |
+## Screenshots
 
-The menus also work with the keyboard: Tab / Shift+Tab move between buttons, Enter or Space activates.
+All images are saved evidence from the accepted build's test runs.
 
-## How to play
+| Main menu | Gameplay |
+|:---:|:---:|
+| <img src="research/evidence/screenshots/test-runs/2026-12-05T17-27-53-946Z/smoke_menu.png" alt="Main menu" width="420"> | <img src="research/evidence/screenshots/final/final_street.png" alt="Street scene with HUD and challenge panel" width="420"> |
+| **Combat** | **Devil Mode** |
+| <img src="research/evidence/screenshots/test-runs/2026-12-05T17-27-53-946Z/ui-screens_realtime_fight.png" alt="Fight with combo and Heat level 3" width="420"> | <img src="research/evidence/screenshots/test-runs/2026-12-05T17-27-53-946Z/gameplay_devil.png" alt="Devil Patrick aura with score popups" width="420"> |
+| **Environment** | **Character design (fish citizens)** |
+| <img src="research/evidence/screenshots/test-runs/2026-12-05T17-27-53-946Z/gameplay_defeat_blood.png" alt="Coral Row landmarks and blood effect" width="420"> | <img src="research/evidence/screenshots/dev/E02_lineup.png" alt="Fish citizen, tough fish and police models" width="420"> |
 
-- Defeated fish give points. Hits within a short window build a **combo** that raises the score **multiplier**.
-- Witnesses scream and flee. Violence raises **Heat** (up to 5 levels). At Heat 1 or more, **police fish** are dispatched, and their number grows with Heat. Heat cools down when you stop fighting.
-- Tough fish and police fight back. HP regenerates slowly when you avoid damage. At 0 HP the run ends, and the game-over screen shows your stats.
-- Seven **Rampage Challenges** (shown on the HUD) give bonus points.
-- Settings (volume, mouse sensitivity, invert Y, graphics quality) are saved in the browser.
+More: [`research/evidence/screenshots/`](research/evidence/screenshots/) and [`research/evidence/recordings/`](research/evidence/recordings/).
 
-## Tests and tools
+## Getting Started
+
+**Prerequisites**
+
+- Node.js **20.19+ or 22.12+** (the range required by Vite 8; developed with Node 22.19.0) and npm.
+- A desktop browser with **WebGL 2**. It was tested with Google Chrome 158 on Windows 11. A mouse is recommended.
+
+**Install and run**
 
 ```bash
-npm run test:unit    # 74 node:test unit tests (combat maths, rules, RNG, collisions)
-npm run test:e2e     # unit + production build + browser suites (smoke, gameplay, UI, regressions, leak, audio)
+git clone https://github.com/hussainhht/Devil-Patrick.git
+cd Devil-Patrick
+npm install
+npm run dev          # development server: http://localhost:5173
 ```
 
-The browser suites use the project-local Playwright library with the installed **Google Chrome** (`channel: 'chrome'`). Each suite can also run on its own:
+**Production build**
 
-| Script                                                  | What it checks                                                                                                                                             |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/e2e/smoke.mjs`                                 | Boots, menu -> play, movement, no console errors                                                                                                           |
-| `tests/e2e/gameplay.mjs`                              | 18 deterministic gameplay checks: hits, defeat, per-stage blood FX (burst, live particles, decals for a hit and for the defeating blow), score, witnesses, collisions, slam, spin, devil mode, police, pause, game over, restart |
-| `tests/e2e/fx-mutation.mjs <outDir> [--dist]`         | Runs `gameplay.mjs` unmodified and with each blood-FX path disabled (`--mutate=burst|blood|decal`); passes only if every mutation makes the FX checks fail |
-| `tests/e2e/ui-screens.mjs`                            | Menu sub-screens, real-time fight, pause, return to menu                                                                                                   |
-| `tests/e2e/regressions.mjs`                           | 14 regression checks for audited defects: camera inside walls, keyboard navigation, panel fit, settings at boot, frame-rate independence, menu reset, signs, proximity notice, corpse re-hit, corpse cap, camera at wall contact during fast and slow orbits, combat text clear of the avatar, target and HUD messages |
-| `tests/e2e/leak.mjs [out.json] [cycles] [--dist]`     | Spawn / defeat / restart cycles with forced GC; checks GPU geometry and texture counts and heap growth                                                     |
-| `tests/e2e/audio-check.mjs`, `audio-visibility.mjs` | Every sound cue, sample loading, offline renders, tab-hidden suspension, node clean-up, codec fallback                                                     |
-| `tests/e2e/soak.mjs <outDir> [seconds] [--dist]`      | Real-time bot play (default 300 s) plus 3 crowded samples. Records frame-time percentiles and the heap                                                     |
-| `tools/bench.mjs <outDir> [--dev]`                    | Benchmark protocol: ordinary route and busiest natural scene (~45 fish), 3 cold runs each, 30 s warm-up + 60 s raw frame intervals, launch time, heap over 5 restarts; production build by default |
-| `tools/perf.mjs <out.json> [secs] [--dist]`           | Real-time performance probe with a triangle / draw-call breakdown                                                                                          |
-| `tools/shot.mjs <outDir> <tag> [--dist]`              | Fixed-viewpoint screenshots for visual review                                                                                                              |
-| `tools/record.mjs <outDir> [secs] [--dist]`           | Records a WebM video of bot play                                                                                                                           |
-
-In the browser, `window.__GAME__` exposes a small debug API that the tests use (manual stepping, teleport, spawn, state queries).
-
-## Project structure
-
-```
-index.html            entry page
-src/
-  core/               Game loop + state machine, input, events, seeded RNG
-  camera/             third-person orbit camera with collision pull-in
-  characters/         procedural player model (PatrickModel.js) and fish models (FishModel.js)
-  entities/           Player controller, NPC behaviour, NPC manager (spawning, police, separation)
-  combat/             attack definitions, damage maths
-  game/               rules: score, combo, heat, devil mode, challenges
-  world/              terrain, roads, houses, props, sky, collision prisms (Colliders.js)
-  render/             toon materials, outlines, caustics, canvas textures
-  fx/                 particles, blood, decals, comic-style hit text
-  audio/              Web Audio engine (samples + procedural synthesis)
-  ui/                 DOM menus, HUD, toasts, styles
-public/audio/         music and sound-effect files
-public/licenses/      third-party licence texts and notices (shipped in the build)
-tests/unit, tests/e2e automated tests
-tools/                perf / screenshot / audio-test / model-viewer helpers
-research/             experiment records (logs, CSV datasets, audits, evidence)
-vendor-assets/        original downloaded asset packs (licences included)
+```bash
+npm run build        # writes the static site to dist/
+npm run preview      # serves dist/ at http://localhost:4173
 ```
 
-All 3D models, textures and the sky are generated procedurally at runtime from code in `src/`. No model files are downloaded.
+`dist/` is a static site that any static file server can serve. Opening `index.html` from disk (`file://`) is not supported, because browsers block module scripts and audio loading there.
 
-## Credits and licences
+**Tests** (optional; the browser suites need Google Chrome installed)
 
-- **Music:** "Carefree" and "Daily Beetle" by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0,
-  [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/). Converted from MP3 to Ogg Vorbis.
-- **Sound effects:** Kenney (kenney.nl) Impact Sounds, Interface Sounds, RPG Audio. CC0 1.0. The remaining sounds are synthesised in code.
-- **Fonts:** Luckiest Guy (Apache License 2.0) and Fredoka (SIL Open Font License 1.1), via the `@fontsource` npm packages.
-- **Libraries:** three.js (MIT), Vite (MIT), Playwright (Apache 2.0, tests only).
-- The full licence texts ship with the game in [`public/licenses/`](public/licenses/) (copied to `dist/licenses/` by the build), with a summary in `THIRD_PARTY_NOTICES.txt`.
-- Full source, licence and modification details: [`research/ASSET_SOURCES.csv`](research/ASSET_SOURCES.csv).
+```bash
+npm run test:unit    # 74 node:test unit tests
+npm run test:e2e     # unit tests + production build + browser suites
+```
 
-## Research record
+## Game Controls
 
-Start with [`research/FINAL_EXPERIMENT_REPORT.md`](research/FINAL_EXPERIMENT_REPORT.md). Known limitations and unresolved issues are listed in
-[`research/LIMITATIONS.md`](research/LIMITATIONS.md). The independent auditor's files are in [`research/audit/`](research/audit/).
+| Input | Action |
+|---|---|
+| `W` `A` `S` `D` or arrow keys | Move (camera-relative) |
+| `Shift` | Run |
+| `Space` | Jump |
+| Left click | Punch combo: jab, jab, haymaker |
+| Left click in the air, or `F` | Belly slam |
+| Right click, or `E` | Star Spin (hits everything around you) |
+| `Q` | Devil Mode (when the Devil Meter is full) |
+| Mouse | Look around (click the game view to capture the mouse) |
+| Mouse wheel | Zoom |
+| `Esc` / `P` | Pause |
+| `M` | Mute |
+| `F3` | Performance overlay |
+
+Menus also work with the keyboard: `Tab` / `Shift+Tab` to move, `Enter` or `Space` to activate.
+
+## Technology Stack
+
+| Area | Technology |
+|---|---|
+| Rendering | [three.js](https://threejs.org) r187 (WebGL), toon materials, procedural geometry and canvas textures |
+| Language | Plain JavaScript (ES modules), no UI framework |
+| Build and dev server | [Vite](https://vite.dev) 8 |
+| Audio | Web Audio API: Ogg samples plus procedural synthesis |
+| Fonts | Luckiest Guy and Fredoka via `@fontsource` |
+| Testing | `node:test` for unit tests; [Playwright](https://playwright.dev) with Google Chrome for browser tests, soaks and benchmarks |
+
+**Why this stack.** The lead agent compared raw WebGL, Three.js with Vite, and Godot 4 in a weighted matrix (105 vs 64 vs 87 out of 120, subjective lead estimates). Three.js won mainly because the real game can run in headless Chrome, so the agents could read game state, inject input, take screenshots and measure frame times without a human. It also needs no system-wide installs, and models know it well. See [`TECHNOLOGY_SELECTION.md`](research/TECHNOLOGY_SELECTION.md) and [`TECHNICAL_DECISIONS.md`](research/TECHNICAL_DECISIONS.md).
+
+## AI Development Team
+
+One human wrote the stimulus prompt. Everything else was done by AI agents orchestrated inside T3 Code.
+
+| Role | Model | Responsibility |
+|---|---|---|
+| Lead orchestrator and core developer | Claude Opus 5.5 | Planning, game code, integration, fixes, research records |
+| Independent research auditor | Codex `gpt-6.2-sol` | Froze the quality rubric before the build, then audited the first playable and the final candidate |
+| Audio engineer | Codex `gpt-6.2-astra` | Audio engine, 27 cues, audio fixes |
+| Researcher and asset scout | Gemini `gemini-4-neon` | Technology and asset research |
+| Procedural modeller | Gemini `gemini-4-neon` | Fish and police character models |
+| Test engineer | Claude Sonnet 5.5 | 74 unit tests, review of the lead's tests |
+| Code reviewer | Gemini `gemini-4-carbon` | Code review (18 findings) |
+| Code reviewer (attempted) | DeepSeek v4-pro | Failed on an account-balance error; replaced by the Gemini reviewer |
+
+```mermaid
+flowchart TD
+    H([Human: single prompt<br/>and close-out decision]) --> L[Lead orchestrator<br/>Claude Opus 5.5]
+    L -->|rubric + audits| A[Independent auditor<br/>Codex gpt-6.2-sol]
+    L -->|research| R[Researcher<br/>Gemini gemini-4-neon]
+    L -->|audio| AU[Audio engineer<br/>Codex gpt-6.2-astra]
+    L -->|fish models| M[Modeller<br/>Gemini gemini-4-neon]
+    L -->|unit tests| T[Test engineer<br/>Claude Sonnet 5.5]
+    L -->|code review| C[Reviewer<br/>Gemini gemini-4-carbon]
+    L -. failed: billing .-> D[Reviewer<br/>DeepSeek v4-pro]
+    A -->|audit findings, conditions| L
+    R -->|findings| L
+    AU -->|code| L
+    M -->|code| L
+    T -->|test results, bugs| L
+    C -->|review findings| L
+    L --> F[Fixes, regression tests,<br/>soaks, benchmarks]
+    F --> A
+    F --> G([Accepted build and<br/>research record])
+    G --> H
+```
+
+## Academic Research
+
+**Project:** *The Impact of Generative AI on Indie Game Development*
+**Course:** ENGL219
+**Institution:** University of Bahrain
+
+**Objective.** To observe what a coordinated team of generative AI agents can build, test and document on its own, and where it fails, when asked to produce a complete indie-style 3D game.
+
+**Method.** An exploratory single-case study (N = 1). One detailed human prompt (2026-12-05, 13:22 UTC) defined the game, the multi-agent rules and the research logging requirements. The lead ran in full-access mode with no approval prompts, on one Windows 11 laptop (AMD Ryzen 7 5700U, integrated Radeon graphics). An independent AI auditor froze a 16-category scoring rubric before the build started and audited checkpoints. Work was anchored to Git commits and tags, raw test outputs, screenshots and videos.
+
+**Permitted resources.** The prompt allowed the agents to choose their own tools, install additional skills and development tools, delegate to other AI models, and find, download, modify or create assets, provided that paywalls, authentication and licence restrictions were not bypassed and downloaded content was treated as untrusted. In practice the team used project-local tools (Node.js, Three.js, Vite, Playwright, Chrome) and freely licensed audio. No purchases were made.
+
+**Human involvement.** The human wrote the stimulus prompt and, after the game was accepted, ended the experiment because of time and resource consumption. No tool approvals were given and no code was written by hand. Two further events are recorded as possible human actions of unverified origin. See [`HUMAN_INTERVENTIONS.md`](research/HUMAN_INTERVENTIONS.md).
+
+## Experimental Results
+
+Figures come from the saved research records. They describe one run on one machine and are not evidence that the approach works in general. There was no control condition.
+
+| Metric | Result | Note |
+|---|---|---|
+| Time to first playable | 55 min | Commit `fac8a38`, from the prompt |
+| Time to game-code freeze | 149 min (about 2.5 h) | Commit `ce6a8da`. Active span to the end of the final 900 s soak: 280 min |
+| Participating models | Lead plus 5 delegate models on 3 providers | A fourth provider (DeepSeek) was attempted and failed |
+| Delegated tasks | 9 started, 8 succeeded (final report); 13 registered in the later analysis | The one failure was DeepSeek (billing) |
+| Requirements | 66 listed (64 canonical). 46 of 64 (71.9 %) audited as verified at the final audit; 5 are deliberate policy deviations | Not re-audited after the later fixes |
+| Bugs | 43 recorded: 41 marked fixed (32 auditor-verified), 1 mitigated, 1 root cause unconfirmed | Earlier snapshot: 35 bugs, 26 of them first reported by an agent other than the author |
+| Tests (accepted build) | Final suite 9/9 stages: 74 unit, 18 gameplay, 9 UI, 14 regression checks, audio and leak checks | Saved run at commit `01bebb7` |
+| Performance (production build) | Median 59.97 fps (ordinary scene) and 59.85 fps (busiest scene); 900 s soak 60.0 fps, p95 17.0 ms, 0 errors | Intermittent long frames occurred; one benchmark run hit 100 ms |
+| Tokens | 95.4 million processed, 98.3 % of them cached input, up to 16:16 UTC | Partial. Later turns and Gemini usage are unavailable |
+| Estimated API-equivalent cost | Unavailable | Price tables for these models were not in the records. No estimate is made |
+| Actual financial cost | 0 USD in new purchases | Existing subscriptions were used. Their prices were not recorded |
+| Human interventions | 2 confirmed messages (stimulus, stop decision), 0 approvals, 2 events of unverified origin | |
+
+Details: [Final report](research/FINAL_EXPERIMENT_REPORT.md), [executive summary](research_analysis/EXECUTIVE_SUMMARY.md), [cost analysis](research_analysis/COST_ANALYSIS.md), [charts](research_analysis/CHARTS/CHART_CATALOG.md).
+Note that `research/EXPERIMENT_METRICS.csv` was last updated early in the run and is older than the figures above. The reconciled numbers are in `research_analysis/`.
+
+## Repository Structure
+
+```
+Devil-Patrick/
+├── index.html              Entry page
+├── src/                    Game source (JavaScript ES modules)
+│   ├── core/               Game loop, state machine, input, events, seeded RNG
+│   ├── camera/             Third-person orbit camera with collision pull-in
+│   ├── characters/         Procedural player and fish models
+│   ├── entities/           Player controller, NPC behaviour and manager
+│   ├── combat/             Attack definitions and damage maths
+│   ├── game/               Score, combo, Heat, Devil Mode, challenges
+│   ├── world/              Terrain, roads, houses, props, sky, colliders
+│   ├── render/             Toon materials, outlines, caustics, textures
+│   ├── fx/                 Particles, blood, decals, hit text
+│   ├── audio/              Web Audio engine
+│   └── ui/                 Menus, HUD, styles
+├── public/                 Music, sound effects, shipped licence texts
+├── tests/                  Unit tests and Playwright browser suites
+├── tools/                  Benchmark, screenshot, recording and viewer helpers
+├── vendor-assets/          Original downloaded sound packs with their licences
+├── research/               Experiment records: logs, CSV datasets, evidence
+│   └── audit/              Independent auditor's reports and datasets
+└── research_analysis/      Post-experiment analysis, charts, datasets, dashboard
+```
+
+`research_analysis.zip` is a zipped copy of the analysis folder.
+
+## Research Documentation
+
+| Topic | File |
+|---|---|
+| Final experiment report | [`research/FINAL_EXPERIMENT_REPORT.md`](research/FINAL_EXPERIMENT_REPORT.md) |
+| Independent audit | [`research/audit/FINAL_INDEPENDENT_AUDIT.md`](research/audit/FINAL_INDEPENDENT_AUDIT.md), [quality scores](research/audit/FINAL_QUALITY_ASSESSMENT.md), [requirement verification](research/audit/REQUIREMENT_VERIFICATION.csv) |
+| Methodology | [`research/EXPERIMENT_PROTOCOL.md`](research/EXPERIMENT_PROTOCOL.md), [`research/audit/AUDIT_PROTOCOL.md`](research/audit/AUDIT_PROTOCOL.md), [`research_analysis/METHODOLOGY.md`](research_analysis/METHODOLOGY.md) |
+| Bugs | [`research/BUG_REPORT.csv`](research/BUG_REPORT.csv), [fix attempts](research/BUG_FIX_ATTEMPTS.csv) |
+| Testing | [`research/TEST_PLAN.md`](research/TEST_PLAN.md), [`research/TEST_RESULTS.csv`](research/TEST_RESULTS.csv) |
+| Performance | [`research/PERFORMANCE_REPORT.md`](research/PERFORMANCE_REPORT.md) |
+| Cost and tokens | [`research_analysis/COST_ANALYSIS.md`](research_analysis/COST_ANALYSIS.md) |
+| Experimental metrics | [`research/EXPERIMENT_METRICS.csv`](research/EXPERIMENT_METRICS.csv), [`research_analysis/KEY_FINDINGS.md`](research_analysis/KEY_FINDINGS.md) |
+| Charts and datasets | [`research_analysis/CHARTS/`](research_analysis/CHARTS/), [`research_analysis/GRAPH_DATA/`](research_analysis/GRAPH_DATA/), [`RESEARCH_ANALYSIS.xlsx`](research_analysis/RESEARCH_ANALYSIS.xlsx), [dashboard](research_analysis/RESEARCH_DASHBOARD.html) |
+| Technology and design | [`research/TECHNOLOGY_SELECTION.md`](research/TECHNOLOGY_SELECTION.md), [`research/GAME_DESIGN.md`](research/GAME_DESIGN.md) |
+| Agents and human involvement | [`research/AGENT_PERFORMANCE.md`](research/AGENT_PERFORMANCE.md), [`research/HUMAN_INTERVENTIONS.md`](research/HUMAN_INTERVENTIONS.md) |
+| Development history | [`research/DEVELOPMENT_LOG.md`](research/DEVELOPMENT_LOG.md), [`research/PROJECT_TIMELINE.csv`](research/PROJECT_TIMELINE.csv) |
+
+## Limitations
+
+The full lists are in [`research/LIMITATIONS.md`](research/LIMITATIONS.md) and [`research/audit/EXPERIMENT_LIMITATIONS.md`](research/audit/EXPERIMENT_LIMITATIONS.md).
+
+**Experiment**
+- Single run, single machine, no control group. The results say nothing about whether AI agents are faster or better than a single agent or human developers.
+- The lead agent wrote the main report about its own work, and the auditor is also an AI model. Quality scores are AI judgements. No humans playtested the game or rated its visuals, and nobody listened to the audio.
+- The lead's records contained errors that were found and corrected later, including nine recorded mistakes (five of them wrong timestamps). Several figures were revised after the fact, and the logs disclose this.
+- Token counts are partial, Gemini usage is unavailable, and the API-equivalent cost was not computed.
+- The experiment was closed by the human because of time and resource use. The last revision (`01bebb7`) was not independently re-audited.
+- One delegated task (DeepSeek code review) failed because of an account-balance error.
+
+**Game**
+- Five requirements were deliberately not met: the copyrighted character and houses were replaced with original designs.
+- Tested only on Google Chrome and one integrated-GPU laptop. Other browsers and hardware are unverified. There is no touch or gamepad support.
+- Intermittent long frames occurred in the final benchmarks, and heap growth of 26 to 37 MB was measured in the production soaks. Behaviour beyond 900 s is unverified.
+- The challenge panel cannot be hidden.
+- BUG-005 (a NaN bounding-sphere error at first boot of an earlier build) was never reproduced again and its cause is unconfirmed. BUG-006 (a dev-server reload during concurrent agent edits) was mitigated by a process change, not fixed.
+
+## Credits and Acknowledgments
+
+- **AI models:** Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic), Codex `gpt-6.2-sol` and `gpt-6.2-astra` (OpenAI), Gemini `gemini-4-neon` and `gemini-4-carbon` (Google). They are tools used in the experiment, not copyright holders.
+- **Tools:** T3 Code, the Claude Code harness, Playwright, Google Chrome, Git.
+- **Music:** "Carefree" and "Daily Beetle" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted from MP3 to Ogg Vorbis.
+- **Sound effects:** Impact Sounds, Interface Sounds and RPG Audio by [Kenney](https://kenney.nl), CC0 1.0. The remaining cues are synthesised in code.
+- **Fonts:** Luckiest Guy (Apache-2.0) and Fredoka (SIL OFL 1.1).
+- **Libraries:** three.js (MIT), Vite (MIT), Playwright (Apache-2.0, tests only).
+
+Full details and licence texts: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`public/licenses/`](public/licenses/).
+
+## License
+
+The project's original source code and original documentation are released under the [MIT License](LICENSE), Copyright (c) 2026 hussainhht.
+
+The MIT License applies only to material that the copyright holder has the right to license. It does **not** cover:
+
+- The music (CC BY 4.0), sound effects (CC0 1.0), fonts (Apache-2.0 and OFL-1.1) and code libraries (MIT, Apache-2.0), which keep their own licences. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- Any rights in AI-generated output that the holder does not own. Copyright in AI-generated material is treated differently across jurisdictions and is unsettled. The MIT License is offered only to the extent that rights exist and belong to the holder.
+- Names and trademarks of AI providers and tools.
+
+`package.json` still carries `"license": "UNLICENSED"` from the experiment. It has not been changed and does not override the LICENSE file.
