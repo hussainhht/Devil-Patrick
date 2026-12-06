@@ -6,6 +6,8 @@
 
 **A small 3D cartoon rampage sandbox for the browser, built autonomously by a team of AI agents as an academic experiment.**
 
+[![Play Online](https://img.shields.io/badge/Play_Online-Devil_Patrick-e0538c?style=for-the-badge)](https://hussainhht.github.io/Devil-Patrick/)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT%20(project%20code%20only)-blue.svg)](#license)
 [![Three.js](https://img.shields.io/badge/Three.js-r187-black?logo=threedotjs)](https://threejs.org)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
@@ -54,17 +56,21 @@ More: [`research/evidence/screenshots/`](research/evidence/screenshots/) and [`r
 
 ## Getting Started
 
+Play directly in your browser at **[hussainhht.github.io/Devil-Patrick/](https://hussainhht.github.io/Devil-Patrick/)**. No installation is required. The game supports keyboard and mouse on desktops and laptops, and touch on Android phones and tablets, iPhones, iPads, and hybrid touchscreen laptops. Landscape gives touch players more room for the camera and controls. Portrait remains playable.
+
+Use a current WebGL 2 browser with hardware acceleration enabled, such as Chrome, Edge, Firefox, or Safari. Desktop mouse look uses Pointer Lock. Fullscreen appears in Settings when the browser supports it. Tap **Play** to allow audio. Older browsers without Ogg Vorbis playback may omit the music and use synthesized sound effects. Choose **Low** graphics in Settings if the game runs slowly.
+
 **Prerequisites**
 
 - Node.js **20.19+ or 22.12+** (the range required by Vite 8; developed with Node 22.19.0) and npm.
-- A desktop browser with **WebGL 2**. It was tested with Google Chrome 158 on Windows 11. A mouse is recommended.
+- A browser with **WebGL 2**.
 
 **Install and run**
 
 ```bash
 git clone https://github.com/hussainhht/Devil-Patrick.git
 cd Devil-Patrick
-npm install
+npm ci
 npm run dev          # development server: http://localhost:5173
 ```
 
@@ -72,10 +78,19 @@ npm run dev          # development server: http://localhost:5173
 
 ```bash
 npm run build        # writes the static site to dist/
-npm run preview      # serves dist/ at http://localhost:4173
+npm run preview      # serves dist/ at http://localhost:4173/Devil-Patrick/
 ```
 
-`dist/` is a static site that any static file server can serve. Opening `index.html` from disk (`file://`) is not supported, because browsers block module scripts and audio loading there.
+Serve `dist/` at `/Devil-Patrick/` with a static HTTP server. Browsers block modules and audio when opening `index.html` from disk (`file://`).
+
+**GitHub Pages**
+
+1. Open [repository Settings → Pages](https://github.com/hussainhht/Devil-Patrick/settings/pages).
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open [Actions → Deploy Devil Patrick to GitHub Pages](https://github.com/hussainhht/Devil-Patrick/actions/workflows/pages.yml). Choose **Run workflow**, select **main**, then choose **Run workflow** again.
+4. Once the deployment succeeds, open [the public game](https://hussainhht.github.io/Devil-Patrick/). Pushes to `main` trigger future deployments automatically.
+
+The workflow uses Node.js 22, installs from `package-lock.json`, and publishes only Vite's `dist/` output.
 
 **Tests** (optional; the browser suites need Google Chrome installed)
 
@@ -85,6 +100,8 @@ npm run test:e2e     # unit tests + production build + browser suites
 ```
 
 ## Game Controls
+
+### Desktop
 
 | Input | Action |
 |---|---|
@@ -102,6 +119,21 @@ npm run test:e2e     # unit tests + production build + browser suites
 | `F3` | Performance overlay |
 
 Menus also work with the keyboard: `Tab` / `Shift+Tab` to move, `Enter` or `Space` to activate.
+
+### Touch
+
+| Input | Action |
+|---|---|
+| Lower-left joystick | Move relative to the camera |
+| Drag the scene | Rotate the camera |
+| Sprint | Toggle running |
+| Attack | Punch combo or belly slam while airborne |
+| Jump / Slam / Spin | Jump, belly slam or Star Spin |
+| Devil | Activate Devil Mode when the meter is full |
+| Pause icon | Pause, resume, restart or open Settings |
+| Challenges | Open or close the list of objectives |
+
+You can move, aim and attack with separate fingers. **Input mode → Auto** uses the active input on hybrid devices. You can also choose **Touch** or **Keyboard & mouse** in Settings. **Graphics quality → Auto** starts at Low on touch-first devices and High on desktop-class devices.
 
 ## Technology Stack
 
@@ -154,6 +186,8 @@ flowchart TD
 ```
 
 ## Academic Research
+
+See [Post-Experiment Mobile Compatibility and Deployment Updates](POST_EXPERIMENT_UPDATES.md) for work completed after the experiment closed.
 
 **Project:** *The Impact of Generative AI on Indie Game Development*
 **Course:** ENGL219
@@ -248,7 +282,7 @@ The full lists are in [`research/LIMITATIONS.md`](research/LIMITATIONS.md) and [
 
 **Game**
 - Five requirements were deliberately not met: the copyrighted character and houses were replaced with original designs.
-- Tested only on Google Chrome and one integrated-GPU laptop. Other browsers and hardware are unverified. There is no touch or gamepad support.
+- The original experiment tested Google Chrome on one integrated-GPU laptop and had no touch or gamepad support. The [post-experiment update](POST_EXPERIMENT_UPDATES.md) records separate browser-emulation coverage for touch controls. Gamepads remain unsupported.
 - Intermittent long frames occurred in the final benchmarks, and heap growth of 26 to 37 MB was measured in the production soaks. Behaviour beyond 900 s is unverified.
 - The challenge panel cannot be hidden.
 - BUG-005 (a NaN bounding-sphere error at first boot of an earlier build) was never reproduced again and its cause is unconfirmed. BUG-006 (a dev-server reload during concurrent agent edits) was mitigated by a process change, not fixed.

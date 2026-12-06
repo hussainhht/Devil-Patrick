@@ -24,13 +24,15 @@ export class Game {
     this.timeScale = 1; this.hitStopT = 0;
     this.manual = false;
     this._resolving = false; this._pendingDefeats = []; this.fireAcc = 0;
-    this.settings = { quality: 'high', master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false };
+    this.settings = { quality: 'auto', controls: 'auto', master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false };
     this.perf = { frames: 0, fpsWindow: [], fps: 0, frameMs: 0, lowFpsT: 0, pixelRatio: 1 };
     this.rng = new RNG(99);
     this.loadSettings();
 
     const t0 = performance.now();
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.input = new Input(canvas);
+    this.input.setPreference(this.settings.controls);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -39,7 +41,6 @@ export class Game {
     this.camera = new THREE.PerspectiveCamera(62, 16 / 9, 0.1, 600);
 
     this.world = new World(this.scene).build();
-    this.input = new Input(canvas);
     this.camCtl = new ThirdPersonCamera(this.camera, this.world.colliders, this.world.heightAt);
     this.rules = new GameRules((type, payload) => this.events.emit(`rules:${type}`, payload));
     this.player = new Player(this);
@@ -53,10 +54,21 @@ export class Game {
     this.wireEvents();
     this.applySettings(); // CR-005: persisted sensitivity / invertY / quality now take effect at boot
     this.resize();
-    window.addEventListener('resize', () => this.resize());
+    new ResizeObserver(() => this.resize()).observe(canvas);
     // CR-001: clicking the game view while playing (pointer not locked) re-captures the mouse
-    canvas.addEventListener('mousedown', () => { if (this.state === 'playing' && !this.input.locked) this.input.requestLock(); });
+    canvas.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button === 0 && this.state === 'playing') this.input.requestLock();
+    });
+    this.input.canLock = () => this.state === 'playing';
+    this.input.onMethodChange = () => {
+      if (this.input.usingTouch) {
+        this.hadLock = false;
+        this.input.exitLock();
+      }
+      this.ui?.updateInputMethod();
+    };
     this.input.onLockChange = (locked) => {
+      if (locked && (this.input.usingTouch || !this.input.canLock())) { this.input.exitLock(); return; }
       if (locked) this.hadLock = true;
       if (!locked && this.state === 'playing' && this.hadLock) this.pause();
     };
@@ -91,6 +103,7 @@ export class Game {
     try { localStorage.setItem('devil-patrick-settings', JSON.stringify(this.settings)); } catch { /* ignore */ }
   }
   applySettings() {
+    this.input.setPreference(this.settings.controls);
     this.camCtl && (this.camCtl.sensitivity = this.settings.sensitivity, this.camCtl.invertY = this.settings.invertY);
     this.audio?.setVolumes({ master: this.settings.master, music: this.settings.music, sfx: this.settings.sfx });
     this.audio?.setMuted(this.settings.muted);
@@ -98,7 +111,7 @@ export class Game {
     this.saveSettings();
   }
   applyQuality() {
-    const q = this.settings.quality;
+    const q = this.settings.quality === 'auto' ? (this.input.touchDevice ? 'low' : 'high') : this.settings.quality;
     const pr = q === 'low' ? 0.8 : q === 'medium' ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     this.perf.pixelRatio = pr;
     this.renderer.setPixelRatio(pr);
@@ -154,6 +167,8 @@ export class Game {
   }
 
   resetRun() {
+    this.hadLock = false;
+    this.input.clear();
     this.npcs.clear();
     this.fx.clear();
     this.rules.reset();
@@ -170,6 +185,8 @@ export class Game {
   pause() {
     if (this.state !== 'playing') return;
     this.state = 'paused';
+    this.hadLock = false;
+    this.input.clear();
     this.input.exitLock();
     this.audio.setPaused(true);
     this.ui?.show('pause');

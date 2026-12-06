@@ -10,7 +10,7 @@ export async function startServer({ dist = false } = {}) {
   if (dist) {
     const server = await preview({ root, logLevel: 'error', preview: { port: 0, strictPort: false } });
     const port = server.httpServer.address().port;
-    return { url: `http://localhost:${port}`, close: () => new Promise((r) => server.httpServer.close(r)) };
+    return { url: `http://localhost:${port}${server.config.base}`, close: () => new Promise((r) => server.httpServer.close(r)) };
   }
   const server = await createServer({ root, logLevel: 'error', server: { port: 0, strictPort: false } });
   await server.listen();

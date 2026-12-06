@@ -47,8 +47,8 @@ export class ThirdPersonCamera {
     this.time += dt;
     if (input) {
       const s = 0.0023 * this.sensitivity;
-      this.yaw -= input.mouseDX * s;
-      this.pitch = clamp(this.pitch + input.mouseDY * s * (this.invertY ? -1 : 1), -0.35, 1.2);
+      this.yaw -= input.lookX * s;
+      this.pitch = clamp(this.pitch + input.lookY * s * (this.invertY ? -1 : 1), -0.35, 1.2);
       if (input.wheel) this.targetDist = clamp(this.targetDist + input.wheel * 0.8, this.minDist, this.maxDist);
     }
     this.dist = damp(this.dist, this.targetDist, 8, dt);

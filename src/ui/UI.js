@@ -1,10 +1,16 @@
 // DOM user interface: menus, HUD, toasts, overlays. Talks to the Game through its public methods.
 import './ui.css';
+import { TouchControls } from './TouchControls.js';
 
 const CONTROLS = [
   ['W A S D', 'Move'], ['Shift', 'Run'], ['Space', 'Jump'], ['Left click', 'Punch combo (jab, jab, HAYMAKER)'],
   ['Left click in air / F', 'Belly slam'], ['Right click / E', 'Star Spin'], ['Q', 'Devil Mode (when the meter is full)'],
   ['Mouse', 'Look around'], ['Mouse wheel', 'Zoom'], ['Esc / P', 'Pause'], ['M', 'Mute'], ['F3', 'Performance overlay'],
+];
+const TOUCH_CONTROLS = [
+  ['Joystick', 'Move'], ['Drag the scene', 'Look around'], ['Sprint', 'Toggle running'], ['Jump', 'Jump'],
+  ['Attack', 'Punch combo or belly slam in the air'], ['Slam', 'Belly slam'], ['Spin', 'Star Spin'],
+  ['Devil', 'Activate Devil Mode when the meter is full'], ['Pause', 'Pause and open settings'],
 ];
 
 const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -21,7 +27,7 @@ export class UI {
 
   build() {
     const g = this.game;
-    const controlsHtml = `<div class="controls-grid">${CONTROLS.map(([k, v]) => `<kbd>${k}</kbd><span>${v}</span>`).join('')}</div>`;
+    const controlsHtml = (kind, controls) => `<div class="controls-grid ${kind}">${controls.map(([k, v]) => `<kbd>${k}</kbd><span>${v}</span>`).join('')}</div>`;
 
     this.screens.loading = h(`<div class="screen loading"><div class="title-wrap"><h1 class="title">Devil Patrick</h1><p class="sub">Loading Coral Row…</p></div></div>`);
 
@@ -39,10 +45,11 @@ export class UI {
           <button class="btn" data-act="credits" data-testid="btn-credits">Credits</button>
         </div>
         <div class="best" data-ref="best"></div>
-        <div class="disclaimer">Private, non-commercial academic AI-development experiment. All characters, buildings and art are original procedural designs.</div>
+        <div class="disclaimer">An academic AI-development experiment. All characters, buildings and art are original procedural designs.</div>
       </div>`);
 
-    this.screens.controls = h(`<div class="screen panel-screen"><div class="panel"><h2>Controls</h2>${controlsHtml}
+    this.screens.controls = h(`<div class="screen panel-screen"><div class="panel"><h2>Controls</h2>
+      ${controlsHtml('desktop-guide', CONTROLS)}${controlsHtml('touch-guide', TOUCH_CONTROLS)}
       <p class="hint">Cause chaos to fill the <b>Devil Meter</b>. Violence raises your <b>Heat</b> and the police fish come running. Out-run them or fight back! Your health slowly regenerates when you avoid damage.</p>
       <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
@@ -50,10 +57,13 @@ export class UI {
       <label>Master volume <input type="range" min="0" max="1" step="0.05" data-set="master"></label>
       <label>Music volume <input type="range" min="0" max="1" step="0.05" data-set="music"></label>
       <label>Effects volume <input type="range" min="0" max="1" step="0.05" data-set="sfx"></label>
-      <label>Mouse sensitivity <input type="range" min="0.3" max="2.5" step="0.1" data-set="sensitivity"></label>
+      <label>Camera sensitivity <input type="range" min="0.3" max="2.5" step="0.1" data-set="sensitivity"></label>
       <label class="row">Invert Y <input type="checkbox" data-set="invertY"></label>
       <label class="row">Mute <input type="checkbox" data-set="muted"></label>
-      <label class="row">Graphics quality <select data-set="quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <label class="row">Graphics quality <select data-set="quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <label class="row">Input mode <select data-set="controls"><option value="auto">Auto</option><option value="touch">Touch</option><option value="desktop">Keyboard &amp; mouse</option></select></label>
+      <button class="btn" data-act="fullscreen" data-ref="fullscreen" hidden>Fullscreen</button>
+      <p class="hint" data-ref="fullscreenStatus" role="status" hidden></p>
       <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
     this.screens.credits = h(`<div class="screen panel-screen"><div class="panel credits"><h2>Credits</h2>
@@ -63,6 +73,7 @@ export class UI {
       <p><b>Fonts:</b> Luckiest Guy (Apache 2.0), Fredoka (SIL OFL 1.1).</p>
       <p><b>Engine:</b> three.js (MIT), Vite (MIT).</p>
       <p>All characters, buildings, textures and the town of Coral Row are original procedural designs made for this experiment.</p>
+      <p><a href="${import.meta.env.BASE_URL}licenses/THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">Third-party notices and licences</a></p>
       <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
     this.screens.hud = h(`
@@ -78,7 +89,11 @@ export class UI {
           <div class="defeats" data-ref="defeats" data-testid="defeats">KO'd: 0</div>
           <div class="timer" data-ref="timer">0:00</div>
         </div>
-        <div class="hud-left challenges" data-ref="challenges"></div>
+        <div class="hud-left">
+          <button class="challenge-toggle" data-act="challenges" data-ref="challengeToggle" aria-controls="challenge-list" aria-expanded="false">Challenges</button>
+          <div class="challenges" id="challenge-list" data-ref="challenges"></div>
+        </div>
+        <div class="rotate-tip">Rotate to landscape for more room</div>
         <div class="hud-bottom" data-ref="hint">Left click: punch · Right click: spin · Q: Devil Mode · Esc: pause</div>
         <div class="lockhint" data-ref="lockhint">Click to look around</div>
       </div>`);
@@ -101,6 +116,13 @@ export class UI {
     for (const s of Object.values(this.screens)) { s.style.display = 'none'; this.root.append(s); }
     this.refs = {};
     this.root.querySelectorAll('[data-ref]').forEach((el) => { this.refs[el.dataset.ref] = el; });
+    this.touchControls = new TouchControls(this.screens.hud, g);
+    this.fullscreenTarget = g.canvas.parentElement;
+    this.refs.fullscreen.hidden = !(document.fullscreenEnabled && this.fullscreenTarget.requestFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      this.refs.fullscreen.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+      this.refs.fullscreenStatus.hidden = true;
+    });
 
     this.root.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-act]');
@@ -108,7 +130,6 @@ export class UI {
       this.onAction(btn.dataset.act);
     });
     this.root.addEventListener('mouseover', (e) => { if (e.target.matches?.('.btn')) this.game.audio.play('ui_hover', { volume: 0.4 }); });
-    this.screens.hud.addEventListener('click', () => { if (g.state === 'playing') g.input.requestLock(); });
     this.screens.settings.addEventListener('input', (e) => {
       const k = e.target.dataset.set; if (!k) return;
       g.settings[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? e.target.value : +e.target.value;
@@ -127,7 +148,32 @@ export class UI {
       case 'menu': g.enterMenu(); break;
       case 'controls': case 'settings': case 'credits': this.returnTo = this.current; this.show(act); break;
       case 'back': this.show(this.returnTo || 'menu'); break;
+      case 'challenges': this.setChallengesOpen(this.refs.challengeToggle.getAttribute('aria-expanded') !== 'true'); break;
+      case 'fullscreen': void this.toggleFullscreen(); break;
     }
+  }
+
+  async toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await this.fullscreenTarget.requestFullscreen();
+    } catch {
+      this.refs.fullscreenStatus.textContent = 'Fullscreen is unavailable. You can continue in this window.';
+      this.refs.fullscreenStatus.hidden = false;
+    }
+  }
+
+  setChallengesOpen(open) {
+    this.refs.challengeToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  updateInputMethod() {
+    const touch = this.game.input.usingTouch;
+    this.root.toggleAttribute('data-touch', touch);
+    const playing = this.current === 'hud';
+    this.touchControls.show(touch && playing);
+    this.refs.challengeToggle.inert = !playing;
+    this.setChallengesOpen(false);
   }
 
   /** CR-001: start synchronously (keeps the click's user activation for pointer lock) and unlock audio in parallel. */
@@ -143,6 +189,7 @@ export class UI {
     if (name === 'pause' || name === 'gameover' || name === 'controls' || name === 'settings' || name === 'credits') this.screens.hud.style.display = this.game.state === 'menu' ? 'none' : '';
     if (name === 'pause' || name === 'gameover') this.screens.hud.style.display = '';
     this.current = name;
+    this.updateInputMethod();
     if (name === 'menu') { const b = this.game.bestScore; this.refs.best.textContent = b ? `Best rampage: ${b.toLocaleString()} pts` : ''; }
     if (name === 'gameover' && data) this.renderStats(data);
     if (name === 'hud') { this.renderChallenges(); this.refs.toasts.innerHTML = ''; document.activeElement?.blur?.(); }
@@ -170,6 +217,7 @@ export class UI {
 
   renderChallenges() {
     const cs = this.game.rules.challenges;
+    this.refs.challengeToggle.textContent = `Challenges ${cs.filter((c) => c.done).length}/${cs.length}`;
     this.refs.challenges.innerHTML = `<div class="ch-title">Rampage challenges</div>` + cs.map((c) => `<div class="ch ${c.done ? 'done' : ''}">${c.done ? '✔' : '○'} ${c.text}</div>`).join('');
   }
 
@@ -227,13 +275,18 @@ export class UI {
     const set = (k, v, fn) => { if (this.lastHud[k] !== v) { this.lastHud[k] = v; fn(v); } };
     set('hp', Math.round(p.hp), (v) => { this.refs.hp.style.width = `${v}%`; this.refs.hp.parentElement.classList.toggle('low', v < 30); });
     set('devil', Math.round(r.devilMeter), (v) => { this.refs.devil.style.width = `${v}%`; });
-    set('devilReady', r.devilReady, (v) => { this.refs.devilBar.classList.toggle('ready', v); this.refs.devilLabel.textContent = v ? 'DEVIL READY [Q]' : 'DEVIL'; });
+    set('devilReady', r.devilReady, (v) => {
+      this.refs.devilBar.classList.toggle('ready', v);
+      this.touchControls.devil.disabled = !v;
+    });
+    const devilLabel = r.devilReady ? (g.input.usingTouch ? 'DEVIL READY' : 'DEVIL READY [Q]') : 'DEVIL';
+    set('devilLabel', devilLabel, (v) => { this.refs.devilLabel.textContent = v; });
     set('devilActive', r.devilActive, (v) => this.refs.devilBar.classList.toggle('active', v));
     set('score', r.score, (v) => { this.refs.score.textContent = v.toLocaleString(); });
     set('mult', r.multiplier, (v) => { this.refs.mult.textContent = v > 1 ? `×${v} COMBO` : ''; });
     set('def', r.defeats.total, (v) => { this.refs.defeats.textContent = `KO'd: ${v}`; });
     set('heat', r.heatLevel, (v) => { this.refs.heat.innerHTML = `<span class="heat-label">HEAT</span>` + Array.from({ length: 5 }, (_, i) => `<i class="${i < v ? 'on' : ''}">🔱</i>`).join(''); });
     set('time', Math.floor(r.time), (v) => { this.refs.timer.textContent = fmtTime(v); });
-    set('lock', g.input.locked || g.state !== 'playing', (v) => { this.refs.lockhint.style.display = v ? 'none' : ''; });
+    set('lock', g.input.usingTouch || g.input.locked || g.state !== 'playing', (v) => { this.refs.lockhint.style.display = v ? 'none' : ''; });
   }
 }
