@@ -1,10 +1,11 @@
 run_id,vsync_mode,total_npcs,alive_npcs,avg_fps,p50_ms,p95_ms,p99_ms,draw_calls,triangles,heap_mb,source
-P02_normal,vsync_60hz,16,16,60.0,16.7,17,17.3,248,504996,37.5,P02_perf_final_dist.json
-P03_uncapped_16,uncapped,16,16,94.2,9.4,17.2,33.5,265,498670,,P03_uncapped_dist.json
-Auditor_soak_w1,vsync_60hz,36,34,60.0,16.7,16.8,50.1,374,466002,46.0,audit/evidence/AC-FINAL/soak/soak.json
-Lead_soak_w1,vsync_60hz,44,35,56.2,16.7,17.0,33.2,527,500906,45.5,evidence/test-outputs/soak_final/soak.json
-P03_uncapped_56,uncapped,56,56,56.4,16.8,34.7,35.9,666,638430,,P03_uncapped_dist.json
-Auditor_soak_w2,vsync_60hz,64,51,56.2,16.7,17.0,17.3,443,487230,56.3,audit/evidence/AC-FINAL/soak/soak.json
-Lead_soak_w2,vsync_60hz,77,53,59.9,16.7,16.9,17.6,788,705408,68.4,evidence/test-outputs/soak_final/soak.json
-Auditor_soak_w3,vsync_60hz,89,65,51.1,16.7,33.4,33.5,1276,822354,70.7,audit/evidence/AC-FINAL/soak/soak.json
-Lead_soak_w3,vsync_60hz,97,71,59.6,16.7,16.9,49.9,664,545828,77.0,evidence/test-outputs/soak_final/soak.json
+P02_normal_ce6a8da,vsync_60hz,16,16,60.0,16.7,17,17.3,248,504996,37.5,P02_perf_final_dist.json
+P03_uncapped_16_ce6a8da,uncapped,16,16,94.2,9.4,17.2,33.5,265,498670,,P03_uncapped_dist.json
+Bench_ordinary_01bebb7_med,vsync_60hz (post-LOD),24,24,59.97,16.7,16.9,17.2,194,455963,31.9,bench_01bebb7/bench_summary.json
+Bench_busiest_01bebb7_med,vsync_60hz (post-LOD),44,42,59.85,16.7,16.9,17.2,490,579701,32.0,bench_01bebb7/bench_summary.json
+P03_uncapped_56_ce6a8da,uncapped (pre-LOD),56,56,56.4,16.8,34.7,35.9,666,638430,,P03_uncapped_dist.json
+Lead_soak_w2_ce6a8da,vsync_60hz (pre-LOD),77,53,59.9,16.7,16.9,17.6,788,705408,68.4,evidence/test-outputs/soak_final/soak.json
+Soak900_w3_01bebb7,vsync_60hz (post-LOD),87,,60.0,16.7,17.0,17.2,,,,soak900_01bebb7.stdout.json
+Auditor_soak_w3_ce6a8da,vsync_60hz (pre-LOD),89,65,51.1,16.7,33.4,33.5,1276,822354,70.7,audit/evidence/AC-FINAL/soak/soak.json
+Soak300_w3_01bebb7,vsync_60hz (post-LOD),92,,59.3,16.7,17.0,18.5,,,,soak300_01bebb7.stdout.json
+Lead_soak_w3_ce6a8da,vsync_60hz (pre-LOD),97,71,59.6,16.7,16.9,49.9,664,545828,77.0,evidence/test-outputs/soak_final/soak.json

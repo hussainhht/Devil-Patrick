@@ -1,7 +1,7 @@
-macro_category,wall_clock_minutes,share_of_committed_211m_pct,share_of_snapshot_228m_pct,includes,source
-"Pre-Build Setup, Research, Planning & Asset Acquisition",21.05,9.96,9.24,"Phases 1-2 (13:22:33Z-13:43:36Z): env/agent discovery, protocol, requirements, D-002, GDD, audio/skills, R-01, AC-01",04_development_time_by_phase.csv
-Active Game Implementation & IP Redesign (to First Playable),34.1,16.14,14.97,Phase 3 (13:43:36Z-14:17:42Z): core game + parallel audio/fish + original-art pivot -> cp-03,04_development_time_by_phase.csv
-"Testing, Cross-Agent Review, Debugging & Polish (to Code Freeze)",93.82,44.4,41.18,"Phases 4-6a (14:17:42Z-15:51:31Z): T-008 unit tests, AC-02 audit, CR-01b review, bug fixes, visual tuning, shader warm-up -> ce6a8da",04_development_time_by_phase.csv
-Post-Freeze Acceptance Probes & Gameplay Media Capture,13.65,6.46,5.99,"Phase 6b (15:51:31Z-16:05:10Z): 300s soak, R10-R12, leak probe, P02/P03, WebM video, final screenshots",04_development_time_by_phase.csv
-"Research Documentation, Record Reconciliation & Final Audit Gate",48.72,23.05,21.38,"Phase 7a-7b (16:05:10Z-16:53:53Z): reports, transcript checks, token export, TR-024, T-013 AC-FINAL audit -> 879b019",04_development_time_by_phase.csv
-Ongoing Post-Audit Remediation (Uncommitted Snapshot Tail),16.5,,7.24,Phase 8 live (16:53:53Z-17:10:23Z): uncommitted code & test edits addressing AC-FINAL conditions,04_development_time_by_phase.csv
+macro_category,wall_clock_minutes,share_of_ac_final_211m_pct,share_of_active_280m_pct,includes,source
+"Pre-Build Setup, Research, Planning & Asset Acquisition",21.05,9.96,7.51,"Phases 1-2 (13:22:33Z-13:43:36Z): env/agent discovery, protocol, requirements, D-002, GDD, audio/skills, R-01, AC-01",04_development_time_by_phase.csv
+Active Game Implementation & IP Redesign (to First Playable),34.1,16.14,12.16,Phase 3 (13:43:36Z-14:17:42Z): core game + parallel audio/fish + original-art pivot -> cp-03,04_development_time_by_phase.csv
+"Testing, Cross-Agent Review, Debugging & Polish (to Initial Freeze)",93.82,44.4,33.45,"Phases 4-6a (14:17:42Z-15:51:31Z): T-008 unit tests, AC-02 audit, CR-01b review, bug fixes, visual tuning, shader warm-up -> ce6a8da",04_development_time_by_phase.csv
+Post-Freeze Acceptance Probes & Gameplay Media Capture,13.65,6.46,4.87,"Phase 6b (15:51:31Z-16:05:10Z): 300s soak, R10-R12, leak probe, P02/P03, WebM video, final screenshots",04_development_time_by_phase.csv
+"Research Documentation, Record Reconciliation & Final Audit Gate",48.72,23.05,17.37,"Phase 7a-7b (16:05:10Z-16:53:53Z): reports, transcript checks, token export, TR-024, T-013 AC-FINAL audit -> 879b019",04_development_time_by_phase.csv
+"Post-AC-FINAL Remediation, LOD Benchmark & 900s Soak",69.13,,24.65,"Phase 8a-8b (16:53:53Z-18:03:01Z): commits 038ad59..01bebb7 (BUG-128..135), run-all 9/9, bench_01bebb7, soak300 & soak900",04_development_time_by_phase.csv

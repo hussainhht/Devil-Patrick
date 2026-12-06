@@ -211,7 +211,7 @@ const CHARTS = [
           `).join('')}
           <div class="hbar-row" style="grid-template-columns: 185px 1fr 98px;">
             <div class="hbar-label" style="color:#64748B;font-style:italic">Gemini 4 Neon &amp; Carbon (3 tasks)</div>
-            <div class="hbar-track" style="background:repeating-linear-gradient(45deg,#F1F5F9,#F1F5F9 6px,#E2E8F0 6px,#E2E8F0 12px);align-items:center;padding-left:8px;font-size:11px;color:#475569;">Unavailable (shared SQLite store not opened)</div>
+            <div class="hbar-track" style="height:24px;background:repeating-linear-gradient(45deg,#F1F5F9,#F1F5F9 6px,#E2E8F0 6px,#E2E8F0 12px);align-items:center;padding:0 8px;font-size:10px;white-space:nowrap;color:#475569;">Unavailable (SQLite DB unopened)</div>
             <div class="hbar-val" style="color:#64748B">N/A</div>
           </div>
         </div>
@@ -244,7 +244,7 @@ const CHARTS = [
         </div>
       </div>`,
       'token_usage_2026-12-05.json (01_token_usage_by_model.csv)',
-      'Snapshot: 2026-12-05T17:10:23Z · Missing values never zero-filled'
+      'Snapshot: 2026-12-05T18:32:00Z · Missing values never zero-filled'
     ),
   },
 
@@ -252,59 +252,59 @@ const CHARTS = [
   {
     file: 'fig02_development_timeline_gantt.png',
     title: 'Figure 2: Multi-Agent Execution Swimlanes and Checkpoint Timeline (UTC)',
-    caption: 'Figure 2. Chronological execution timeline from initial human prompt (13:22:33Z) to current analysis snapshot (17:10:23Z; 227.8 minutes elapsed). Horizontal bars depict parallel agent execution intervals from AGENT_TASKS.csv (sum = 139.3 delegated minutes) alongside the Lead agent continuous session and tagged Git checkpoints.',
+    caption: 'Figure 2. Chronological execution timeline from initial human prompt (13:22:33Z) through post-audit remediation and 900-second soak completion (18:03:01Z; 280.5 minutes active span). Horizontal bars depict parallel agent execution intervals from AGENT_TASKS.csv (sum = 139.3 delegated minutes across 10 tasks) alongside the Lead agent continuous session and Git checkpoints.',
     source: 'research/AGENT_TASKS.csv; research/PROJECT_TIMELINE.csv; git log (21_development_timeline.csv)',
-    interpretation: 'Parallel delegation compressed early research/auditing (T-004 + T-005), core subsystem construction (Lead core + T-006 audio + T-007 fish models), and verification (T-008 unit tests + T-009 AC-02 audit + T-011 code review) into 149.0 wall-clock minutes to game-code freeze, followed by 62.4 minutes of verification/documentation/final-audit and 16.5 minutes of ongoing post-audit fixes.',
+    interpretation: 'Parallel delegation compressed early research/auditing (T-004 + T-005), core subsystem construction (Lead core + T-006 audio + T-007 fish models), and verification (T-008 + T-009 + T-011) into 149.0 wall-clock minutes to initial code freeze (ce6a8da), followed by 62.4 minutes of verification/docs/AC-FINAL audit (879b019) and 69.1 minutes of post-audit remediation (01bebb7) and 300s/900s soak validation.',
     limitations: 'Task bars show wall-clock intervals from delegate_task dispatch to completion notice and cannot separate active model inference from network/queue wait or potential Lead session idle gaps (e.g., 14:48Z–15:20Z).',
     html: (() => {
-      const totalMin = 230;
+      const totalMin = 285;
       const pct = m => ((m / totalMin) * 100).toFixed(2);
       const lanes = [
         { role: 'Lead (Claude Opus 5.5)', bars: [
-          { start: 0, end: 21.1, color: '#1E3A8A', label: 'P1-2 Setup/Plan' },
-          { start: 21.1, end: 42.5, color: '#2563EB', label: 'P3a Core' },
-          { start: 42.5, end: 55.2, color: '#D97706', label: 'IP Pivot' },
-          { start: 55.2, end: 149.0, color: '#1D4ED8', label: 'P4-6a Fixes, Regressions & Polish' },
-          { start: 149.0, end: 184.6, color: '#64748B', label: 'Soak & Docs' },
-          { start: 211.3, end: 227.8, color: '#9333EA', label: 'Post-Audit*' },
+          { start: 0, end: 21.1, color: '#1E3A8A', label: 'P1-2', outLabel: '' },
+          { start: 21.1, end: 42.5, color: '#2563EB', label: 'P3a Core', outLabel: '' },
+          { start: 42.5, end: 55.2, color: '#D97706', label: 'Pivot', outLabel: '' },
+          { start: 55.2, end: 149.0, color: '#1D4ED8', label: 'P4-6a Fixes, Regressions & Freeze', outLabel: '' },
+          { start: 149.0, end: 184.6, color: '#64748B', label: 'Soak & Docs', outLabel: '' },
+          { start: 211.3, end: 280.5, color: '#9333EA', label: 'P8 Post-Audit Fixes & 900s Soak', outLabel: '' },
         ]},
         { role: 'Auditor (Codex gpt-6.2-sol)', bars: [
-          { start: 4.8, end: 17.0, color: '#0F766E', label: 'T-004 AC-01' },
-          { start: 56.2, end: 82.3, color: '#0F766E', label: 'T-009 AC-02' },
-          { start: 184.6, end: 209.5, color: '#0D9488', label: 'T-013 AC-FINAL (Quota end)' },
+          { start: 4.8, end: 17.0, color: '#0F766E', label: '', outLabel: 'T-004 (12m)' },
+          { start: 56.2, end: 82.3, color: '#0F766E', label: '', outLabel: 'T-009 AC-02 (26.1m)' },
+          { start: 184.6, end: 209.5, color: '#0D9488', label: '', outLabel: 'T-013 AC-FINAL (24.9m)' },
         ]},
         { role: 'Research & Fish (Gemini 4 Neon)', bars: [
-          { start: 5.1, end: 12.6, color: '#0284C7', label: 'T-005 R-01' },
-          { start: 21.4, end: 51.6, color: '#0284C7', label: 'T-007 E-02 Fish Models (30.2m)' },
+          { start: 5.1, end: 12.6, color: '#0284C7', label: '', outLabel: '' },
+          { start: 21.4, end: 51.6, color: '#0284C7', label: '', outLabel: 'T-005 R-01 (7.5m) + T-007 Fish (30.2m)' },
         ]},
         { role: 'Audio Eng. (Codex gpt-6.2-astra)', bars: [
-          { start: 21.1, end: 29.6, color: '#059669', label: 'T-006 E-01' },
-          { start: 122.7, end: 128.6, color: '#059669', label: 'T-012' },
+          { start: 21.1, end: 29.6, color: '#059669', label: '', outLabel: 'T-006 E-01 (8.6m)' },
+          { start: 122.7, end: 128.6, color: '#059669', label: '', outLabel: 'T-012 E-01b (5.9m)' },
         ]},
         { role: 'Tester (Claude Sonnet 5.5)', bars: [
-          { start: 55.8, end: 61.7, color: '#4F46E5', label: 'T-008' },
+          { start: 55.8, end: 61.7, color: '#4F46E5', label: '', outLabel: 'T-008 Unit Tests (6.0m)' },
         ]},
         { role: 'Reviewer (DeepSeek -> Gemini Carbon)', bars: [
-          { start: 67.0, end: 67.8, color: '#DC2626', label: '!' },
-          { start: 67.6, end: 85.2, color: '#7C3AED', label: 'T-011 CR-01b (18 bugs)' },
+          { start: 67.0, end: 67.9, color: '#DC2626', label: '', outLabel: '' },
+          { start: 67.6, end: 85.2, color: '#7C3AED', label: '', outLabel: 'T-011 CR-01b (17.6m, 18 bugs)' },
         ]},
       ];
       const milestones = [
         { m: 0, label: '0m Prompt (13:22Z)' },
         { m: 55.15, label: '55.2m cp-03 Playable' },
-        { m: 140.5, label: '140.5m cp-04 Fixes' },
         { m: 148.97, label: '149.0m cp-05 Freeze' },
-        { m: 183.88, label: '183.9m cp-06 Final' },
-        { m: 211.33, label: '211.3m HEAD' },
-        { m: 227.83, label: '227.8m Snapshot' },
+        { m: 183.88, label: '183.9m cp-06 Cand.' },
+        { m: 211.33, label: '211.3m AC-FINAL' },
+        { m: 245.25, label: '245.3m 01bebb7 Fix' },
+        { m: 280.47, label: '280.5m 900s Soak' },
       ];
       return wrapDoc(
         'ENGL219 Research Analysis · Chronological Multi-Agent Orchestration',
         'Multi-Agent Execution Swimlanes and Milestone Timeline (2026-12-05 UTC)',
-        'Wall-clock elapsed: 227.8 min at snapshot (149.0 min to code freeze) vs. 139.3 min summed across 10 parallel delegated tasks',
+        'Active span: 280.5 min to 900s soak end (149.0 min to initial freeze) vs. 139.3 min summed across 10 parallel delegated tasks',
         `<div class="panel" style="padding:20px 20px 16px 20px;">
           <div style="position:relative; margin-left:225px; height:32px; border-bottom:1px solid #CBD5E1; margin-bottom:10px;">
-            ${[0, 30, 60, 90, 120, 150, 180, 210].map(t => `
+            ${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270].map(t => `
               <div style="position:absolute;left:${pct(t)}%;top:12px;transform:translateX(-50%);font-size:11px;color:#475569;font-weight:600;">${t}m</div>
             `).join('')}
           </div>
@@ -317,17 +317,18 @@ const CHARTS = [
                     <div style="position:absolute;left:${pct(ms.m)}%;top:0;bottom:0;border-left:1px dashed #94A3B8;z-index:1;"></div>
                   `).join('')}
                   ${lane.bars.map(b => `
-                    <div style="position:absolute;left:${pct(b.start)}%;width:${Math.max(0.8, ((b.end-b.start)/totalMin)*100).toFixed(2)}%;top:3px;bottom:3px;background:${b.color};border-radius:3px;color:#FFF;font-size:10.5px;font-weight:600;display:flex;align-items:center;padding:0 5px;overflow:hidden;white-space:nowrap;z-index:2;">${b.label}</div>
+                    <div style="position:absolute;left:${pct(b.start)}%;width:${Math.max(0.7, ((b.end-b.start)/totalMin)*100).toFixed(2)}%;top:3px;bottom:3px;background:${b.color};border-radius:3px;color:#FFF;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 4px;overflow:hidden;white-space:nowrap;z-index:2;">${b.label}</div>
+                    ${b.outLabel ? `<div style="position:absolute;left:calc(${pct(b.end)}% + 5px);top:5px;font-size:10.5px;font-weight:700;color:#1E293B;white-space:nowrap;z-index:3;background:rgba(248,250,252,0.88);padding:1px 4px;border-radius:2px;">${b.outLabel}</div>` : ''}
                   `).join('')}
                 </div>
               </div>
             `).join('')}
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;padding-top:10px;border-top:1px solid #E2E8F0;font-size:11.5px;color:#334155;">
-            ${milestones.map(ms => `<span style="background:#FFF;border:1px solid #CBD5E1;border-radius:4px;padding:3px 8px;"><strong>${ms.label}</strong></span>`).join('')}
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid #E2E8F0;font-size:11px;color:#334155;">
+            ${milestones.map(ms => `<span style="background:#FFF;border:1px solid #CBD5E1;border-radius:4px;padding:3px 7px;"><strong>${ms.label}</strong></span>`).join('')}
           </div>
           <div class="callout" style="margin-top:12px;">
-            <strong>Interruptions &amp; Live Tail (*):</strong> Red tick at <strong>67.0m</strong> marks T-010 DeepSeek billing block (replaced in 19s by Gemini Carbon). T-013 ended at <strong>209.5m</strong> on a ChatGPT usage limit after writing all 17 audit files. Purple bar (<strong>211.3–227.8m</strong>) shows active uncommitted Lead edits addressing AC-FINAL conditions.
+            <strong>Quota Blocks &amp; Post-Audit Tail:</strong> Red tick at <strong>67.0m</strong> marks T-010 DeepSeek billing block (replaced in 19s by Gemini Carbon). T-013 ended at <strong>209.5m</strong> on a ChatGPT usage limit after writing all 17 audit files. Purple bar (<strong>211.3–280.5m</strong>) shows post-audit commits (<code>038ad59..01bebb7</code>) &amp; 900s soak (unaudited).
           </div>
         </div>`,
         'AGENT_TASKS.csv; PROJECT_TIMELINE.csv; git log (21_development_timeline.csv)',
@@ -339,15 +340,15 @@ const CHARTS = [
   // FIG 03: Development Time by Phase
   {
     file: 'fig03_development_time_by_phase.png',
-    title: 'Figure 3: Wall-Clock Time Distribution by Development and Research Phase',
-    caption: 'Figure 3. Sequential non-overlapping wall-clock duration across project phases from initial stimulus (13:22:33Z) to current snapshot (17:10:23Z; total = 227.83 minutes). Cross-agent review and debugging (Phase 5, 73.53 min) was the longest single phase, exceeding initial core implementation and IP redesign combined (46.80 min).',
+    title: 'Figure 3: Wall-Clock Time Distribution by Development and Research Phase (280.47 Minutes)',
+    caption: 'Figure 3. Sequential non-overlapping wall-clock duration across project phases from initial stimulus (13:22:33Z) through completion of the 900-second post-remediation soak (18:03:01Z; total = 280.47 minutes). Cross-agent review and debugging (Phase 5, 73.53 min) and post-audit remediation/soaking (Phase 8, 69.13 min) dominated wall-clock effort.',
     source: 'GRAPH_DATA/04_development_time_by_phase.csv; GRAPH_DATA/25_development_vs_documentation_time.csv',
-    interpretation: 'Active pre-freeze software creation (setup, research, build, IP pivot, testing, review fixes, and polish) took 148.97 minutes (65.4% of snapshot elapsed time), whereas post-freeze stress testing, gameplay video/screenshot capture, academic documentation, and final independent auditing consumed 62.37 minutes (27.4%), plus 16.50 minutes (7.2%) of ongoing post-audit remediation.',
-    limitations: 'Phase 5 (73.53 min) spans 14:29:31Z–15:43:03Z and includes a T3 session resume message at 15:23:58Z; exact active coding vs. idle session pause time between 14:48Z and 15:20Z cannot be isolated from repository artifacts.',
+    interpretation: 'Pre-freeze software creation (Phases 1–6a) took 148.97 minutes (53.1% of the 280.47-minute active span), post-freeze testing/documentation/AC-FINAL auditing took 62.37 minutes (22.2%), and post-audit remediation plus formal 3x60s benchmarking and 300s/900s soaking took 69.13 minutes (24.7%).',
+    limitations: 'Phase 5 (73.53 min) includes a T3 session resume message at 15:23:58Z; active coding vs. idle session wait time cannot be separated.',
     html: wrapDoc(
       'ENGL219 Research Analysis · Development Productivity & Effort Allocation',
-      'Sequential Wall-Clock Time Distribution by Project Phase (Total = 227.83 Minutes)',
-      'Pre-freeze game development = 148.97 min (65.4%) · Post-freeze verification, docs & audit = 62.37 min (27.4%) · Live rework = 16.50 min (7.2%)',
+      'Sequential Wall-Clock Time Distribution by Project Phase (Total = 280.47 Minutes)',
+      'Pre-freeze game build = 148.97m (53.1%) · Docs & AC-FINAL audit = 62.37m (22.2%) · Post-audit fixes & 900s soak = 69.13m (24.7%)',
       `<div class="panel">
         <div class="legend">
           <span class="legend-item"><span class="swatch" style="background:#0284C7"></span>Setup, Research &amp; Planning</span>
@@ -356,67 +357,68 @@ const CHARTS = [
           <span class="legend-item"><span class="swatch" style="background:#0F766E"></span>Testing, Docs &amp; Independent Audit</span>
         </div>
         ${[
-          { label: 'P1: Setup & Record Bootstrap', min: 5.10, pct: '2.2%', col: '#0284C7' },
-          { label: 'P2: Research, Tech Matrix & Assets', min: 15.95, pct: '7.0%', col: '#0284C7' },
-          { label: 'P3a: Core Game + Parallel Audio/Fish', min: 21.40, pct: '9.4%', col: '#1E3A8A' },
-          { label: 'P3b: Autonomous IP Redesign Pivot', min: 12.70, pct: '5.6%', col: '#D97706' },
-          { label: 'P4: Unit Tests & E2E Strengthening', min: 11.82, pct: '5.2%', col: '#0F766E' },
-          { label: 'P5: Code Review, AC-02 & Bug Fixes', min: 73.53, pct: '32.3%', col: '#D97706' },
-          { label: 'P6a: Visual Tuning & Warm-Up (Freeze)', min: 8.47, pct: '3.7%', col: '#1E3A8A' },
-          { label: 'P6b: Post-Freeze Soak, Perf & Video', min: 13.65, pct: '6.0%', col: '#0F766E' },
-          { label: 'P7a: Research Reports & Record Audit', min: 21.97, pct: '9.6%', col: '#0F766E' },
-          { label: 'P7b: Final Independent Audit (AC-FINAL)', min: 26.75, pct: '11.7%', col: '#0F766E' },
-          { label: 'P8: Post-Audit Rework (Live Snapshot)', min: 16.50, pct: '7.2%', col: '#D97706' },
+          { label: 'P1: Setup & Record Bootstrap', min: 5.10, pct: '1.8%', col: '#0284C7' },
+          { label: 'P2: Research, Tech Matrix & Assets', min: 15.95, pct: '5.7%', col: '#0284C7' },
+          { label: 'P3a: Core Game + Parallel Audio/Fish', min: 21.40, pct: '7.6%', col: '#1E3A8A' },
+          { label: 'P3b: Autonomous IP Redesign Pivot', min: 12.70, pct: '4.5%', col: '#D97706' },
+          { label: 'P4: Unit Tests & E2E Strengthening', min: 11.82, pct: '4.2%', col: '#0F766E' },
+          { label: 'P5: Code Review, AC-02 & Bug Fixes', min: 73.53, pct: '26.2%', col: '#D97706' },
+          { label: 'P6a: Visual Tuning & Warm-Up (ce6a8da)', min: 8.47, pct: '3.0%', col: '#1E3A8A' },
+          { label: 'P6b: Post-Freeze Soak, Perf & Video', min: 13.65, pct: '4.9%', col: '#0F766E' },
+          { label: 'P7a: Research Reports & Record Audit', min: 21.97, pct: '7.8%', col: '#0F766E' },
+          { label: 'P7b: Final Independent Audit (AC-FINAL)', min: 26.75, pct: '9.5%', col: '#0F766E' },
+          { label: 'P8a: Post-Audit Fixes (038ad59..01bebb7)', min: 33.92, pct: '12.1%', col: '#D97706' },
+          { label: 'P8b: Post-LOD Bench, 300s & 900s Soaks', min: 35.22, pct: '12.6%', col: '#0F766E' },
         ].map(r => `
-          <div class="hbar-row" style="grid-template-columns: 270px 1fr 120px;">
+          <div class="hbar-row" style="grid-template-columns: 270px 1fr 125px; margin-bottom:7px;">
             <div class="hbar-label">${r.label}</div>
-            <div class="hbar-track">
+            <div class="hbar-track" style="height:19px;">
               <div class="hbar-fill" style="width:${(r.min/80)*100}%;background:${r.col}"></div>
             </div>
             <div class="hbar-val">${r.min.toFixed(2)}m (${r.pct})</div>
           </div>
         `).join('')}
         <div class="callout">
-          <strong>Productivity Insight:</strong> Verification, debugging, auditing, and research documentation accounted for more wall-clock time than initial feature coding (<strong>21.40m</strong> in P3a + <strong>8.47m</strong> in P6a), driven by the 23-section academic logging mandate and multi-gate audit protocol.
+          <strong>Productivity Insight:</strong> Initial feature coding and visual tuning consumed just <strong>29.87m (10.7%)</strong> of total wall-clock time; verification, multi-agent review, debugging, and 23-section research documentation consumed over <strong>81%</strong>.
         </div>
       </div>`,
-      'PROJECT_TIMELINE.csv; DEVELOPMENT_LOG.md (04_development_time_by_phase.csv)',
-      'Non-overlapping sequential milestones from 13:22:33Z'
+      'PROJECT_TIMELINE.csv; git log; soak900_01bebb7 (04_development_time_by_phase.csv)',
+      'Non-overlapping sequential milestones (13:22:33Z to 18:03:01Z)'
     ),
   },
 
   // FIG 04: Bug Categories and Discovery Methods
   {
     file: 'fig04_bug_categories_and_discovery.png',
-    title: 'Figure 4: Recorded Bugs by Technical Category and Discovery Method (N = 35)',
-    caption: 'Figure 4. Classification of all 35 unique bugs in BUG_REPORT.csv by technical category (Panel A) and discovery method (Panel B). Independent agents other than the code author discovered 26 of 35 bugs (74.3%), all after the author’s initial smoke and gameplay checks had passed.',
+    title: 'Figure 4: Recorded Bugs by Technical Category and Discovery Method (N = 43)',
+    caption: 'Figure 4. Classification of all 43 unique bugs in BUG_REPORT.csv (35 through AC-FINAL plus 8 post-audit entries BUG-128..135) by technical category (Panel A) and discovery method (Panel B). Non-author agents discovered 33 of 43 bugs (76.7%; 26/35 = 74.3% at AC-FINAL).',
     source: 'research/BUG_REPORT.csv; GRAPH_DATA/05_bug_count_by_category.csv; GRAPH_DATA/09_bug_discovery_methods.csv',
-    interpretation: 'Physics/collision geometry (7 bugs, 20.0%), logical/numerical edge cases (5 bugs, 14.3%), and state-reset leaks (4 bugs, 11.4%) were the most frequent AI error classes. Notably, zero hallucinated Three.js APIs entered execution because the Lead inspected installed r187 source upfront. Different reviewer modalities caught distinct defect types: static code review caught state/lifetime bugs (18), unit testing caught boundary math (4), and live browser auditing caught UX/camera blackouts (4).',
-    limitations: 'Counts cover the 35 product/process entries in BUG_REPORT.csv; 9 additional Lead record-keeping mistakes (M-L01..09) and 2 suspected preventive code-review items (CR-017, CR-018) are analyzed separately.',
+    interpretation: 'Physics/camera collision (8 bugs, 18.6%), logical/numerical edge cases (5 bugs, 11.6%), and test/tooling defects (5 bugs, 11.6%) were the largest AI error classes. Different agent roles caught distinct blind spots: Gemini Carbon static review caught state/audio lifetime leaks (18), Codex Sol live auditing caught UX/camera/predicate gaps (10 across AC-02 & AC-FINAL), and Claude Sonnet unit tests caught exact math boundaries (4).',
+    limitations: 'Counts reflect all 43 rows in working-tree BUG_REPORT.csv (EXPERIMENT_METRICS.csv remained un-updated at 35); 10 Lead record-keeping mistakes (M-L01..10) are tracked separately.',
     html: wrapDoc(
       'ENGL219 Research Analysis · AI Error Taxonomy & Detection',
-      'Unique Recorded Bugs by Technical Category and Discovery Method (N = 35)',
-      '74.3% (26/35) of recorded defects were detected by an independent AI agent rather than the implementing model',
+      'Unique Recorded Bugs by Technical Category and Discovery Method (N = 43)',
+      '76.7% (33/43; 26/35 at AC-FINAL) of recorded defects were first reported by an agent other than the code author',
       `<div class="panel-grid-2">
         <div class="panel">
           <div class="panel-title">A. Bugs by Technical Error Category</div>
-          <div class="panel-sub">Primary subsystem / root-cause classification (N = 35)</div>
+          <div class="panel-sub">Primary subsystem / root-cause classification (N = 43)</div>
           ${[
-            { label: 'Physics & Camera Collision', c: 7, p: '20.0%' },
-            { label: 'Logical / Numerical Edge Case', c: 5, p: '14.3%' },
-            { label: 'State Management & Reset Leak', c: 4, p: '11.4%' },
-            { label: 'UI / Input & Accessibility', c: 3, p: '8.6%' },
-            { label: 'Rendering, Shader & NaN Geometry', c: 3, p: '8.6%' },
-            { label: 'Audio Lifecycle & Codec Fallback', c: 3, p: '8.6%' },
-            { label: 'Visual / Procedural Modeling', c: 2, p: '5.7%' },
-            { label: 'Runtime / Async Crash', c: 2, p: '5.7%' },
-            { label: 'Tooling, Perf, Frame-Rate & Hygiene', c: 5, p: '14.3%' },
-            { label: 'Multi-Agent HMR Interference', c: 1, p: '2.9%' },
+            { label: 'Physics & Camera Collision', c: 8, p: '18.6%' },
+            { label: 'Logical / Numerical Edge Case', c: 5, p: '11.6%' },
+            { label: 'Tooling & Test Predicate Defect', c: 5, p: '11.6%' },
+            { label: 'UI / Input & Screen Readability', c: 4, p: '9.3%' },
+            { label: 'State Management & Reset Leak', c: 4, p: '9.3%' },
+            { label: 'Rendering, Shader & NaN Geometry', c: 3, p: '7.0%' },
+            { label: 'Audio Lifecycle & Codec Fallback', c: 3, p: '7.0%' },
+            { label: 'Docs, Hygiene & License Delivery', c: 3, p: '7.0%' },
+            { label: 'Visual / Modeling / Perf / Shadowing', c: 5, p: '11.6%' },
+            { label: 'Runtime Crash / Async / HMR Process', c: 3, p: '7.0%' },
           ].map(r => `
             <div class="hbar-row" style="grid-template-columns: 205px 1fr 78px; margin-bottom:7px;">
               <div class="hbar-label" style="font-size:11.5px;">${r.label}</div>
               <div class="hbar-track" style="height:18px;">
-                <div class="hbar-fill" style="width:${(r.c/8)*100}%;background:#1E3A8A"></div>
+                <div class="hbar-fill" style="width:${(r.c/9)*100}%;background:#1E3A8A"></div>
               </div>
               <div class="hbar-val" style="font-size:11.5px;">${r.c} (${r.p})</div>
             </div>
@@ -424,44 +426,45 @@ const CHARTS = [
         </div>
         <div class="panel">
           <div class="panel-title">B. Bugs by Discovery Method &amp; Role</div>
-          <div class="panel-sub">Teal = Independent Agent (26) · Slate = Code Author (9)</div>
+          <div class="panel-sub">Teal = Cross-Agent Discovery (33) · Slate = Code Author (10)</div>
           ${[
-            { label: 'Cross-Model Static Review (Gemini Carbon)', c: 18, p: '51.4%', col: '#0F766E' },
-            { label: 'Independent Browser Audit (Codex Sol)', c: 4, p: '11.4%', col: '#0F766E' },
-            { label: 'Independent Unit Tests (Claude Sonnet)', c: 4, p: '11.4%', col: '#0F766E' },
-            { label: 'Author E2E / Smoke Execution (Opus)', c: 4, p: '11.4%', col: '#64748B' },
-            { label: 'Author Pre-Run Code Review (Opus)', c: 3, p: '8.6%', col: '#64748B' },
-            { label: 'Author Visual Viewer Check (Opus)', c: 2, p: '5.7%', col: '#64748B' },
+            { label: 'Cross-Model Static Review (Gemini Carbon)', c: 18, p: '41.9%', col: '#0F766E' },
+            { label: 'Independent Browser Audit (Codex Sol)', c: 10, p: '23.3%', col: '#0F766E' },
+            { label: 'Author E2E / Smoke Execution (Opus)', c: 6, p: '14.0%', col: '#64748B' },
+            { label: 'Independent Unit Tests (Claude Sonnet)', c: 4, p: '9.3%', col: '#0F766E' },
+            { label: 'Author Pre-Run Code Review (Opus)', c: 3, p: '7.0%', col: '#64748B' },
+            { label: 'Author Visual Check (Opus)', c: 1, p: '2.3%', col: '#64748B' },
+            { label: 'Lead Audit of Audio Delegate (BUG-132)', c: 1, p: '2.3%', col: '#0F766E' },
           ].map(r => `
-            <div class="hbar-row" style="grid-template-columns: 215px 1fr 82px; margin-bottom:10px;">
+            <div class="hbar-row" style="grid-template-columns: 215px 1fr 82px; margin-bottom:8px;">
               <div class="hbar-label" style="font-size:11.5px;">${r.label}</div>
-              <div class="hbar-track" style="height:21px;">
+              <div class="hbar-track" style="height:19px;">
                 <div class="hbar-fill" style="width:${(r.c/20)*100}%;background:${r.col}"></div>
               </div>
               <div class="hbar-val" style="font-size:11.5px;">${r.c} (${r.p})</div>
             </div>
           `).join('')}
-          <div class="callout" style="margin-top:14px;">
-            <strong>Complementary Blind-Spot Coverage:</strong> Unit tests caught exact geometric degeneracies (<code>BUG-101..103</code>), live browser auditing caught screen blackout &amp; Tab trapping (<code>BUG-106..109</code>), and static code reading caught multi-run state/audio leaks (<code>BUG-110..127</code>).
+          <div class="callout" style="margin-top:10px;">
+            <strong>Complementary Blind-Spot Coverage:</strong> Unit tests caught exact geometric degeneracies (<code>BUG-101..103</code>), live browser auditing caught camera blackouts, close-zoom overlaps &amp; permissive test predicates (<code>BUG-106..109, 128..135</code>), and static review caught multi-run leaks (<code>BUG-110..127</code>).
           </div>
         </div>
       </div>`,
       'BUG_REPORT.csv (05_bug_count_by_category.csv; 09_bug_discovery_methods.csv)',
-      'Denominator = 35 unique recorded bugs'
+      'Denominator = 43 unique recorded bugs (35 at AC-FINAL + 8 post-audit)'
     ),
   },
 
   // FIG 05: Bug Severity Discrepancy
   {
     file: 'fig05_bug_severity_discrepancy.png',
-    title: 'Figure 5: Bug Severity Distribution — Lead Registry vs. Original Finder Ratings (N = 35)',
-    caption: 'Figure 5. Comparison between bug severities recorded by the Lead orchestrator in BUG_REPORT.csv (blue) and the original severities assigned by the discovering agents in primary evidence files such as CR01_code_review.md (amber/red). Cross-referencing reveals that 14 of 18 Gemini CR-01b findings were downgraded by 1–2 severity tiers during Lead transcription.',
+    title: 'Figure 5: Bug Severity Distribution — Lead Registry vs. Original Finder Ratings (N = 43)',
+    caption: 'Figure 5. Comparison between bug severities recorded by the Lead orchestrator in BUG_REPORT.csv (blue) and the original severities assigned by the discovering agents in primary evidence files such as CR01_code_review.md (amber). Cross-referencing reveals that 14 of 18 Gemini CR-01b findings were downgraded by 1–2 severity tiers during Lead transcription.',
     source: 'research/BUG_REPORT.csv vs. research/evidence/agent-outputs/CR01_code_review.md (06_bug_count_by_severity.csv)',
-    interpretation: 'Although EXPERIMENT_METRICS.csv claims severities represent "Severity assigned by the finder," primary-source verification shows High-severity bugs were undercounted by half in the Lead registry (3 vs. 7; e.g., CR-001 unreachable pointer lock, CR-002 run-state leak, CR-003 broken NPC strike modulo, and CR-004 missing terrain height on prop colliders were rated High by Gemini but logged as Medium or Low by the Lead).',
+    interpretation: 'Although EXPERIMENT_METRICS.csv claims severities represent "Severity assigned by the finder," primary-source verification shows High-severity bugs were undercounted by more than half in the Lead registry (3 vs. 7; High+Critical = 9.3% Lead vs. 18.6% Finder across N=43, or 11.4% vs. 22.9% across AC-FINAL N=35).',
     limitations: 'Severity labels in both sources remain AI-generated engineering judgments without a shared formal severity rubric across all delegates.',
     html: wrapDoc(
       'ENGL219 Research Analysis · Cross-Source Data Verification Finding',
-      'Bug Severity Discrepancy: Lead Registry vs. Original Finder Assessments (N = 35)',
+      'Bug Severity Discrepancy: Lead Registry vs. Original Finder Assessments (N = 43)',
       'Primary-record audit uncovered 14 severity downgrades when the Lead transcribed CR-01b findings into BUG_REPORT.csv',
       `<div class="panel">
         <div class="legend">
@@ -471,27 +474,27 @@ const CHARTS = [
         ${[
           { label: 'Critical (Boot Crash BUG-004)', lead: 1, finder: 1, diff: '0 (Match)' },
           { label: 'High / Major (Core Feature Broken)', lead: 3, finder: 7, diff: '+4 in Finder (+133%)' },
-          { label: 'Medium (Material Functional / UX)', lead: 8, finder: 11, diff: '+3 in Finder (+38%)' },
-          { label: 'Low / Minor (Localized Edge Case)', lead: 18, finder: 15, diff: '-3 in Finder' },
-          { label: 'Nit / Cosmetic (Hygiene & Polish)', lead: 5, finder: 1, diff: '-4 in Finder' },
+          { label: 'Medium (Material Functional / UX)', lead: 9, finder: 12, diff: '+3 in Finder (+33%)' },
+          { label: 'Low / Minor (Localized Edge / Test)', lead: 23, finder: 20, diff: '-3 in Finder' },
+          { label: 'Nit / Cosmetic (Hygiene, Docs, Preds)', lead: 7, finder: 3, diff: '-4 in Finder' },
         ].map(r => `
           <div style="display:grid;grid-template-columns:235px 1fr 150px;gap:12px;align-items:center;margin-bottom:14px;">
             <div class="hbar-label" style="font-weight:600;">${r.label}</div>
             <div>
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                <div style="width:${(r.lead/20)*100}%;min-width:4px;height:16px;background:#2563EB;border-radius:3px;"></div>
-                <span style="font-size:12px;font-weight:600;color:#1E3A8A;">${r.lead} (${((r.lead/35)*100).toFixed(1)}%)</span>
+                <div style="width:${(r.lead/25)*100}%;min-width:4px;height:16px;background:#2563EB;border-radius:3px;"></div>
+                <span style="font-size:12px;font-weight:600;color:#1E3A8A;">${r.lead} (${((r.lead/43)*100).toFixed(1)}%)</span>
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
-                <div style="width:${(r.finder/20)*100}%;min-width:4px;height:16px;background:#D97706;border-radius:3px;"></div>
-                <span style="font-size:12px;font-weight:600;color:#92400E;">${r.finder} (${((r.finder/35)*100).toFixed(1)}%)</span>
+                <div style="width:${(r.finder/25)*100}%;min-width:4px;height:16px;background:#D97706;border-radius:3px;"></div>
+                <span style="font-size:12px;font-weight:600;color:#92400E;">${r.finder} (${((r.finder/43)*100).toFixed(1)}%)</span>
               </div>
             </div>
             <div style="font-size:12px;font-weight:600;color:${r.finder > r.lead ? '#B91C1C' : '#475569'};">${r.diff}</div>
           </div>
         `).join('')}
         <div class="callout callout-warn">
-          <strong>Methodological Lesson (Self-Reporting Bias):</strong> Relying solely on the Lead orchestrator's summary CSV would suggest High+Critical bugs comprised only <strong>11.4% (4/35)</strong> of defects. Auditing the underlying reviewer report (<code>CR01_code_review.md</code>) doubles High+Critical defects to <strong>22.9% (8/35)</strong>, including <code>CR-004</code> (downgraded two full tiers from High to Low).
+          <strong>Methodological Lesson (Self-Reporting Bias):</strong> Relying solely on the Lead orchestrator's summary CSV suggests High+Critical bugs comprised <strong>9.3% (4/43; 11.4% of AC-FINAL 35)</strong>. Auditing <code>CR01_code_review.md</code> doubles High+Critical defects to <strong>18.6% (8/43; 22.9% of AC-FINAL 35)</strong>, including <code>CR-004</code> (downgraded High &rarr; Low).
         </div>
       </div>`,
       'BUG_REPORT.csv vs. CR01_code_review.md & AI_MISTAKES.csv (06_bug_count_by_severity.csv)',
@@ -502,61 +505,61 @@ const CHARTS = [
   // FIG 06: Bug Resolution & Debugging Effectiveness
   {
     file: 'fig06_bug_resolution_audit.png',
-    title: 'Figure 6: Bug Resolution Dispositions — Lead Self-Report vs. Independent Audit (N = 35)',
-    caption: 'Figure 6. Final disposition of the 35 recorded bugs comparing Lead self-reporting (94.3% fixed, 0% open) against Independent Auditor AC-FINAL verification (91.4% closed without open residual, 2.9% partly fixed with open residual BUG-106, 2.9% mitigated process issue BUG-006, and 2.9% non-reproducible unconfirmed BUG-005).',
+    title: 'Figure 6: Bug Resolution Dispositions Across Verification Tiers (N = 43)',
+    caption: 'Figure 6. Disposition of all 43 recorded bugs comparing Lead self-reporting (41/43 = 95.3% fixed) against independent verification tiers: 32 bugs (74.4%) independently verified closed at AC-FINAL, 9 bugs (20.9%: BUG-106 residual + BUG-128..135) fixed post-AC-FINAL with Lead E2E/mutation verification but no second independent audit, 1 mitigated process issue (BUG-006), and 1 non-reproducible unconfirmed bug (BUG-005).',
     source: 'research/BUG_REPORT.csv; research/audit/BUG_VERIFICATION.csv; GRAPH_DATA/07_resolved_vs_unresolved_bugs.csv',
-    interpretation: 'AI debugging was highly effective on well-specified mathematical, state-reset, UI layout, and WebAudio node-cleanup bugs (32/35 verified closed on the first targeted code attempt). However, geometric camera-wall interaction (BUG-106) proved partially elusive: fixing the settled blackout still left a 1-frame wall clip on sharp 180° orbit and hid the player avatar.',
-    limitations: 'Two fixed bugs (BUG-126 Ogg fallback on real Safari, BUG-127 GLSL 0/0 guard) were preventive fixes for suspected issues without observed pre-fix runtime failures.',
+    interpretation: 'AI debugging achieved 97% first-attempt closure on pre-AC-FINAL math/state/audio bugs (32/33), while complex geometric/screen-space fixes in post-audit remediation required multi-iteration refinement (FA-115 pad 0.3 caused 1,288 R13 failures before pad 0.02 succeeded; FA-116 per-rect nudge oscillated before candidate search succeeded).',
+    limitations: 'Post-AC-FINAL commits (038ad59..01bebb7) passed run-all (9/9) and soak900, but Codex T-013 had hit a ChatGPT usage limit so no post-remediation independent audit was run.',
     html: wrapDoc(
       'ENGL219 Research Analysis · AI Self-Correction & Debugging Effectiveness',
-      'Bug Resolution Outcomes: Lead Claim vs. Independent Auditor Verification (N = 35)',
-      'First-attempt code fix success: 32/33 (97.0%) verified by Auditor · Individual fix duration mean: 1.55 min (n = 11 timed bugs)',
+      'Bug Resolution Outcomes by Independent Verification Tier (N = 43)',
+      'AC-FINAL Auditor verified: 32/35 (91.4%) · Post-AC-FINAL Lead E2E verified: +9 fixes (41/43 = 95.3% total fixed)',
       `<div class="panel">
         <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:#0F766E"></span>Lead Self-Reported Status</span>
-          <span class="legend-item"><span class="swatch" style="background:#1E3A8A"></span>Independent Auditor (AC-FINAL)</span>
+          <span class="legend-item"><span class="swatch" style="background:#0F766E"></span>Lead Self-Reported Status (N = 43)</span>
+          <span class="legend-item"><span class="swatch" style="background:#1E3A8A"></span>Reconciled Verification Tier (N = 43)</span>
         </div>
         ${[
-          { label: 'Fixed (Verified Closed, No Open Residual)', l: 33, a: 32, note: '32 confirmed/preventive closures' },
-          { label: 'Partly Fixed (Material Residual Still Open)', l: 0, a: 1, note: 'BUG-106 lighthouse camera contact' },
-          { label: 'Mitigated (Worktree & Prod Build Isolation)', l: 1, a: 1, note: 'BUG-006 Vite HMR reload' },
+          { label: 'Fixed & Auditor-Verified Closed (AC-FINAL)', l: 41, a: 32, note: '32/35 closed at AC-FINAL gate' },
+          { label: 'Fixed Post-AC-FINAL (Lead E2E Only, Unaudited)', l: 0, a: 9, note: 'BUG-106 residual + BUG-128..135 (01bebb7)' },
+          { label: 'Mitigated (Worktree & Prod Build Isolation)', l: 1, a: 1, note: 'BUG-006 HMR inferred, not captured (M-L10)' },
           { label: 'Not Reproducible (Root Cause Unconfirmed)', l: 1, a: 1, note: 'BUG-005 pre-pivot NaN geometry' },
         ].map(r => `
-          <div style="display:grid;grid-template-columns:265px 1fr 195px;gap:12px;align-items:center;margin-bottom:16px;">
+          <div style="display:grid;grid-template-columns:270px 1fr 205px;gap:12px;align-items:center;margin-bottom:16px;">
             <div class="hbar-label" style="font-weight:600;">${r.label}</div>
             <div>
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                <div style="width:${(r.l/35)*100}%;min-width:${r.l?6:2}px;height:16px;background:#0F766E;border-radius:3px;"></div>
-                <span style="font-size:12px;font-weight:600;color:#0F766E;">Lead: ${r.l}/35 (${((r.l/35)*100).toFixed(1)}%)</span>
+                <div style="width:${(r.l/43)*100}%;min-width:${r.l?6:2}px;height:16px;background:#0F766E;border-radius:3px;"></div>
+                <span style="font-size:12px;font-weight:600;color:#0F766E;">Lead: ${r.l}/43 (${((r.l/43)*100).toFixed(1)}%)</span>
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
-                <div style="width:${(r.a/35)*100}%;min-width:${r.a?6:2}px;height:16px;background:#1E3A8A;border-radius:3px;"></div>
-                <span style="font-size:12px;font-weight:600;color:#1E3A8A;">Auditor: ${r.a}/35 (${((r.a/35)*100).toFixed(1)}%)</span>
+                <div style="width:${(r.a/43)*100}%;min-width:${r.a?6:2}px;height:16px;background:#1E3A8A;border-radius:3px;"></div>
+                <span style="font-size:12px;font-weight:600;color:#1E3A8A;">Tier: ${r.a}/43 (${((r.a/43)*100).toFixed(1)}%)</span>
               </div>
             </div>
             <div style="font-size:11.5px;color:#475569;">${r.note}</div>
           </div>
         `).join('')}
         <div class="callout">
-          <strong>False-Positive Regression Test Caught Visually (M-L06):</strong> When fixing <code>BUG-106</code>, the Lead's first regression check (<code>R6 v1</code>, RGB sum &lt; 60) passed on broken code because the lighthouse blackout was dark purple <code>rgb(42,24,48)</code> (sum = 114). Even <code>R6 v2</code> (color spread) missed the hidden-avatar top-down steps view later caught by the Auditor at AC-FINAL.
+          <strong>Multi-Iteration Spatial Debugging (FA-111, FA-115, FA-116):</strong> Fixing camera wall contact (<code>BUG-106/128</code>) required 3 stages: <code>R6 v1</code> missed dark-purple blackout (<code>M-L06</code>); <code>R6 v2</code> missed hidden avatar at 0.636m; and <code>FA-115</code> attempt #1 (<code>pad 0.3</code>) caused 1,288 <code>R13</code> failures at the urchin dome before <code>pad 0.02</code> passed all 7,488 frames.
         </div>
       </div>`,
       'BUG_REPORT.csv; BUG_FIX_ATTEMPTS.csv; audit/BUG_VERIFICATION.csv (07_resolved_vs_unresolved_bugs.csv)',
-      'Zero confirmed fix-induced regressions (0/33)'
+      'Post-audit fixes verified by run-all 9/9 + mutation tests (unaudited by T-014)'
     ),
   },
 
   // FIG 07: Agent Task Completion & Bug Attribution
   {
     file: 'fig07_agent_tasks_and_contributions.png',
-    title: 'Figure 7: Multi-Agent Task Adjudications and Bug Attribution Across Models',
-    caption: 'Figure 7. Evaluation of all participating agents across 13 registered tasks (Panel A, categorized by Independent Auditor verdicts) and bug lifecycle roles across 35 recorded defects (Panel B: Introduced, Discovered, Resolved).',
+    title: 'Figure 7: Multi-Agent Task Adjudications and Bug Attribution Across Models (N = 43 Bugs)',
+    caption: 'Figure 7. Evaluation of all participating agents across 13 registered tasks (Panel A, categorized by Independent Auditor verdicts) and bug lifecycle roles across all 43 recorded defects (Panel B: Introduced, Discovered, Resolved).',
     source: 'research/AGENT_TASKS.csv; research/audit/AGENT_REVIEWS.csv; GRAPH_DATA/10_agent_task_completion.csv; GRAPH_DATA/11_agent_errors.csv',
-    interpretation: 'Nine of 10 delegated tasks (90.0%) delivered usable outputs; the sole failure (T-010 DeepSeek V4 Pro) stemmed from account balance rather than model capability. However, rigorous auditing classified 5 completed tasks as Partially Successful due to minor scope oversteps (T-008 package.json edit), unverified URL claims (T-005), or shared-workspace HMR friction (T-007).',
-    limitations: 'Opportunity to introduce or discover bugs varied strictly by role: the Lead wrote ~70% of source code (31 bugs introduced), whereas Gemini Carbon, Codex Sol, and Sonnet operated in dedicated testing/review roles.',
+    interpretation: 'Nine of 10 delegated tasks (90.0%) delivered usable outputs; the sole failure (T-010 DeepSeek V4 Pro) stemmed from account balance rather than model capability. Across all 43 recorded bugs, independent review/audit/test agents discovered 32 bugs (Gemini Carbon 18, Codex Sol 10, Claude Sonnet 4) and the Lead caught 1 delegate tooling bug (BUG-132), totaling 33/43 (76.7%) cross-agent finds.',
+    limitations: 'Opportunity to introduce or discover bugs varied strictly by role: the Lead wrote ~70% of source code (38 bugs introduced), whereas Gemini Carbon, Codex Sol, and Sonnet operated in dedicated testing/review roles.',
     html: wrapDoc(
       'ENGL219 Research Analysis · Multi-Agent Division of Labor',
-      'Multi-Agent Task Verdicts (N = 13 Tasks) and Bug Lifecycle Attribution (N = 35 Bugs)',
+      'Multi-Agent Task Verdicts (N = 13 Tasks) and Bug Lifecycle Attribution (N = 43 Bugs)',
       '13 delegate_task calls -> 10 delegated tasks started -> 9 delivered outputs (90.0%) across 3 active providers',
       `<div class="panel-grid-2">
         <div class="panel">
@@ -591,15 +594,15 @@ const CHARTS = [
           `).join('')}
         </div>
         <div class="panel">
-          <div class="panel-title">B. Bug Lifecycle Attribution by Agent</div>
+          <div class="panel-title">B. Bug Lifecycle Attribution by Agent (N = 43)</div>
           <div class="panel-sub">Introduced (Red) · Discovered (Teal) · Resolved (Navy)</div>
           ${[
-            { role: 'Claude Opus 5.5 (Lead)', i: 31, d: 9, r: 29 },
+            { role: 'Claude Opus 5.5 (Lead)', i: 38, d: 11, r: 37 },
             { role: 'Gemini 4 Carbon (Review)', i: 0, d: 18, r: 0 },
-            { role: 'Codex gpt-6.2-sol (Audit)', i: 0, d: 4, r: 0 },
+            { role: 'Codex gpt-6.2-sol (Audit)', i: 0, d: 10, r: 0 },
             { role: 'Claude Sonnet 5.5 (Test)', i: 0, d: 4, r: 1 },
-            { role: 'Codex gpt-6.2-astra (Audio)', i: 3, d: 0, r: 3 },
-            { role: 'Shared Process (HMR)', i: 1, d: 0, r: 0 },
+            { role: 'Codex gpt-6.2-astra (Audio)', i: 4, d: 0, r: 3 },
+            { role: 'Shared Process (Inferred HMR)', i: 1, d: 0, r: 0 },
           ].map(x => `
             <div style="margin-bottom:10px;">
               <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:3px;">
@@ -607,14 +610,14 @@ const CHARTS = [
                 <span style="color:#475569;">In: ${x.i} · Found: ${x.d} · Fixed: ${x.r}</span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;">
-                <div style="height:10px;background:#FEE2E2;border-radius:2px;overflow:hidden;"><div style="width:${(x.i/32)*100}%;height:100%;background:#DC2626;"></div></div>
-                <div style="height:10px;background:#CCFBF1;border-radius:2px;overflow:hidden;"><div style="width:${(x.d/32)*100}%;height:100%;background:#0F766E;"></div></div>
-                <div style="height:10px;background:#DBEAFE;border-radius:2px;overflow:hidden;"><div style="width:${(x.r/32)*100}%;height:100%;background:#1E3A8A;"></div></div>
+                <div style="height:10px;background:#FEE2E2;border-radius:2px;overflow:hidden;"><div style="width:${(x.i/39)*100}%;height:100%;background:#DC2626;"></div></div>
+                <div style="height:10px;background:#CCFBF1;border-radius:2px;overflow:hidden;"><div style="width:${(x.d/39)*100}%;height:100%;background:#0F766E;"></div></div>
+                <div style="height:10px;background:#DBEAFE;border-radius:2px;overflow:hidden;"><div style="width:${(x.r/39)*100}%;height:100%;background:#1E3A8A;"></div></div>
               </div>
             </div>
           `).join('')}
           <div class="callout" style="margin-top:8px;">
-            <strong>No Control Group Caveat:</strong> While specialization caught 26 bugs, this single-arm design cannot establish whether multi-agent orchestration outperforms a solo model given equal review passes.
+            <strong>No Control Group Caveat:</strong> While specialization caught 33 cross-agent bugs, this single-arm design cannot establish whether multi-agent orchestration outperforms a solo model given equal review passes.
           </div>
         </div>
       </div>`,
@@ -734,11 +737,11 @@ const CHARTS = [
   // FIG 10: Performance Scaling & Soak Heap Time-Series
   {
     file: 'fig10_performance_crowd_and_soak.png',
-    title: 'Figure 10: Crowd Frame-Time Scaling (16–97 NPCs) and 300-Second Soak Heap Profile',
-    caption: 'Figure 10. Production build performance on AMD Ryzen 7 5700U iGPU (Chrome 158, 1280x720 High). Panel A shows p50 and p95 frame times across NPC counts, illustrating steady 60 Hz pacing (16.7–17.0 ms) in normal play (16–44 NPCs) and the Auditor’s 89-NPC burst (1,276 draw calls) hitting p95 = 33.40 ms against the strict <33.4 ms threshold. Panel B plots JS heap memory across the 300 s soak runs.',
-    source: 'P02_perf_final_dist.json; P03_uncapped_dist.json; soak_final/soak.json; AC-FINAL/soak/soak.json (16 & 23 CSVs)',
-    interpretation: 'Normal 16-NPC gameplay runs at 94.2 FPS uncapped (9.4 ms p50) and holds a rock-steady 60.0 FPS under vsync. However, because each fish citizen comprises 9 meshes + 8 outlines (~10+ draw calls incl. shadows), high-density combat crowds (56–89 live NPCs) push draw calls to 666–1,276 and drop uncapped FPS to 56.4 (or trigger a 2-vsync 33.4 ms frame step). Forced-GC restart probes (+0.09 to +0.99 MB over cycles 2–10) confirm soak heap growth reflects live NPC objects rather than a memory leak.',
-    limitations: 'Single mid-range laptop iGPU; vsync-on runs quantize frame intervals to multiples of 16.67 ms and must not be conflated with uncapped P03 runs.',
+    title: 'Figure 10: Crowd Frame-Time Scaling (Pre- vs. Post-LOD) and Soak Heap Profile',
+    caption: 'Figure 10. Production build performance on AMD Ryzen 7 5700U iGPU (Chrome 158, 1280x720 High). Panel A compares pre-LOD (ce6a8da) and post-LOD (01bebb7) p50/p95 frame times across 16–97 NPCs, showing how NPC shadow/render LOD resolved the Auditor’s 89-NPC p95 = 33.40 ms miss down to 16.9–17.0 ms in 3x60s benchmarks and 300s/900s soaks. Panel B plots JS heap memory across the 300 s soak runs.',
+    source: 'P02, P03, soak_final/soak.json, AC-FINAL/soak.json, bench_01bebb7, soak900_01bebb7 (16 & 23 CSVs)',
+    interpretation: 'Normal 16-NPC gameplay runs at 94.2 FPS uncapped (9.4 ms p50). Pre-LOD (ce6a8da), 89 live/visible NPCs generated 1,276 draw calls and hit p95 = 33.40 ms. After commit 038ad59 disabled off-screen fish shadows and face shadow-casting, busiest-scene 3x60s benchmark p95 held at 16.9 ms, 300s 92-NPC soak p95 held at 17.0 ms, and a 900s (15-min) 87-NPC soak averaged 60.0 FPS (p95 = 17.0 ms, p99 = 17.2 ms, 0 errors).',
+    limitations: 'Single mid-range laptop iGPU; post-LOD 01bebb7 runs were executed by the Lead harness without a second Independent Auditor run.',
     html: (() => {
       const leadPts = [
         [5,36.6],[25,51.4],[45,36.9],[65,46.9],[85,53.2],[105,59.2],[125,55.8],[145,51.4],
@@ -754,31 +757,31 @@ const CHARTS = [
 
       return wrapDoc(
         'ENGL219 Research Analysis · Runtime Performance & Stress Scaling',
-        'Frame-Time Scaling by Crowd Density (16–97 NPCs) and 300s Soak Heap Memory',
-        'AMD Ryzen 7 5700U Radeon iGPU · 1280x720 High Preset · Uncapped 16-NPC = 94.2 FPS vs. 56-NPC = 56.4 FPS',
+        'Frame-Time Scaling (Pre- vs. Post-LOD, 16–97 NPCs) and 300s Soak Heap Memory',
+        'AMD Ryzen 7 5700U Radeon iGPU · 1280x720 High · Post-LOD 900s Soak (87 NPCs) = 60.0 FPS, p95 17.0 ms',
         `<div class="panel-grid-2">
           <div class="panel">
             <div class="panel-title">A. Frame Time p50 &amp; p95 vs. NPC Count</div>
-            <div class="panel-sub">Dashed lines: 16.7ms (60Hz) &amp; 33.4ms strict soak gate</div>
+            <div class="panel-sub">Dashed: 16.7ms (60Hz) &amp; 33.4ms gate · Green = Post-LOD (01bebb7)</div>
             ${[
-              { lbl: '16 NPCs (P03 Uncapped)', p50: 9.4, p95: 17.2, calls: '265 calls · 94.2 fps' },
-              { lbl: '16 NPCs (P02 Vsync)', p50: 16.7, p95: 17.0, calls: '248 calls · 60.0 fps' },
-              { lbl: '44 NPCs (Lead Soak W1)', p50: 16.7, p95: 17.0, calls: '527 calls · 56.2 fps' },
-              { lbl: '56 NPCs (P03 Uncapped)', p50: 16.8, p95: 34.7, calls: '666 calls · 56.4 fps' },
-              { lbl: '77 NPCs (Lead Soak W2)', p50: 16.7, p95: 16.9, calls: '788 calls · 59.9 fps' },
-              { lbl: '89 NPCs (Auditor W3*)', p50: 16.7, p95: 33.4, calls: '1,276 calls · 51.1 fps' },
-              { lbl: '97 NPCs (Lead Soak W3)', p50: 16.7, p95: 16.9, calls: '664 calls · 59.6 fps' },
+              { lbl: '16 NPCs (P03 Uncapped, ce6a8da)', p50: 9.4, p95: 17.2, calls: '265 calls · 94.2 fps', post: false },
+              { lbl: '24 NPCs (Bench 3x60s, 01bebb7)', p50: 16.7, p95: 16.9, calls: '194 calls · 59.97 fps', post: true },
+              { lbl: '44 NPCs (Busiest 3x60s, 01bebb7)', p50: 16.7, p95: 16.9, calls: '490 calls · 59.85 fps', post: true },
+              { lbl: '56 NPCs (P03 Uncapped, ce6a8da)', p50: 16.8, p95: 34.7, calls: '666 calls · 56.4 fps', post: false },
+              { lbl: '89 NPCs (Auditor W3, ce6a8da*)', p50: 16.7, p95: 33.4, calls: '1,276 calls · 51.1 fps', post: false },
+              { lbl: '87 NPCs (900s Soak, 01bebb7)', p50: 16.7, p95: 17.0, calls: 'p99 17.2ms · 60.0 fps', post: true },
+              { lbl: '92 NPCs (300s Soak, 01bebb7)', p50: 16.7, p95: 17.0, calls: 'p99 18.5ms · 59.3 fps', post: true },
             ].map(r => `
               <div style="margin-bottom:9px;">
                 <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px;">
-                  <strong style="color:${r.p95>=33.4?'#B91C1C':'#1E293B'}">${r.lbl}</strong>
+                  <strong style="color:${r.p95>=33.4?'#B91C1C':(r.post?'#0F766E':'#1E293B')}">${r.lbl}</strong>
                   <span style="color:#475569;">p50: ${r.p50}ms · p95: <strong>${r.p95}ms</strong> (${r.calls})</span>
                 </div>
                 <div style="position:relative;height:14px;background:#E2E8F0;border-radius:3px;">
                   <div style="position:absolute;left:${(16.7/40)*100}%;top:0;bottom:0;border-left:1px dashed #0F766E;"></div>
                   <div style="position:absolute;left:${(33.4/40)*100}%;top:0;bottom:0;border-left:1px dashed #DC2626;"></div>
-                  <div style="position:absolute;left:0;top:2px;height:10px;width:${(r.p95/40)*100}%;background:${r.p95>=33.4?'#FCA5A5':'#93C5FD'};border-radius:2px;"></div>
-                  <div style="position:absolute;left:0;top:2px;height:10px;width:${(r.p50/40)*100}%;background:#1E3A8A;border-radius:2px;"></div>
+                  <div style="position:absolute;left:0;top:2px;height:10px;width:${(r.p95/40)*100}%;background:${r.p95>=33.4?'#FCA5A5':(r.post?'#6EE7B7':'#93C5FD')};border-radius:2px;"></div>
+                  <div style="position:absolute;left:0;top:2px;height:10px;width:${(r.p50/40)*100}%;background:${r.post?'#059669':'#1E3A8A'};border-radius:2px;"></div>
                 </div>
               </div>
             `).join('')}
@@ -803,12 +806,12 @@ const CHARTS = [
               <polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="${poly(audPts)}"/>
             </svg>
             <div style="font-size:11px;color:#475569;margin-top:2px;">
-              <strong>Forced-GC Restart Leak Probe (10 cycles):</strong> GPU geometries (137) &amp; textures (19) stayed 100% constant; post-GC heap drift was <strong>+0.09 MiB</strong> (Auditor) to <strong>+0.99 MB</strong> (Lead prod).
+              <strong>Forced-GC Restart Leak Probe (10 cycles):</strong> 0 orphaned GPU geometries &amp; stable textures; post-GC heap drift <strong>+0.09 MiB</strong> (Auditor) to <strong>+0.2 MB</strong> (01bebb7).
             </div>
           </div>
         </div>`,
-        'P02, P03, soak_final/soak.json, AC-FINAL/soak.json (16 & 23 CSVs)',
-        '*Auditor 89-NPC burst had 65 live visible fish (1,276 calls) vs. more culled/dead bodies at 97 NPCs'
+        'P02, P03, soak_final, AC-FINAL/soak, bench_01bebb7, soak900 (16 & 23 CSVs)',
+        '*Pre-LOD 89-NPC burst hit 1,276 draw calls; post-LOD 01bebb7 cut off-screen fish shadow passes'
       );
     })(),
   },
@@ -831,7 +834,8 @@ async function main() {
 
   // Write CHART_CATALOG.md with required metadata for every chart
   let catalogMd = `# Research Visualizations Catalog & Figure Metadata\n\n`;
-  catalogMd += `**Snapshot Timestamp:** \`2026-12-05T17:10:23Z\` (\`2026-12-05T20:10:23+03:00\`)  \n`;
+  catalogMd += `**Snapshot Timestamp:** \`2026-12-05T18:32:00Z\` (\`2026-12-05T21:32:00+03:00\`)  \n`;
+  catalogMd += `**Last Observed Development Activity:** \`2026-12-05T18:03:01Z\` (\`280.47 min\` from stimulus; HEAD \`01bebb7\`)  \n`;
   catalogMd += `**Resolution:** 2200 px wide PNG (2x print-grade DPI)\n\n`;
   catalogMd += `> **Note on Omitted Cost Chart:** An *Estimated Cost by AI Model* chart was intentionally omitted per Sections 5, 15, and 18 because per-token API tariff sheets and subscription invoices are absent from the experimental evidence, Gemini and \`T-013\` token logs are unavailable, and verified direct incremental expenditure was **$0.00 USD** across all models.\n\n---\n\n`;
 
@@ -968,9 +972,9 @@ async function main() {
 <header>
   <div class="container">
     <div class="badge-row">
-      <span class="badge badge-live">STATUS: ONGOING SNAPSHOT (Post-AC-FINAL Remediation Active)</span>
-      <span class="badge badge-info">Snapshot UTC: 2026-12-05T17:10:23Z (20:10:23+03:00)</span>
-      <span class="badge badge-info">Audited Candidate: bcba0c8 · HEAD: 879b019</span>
+      <span class="badge badge-live">STATUS: CODE REMEDIATION DONE (HEAD 01bebb7) · 9 RESEARCH FILES UNCOMMITTED</span>
+      <span class="badge badge-info">Snapshot UTC: 2026-12-05T18:32:00Z (Last Activity: 18:03:01Z)</span>
+      <span class="badge badge-info">Audited Candidate: bcba0c8 · Current HEAD: 01bebb7</span>
     </div>
     <h1>The Impact of Generative AI on Indie Game Development</h1>
     <p>Independent Empirical Research Analysis of the <strong>Devil Patrick</strong> Multi-Agent Autonomous 3D Game Experiment (Undergraduate Course ENGL219)</p>
@@ -992,18 +996,18 @@ async function main() {
 </nav>
 <main class="container">
   <div class="alert">
-    <strong>Snapshot Provenance Notice:</strong> At <code>2026-12-05T16:52:04Z</code>, the Independent Research Auditor (Codex <code>gpt-6.2-sol</code>, task <code>T-013</code>) issued a verdict of <strong>Accept with conditions</strong> on candidate <code>bcba0c8</code> (committed at <code>879b019</code>, <code>16:53:53Z</code>). Inspection of the working tree at <code>17:10:23Z</code> shows uncommitted edits across 6 files (<code>+345/-28</code> lines, latest mtime <code>17:10:02Z</code>), indicating the Lead orchestrator is actively remediating open audit conditions. Run <code>python research_analysis/scripts/build_datasets_and_excel.py</code> and <code>node research_analysis/scripts/generate_charts_and_dashboard.mjs</code> to refresh after final termination.
+    <strong>Snapshot Provenance Notice:</strong> At <code>2026-12-05T16:52:04Z</code>, the Independent Research Auditor (Codex <code>gpt-6.2-sol</code>, task <code>T-013</code>) issued a verdict of <strong>Accept with conditions</strong> on candidate <code>bcba0c8</code> (committed at <code>879b019</code>). Between <code>16:54Z</code> and <code>18:03:01Z</code>, the Lead agent committed three remediation patches (<code>038ad59</code>, <code>389b241</code>, <code>01bebb7</code>), expanded <code>BUG_REPORT.csv</code> to 43 rows (<code>BUG-128..135</code>), passed <code>run-all</code> (9/9), <code>bench_01bebb7</code> (3&times;60s), and a 900-second soak (<code>60.0 fps</code>, <code>p95 = 17.0 ms</code>), leaving 9 modified <code>research/</code> files uncommitted and <code>EXPERIMENT_METRICS.csv</code> stale at 35 bugs without a post-fix independent re-audit. Both audited (<code>bcba0c8</code>) and post-remediation (<code>01bebb7</code>) tiers are reported below.
   </div>
 
   <section id="overview">
     <h2>1. Development Overview &amp; Verified Headline Metrics</h2>
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label">Time to First Playable</div><div class="kpi-val">55.2 min</div><div class="kpi-sub">148.97 min to game-code freeze (ce6a8da); 227.83 min at snapshot</div></div>
-      <div class="kpi"><div class="kpi-label">Requirement Compliance</div><div class="kpi-val">71.9%</div><div class="kpi-sub">46/64 canonical verified (13 partial, 5 IP policy deviations)</div></div>
+      <div class="kpi"><div class="kpi-label">Active Span &amp; Playable</div><div class="kpi-val">55.2m / 280.5m</div><div class="kpi-sub">55.2m first playable; 149.0m initial freeze; 280.5m to 900s soak end</div></div>
+      <div class="kpi"><div class="kpi-label">Requirement Compliance</div><div class="kpi-val">71.9%</div><div class="kpi-sub">46/64 canonical verified at AC-FINAL (13 partial, 5 IP deviations)</div></div>
       <div class="kpi"><div class="kpi-label">Recorded Tokens</div><div class="kpi-val">95.42M</div><div class="kpi-sub">98.29% cached input reads; 710,365 newly generated output tokens</div></div>
       <div class="kpi"><div class="kpi-label">Direct Incremental Cost</div><div class="kpi-val">$0.00</div><div class="kpi-sub">Ran on existing subscriptions; API-equivalent cost unavailable</div></div>
-      <div class="kpi"><div class="kpi-label">Cross-Agent Bug Finds</div><div class="kpi-val">74.3%</div><div class="kpi-sub">26 of 35 recorded bugs found by non-author agents</div></div>
-      <div class="kpi"><div class="kpi-label">Auditor Bug Closure</div><div class="kpi-val">91.4%</div><div class="kpi-sub">32/35 closed (Lead claimed 94.3%; BUG-106 residual open)</div></div>
+      <div class="kpi"><div class="kpi-label">Cross-Agent Bug Finds</div><div class="kpi-val">76.7%</div><div class="kpi-sub">33 of 43 recorded bugs (26/35 = 74.3% at AC-FINAL) found cross-agent</div></div>
+      <div class="kpi"><div class="kpi-label">Bug Resolution</div><div class="kpi-val">32 + 9 / 43</div><div class="kpi-sub">32 Auditor-closed at AC-FINAL + 9 post-audit Lead E2E-verified fixes</div></div>
       <div class="kpi"><div class="kpi-label">AI Quality Rubric (Paired)</div><div class="kpi-val">6.64 &rarr; 7.79</div><div class="kpi-sub">+1.14 mean gain across 14 paired 1–10 AI rubric categories</div></div>
       <div class="kpi"><div class="kpi-label">Human Interventions</div><div class="kpi-val">1 Prompt</div><div class="kpi-sub">0 approvals, 0 code/design edits, 2 unverified minor events</div></div>
     </div>
@@ -1050,15 +1054,15 @@ async function main() {
     <h2>6. Testing &amp; Reliability Analysis</h2>
     <div class="card">
       <table>
-        <thead><tr><th>Test Suite</th><th>Unique Cases</th><th>Initial Result</th><th>Final Lead</th><th>Final Auditor (AC-FINAL)</th><th>Key Reliability Finding</th></tr></thead>
+        <thead><tr><th>Test Suite</th><th>Unique Cases</th><th>Initial Result</th><th>Auditor (AC-FINAL)</th><th>Post-Audit (01bebb7)</th><th>Key Reliability Finding</th></tr></thead>
         <tbody>
-          <tr><td>Unit Suite (<code>node:test</code>)</td><td>74</td><td>71/74 (runner failed first: BUG-104)</td><td>74/74</td><td>74/74 (Pass)</td><td>Exposed 3 real math/geometry bugs (<code>BUG-101..103</code>); 1 test bug (<code>U-211</code>) fixed.</td></tr>
-          <tr><td>Gameplay E2E (<code>gameplay.mjs</code>)</td><td>17</td><td>17/17 (4 checks non-discriminating)</td><td>17/17</td><td>17/17 (Pass*)</td><td>Sonnet + Lead fixed 5 weak checks; Auditor noted <code>C4</code> still aggregates particle stages.</td></tr>
-          <tr><td>Defect Regressions (<code>regressions.mjs</code>)</td><td>12</td><td>1/9 on pre-fix <code>8f60109</code></td><td>12/12</td><td>12/12 (Pass*)</td><td><code>R6 v1</code> passed on purple blackout (<code>M-L06</code>); <code>R5/R6</code> still miss exact-wall avatar loss.</td></tr>
-          <tr><td>UI &amp; Keyboard Navigation</td><td>9</td><td>2/6 initial; Tab broken at AC-02</td><td>9/9</td><td>9/9 (Pass)</td><td>Verified at both 1280&times;720 and 1920&times;1080 with real browser key events.</td></tr>
-          <tr><td>Audio Check &amp; Visibility</td><td>27 cues + 5 lifecycle</td><td>27/27 cues</td><td>Pass</td><td>Pass</td><td>30 node disconnects + 2 simulated Ogg fallbacks verified; no human ear listening.</td></tr>
-          <tr><td>10-Cycle Forced-GC Leak Probe</td><td>10 cycles</td><td>Not run at cp-03</td><td>+0.33 / +0.99 MB</td><td>+0.09 MiB (Pass)</td><td>137 GPU geometries &amp; 19 textures invariant across cycles 1–10.</td></tr>
-          <tr><td>300s Real-Time Bot Soak</td><td>300 s + 3 crowd bursts</td><td>Segmented windows at AC-02</td><td>58.8 fps (Pass)</td><td>58.6 fps (<strong>Fail*</strong>)</td><td>0 errors in both; Auditor 3rd burst (89 NPCs) hit p95 = <code>33.40 ms</code> vs strict <code>&lt;33.4 ms</code>.</td></tr>
+          <tr><td>Unit Suite (<code>node:test</code>)</td><td>74</td><td>71/74 (runner failed first: BUG-104)</td><td>74/74 (Pass)</td><td>74/74 (01bebb7)</td><td>Exposed 3 real math/geometry bugs (<code>BUG-101..103</code>); 1 test bug (<code>U-211</code>) fixed.</td></tr>
+          <tr><td>Gameplay E2E (<code>gameplay.mjs</code>)</td><td>18</td><td>17/17 (4 checks non-discriminating)</td><td>17/17 (Pass*)</td><td>18/18 + <code>fx-mutation</code></td><td>Split <code>C4</code> into <code>C4h</code>/<code>C4</code> at <code>038ad59</code>; 3 FX mutations verified to fail check.</td></tr>
+          <tr><td>Defect Regressions (<code>regressions.mjs</code>)</td><td>14</td><td>1/9 on pre-fix <code>8f60109</code></td><td>12/12 (Pass*)</td><td>14/14 (<code>R13</code>, <code>R14</code>)</td><td>Added 7,488-frame wall-orbit <code>R13</code> &amp; close-zoom comic overlap <code>R14</code> at <code>038ad59</code>.</td></tr>
+          <tr><td>UI &amp; Keyboard Navigation</td><td>9</td><td>2/6 initial; Tab broken at AC-02</td><td>9/9 (Pass)</td><td>9/9 (Pass)</td><td>Verified at both 1280&times;720 and 1920&times;1080 with real browser key events.</td></tr>
+          <tr><td>Audio Check &amp; Visibility</td><td>27 cues + 5 lifecycle</td><td>27/27 cues</td><td>Pass</td><td>Pass (<code>--out=</code> fixed)</td><td>30 node disconnects + 2 simulated Ogg fallbacks; <code>BUG-132</code> stopped overwriting <code>E01</code>.</td></tr>
+          <tr><td>10-Cycle Forced-GC Leak Probe</td><td>10 cycles</td><td>Not run at cp-03</td><td>+0.09 MiB (Pass)</td><td>0 orphans / +0.2 MB</td><td><code>389b241</code> tracks orphaned GPU geometries after lazy LOD (<code>nodispose</code> = 2,600 orphans).</td></tr>
+          <tr><td>Bot Soak Stress Tests</td><td>300 s &amp; 900 s</td><td>Segmented windows at AC-02</td><td>58.6 fps (<strong>Fail*</strong> 33.40ms)</td><td>60.0 fps (900s Pass)</td><td>Post-LOD <code>01bebb7</code> passed 300s (92 NPCs, p95 17.0ms) &amp; 900s (87 NPCs, p95 17.0ms, 0 errors).</td></tr>
         </tbody>
       </table>
     </div>
@@ -1098,8 +1102,8 @@ async function main() {
           <tr><td><strong>Single-Case Design (N = 1, No Control)</strong></td><td>Cannot establish causal superiority or speed/cost advantage over a single AI agent or human indie developer.</td></tr>
           <tr><td><strong>Zero Human Playtesting or Ear Listening</strong></td><td>All quality ratings come from an AI model (<code>gpt-6.2-sol</code>); subjective fun, feel, and acoustic mix balance are unverified.</td></tr>
           <tr><td><strong>Incomplete Token &amp; Cost Telemetry</strong></td><td>Gemini SQLite logs, <code>T-013</code> tokens, compaction tokens, and API/subscription dollar prices are unavailable.</td></tr>
-          <tr><td><strong>Lead Self-Report &amp; Timestamp Biases</strong></td><td>Lead made 5 rounds of predicted/recalled timestamp errors (<code>M-L01,05,07,08,09</code>), 10+ draft report errors, and 14 severity downgrades.</td></tr>
-          <tr><td><strong>Ongoing Post-Audit Edits</strong></td><td>Six files have uncommitted edits as of <code>17:10:02Z</code>; final post-remediation state awaits completion.</td></tr>
+          <tr><td><strong>Lead Self-Report &amp; Timestamp Biases</strong></td><td>Lead made 5 rounds of predicted/recalled timestamp errors (<code>M-L01,05,07,08,09</code>), 1 inferred HMR quote (<code>M-L10</code>), 10+ draft report errors, and 14 severity downgrades.</td></tr>
+          <tr><td><strong>Unaudited Post-AC-FINAL Remediation Tail</strong></td><td>Commits <code>038ad59..01bebb7</code>, <code>bench_01bebb7</code>, and <code>soak900</code> passed Lead E2E suites, but 9 modified <code>research/</code> files remain uncommitted and no second independent audit ran after <code>T-013</code> hit a ChatGPT usage limit.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1107,7 +1111,7 @@ async function main() {
 </main>
 <footer>
   <div class="container">
-    ENGL219 Undergraduate Research Project · Independent Data Analysis Snapshot (2026-12-05T17:10:23Z) · Generated strictly read-only in <code>research_analysis/</code>
+    ENGL219 Undergraduate Research Project · Independent Data Analysis Snapshot (2026-12-05T18:32:00Z) · Generated strictly read-only in <code>research_analysis/</code>
   </div>
 </footer>
 </body>

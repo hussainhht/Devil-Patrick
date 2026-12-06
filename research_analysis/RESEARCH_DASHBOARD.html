@@ -120,9 +120,9 @@
 <header>
   <div class="container">
     <div class="badge-row">
-      <span class="badge badge-live">STATUS: ONGOING SNAPSHOT (Post-AC-FINAL Remediation Active)</span>
-      <span class="badge badge-info">Snapshot UTC: 2026-12-05T17:10:23Z (20:10:23+03:00)</span>
-      <span class="badge badge-info">Audited Candidate: bcba0c8 · HEAD: 879b019</span>
+      <span class="badge badge-live">STATUS: CODE REMEDIATION DONE (HEAD 01bebb7) · 9 RESEARCH FILES UNCOMMITTED</span>
+      <span class="badge badge-info">Snapshot UTC: 2026-12-05T18:32:00Z (Last Activity: 18:03:01Z)</span>
+      <span class="badge badge-info">Audited Candidate: bcba0c8 · Current HEAD: 01bebb7</span>
     </div>
     <h1>The Impact of Generative AI on Indie Game Development</h1>
     <p>Independent Empirical Research Analysis of the <strong>Devil Patrick</strong> Multi-Agent Autonomous 3D Game Experiment (Undergraduate Course ENGL219)</p>
@@ -144,18 +144,18 @@
 </nav>
 <main class="container">
   <div class="alert">
-    <strong>Snapshot Provenance Notice:</strong> At <code>2026-12-05T16:52:04Z</code>, the Independent Research Auditor (Codex <code>gpt-6.2-sol</code>, task <code>T-013</code>) issued a verdict of <strong>Accept with conditions</strong> on candidate <code>bcba0c8</code> (committed at <code>879b019</code>, <code>16:53:53Z</code>). Inspection of the working tree at <code>17:10:23Z</code> shows uncommitted edits across 6 files (<code>+345/-28</code> lines, latest mtime <code>17:10:02Z</code>), indicating the Lead orchestrator is actively remediating open audit conditions. Run <code>python research_analysis/scripts/build_datasets_and_excel.py</code> and <code>node research_analysis/scripts/generate_charts_and_dashboard.mjs</code> to refresh after final termination.
+    <strong>Snapshot Provenance Notice:</strong> At <code>2026-12-05T16:52:04Z</code>, the Independent Research Auditor (Codex <code>gpt-6.2-sol</code>, task <code>T-013</code>) issued a verdict of <strong>Accept with conditions</strong> on candidate <code>bcba0c8</code> (committed at <code>879b019</code>). Between <code>16:54Z</code> and <code>18:03:01Z</code>, the Lead agent committed three remediation patches (<code>038ad59</code>, <code>389b241</code>, <code>01bebb7</code>), expanded <code>BUG_REPORT.csv</code> to 43 rows (<code>BUG-128..135</code>), passed <code>run-all</code> (9/9), <code>bench_01bebb7</code> (3&times;60s), and a 900-second soak (<code>60.0 fps</code>, <code>p95 = 17.0 ms</code>), leaving 9 modified <code>research/</code> files uncommitted and <code>EXPERIMENT_METRICS.csv</code> stale at 35 bugs without a post-fix independent re-audit. Both audited (<code>bcba0c8</code>) and post-remediation (<code>01bebb7</code>) tiers are reported below.
   </div>
 
   <section id="overview">
     <h2>1. Development Overview &amp; Verified Headline Metrics</h2>
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label">Time to First Playable</div><div class="kpi-val">55.2 min</div><div class="kpi-sub">148.97 min to game-code freeze (ce6a8da); 227.83 min at snapshot</div></div>
-      <div class="kpi"><div class="kpi-label">Requirement Compliance</div><div class="kpi-val">71.9%</div><div class="kpi-sub">46/64 canonical verified (13 partial, 5 IP policy deviations)</div></div>
+      <div class="kpi"><div class="kpi-label">Active Span &amp; Playable</div><div class="kpi-val">55.2m / 280.5m</div><div class="kpi-sub">55.2m first playable; 149.0m initial freeze; 280.5m to 900s soak end</div></div>
+      <div class="kpi"><div class="kpi-label">Requirement Compliance</div><div class="kpi-val">71.9%</div><div class="kpi-sub">46/64 canonical verified at AC-FINAL (13 partial, 5 IP deviations)</div></div>
       <div class="kpi"><div class="kpi-label">Recorded Tokens</div><div class="kpi-val">95.42M</div><div class="kpi-sub">98.29% cached input reads; 710,365 newly generated output tokens</div></div>
       <div class="kpi"><div class="kpi-label">Direct Incremental Cost</div><div class="kpi-val">$0.00</div><div class="kpi-sub">Ran on existing subscriptions; API-equivalent cost unavailable</div></div>
-      <div class="kpi"><div class="kpi-label">Cross-Agent Bug Finds</div><div class="kpi-val">74.3%</div><div class="kpi-sub">26 of 35 recorded bugs found by non-author agents</div></div>
-      <div class="kpi"><div class="kpi-label">Auditor Bug Closure</div><div class="kpi-val">91.4%</div><div class="kpi-sub">32/35 closed (Lead claimed 94.3%; BUG-106 residual open)</div></div>
+      <div class="kpi"><div class="kpi-label">Cross-Agent Bug Finds</div><div class="kpi-val">76.7%</div><div class="kpi-sub">33 of 43 recorded bugs (26/35 = 74.3% at AC-FINAL) found cross-agent</div></div>
+      <div class="kpi"><div class="kpi-label">Bug Resolution</div><div class="kpi-val">32 + 9 / 43</div><div class="kpi-sub">32 Auditor-closed at AC-FINAL + 9 post-audit Lead E2E-verified fixes</div></div>
       <div class="kpi"><div class="kpi-label">AI Quality Rubric (Paired)</div><div class="kpi-val">6.64 &rarr; 7.79</div><div class="kpi-sub">+1.14 mean gain across 14 paired 1–10 AI rubric categories</div></div>
       <div class="kpi"><div class="kpi-label">Human Interventions</div><div class="kpi-val">1 Prompt</div><div class="kpi-sub">0 approvals, 0 code/design edits, 2 unverified minor events</div></div>
     </div>
@@ -163,8 +163,8 @@
 
   <section id="time">
     <h2>2. Time &amp; Productivity Analysis</h2>
-    <div class="card"><figure><img src="CHARTS/fig02_development_timeline_gantt.png" alt="Timeline Gantt"><figcaption>Figure 2. Chronological execution timeline from initial human prompt (13:22:33Z) to current analysis snapshot (17:10:23Z; 227.8 minutes elapsed). Horizontal bars depict parallel agent execution intervals from AGENT_TASKS.csv (sum = 139.3 delegated minutes) alongside the Lead agent continuous session and tagged Git checkpoints.</figcaption></figure></div>
-    <div class="card"><figure><img src="CHARTS/fig03_development_time_by_phase.png" alt="Phase Time"><figcaption>Figure 3. Sequential non-overlapping wall-clock duration across project phases from initial stimulus (13:22:33Z) to current snapshot (17:10:23Z; total = 227.83 minutes). Cross-agent review and debugging (Phase 5, 73.53 min) was the longest single phase, exceeding initial core implementation and IP redesign combined (46.80 min).</figcaption></figure></div>
+    <div class="card"><figure><img src="CHARTS/fig02_development_timeline_gantt.png" alt="Timeline Gantt"><figcaption>Figure 2. Chronological execution timeline from initial human prompt (13:22:33Z) through post-audit remediation and 900-second soak completion (18:03:01Z; 280.5 minutes active span). Horizontal bars depict parallel agent execution intervals from AGENT_TASKS.csv (sum = 139.3 delegated minutes across 10 tasks) alongside the Lead agent continuous session and Git checkpoints.</figcaption></figure></div>
+    <div class="card"><figure><img src="CHARTS/fig03_development_time_by_phase.png" alt="Phase Time"><figcaption>Figure 3. Sequential non-overlapping wall-clock duration across project phases from initial stimulus (13:22:33Z) through completion of the 900-second post-remediation soak (18:03:01Z; total = 280.47 minutes). Cross-agent review and debugging (Phase 5, 73.53 min) and post-audit remediation/soaking (Phase 8, 69.13 min) dominated wall-clock effort.</figcaption></figure></div>
   </section>
 
   <section id="tokens">
@@ -186,15 +186,15 @@
 
   <section id="agents">
     <h2>4. Multi-Agent Collaboration &amp; Agent Performance</h2>
-    <div class="card"><figure><img src="CHARTS/fig07_agent_tasks_and_contributions.png" alt="Agent Tasks"><figcaption>Figure 7. Evaluation of all participating agents across 13 registered tasks (Panel A, categorized by Independent Auditor verdicts) and bug lifecycle roles across 35 recorded defects (Panel B: Introduced, Discovered, Resolved).</figcaption></figure></div>
+    <div class="card"><figure><img src="CHARTS/fig07_agent_tasks_and_contributions.png" alt="Agent Tasks"><figcaption>Figure 7. Evaluation of all participating agents across 13 registered tasks (Panel A, categorized by Independent Auditor verdicts) and bug lifecycle roles across all 43 recorded defects (Panel B: Introduced, Discovered, Resolved).</figcaption></figure></div>
   </section>
 
   <section id="bugs">
     <h2>5. Bugs, Severity Discrepancies &amp; Debugging Effectiveness</h2>
-    <div class="card"><figure><img src="CHARTS/fig04_bug_categories_and_discovery.png" alt="Bug Categories"><figcaption>Figure 4. Classification of all 35 unique bugs in BUG_REPORT.csv by technical category (Panel A) and discovery method (Panel B). Independent agents other than the code author discovered 26 of 35 bugs (74.3%), all after the author’s initial smoke and gameplay checks had passed.</figcaption></figure></div>
+    <div class="card"><figure><img src="CHARTS/fig04_bug_categories_and_discovery.png" alt="Bug Categories"><figcaption>Figure 4. Classification of all 43 unique bugs in BUG_REPORT.csv (35 through AC-FINAL plus 8 post-audit entries BUG-128..135) by technical category (Panel A) and discovery method (Panel B). Non-author agents discovered 33 of 43 bugs (76.7%; 26/35 = 74.3% at AC-FINAL).</figcaption></figure></div>
     <div class="grid-2">
-      <div class="card"><figure><img src="CHARTS/fig05_bug_severity_discrepancy.png" alt="Bug Severity Discrepancy"><figcaption>Figure 5. Comparison between bug severities recorded by the Lead orchestrator in BUG_REPORT.csv (blue) and the original severities assigned by the discovering agents in primary evidence files such as CR01_code_review.md (amber/red). Cross-referencing reveals that 14 of 18 Gemini CR-01b findings were downgraded by 1–2 severity tiers during Lead transcription.</figcaption></figure></div>
-      <div class="card"><figure><img src="CHARTS/fig06_bug_resolution_audit.png" alt="Bug Resolution"><figcaption>Figure 6. Final disposition of the 35 recorded bugs comparing Lead self-reporting (94.3% fixed, 0% open) against Independent Auditor AC-FINAL verification (91.4% closed without open residual, 2.9% partly fixed with open residual BUG-106, 2.9% mitigated process issue BUG-006, and 2.9% non-reproducible unconfirmed BUG-005).</figcaption></figure></div>
+      <div class="card"><figure><img src="CHARTS/fig05_bug_severity_discrepancy.png" alt="Bug Severity Discrepancy"><figcaption>Figure 5. Comparison between bug severities recorded by the Lead orchestrator in BUG_REPORT.csv (blue) and the original severities assigned by the discovering agents in primary evidence files such as CR01_code_review.md (amber). Cross-referencing reveals that 14 of 18 Gemini CR-01b findings were downgraded by 1–2 severity tiers during Lead transcription.</figcaption></figure></div>
+      <div class="card"><figure><img src="CHARTS/fig06_bug_resolution_audit.png" alt="Bug Resolution"><figcaption>Figure 6. Disposition of all 43 recorded bugs comparing Lead self-reporting (41/43 = 95.3% fixed) against independent verification tiers: 32 bugs (74.4%) independently verified closed at AC-FINAL, 9 bugs (20.9%: BUG-106 residual + BUG-128..135) fixed post-AC-FINAL with Lead E2E/mutation verification but no second independent audit, 1 mitigated process issue (BUG-006), and 1 non-reproducible unconfirmed bug (BUG-005).</figcaption></figure></div>
     </div>
   </section>
 
@@ -202,15 +202,15 @@
     <h2>6. Testing &amp; Reliability Analysis</h2>
     <div class="card">
       <table>
-        <thead><tr><th>Test Suite</th><th>Unique Cases</th><th>Initial Result</th><th>Final Lead</th><th>Final Auditor (AC-FINAL)</th><th>Key Reliability Finding</th></tr></thead>
+        <thead><tr><th>Test Suite</th><th>Unique Cases</th><th>Initial Result</th><th>Auditor (AC-FINAL)</th><th>Post-Audit (01bebb7)</th><th>Key Reliability Finding</th></tr></thead>
         <tbody>
-          <tr><td>Unit Suite (<code>node:test</code>)</td><td>74</td><td>71/74 (runner failed first: BUG-104)</td><td>74/74</td><td>74/74 (Pass)</td><td>Exposed 3 real math/geometry bugs (<code>BUG-101..103</code>); 1 test bug (<code>U-211</code>) fixed.</td></tr>
-          <tr><td>Gameplay E2E (<code>gameplay.mjs</code>)</td><td>17</td><td>17/17 (4 checks non-discriminating)</td><td>17/17</td><td>17/17 (Pass*)</td><td>Sonnet + Lead fixed 5 weak checks; Auditor noted <code>C4</code> still aggregates particle stages.</td></tr>
-          <tr><td>Defect Regressions (<code>regressions.mjs</code>)</td><td>12</td><td>1/9 on pre-fix <code>8f60109</code></td><td>12/12</td><td>12/12 (Pass*)</td><td><code>R6 v1</code> passed on purple blackout (<code>M-L06</code>); <code>R5/R6</code> still miss exact-wall avatar loss.</td></tr>
-          <tr><td>UI &amp; Keyboard Navigation</td><td>9</td><td>2/6 initial; Tab broken at AC-02</td><td>9/9</td><td>9/9 (Pass)</td><td>Verified at both 1280&times;720 and 1920&times;1080 with real browser key events.</td></tr>
-          <tr><td>Audio Check &amp; Visibility</td><td>27 cues + 5 lifecycle</td><td>27/27 cues</td><td>Pass</td><td>Pass</td><td>30 node disconnects + 2 simulated Ogg fallbacks verified; no human ear listening.</td></tr>
-          <tr><td>10-Cycle Forced-GC Leak Probe</td><td>10 cycles</td><td>Not run at cp-03</td><td>+0.33 / +0.99 MB</td><td>+0.09 MiB (Pass)</td><td>137 GPU geometries &amp; 19 textures invariant across cycles 1–10.</td></tr>
-          <tr><td>300s Real-Time Bot Soak</td><td>300 s + 3 crowd bursts</td><td>Segmented windows at AC-02</td><td>58.8 fps (Pass)</td><td>58.6 fps (<strong>Fail*</strong>)</td><td>0 errors in both; Auditor 3rd burst (89 NPCs) hit p95 = <code>33.40 ms</code> vs strict <code>&lt;33.4 ms</code>.</td></tr>
+          <tr><td>Unit Suite (<code>node:test</code>)</td><td>74</td><td>71/74 (runner failed first: BUG-104)</td><td>74/74 (Pass)</td><td>74/74 (01bebb7)</td><td>Exposed 3 real math/geometry bugs (<code>BUG-101..103</code>); 1 test bug (<code>U-211</code>) fixed.</td></tr>
+          <tr><td>Gameplay E2E (<code>gameplay.mjs</code>)</td><td>18</td><td>17/17 (4 checks non-discriminating)</td><td>17/17 (Pass*)</td><td>18/18 + <code>fx-mutation</code></td><td>Split <code>C4</code> into <code>C4h</code>/<code>C4</code> at <code>038ad59</code>; 3 FX mutations verified to fail check.</td></tr>
+          <tr><td>Defect Regressions (<code>regressions.mjs</code>)</td><td>14</td><td>1/9 on pre-fix <code>8f60109</code></td><td>12/12 (Pass*)</td><td>14/14 (<code>R13</code>, <code>R14</code>)</td><td>Added 7,488-frame wall-orbit <code>R13</code> &amp; close-zoom comic overlap <code>R14</code> at <code>038ad59</code>.</td></tr>
+          <tr><td>UI &amp; Keyboard Navigation</td><td>9</td><td>2/6 initial; Tab broken at AC-02</td><td>9/9 (Pass)</td><td>9/9 (Pass)</td><td>Verified at both 1280&times;720 and 1920&times;1080 with real browser key events.</td></tr>
+          <tr><td>Audio Check &amp; Visibility</td><td>27 cues + 5 lifecycle</td><td>27/27 cues</td><td>Pass</td><td>Pass (<code>--out=</code> fixed)</td><td>30 node disconnects + 2 simulated Ogg fallbacks; <code>BUG-132</code> stopped overwriting <code>E01</code>.</td></tr>
+          <tr><td>10-Cycle Forced-GC Leak Probe</td><td>10 cycles</td><td>Not run at cp-03</td><td>+0.09 MiB (Pass)</td><td>0 orphans / +0.2 MB</td><td><code>389b241</code> tracks orphaned GPU geometries after lazy LOD (<code>nodispose</code> = 2,600 orphans).</td></tr>
+          <tr><td>Bot Soak Stress Tests</td><td>300 s &amp; 900 s</td><td>Segmented windows at AC-02</td><td>58.6 fps (<strong>Fail*</strong> 33.40ms)</td><td>60.0 fps (900s Pass)</td><td>Post-LOD <code>01bebb7</code> passed 300s (92 NPCs, p95 17.0ms) &amp; 900s (87 NPCs, p95 17.0ms, 0 errors).</td></tr>
         </tbody>
       </table>
     </div>
@@ -224,7 +224,7 @@
 
   <section id="performance">
     <h2>8. Rendering Performance &amp; Stress Scaling</h2>
-    <div class="card"><figure><img src="CHARTS/fig10_performance_crowd_and_soak.png" alt="Performance"><figcaption>Figure 10. Production build performance on AMD Ryzen 7 5700U iGPU (Chrome 158, 1280x720 High). Panel A shows p50 and p95 frame times across NPC counts, illustrating steady 60 Hz pacing (16.7–17.0 ms) in normal play (16–44 NPCs) and the Auditor’s 89-NPC burst (1,276 draw calls) hitting p95 = 33.40 ms against the strict <33.4 ms threshold. Panel B plots JS heap memory across the 300 s soak runs.</figcaption></figure></div>
+    <div class="card"><figure><img src="CHARTS/fig10_performance_crowd_and_soak.png" alt="Performance"><figcaption>Figure 10. Production build performance on AMD Ryzen 7 5700U iGPU (Chrome 158, 1280x720 High). Panel A compares pre-LOD (ce6a8da) and post-LOD (01bebb7) p50/p95 frame times across 16–97 NPCs, showing how NPC shadow/render LOD resolved the Auditor’s 89-NPC p95 = 33.40 ms miss down to 16.9–17.0 ms in 3x60s benchmarks and 300s/900s soaks. Panel B plots JS heap memory across the 300 s soak runs.</figcaption></figure></div>
   </section>
 
   <section id="autonomy">
@@ -250,8 +250,8 @@
           <tr><td><strong>Single-Case Design (N = 1, No Control)</strong></td><td>Cannot establish causal superiority or speed/cost advantage over a single AI agent or human indie developer.</td></tr>
           <tr><td><strong>Zero Human Playtesting or Ear Listening</strong></td><td>All quality ratings come from an AI model (<code>gpt-6.2-sol</code>); subjective fun, feel, and acoustic mix balance are unverified.</td></tr>
           <tr><td><strong>Incomplete Token &amp; Cost Telemetry</strong></td><td>Gemini SQLite logs, <code>T-013</code> tokens, compaction tokens, and API/subscription dollar prices are unavailable.</td></tr>
-          <tr><td><strong>Lead Self-Report &amp; Timestamp Biases</strong></td><td>Lead made 5 rounds of predicted/recalled timestamp errors (<code>M-L01,05,07,08,09</code>), 10+ draft report errors, and 14 severity downgrades.</td></tr>
-          <tr><td><strong>Ongoing Post-Audit Edits</strong></td><td>Six files have uncommitted edits as of <code>17:10:02Z</code>; final post-remediation state awaits completion.</td></tr>
+          <tr><td><strong>Lead Self-Report &amp; Timestamp Biases</strong></td><td>Lead made 5 rounds of predicted/recalled timestamp errors (<code>M-L01,05,07,08,09</code>), 1 inferred HMR quote (<code>M-L10</code>), 10+ draft report errors, and 14 severity downgrades.</td></tr>
+          <tr><td><strong>Unaudited Post-AC-FINAL Remediation Tail</strong></td><td>Commits <code>038ad59..01bebb7</code>, <code>bench_01bebb7</code>, and <code>soak900</code> passed Lead E2E suites, but 9 modified <code>research/</code> files remain uncommitted and no second independent audit ran after <code>T-013</code> hit a ChatGPT usage limit.</td></tr>
         </tbody>
       </table>
     </div>
@@ -259,7 +259,7 @@
 </main>
 <footer>
   <div class="container">
-    ENGL219 Undergraduate Research Project · Independent Data Analysis Snapshot (2026-12-05T17:10:23Z) · Generated strictly read-only in <code>research_analysis/</code>
+    ENGL219 Undergraduate Research Project · Independent Data Analysis Snapshot (2026-12-05T18:32:00Z) · Generated strictly read-only in <code>research_analysis/</code>
   </div>
 </footer>
 </body>

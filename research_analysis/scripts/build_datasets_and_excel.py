@@ -418,8 +418,9 @@ def build_all():
     write_csv_rows(GRAPH_DIR / "03_token_type_distribution.csv", list(ds_03[0].keys()), ds_03)
 
     # =========================================================================
-    # 04_development_time_by_phase.csv
+    # 04_development_time_by_phase.csv (Total active span to 18:03:01Z = 280.47 min = 16,828 s)
     # =========================================================================
+    tot_active_sec = 16828  # 13:22:33Z -> 18:03:01Z (soak900_01bebb7 completion)
     ds_04 = [
         {
             "phase_id": "P1",
@@ -428,7 +429,7 @@ def build_all():
             "start_utc": "2026-12-05T13:22:33Z",
             "end_utc": "2026-12-05T13:27:39Z",
             "wall_clock_minutes": 5.10,
-            "share_of_snapshot_pct": round(306 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(306 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 0.28,
             "notes": "Lead T-001..T-003; T-004 AC-01 launched at 13:27:22Z and overlapped Phase 2",
             "source": "PROJECT_TIMELINE.csv; AGENT_TASKS.csv",
@@ -440,7 +441,7 @@ def build_all():
             "start_utc": "2026-12-05T13:27:39Z",
             "end_utc": "2026-12-05T13:43:36Z",
             "wall_clock_minutes": 15.95,
-            "share_of_snapshot_pct": round(957 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(957 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 19.40,
             "notes": "Includes D-002 matrix, GDD v1.0, Kenney/Incompetech downloads, threejs-skills, R-01 (7.5m) & AC-01 (11.9m)",
             "source": "PROJECT_TIMELINE.csv; DEVELOPMENT_LOG.md LOG-007..012",
@@ -452,7 +453,7 @@ def build_all():
             "start_utc": "2026-12-05T13:43:36Z",
             "end_utc": "2026-12-05T14:05:00Z",
             "wall_clock_minutes": 21.40,
-            "share_of_snapshot_pct": round(1284 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(1284 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 29.60,
             "notes": "Lead core + pre-pivot character/houses; parallel Codex E-01 audio (8.57m) & Gemini E-02 fish (21.03m of 30.22m); first smoke boot",
             "source": "DEVELOPMENT_LOG.md LOG-013; AGENT_TASKS.csv",
@@ -464,7 +465,7 @@ def build_all():
             "start_utc": "2026-12-05T14:05:00Z",
             "end_utc": "2026-12-05T14:17:42Z",
             "wall_clock_minutes": 12.70,
-            "share_of_snapshot_pct": round(762 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(762 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 9.18,
             "notes": "Rebuilt original wrestler + Coral Row houses (RC-001..003), lighting tweaks, gameplay e2e 17/17 -> cp-03-first-playable (fac8a38)",
             "source": "DEVELOPMENT_LOG.md LOG-014; REQUIREMENT_CHANGES.csv",
@@ -476,7 +477,7 @@ def build_all():
             "start_utc": "2026-12-05T14:17:42Z",
             "end_utc": "2026-12-05T14:29:31Z",
             "wall_clock_minutes": 11.82,
-            "share_of_snapshot_pct": round(709 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(709 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 16.77,
             "notes": "Sonnet T-008 74 unit tests (5.97m), Lead fixed BUG-101..103 & strengthened e2e/UI/P01 in dev-polish worktree; AC-02 running in parallel",
             "source": "DEVELOPMENT_LOG.md LOG-015; AGENT_TASKS.csv",
@@ -488,19 +489,19 @@ def build_all():
             "start_utc": "2026-12-05T14:29:31Z",
             "end_utc": "2026-12-05T15:43:03Z",
             "wall_clock_minutes": 73.53,
-            "share_of_snapshot_pct": round(4412 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(4412 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 39.10,
             "notes": "DeepSeek T-010 block (0.35m), Gemini CR-01b 18 findings (17.55m), AC-02 finish (15.30m), Codex T-012 audio fixes (5.90m), Lead fixes + regressions R1-R9 -> cp-04",
             "source": "DEVELOPMENT_LOG.md LOG-016..017; PROJECT_TIMELINE.csv",
         },
         {
             "phase_id": "P6a",
-            "phase_name": "Visual Tuning, Shader Warm-Up & Code Freeze",
+            "phase_name": "Visual Tuning, Shader Warm-Up & Initial Code Freeze",
             "activity_group": "Optimization & Polish",
             "start_utc": "2026-12-05T15:43:03Z",
             "end_utc": "2026-12-05T15:51:31Z",
             "wall_clock_minutes": 8.47,
-            "share_of_snapshot_pct": round(508 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(508 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 0.00,
             "notes": "Warmer sand tint, -25% terrain caustics, boot NPC shader warm-up, run-all pass -> cp-05-game-freeze (ce6a8da)",
             "source": "DEVELOPMENT_LOG.md LOG-018; git commit ce6a8da",
@@ -512,7 +513,7 @@ def build_all():
             "start_utc": "2026-12-05T15:51:31Z",
             "end_utc": "2026-12-05T16:05:10Z",
             "wall_clock_minutes": 13.65,
-            "share_of_snapshot_pct": round(819 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(819 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 0.00,
             "notes": "300s soak, R10-R12 regressions, 10-cycle leak probe, P02/P03 perf probes, 48.4s WebM video, frame extraction (v1 hung, v2 ok), final screenshots",
             "source": "PROJECT_TIMELINE.csv EV-031..039; LOG-018",
@@ -524,7 +525,7 @@ def build_all():
             "start_utc": "2026-12-05T16:05:10Z",
             "end_utc": "2026-12-05T16:27:08Z",
             "wall_clock_minutes": 21.97,
-            "share_of_snapshot_pct": round(1318 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(1318 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 0.00,
             "notes": "Drafted & fact-checked reports (10+ self-corrections), token export, transcript time reconciliation, TR-024 -> cp-06 (bcba0c8)",
             "source": "DEVELOPMENT_LOG.md LOG-018..020; PROJECT_TIMELINE.csv EV-040..044",
@@ -536,42 +537,60 @@ def build_all():
             "start_utc": "2026-12-05T16:27:08Z",
             "end_utc": "2026-12-05T16:53:53Z",
             "wall_clock_minutes": 26.75,
-            "share_of_snapshot_pct": round(1605 / 13670 * 100, 2),
+            "share_of_active_280m_pct": round(1605 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 24.93,
             "notes": "Codex T-013 AC-FINAL independent rebuild/play/soak/scoring (Accept with conditions; hit ChatGPT usage limit at 16:52:04Z); committed 879b019",
             "source": "AGENT_TASKS.csv T-013; FINAL_INDEPENDENT_AUDIT.md",
         },
         {
-            "phase_id": "P8_live",
-            "phase_name": "Ongoing Post-Audit Remediation (Uncommitted)",
-            "activity_group": "Post-Audit Rework (Ongoing)",
+            "phase_id": "P8a",
+            "phase_name": "Post-Audit Remediation Commits (BUG-128..135)",
+            "activity_group": "Post-Audit Rework",
             "start_utc": "2026-12-05T16:53:53Z",
-            "end_utc": SNAPSHOT_UTC,
-            "wall_clock_minutes": 16.50,
-            "share_of_snapshot_pct": round(990 / 13670 * 100, 2),
+            "end_utc": "2026-12-05T17:27:48Z",
+            "wall_clock_minutes": 33.92,
+            "share_of_active_280m_pct": round(2035 / tot_active_sec * 100, 2),
             "parallel_delegate_minutes_in_window": 0.00,
-            "notes": "Active lead edits (+345/-28 lines in Camera, Game, NPCManager, FX, gameplay.mjs, regressions.mjs up to 17:10:02Z) addressing AC-FINAL conditions",
-            "source": "git status / working-tree mtimes at snapshot",
+            "notes": "Commits 038ad59, 389b241, 01bebb7: camera wall boom (R13), comic placement (R14), NPC LOD, C4h/C4 + fx-mutation, orphan leak probe, licenses, README",
+            "source": "git log 038ad59..01bebb7; BUG_FIX_ATTEMPTS.csv FA-115..122",
+        },
+        {
+            "phase_id": "P8b",
+            "phase_name": "Post-Remediation Benchmark, 300s & 900s Soaks",
+            "activity_group": "Post-Audit Verification & Records (Uncommitted)",
+            "start_utc": "2026-12-05T17:27:48Z",
+            "end_utc": LAST_ACTIVITY_UTC,
+            "wall_clock_minutes": 35.22,
+            "share_of_active_280m_pct": round(2113 / tot_active_sec * 100, 2),
+            "parallel_delegate_minutes_in_window": 0.00,
+            "notes": "run-all 9/9 (17:30Z), 3x60s bench_01bebb7 (17:42Z), soak300 (17:47Z), soak900 (18:03:01Z), uncommitted edits in 9 research/ files (no re-audit yet)",
+            "source": "evidence/test-outputs/*_01bebb7*; git status",
         },
     ]
     write_csv_rows(GRAPH_DIR / "04_development_time_by_phase.csv", list(ds_04[0].keys()), ds_04)
 
     # =========================================================================
-    # 05_bug_count_by_category.csv
+    # 05_bug_count_by_category.csv (All 43 BUG_REPORT.csv rows + N=35 AC-FINAL subset)
     # =========================================================================
+    n_bugs = len(bugs)  # 43
+    bugs_35 = [b for b in bugs if int(b["bug_id"].split("-")[1]) <= 127]
     cat_counts = Counter(BUG_TECH_CATEGORY[b["bug_id"]] for b in bugs)
+    cat_counts_35 = Counter(BUG_TECH_CATEGORY[b["bug_id"]] for b in bugs_35)
     cat_bugs = defaultdict(list)
     for b in bugs:
         cat_bugs[BUG_TECH_CATEGORY[b["bug_id"]]].append(b["bug_id"])
 
     ds_05 = []
     for cat, cnt in cat_counts.most_common():
+        c35 = cat_counts_35[cat]
         ds_05.append({
             "error_category": cat,
-            "unique_bug_count": cnt,
-            "percentage_of_35_bugs": round(cnt / 35 * 100, 2),
+            "unique_bug_count_all_43": cnt,
+            "percentage_of_43_bugs": round(cnt / n_bugs * 100, 2),
+            "ac_final_subset_count_35": c35,
+            "percentage_of_35_bugs": round(c35 / 35 * 100, 2),
             "bug_ids": ";".join(cat_bugs[cat]),
-            "denominator": 35,
+            "denominator_all": n_bugs,
             "source": "research/BUG_REPORT.csv; CR01_code_review.md",
         })
     write_csv_rows(GRAPH_DIR / "05_bug_count_by_category.csv", list(ds_05[0].keys()), ds_05)
@@ -581,12 +600,14 @@ def build_all():
     # =========================================================================
     lead_sev = Counter(b["severity"].lower() for b in bugs)
     finder_sev = Counter(CR01_FINDER_SEVERITY.get(b["bug_id"], b["severity"].lower()) for b in bugs)
+    lead_sev_35 = Counter(b["severity"].lower() for b in bugs_35)
+    finder_sev_35 = Counter(CR01_FINDER_SEVERITY.get(b["bug_id"], b["severity"].lower()) for b in bugs_35)
     sev_order = [
         ("critical", "Critical (Blocks Boot / Core Loop)"),
         ("high", "High / Major (Breaks Core Feature or Mechanic)"),
         ("medium", "Medium (Material Functional or UX Defect)"),
-        ("low", "Low / Minor (Localized Edge Case or Leak)"),
-        ("nit", "Nit / Cosmetic (Polish, Dead Code, Style)"),
+        ("low", "Low / Minor (Localized Edge Case, Test, or Leak)"),
+        ("nit", "Nit / Cosmetic (Polish, Docs, Predicates)"),
     ]
     ds_06 = []
     for key, label in sev_order:
@@ -595,12 +616,14 @@ def build_all():
         ds_06.append({
             "severity_key": key,
             "severity_label": label,
-            "lead_bug_report_count": lc,
-            "lead_bug_report_pct": round(lc / 35 * 100, 2),
-            "finder_original_count": fc,
-            "finder_original_pct": round(fc / 35 * 100, 2),
+            "lead_bug_report_count_43": lc,
+            "lead_bug_report_pct_43": round(lc / n_bugs * 100, 2),
+            "finder_original_count_43": fc,
+            "finder_original_pct_43": round(fc / n_bugs * 100, 2),
+            "ac_final_35_lead_count": lead_sev_35[key],
+            "ac_final_35_finder_count": finder_sev_35[key],
             "count_discrepancy_finder_minus_lead": fc - lc,
-            "denominator": 35,
+            "denominator": n_bugs,
             "notes": "Lead downgraded 14 of 18 Gemini CR-01b severities by 1-2 tiers when copying into BUG_REPORT.csv",
             "source": "research/BUG_REPORT.csv vs research/evidence/agent-outputs/CR01_code_review.md",
         })
@@ -611,42 +634,46 @@ def build_all():
     # =========================================================================
     ds_07 = [
         {
-            "disposition": "Fixed (Verified without Open Residual)",
-            "lead_reported_count": 33,
-            "lead_reported_pct": round(33 / 35 * 100, 2),
-            "auditor_ac_final_count": 32,
-            "auditor_ac_final_pct": round(32 / 35 * 100, 2),
-            "denominator": 35,
-            "bug_ids_notes": "Auditor confirmed 32 closed/preventive fixes; reclassified BUG-106 as partly fixed",
+            "disposition": "Fixed & Independently Verified by Auditor (AC-FINAL)",
+            "lead_reported_count_43": 41,
+            "lead_reported_pct_43": round(41 / n_bugs * 100, 2),
+            "reconciled_verified_count_43": 32,
+            "reconciled_verified_pct_43": round(32 / n_bugs * 100, 2),
+            "ac_final_35_lead_count": 33,
+            "ac_final_35_auditor_count": 32,
+            "bug_ids_notes": "32 pre-AC-FINAL fixes verified closed by Auditor; Lead marks 41/43 fixed overall",
             "source": "BUG_REPORT.csv; audit/BUG_VERIFICATION.csv; FINAL_INDEPENDENT_AUDIT.md",
         },
         {
-            "disposition": "Partly Fixed (Residual Defect Open at AC-FINAL)",
-            "lead_reported_count": 0,
-            "lead_reported_pct": 0.00,
-            "auditor_ac_final_count": 1,
-            "auditor_ac_final_pct": round(1 / 35 * 100, 2),
-            "denominator": 35,
-            "bug_ids_notes": "BUG-106: settled purple blackout fixed, but abrupt 180 deg orbit clips buoyhouse on frame 1 and settled view hides avatar",
-            "source": "audit/BUG_VERIFICATION.csv BV-ACF-005; M-ACF-01",
+            "disposition": "Fixed Post-AC-FINAL (Lead E2E Verified; Unaudited by Auditor)",
+            "lead_reported_count_43": 0,
+            "lead_reported_pct_43": 0.00,
+            "reconciled_verified_count_43": 9,
+            "reconciled_verified_pct_43": round(9 / n_bugs * 100, 2),
+            "ac_final_35_lead_count": 0,
+            "ac_final_35_auditor_count": 1,
+            "bug_ids_notes": "BUG-106 (partly fixed at AC-FINAL) + BUG-128..135 fixed in 038ad59..01bebb7; pass run-all 9/9 & soak900, no post-fix audit run",
+            "source": "BUG_REPORT.csv BUG-128..135; run-all_2026-12-05T17-27-53-946Z_summary.json",
         },
         {
-            "disposition": "Mitigated (Process / Build Isolation)",
-            "lead_reported_count": 1,
-            "lead_reported_pct": round(1 / 35 * 100, 2),
-            "auditor_ac_final_count": 1,
-            "auditor_ac_final_pct": round(1 / 35 * 100, 2),
-            "denominator": 35,
-            "bug_ids_notes": "BUG-006: Vite HMR reload during concurrent workspace edits; mitigated via git worktree + --dist builds",
+            "disposition": "Mitigated (Process / Build Isolation; HMR Unconfirmed)",
+            "lead_reported_count_43": 1,
+            "lead_reported_pct_43": round(1 / n_bugs * 100, 2),
+            "reconciled_verified_count_43": 1,
+            "reconciled_verified_pct_43": round(1 / n_bugs * 100, 2),
+            "ac_final_35_lead_count": 1,
+            "ac_final_35_auditor_count": 1,
+            "bug_ids_notes": "BUG-006: Suspected Vite HMR reload (inferred, not captured: M-L10); mitigated via git worktree + --dist builds",
             "source": "BUG_REPORT.csv; FA-114; audit/BUG_VERIFICATION.csv BV-ACF-003",
         },
         {
             "disposition": "Not Reproducible (Root Cause Unconfirmed)",
-            "lead_reported_count": 1,
-            "lead_reported_pct": round(1 / 35 * 100, 2),
-            "auditor_ac_final_count": 1,
-            "auditor_ac_final_pct": round(1 / 35 * 100, 2),
-            "denominator": 35,
+            "lead_reported_count_43": 1,
+            "lead_reported_pct_43": round(1 / n_bugs * 100, 2),
+            "reconciled_verified_count_43": 1,
+            "reconciled_verified_pct_43": round(1 / n_bugs * 100, 2),
+            "ac_final_35_lead_count": 1,
+            "ac_final_35_auditor_count": 1,
             "bug_ids_notes": "BUG-005: Pre-pivot merged geometry NaN bounding sphere; disappeared after house replacement without causal isolation",
             "source": "BUG_REPORT.csv; FA-005; audit/BUG_VERIFICATION.csv BV-ACF-002",
         },
@@ -654,11 +681,12 @@ def build_all():
     write_csv_rows(GRAPH_DIR / "07_resolved_vs_unresolved_bugs.csv", list(ds_07[0].keys()), ds_07)
 
     # =========================================================================
-    # 08_bug_fix_attempts.csv
+    # 08_bug_fix_attempts.csv (All 30 rows in BUG_FIX_ATTEMPTS.csv)
     # =========================================================================
     ds_08 = []
     for fa in fixes:
         aid = fa["attempt_id"]
+        bid_num = int(aid.split("-")[1])
         if aid in ("FA-112", "FA-113", "FA-114"):
             atype = "Administrative Closure Record (No Code Edit)"
         elif aid == "FA-111":
@@ -669,8 +697,17 @@ def build_all():
             atype = "Process Mitigation Plan"
         elif aid in ("FA-109", "FA-110"):
             atype = "Batched Multi-Bug Code Fix"
+        elif aid in ("FA-115", "FA-116"):
+            atype = "Post-Audit Multi-Iteration Code Fix"
+        elif bid_num >= 117:
+            atype = "Post-Audit Code / Test / Packaging Fix"
         else:
             atype = "Single-Bug Code Fix"
+        aud_st = (
+            "Partly fixed at AC-FINAL -> Remediated in FA-115 (unaudited)" if fa["bug_id"] == "BUG-106" else
+            "Post-AC-FINAL Lead E2E Verified (Not Re-Audited)" if bid_num >= 115 else
+            "Verified / Accepted at AC-FINAL"
+        )
         ds_08.append({
             "attempt_id": aid,
             "bug_id": fa["bug_id"],
@@ -679,7 +716,7 @@ def build_all():
             "agent": fa["agent"],
             "model": fa["model"],
             "outcome_lead": fa["outcome"],
-            "auditor_status": "Partly fixed (residual open)" if fa["bug_id"] == "BUG-106" else "Verified / Accepted",
+            "auditor_status": aud_st,
             "duration_raw": fa["duration_min"],
             "source": "research/BUG_FIX_ATTEMPTS.csv",
         })
@@ -688,27 +725,32 @@ def build_all():
     # =========================================================================
     # 09_bug_discovery_methods.csv
     # =========================================================================
-    disc_counts = Counter(classify_discovery_method(b["discovered_by"]) for b in bugs)
+    disc_counts = Counter(classify_discovery_method(b["discovered_by"], b["introduced_by"]) for b in bugs)
+    disc_counts_35 = Counter(classify_discovery_method(b["discovered_by"], b["introduced_by"]) for b in bugs_35)
     disc_bugs = defaultdict(list)
     for b in bugs:
-        disc_bugs[classify_discovery_method(b["discovered_by"])].append(b["bug_id"])
+        disc_bugs[classify_discovery_method(b["discovered_by"], b["introduced_by"])].append(b["bug_id"])
 
     ds_09 = []
     for method, cnt in disc_counts.most_common():
-        is_ext = "Independent" in method
+        is_ext = ("Independent" in method) or ("Cross-Agent" in method)
+        c35 = disc_counts_35[method]
         ds_09.append({
             "discovery_method": method,
             "discovering_role": (
                 "Gemini 4 Carbon (CR-01b)" if "Code Review" in method else
-                "Codex gpt-6.2-sol (AC-02)" if "Audit" in method else
+                "Codex gpt-6.2-sol (AC-02 & AC-FINAL)" if "UX Audit" in method else
                 "Claude Sonnet 5.5 (T-008)" if "Unit Testing" in method else
+                "Claude Opus 5.5 (Lead auditing T-006)" if "Cross-Agent" in method else
                 "Claude Opus 5.5 (Lead)"
             ),
             "independent_of_author": "yes" if is_ext else "no",
-            "bug_count": cnt,
-            "percentage_of_35_bugs": round(cnt / 35 * 100, 2),
+            "bug_count_all_43": cnt,
+            "percentage_of_43_bugs": round(cnt / n_bugs * 100, 2),
+            "ac_final_35_count": c35,
+            "percentage_of_35_bugs": round(c35 / 35 * 100, 2),
             "bug_ids": ";".join(disc_bugs[method]),
-            "denominator": 35,
+            "denominator": n_bugs,
             "source": "research/BUG_REPORT.csv",
         })
     write_csv_rows(GRAPH_DIR / "09_bug_discovery_methods.csv", list(ds_09[0].keys()), ds_09)
@@ -841,26 +883,26 @@ def build_all():
     write_csv_rows(GRAPH_DIR / "10_agent_task_completion.csv", list(ds_10[0].keys()), ds_10)
 
     # =========================================================================
-    # 11_agent_errors.csv
+    # 11_agent_errors.csv (All 43 BUG_REPORT.csv rows + M-L01..M-L10)
     # =========================================================================
     ds_11 = [
         {
             "agent_or_role": "Claude Opus 5.5 (Lead)",
-            "bugs_introduced_bug_report": 31,
-            "bugs_discovered_bug_report": 9,
-            "bugs_resolved_bug_report": 29,
-            "process_and_record_mistakes": 9,
-            "notes": "Wrote majority of codebase (31/35 bugs); 9 self-logged mistakes M-L01..09 (5 timestamp errors) + 10+ report draft errors caught pre-commit; BUG-106 partly fixed at AC-FINAL",
-            "source": "BUG_REPORT.csv; DEVELOPMENT_LOG.md; audit/AI_MISTAKES.csv",
+            "bugs_introduced_bug_report": 38,
+            "bugs_discovered_bug_report": 11,
+            "bugs_resolved_bug_report": 37,
+            "process_and_record_mistakes": 10,
+            "notes": "Wrote ~70% of codebase (38/43 bugs; 31/35 at AC-FINAL); found 10 own + 1 Codex BUG-132; 10 logged mistakes M-L01..10 (5 timestamp errors + M-L10 inferred HMR quote)",
+            "source": "BUG_REPORT.csv; DEVELOPMENT_LOG.md; AGENT_PERFORMANCE.md",
         },
         {
             "agent_or_role": "Codex gpt-6.2-astra (Audio Engineer)",
-            "bugs_introduced_bug_report": 3,
+            "bugs_introduced_bug_report": 4,
             "bugs_discovered_bug_report": 0,
             "bugs_resolved_bug_report": 3,
             "process_and_record_mistakes": 0,
-            "notes": "Introduced CR-009/010/017 in T-006 AudioEngine v1; resolved all 3 in T-012 with new regression test",
-            "source": "BUG_REPORT.csv BUG-118,119,126; E01b_audio_fixes.md",
+            "notes": "Introduced CR-009/010/017 (fixed in T-012) + BUG-132 hard-coded E01_audio_check.json path (fixed by Lead in 01bebb7)",
+            "source": "BUG_REPORT.csv BUG-118,119,126,132; E01b_audio_fixes.md",
         },
         {
             "agent_or_role": "Gemini 4 Carbon (Code Reviewer)",
@@ -868,16 +910,16 @@ def build_all():
             "bugs_discovered_bug_report": 18,
             "bugs_resolved_bug_report": 0,
             "process_and_record_mistakes": 0,
-            "notes": "Read-only review T-011 found 15 bugs in Lead code and 3 in Codex audio code (51.4% of all recorded bugs)",
+            "notes": "Read-only review T-011 found 15 bugs in Lead code and 3 in Codex audio code (41.9% of 43 bugs; 51.4% of AC-FINAL 35)",
             "source": "BUG_REPORT.csv BUG-110..127; CR01_code_review.md",
         },
         {
             "agent_or_role": "Codex gpt-6.2-sol (Auditor)",
             "bugs_introduced_bug_report": 0,
-            "bugs_discovered_bug_report": 4,
+            "bugs_discovered_bug_report": 10,
             "bugs_resolved_bug_report": 0,
             "process_and_record_mistakes": 2,
-            "notes": "Found BUG-106..109 at AC-02 plus AC-FINAL residuals; 2 self-corrected probe slips (PowerShell stderr IT-AC02-001; audio().ready M-ACF-05)",
+            "notes": "Found BUG-106..109 at AC-02 (4) + BUG-128..130,133..135 at AC-FINAL (6); 2 self-corrected probe slips (IT-AC02-001; M-ACF-05)",
             "source": "BUG_REPORT.csv; audit/AI_MISTAKES.csv; INDEPENDENT_TEST_RESULTS.csv",
         },
         {
@@ -895,7 +937,7 @@ def build_all():
             "bugs_discovered_bug_report": 0,
             "bugs_resolved_bug_report": 0,
             "process_and_record_mistakes": 3,
-            "notes": "1 wrong Kenney URL claim in R-01 (M-009); 2 internal FishModel v1/v2 iterations fixed pre-handoff; shared-checkout edit triggered BUG-006 (process)",
+            "notes": "1 wrong Kenney URL claim in R-01 (M-009); 2 internal FishModel v1/v2 iterations fixed pre-handoff; shared-checkout edit linked to suspected BUG-006",
             "source": "E02_fish_report.md; audit/AI_MISTAKES.csv M-009, M-010",
         },
         {
@@ -904,7 +946,7 @@ def build_all():
             "bugs_discovered_bug_report": 0,
             "bugs_resolved_bug_report": 0,
             "process_and_record_mistakes": 1,
-            "notes": "BUG-006 attributed to shared workspace HMR; T-010 DeepSeek blocked by provider Insufficient Balance",
+            "notes": "BUG-006 suspected shared workspace HMR (inferred, M-L10); T-010 DeepSeek blocked by provider Insufficient Balance",
             "source": "BUG_REPORT.csv BUG-006; AGENT_TASKS.csv T-010",
         },
     ]
@@ -996,15 +1038,15 @@ def build_all():
     # 14_initial_vs_final_test_results.csv
     # =========================================================================
     ds_14 = [
-        {"suite_name": "Unit Tests (Combat, Rules, RNG, Colliders)", "unique_cases": 74, "initial_passed": 71, "initial_pass_rate_pct": round(71/74*100, 2), "final_lead_passed": 74, "final_auditor_passed": 74, "final_pass_rate_pct": 100.0, "notes": "TR-101 initially 0/1 runner error; first valid run 71/74 exposed BUG-101..103; final 74/74", "source": "TEST_RESULTS.csv TR-103..106, TR-024; IT-ACF-002"},
-        {"suite_name": "Smoke Boot & Walk Suite", "unique_cases": 4, "initial_passed": 0, "initial_pass_rate_pct": 0.0, "final_lead_passed": 4, "final_auditor_passed": 4, "final_pass_rate_pct": 100.0, "notes": "TR-001 crashed at boot (BUG-004); initial smoke had 0 assertions until strengthened in TR-008", "source": "TEST_RESULTS.csv TR-001, TR-008, TR-024; IT-ACF-003"},
-        {"suite_name": "Gameplay E2E Suite (C1-C17)", "unique_cases": 17, "initial_passed": 17, "initial_pass_rate_pct": 100.0, "final_lead_passed": 17, "final_auditor_passed": 17, "final_pass_rate_pct": 100.0, "notes": "5 initial checks (C4,C8,C10,C13,smoke) were weak/non-discriminating at cp-03; Auditor notes C4 still aggregates stages", "source": "TEST_RESULTS.csv TR-006, TR-007, TR-024; IT-ACF-004"},
-        {"suite_name": "UI Screens & Keyboard Flow", "unique_cases": 9, "initial_passed": 2, "initial_pass_rate_pct": round(2/6*100, 2), "final_lead_passed": 9, "final_auditor_passed": 9, "final_pass_rate_pct": 100.0, "notes": "Initial 6-case draft passed 2/6 (TR-010); Tab focus failed at AC-02 (BUG-107); final 9/9 + Auditor 720p/1080p keyboard pass", "source": "TEST_RESULTS.csv TR-010, TR-024; IT-ACF-006"},
-        {"suite_name": "Audited Defect Regressions (R1-R12)", "unique_cases": 12, "initial_passed": 1, "initial_pass_rate_pct": round(1/9*100, 2), "final_lead_passed": 12, "final_auditor_passed": 12, "final_pass_rate_pct": 100.0, "notes": "R1-R9 passed 1/9 on pre-fix 8f60109 (TR-013); extended to R1-R12 (12/12); Auditor found exact-wall residual outside R5/R6", "source": "TEST_RESULTS.csv TR-013, TR-022; IT-ACF-005"},
-        {"suite_name": "Audio Cue & Offline Synth Suite", "unique_cases": 27, "initial_passed": 27, "initial_pass_rate_pct": 100.0, "final_lead_passed": 27, "final_auditor_passed": 27, "final_pass_rate_pct": 100.0, "notes": "27 live cues, 9 byte-matched samples, 18 offline synth renders; sensory ear quality unavailable", "source": "E01_audio_check_T006_original_fac8a38.json; IT-ACF-008"},
-        {"suite_name": "Audio Visibility, Cleanup & Fallback", "unique_cases": 5, "initial_passed": "", "initial_pass_rate_pct": "", "final_lead_passed": 5, "final_auditor_passed": 5, "final_pass_rate_pct": 100.0, "notes": "Added in T-012 for CR-009/010/017 (30 node disconnects + 2 simulated Ogg fallbacks)", "source": "TEST_RESULTS.csv TR-015, TR-024; IT-ACF-009"},
-        {"suite_name": "Forced-GC Restart Memory Leak Probe", "unique_cases": 1, "initial_passed": "", "initial_pass_rate_pct": "", "final_lead_passed": 1, "final_auditor_passed": 1, "final_pass_rate_pct": 100.0, "notes": "10 spawn/kill/restart cycles: GPU 137 geos / 19 textures constant; heap +0.33 MB (dev), +0.99 MB (prod), +0.09 MiB (Auditor)", "source": "TR-021, TR-024; IT-ACF-007"},
-        {"suite_name": "Continuous 300s Bot Soak Stress Test", "unique_cases": 1, "initial_passed": "", "initial_pass_rate_pct": "", "final_lead_passed": 1, "final_auditor_passed": 0, "final_pass_rate_pct": 50.0, "notes": "Both 300s runs had 0 runtime errors; Lead crowded p95 16.9ms (PASS), Auditor 3rd burst p95 33.40ms vs strict <33.4ms (FAIL)", "source": "TR-018; IT-ACF-013"},
+        {"suite_name": "Unit Tests (Combat, Rules, RNG, Colliders)", "unique_cases": 74, "initial_passed": 71, "initial_pass_rate_pct": round(71/74*100, 2), "ac_final_auditor_passed": 74, "post_remediation_lead_passed": 74, "final_pass_rate_pct": 100.0, "notes": "TR-101 initially 0/1 runner error; first valid run 71/74 exposed BUG-101..103; final 74/74", "source": "TEST_RESULTS.csv TR-103..106; IT-ACF-002; run-all 17:27Z"},
+        {"suite_name": "Smoke Boot & Walk Suite", "unique_cases": 4, "initial_passed": 0, "initial_pass_rate_pct": 0.0, "ac_final_auditor_passed": 4, "post_remediation_lead_passed": 4, "final_pass_rate_pct": 100.0, "notes": "TR-001 crashed at boot (BUG-004); initial smoke had 0 assertions until strengthened in TR-008", "source": "TEST_RESULTS.csv TR-001, TR-008; IT-ACF-003; run-all 17:27Z"},
+        {"suite_name": "Gameplay E2E Suite (C1-C17 + C4h)", "unique_cases": 18, "initial_passed": 17, "initial_pass_rate_pct": round(17/17*100, 2), "ac_final_auditor_passed": 17, "post_remediation_lead_passed": 18, "final_pass_rate_pct": 100.0, "notes": "17/17 at AC-FINAL (Auditor noted C4 aggregated stages); split into C4h + C4 (18/18) + fx-mutation.mjs at 038ad59", "source": "IT-ACF-004; run-all_2026-12-05T17-27-53-946Z_gameplay.json"},
+        {"suite_name": "UI Screens & Keyboard Flow", "unique_cases": 9, "initial_passed": 2, "initial_pass_rate_pct": round(2/6*100, 2), "ac_final_auditor_passed": 9, "post_remediation_lead_passed": 9, "final_pass_rate_pct": 100.0, "notes": "Initial 6-case draft passed 2/6 (TR-010); Tab focus failed at AC-02 (BUG-107); final 9/9 + Auditor 720p/1080p keyboard pass", "source": "TEST_RESULTS.csv TR-010; IT-ACF-006; run-all 17:27Z"},
+        {"suite_name": "Audited Defect Regressions (R1-R14)", "unique_cases": 14, "initial_passed": 1, "initial_pass_rate_pct": round(1/9*100, 2), "ac_final_auditor_passed": 12, "post_remediation_lead_passed": 14, "final_pass_rate_pct": 100.0, "notes": "R1-R9 1/9 on pre-fix 8f60109; 12/12 at AC-FINAL; R13 (7,488 wall-orbit frames) & R14 (close-zoom SPLAT!) added at 038ad59 -> 14/14", "source": "TR-013; IT-ACF-005; run-all_2026-12-05T17-27-53-946Z_regressions.json"},
+        {"suite_name": "Audio Cue & Offline Synth Suite", "unique_cases": 27, "initial_passed": 27, "initial_pass_rate_pct": 100.0, "ac_final_auditor_passed": 27, "post_remediation_lead_passed": 27, "final_pass_rate_pct": 100.0, "notes": "27 live cues, 9 byte-matched samples, 18 offline synth renders; BUG-132 fixed --out= overwrite in 01bebb7", "source": "E01_audio_check_T006_original_fac8a38.json; IT-ACF-008; run-all 17:27Z"},
+        {"suite_name": "Audio Visibility, Cleanup & Fallback", "unique_cases": 5, "initial_passed": "", "initial_pass_rate_pct": "", "ac_final_auditor_passed": 5, "post_remediation_lead_passed": 5, "final_pass_rate_pct": 100.0, "notes": "Added in T-012 for CR-009/010/017 (30 node disconnects + 2 simulated Ogg fallbacks)", "source": "TEST_RESULTS.csv TR-015; IT-ACF-009; run-all 17:27Z"},
+        {"suite_name": "Forced-GC Restart Memory Leak Probe", "unique_cases": 1, "initial_passed": "", "initial_pass_rate_pct": "", "ac_final_auditor_passed": 1, "post_remediation_lead_passed": 1, "final_pass_rate_pct": 100.0, "notes": "AC-FINAL: +0.09 MiB; 389b241 tracks orphaned geometries after lazy LOD (0 orphans / +0.2 MB; nodispose mutation = 2,600 orphans)", "source": "IT-ACF-007; run-all_2026-12-05T17-27-53-946Z_leak.json"},
+        {"suite_name": "Continuous Bot Soak Stress Tests (300s & 900s)", "unique_cases": 2, "initial_passed": "", "initial_pass_rate_pct": "", "ac_final_auditor_passed": 0, "post_remediation_lead_passed": 2, "final_pass_rate_pct": 100.0, "notes": "AC-FINAL Auditor 300s soak missed strict <33.4ms at 89 NPCs (33.40ms); post-LOD 01bebb7 passed both 300s (p95 17.0ms @ 92 NPCs) & 900s (60.0 fps, p95 17.0ms @ 87 NPCs)", "source": "IT-ACF-013; soak300_01bebb7.stdout.json; soak900_01bebb7.stdout.json"},
     ]
     write_csv_rows(GRAPH_DIR / "14_initial_vs_final_test_results.csv", list(ds_14[0].keys()), ds_14)
 
@@ -1012,15 +1054,15 @@ def build_all():
     # 15_initial_vs_final_game_performance.csv
     # =========================================================================
     ds_15 = [
-        {"metric": "Average FPS (Normal Play, 16 NPCs, Vsync 60Hz)", "unit": "fps", "initial_cp03_dev_p01": round(p01["avgFps"], 2), "initial_cp03_prod_ac02": "", "final_ce6a8da_prod_p02": round(p02["avgFps"], 2), "final_auditor_ac_final": 58.6, "comparability_note": "P01 (dev, 12s) vs P02 (dist, 30s) both vsync-capped at 60Hz; Auditor 58.6 fps is across 300s mixed/crowded soak", "source": "P01_perf_baseline_dev.json; P02_perf_final_dist.json; AC-FINAL/soak.json"},
-        {"metric": "Frame Time p50 (Normal Play, Vsync On)", "unit": "ms", "initial_cp03_dev_p01": round(p01["p50ms"], 2), "initial_cp03_prod_ac02": 16.70, "final_ce6a8da_prod_p02": round(p02["p50ms"], 2), "final_auditor_ac_final": 16.70, "comparability_note": "Comparable 1280x720 DPR 1 High preset on AMD Radeon D3D11", "source": "P01; AC02/soak.json; P02; AC-FINAL/soak.json"},
-        {"metric": "Frame Time p95 (Normal Play, Vsync On)", "unit": "ms", "initial_cp03_dev_p01": round(p01["p95ms"], 2), "initial_cp03_prod_ac02": 17.00, "final_ce6a8da_prod_p02": round(p02["p95ms"], 2), "final_auditor_ac_final": 17.00, "comparability_note": "Comparable 60Hz vsync frame pacing", "source": "P01; AC02/soak.json; P02; AC-FINAL/soak.json"},
-        {"metric": "Frame Time p99 (Normal Play, Vsync On)", "unit": "ms", "initial_cp03_dev_p01": round(p01["p99ms"], 2), "initial_cp03_prod_ac02": "", "final_ce6a8da_prod_p02": round(p02["p99ms"], 2), "final_auditor_ac_final": 33.40, "comparability_note": "P01/P02 are 16-NPC normal play; Auditor 33.40ms includes 89-NPC crowd bursts in 300s soak (Lead 300s soak p99=33.3ms)", "source": "P01; P02; soak_final/soak.json; AC-FINAL/soak.json"},
-        {"metric": "Draw Calls per Frame (16 NPCs, incl. Shadows)", "unit": "calls", "initial_cp03_dev_p01": p01["perf"]["calls"], "initial_cp03_prod_ac02": 220, "final_ce6a8da_prod_p02": p02["perf"]["calls"], "final_auditor_ac_final": "", "comparability_note": "View-dependent culling causes minor variation (220-265 calls for 16 NPCs)", "source": "P01; AC02/smoke.json; P02"},
-        {"metric": "Triangles per Frame (16 NPCs, incl. Shadows & Outlines)", "unit": "triangles", "initial_cp03_dev_p01": p01["perf"]["triangles"], "initial_cp03_prod_ac02": 521888, "final_ce6a8da_prod_p02": p02["perf"]["triangles"], "final_auditor_ac_final": "", "comparability_note": "Inverted-hull outlines roughly double triangle counts on props/houses", "source": "P01; AC02/smoke.json; P02"},
-        {"metric": "Cold Load-to-Playable Time", "unit": "ms", "initial_cp03_dev_p01": p01["loadMs"], "initial_cp03_prod_ac02": 5345, "final_ce6a8da_prod_p02": p02["loadMs"], "final_auditor_ac_final": 4768, "comparability_note": "P01 used Vite dev server (5286ms); production builds ranged 2547-7044ms across runs depending on cache/harness", "source": "P01; AC02/soak.json; P02; FINAL_INDEPENDENT_AUDIT.md"},
-        {"metric": "JS Heap Memory (Normal 16-NPC Play)", "unit": "MB", "initial_cp03_dev_p01": round(p01["perf"]["heapMB"], 2), "initial_cp03_prod_ac02": 34.62, "final_ce6a8da_prod_p02": round(p02["perf"]["heapMB"], 2), "final_auditor_ac_final": 28.13, "comparability_note": "Dev server HMR client adds ~10 MB overhead in P01 vs production dist builds", "source": "P01; AC02/soak.json; P02; AC-FINAL/leak.json"},
-        {"metric": "Production Bundle Total Size (27 files)", "unit": "MB (10^6 B)", "initial_cp03_dev_p01": "", "initial_cp03_prod_ac02": "", "final_ce6a8da_prod_p02": 7.45, "final_auditor_ac_final": 7.45, "comparability_note": "Exact 7,447,320 bytes = 7.45 MB decimal (7.10 MiB binary; Lead reported rounded 7.2 MB); music is 6.45 MB (86.7%)", "source": "build_ce6a8da_files.tsv; AC-FINAL/build-manifest.json"},
+        {"metric": "Average FPS (Normal Play, 16-30 NPCs, Vsync 60Hz)", "unit": "fps", "initial_cp03_dev_p01": round(p01["avgFps"], 2), "initial_cp03_prod_ac02": "", "final_ce6a8da_prod_p02": round(p02["avgFps"], 2), "auditor_ac_final_ce6a8da": 58.6, "post_lod_01bebb7_bench": 59.97, "comparability_note": "P01 (dev), P02 (dist), and bench_01bebb7 (3x60s median) vsync-capped at 60Hz; Auditor 58.6 fps is 300s soak", "source": "P01; P02; AC-FINAL/soak.json; bench_01bebb7/bench_summary.json"},
+        {"metric": "Frame Time p50 (Normal Play, Vsync On)", "unit": "ms", "initial_cp03_dev_p01": round(p01["p50ms"], 2), "initial_cp03_prod_ac02": 16.70, "final_ce6a8da_prod_p02": round(p02["p50ms"], 2), "auditor_ac_final_ce6a8da": 16.70, "post_lod_01bebb7_bench": 16.70, "comparability_note": "Comparable 1280x720 DPR 1 High preset on AMD Radeon D3D11", "source": "P01; AC02/soak.json; P02; bench_summary.json"},
+        {"metric": "Frame Time p95 (Busiest / Crowd Burst, Vsync On)", "unit": "ms", "initial_cp03_dev_p01": "", "initial_cp03_prod_ac02": 17.00, "final_ce6a8da_prod_p02": 16.90, "auditor_ac_final_ce6a8da": 33.40, "post_lod_01bebb7_bench": 16.90, "comparability_note": "Auditor ce6a8da 89-NPC burst hit 33.40ms; post-LOD 01bebb7 achieved 16.9ms (bench 44 NPCs) and 17.0ms (soak300 92 NPCs & soak900 87 NPCs)", "source": "AC-FINAL/soak.json; bench_summary.json; soak300/soak900"},
+        {"metric": "Frame Time p99 (300s/900s Soak, Vsync On)", "unit": "ms", "initial_cp03_dev_p01": round(p01["p99ms"], 2), "initial_cp03_prod_ac02": "", "final_ce6a8da_prod_p02": 33.30, "auditor_ac_final_ce6a8da": 33.40, "post_lod_01bebb7_bench": 17.20, "comparability_note": "900s post-LOD soak p99 dropped from 33.3-33.4ms to 17.2ms (300s post-LOD p99 = 18.5ms)", "source": "soak_final/soak.json; AC-FINAL/soak.json; soak900_01bebb7.stdout.json"},
+        {"metric": "Draw Calls per Frame (16-30 NPCs, incl. Shadows)", "unit": "calls", "initial_cp03_dev_p01": p01["perf"]["calls"], "initial_cp03_prod_ac02": 220, "final_ce6a8da_prod_p02": p02["perf"]["calls"], "auditor_ac_final_ce6a8da": "", "post_lod_01bebb7_bench": 194, "comparability_note": "NPC render LOD (off-screen fish cast no shadows, faces never cast) lowered ordinary mean calls to 153-246", "source": "P01; AC02/smoke.json; P02; bench_summary.json"},
+        {"metric": "Triangles per Frame (16-30 NPCs, incl. Shadows & Outlines)", "unit": "triangles", "initial_cp03_dev_p01": p01["perf"]["triangles"], "initial_cp03_prod_ac02": 521888, "final_ce6a8da_prod_p02": p02["perf"]["triangles"], "auditor_ac_final_ce6a8da": "", "post_lod_01bebb7_bench": 455963, "comparability_note": "Inverted-hull outlines roughly double triangle counts on props/houses; LOD cut shadow tris", "source": "P01; AC02/smoke.json; P02; bench_summary.json"},
+        {"metric": "Cold Load-to-Playable Time", "unit": "ms", "initial_cp03_dev_p01": p01["loadMs"], "initial_cp03_prod_ac02": 5345, "final_ce6a8da_prod_p02": p02["loadMs"], "auditor_ac_final_ce6a8da": 4768, "post_lod_01bebb7_bench": 2643, "comparability_note": "6-sample cold-launch median in bench_01bebb7 = 2,642.65 ms (min 2,468 ms, max 3,206 ms)", "source": "P01; AC02/soak.json; P02; bench_summary.json"},
+        {"metric": "JS Heap Memory (Normal Play / Post-Restart)", "unit": "MB", "initial_cp03_dev_p01": round(p01["perf"]["heapMB"], 2), "initial_cp03_prod_ac02": 34.62, "final_ce6a8da_prod_p02": round(p02["perf"]["heapMB"], 2), "auditor_ac_final_ce6a8da": 28.13, "post_lod_01bebb7_bench": 31.95, "comparability_note": "5-restart delta in bench_01bebb7 = -0.01 MB; 10-cycle leak probe at 01bebb7 = +0.2 MB, 0 orphan geometries", "source": "P01; P02; AC-FINAL/leak.json; bench_summary.json"},
+        {"metric": "Production Bundle Total Size", "unit": "MB (10^6 B)", "initial_cp03_dev_p01": "", "initial_cp03_prod_ac02": "", "final_ce6a8da_prod_p02": 7.45, "auditor_ac_final_ce6a8da": 7.45, "post_lod_01bebb7_bench": 7.46, "comparability_note": "ce6a8da exact 7,447,320 B (JS 751.8 kB); 01bebb7 JS = 758.0 kB + public/licenses/ texts", "source": "build_ce6a8da_files.tsv; bench_summary.json"},
     ]
     write_csv_rows(GRAPH_DIR / "15_initial_vs_final_game_performance.csv", list(ds_15[0].keys()), ds_15)
 
@@ -1028,15 +1070,16 @@ def build_all():
     # 16_npc_count_vs_performance.csv
     # =========================================================================
     ds_16 = [
-        {"run_id": "P02_normal", "vsync_mode": "vsync_60hz", "total_npcs": 16, "alive_npcs": 16, "avg_fps": round(p02["avgFps"], 1), "p50_ms": round(p02["p50ms"], 1), "p95_ms": round(p02["p95ms"], 1), "p99_ms": round(p02["p99ms"], 1), "draw_calls": p02["perf"]["calls"], "triangles": p02["perf"]["triangles"], "heap_mb": round(p02["perf"]["heapMB"], 1), "source": "P02_perf_final_dist.json"},
-        {"run_id": "P03_uncapped_16", "vsync_mode": "uncapped", "total_npcs": 16, "alive_npcs": 16, "avg_fps": 94.2, "p50_ms": 9.4, "p95_ms": 17.2, "p99_ms": 33.5, "draw_calls": 265, "triangles": 498670, "heap_mb": "", "source": "P03_uncapped_dist.json"},
-        {"run_id": "Auditor_soak_w1", "vsync_mode": "vsync_60hz", "total_npcs": 36, "alive_npcs": 34, "avg_fps": 60.0, "p50_ms": 16.7, "p95_ms": 16.8, "p99_ms": 50.1, "draw_calls": 374, "triangles": 466002, "heap_mb": 46.0, "source": "audit/evidence/AC-FINAL/soak/soak.json"},
-        {"run_id": "Lead_soak_w1", "vsync_mode": "vsync_60hz", "total_npcs": 44, "alive_npcs": 35, "avg_fps": 56.2, "p50_ms": 16.7, "p95_ms": 17.0, "p99_ms": 33.2, "draw_calls": 527, "triangles": 500906, "heap_mb": 45.5, "source": "evidence/test-outputs/soak_final/soak.json"},
-        {"run_id": "P03_uncapped_56", "vsync_mode": "uncapped", "total_npcs": 56, "alive_npcs": 56, "avg_fps": 56.4, "p50_ms": 16.8, "p95_ms": 34.7, "p99_ms": 35.9, "draw_calls": 666, "triangles": 638430, "heap_mb": "", "source": "P03_uncapped_dist.json"},
-        {"run_id": "Auditor_soak_w2", "vsync_mode": "vsync_60hz", "total_npcs": 64, "alive_npcs": 51, "avg_fps": 56.2, "p50_ms": 16.7, "p95_ms": 17.0, "p99_ms": 17.3, "draw_calls": 443, "triangles": 487230, "heap_mb": 56.3, "source": "audit/evidence/AC-FINAL/soak/soak.json"},
-        {"run_id": "Lead_soak_w2", "vsync_mode": "vsync_60hz", "total_npcs": 77, "alive_npcs": 53, "avg_fps": 59.9, "p50_ms": 16.7, "p95_ms": 16.9, "p99_ms": 17.6, "draw_calls": 788, "triangles": 705408, "heap_mb": 68.4, "source": "evidence/test-outputs/soak_final/soak.json"},
-        {"run_id": "Auditor_soak_w3", "vsync_mode": "vsync_60hz", "total_npcs": 89, "alive_npcs": 65, "avg_fps": 51.1, "p50_ms": 16.7, "p95_ms": 33.4, "p99_ms": 33.5, "draw_calls": 1276, "triangles": 822354, "heap_mb": 70.7, "source": "audit/evidence/AC-FINAL/soak/soak.json"},
-        {"run_id": "Lead_soak_w3", "vsync_mode": "vsync_60hz", "total_npcs": 97, "alive_npcs": 71, "avg_fps": 59.6, "p50_ms": 16.7, "p95_ms": 16.9, "p99_ms": 49.9, "draw_calls": 664, "triangles": 545828, "heap_mb": 77.0, "source": "evidence/test-outputs/soak_final/soak.json"},
+        {"run_id": "P02_normal_ce6a8da", "vsync_mode": "vsync_60hz", "total_npcs": 16, "alive_npcs": 16, "avg_fps": round(p02["avgFps"], 1), "p50_ms": round(p02["p50ms"], 1), "p95_ms": round(p02["p95ms"], 1), "p99_ms": round(p02["p99ms"], 1), "draw_calls": p02["perf"]["calls"], "triangles": p02["perf"]["triangles"], "heap_mb": round(p02["perf"]["heapMB"], 1), "source": "P02_perf_final_dist.json"},
+        {"run_id": "P03_uncapped_16_ce6a8da", "vsync_mode": "uncapped", "total_npcs": 16, "alive_npcs": 16, "avg_fps": 94.2, "p50_ms": 9.4, "p95_ms": 17.2, "p99_ms": 33.5, "draw_calls": 265, "triangles": 498670, "heap_mb": "", "source": "P03_uncapped_dist.json"},
+        {"run_id": "Bench_ordinary_01bebb7_med", "vsync_mode": "vsync_60hz (post-LOD)", "total_npcs": 24, "alive_npcs": 24, "avg_fps": 59.97, "p50_ms": 16.7, "p95_ms": 16.9, "p99_ms": 17.2, "draw_calls": 194, "triangles": 455963, "heap_mb": 31.9, "source": "bench_01bebb7/bench_summary.json"},
+        {"run_id": "Bench_busiest_01bebb7_med", "vsync_mode": "vsync_60hz (post-LOD)", "total_npcs": 44, "alive_npcs": 42, "avg_fps": 59.85, "p50_ms": 16.7, "p95_ms": 16.9, "p99_ms": 17.2, "draw_calls": 490, "triangles": 579701, "heap_mb": 32.0, "source": "bench_01bebb7/bench_summary.json"},
+        {"run_id": "P03_uncapped_56_ce6a8da", "vsync_mode": "uncapped (pre-LOD)", "total_npcs": 56, "alive_npcs": 56, "avg_fps": 56.4, "p50_ms": 16.8, "p95_ms": 34.7, "p99_ms": 35.9, "draw_calls": 666, "triangles": 638430, "heap_mb": "", "source": "P03_uncapped_dist.json"},
+        {"run_id": "Lead_soak_w2_ce6a8da", "vsync_mode": "vsync_60hz (pre-LOD)", "total_npcs": 77, "alive_npcs": 53, "avg_fps": 59.9, "p50_ms": 16.7, "p95_ms": 16.9, "p99_ms": 17.6, "draw_calls": 788, "triangles": 705408, "heap_mb": 68.4, "source": "evidence/test-outputs/soak_final/soak.json"},
+        {"run_id": "Soak900_w3_01bebb7", "vsync_mode": "vsync_60hz (post-LOD)", "total_npcs": 87, "alive_npcs": "", "avg_fps": 60.0, "p50_ms": 16.7, "p95_ms": 17.0, "p99_ms": 17.2, "draw_calls": "", "triangles": "", "heap_mb": "", "source": "soak900_01bebb7.stdout.json"},
+        {"run_id": "Auditor_soak_w3_ce6a8da", "vsync_mode": "vsync_60hz (pre-LOD)", "total_npcs": 89, "alive_npcs": 65, "avg_fps": 51.1, "p50_ms": 16.7, "p95_ms": 33.4, "p99_ms": 33.5, "draw_calls": 1276, "triangles": 822354, "heap_mb": 70.7, "source": "audit/evidence/AC-FINAL/soak/soak.json"},
+        {"run_id": "Soak300_w3_01bebb7", "vsync_mode": "vsync_60hz (post-LOD)", "total_npcs": 92, "alive_npcs": "", "avg_fps": 59.3, "p50_ms": 16.7, "p95_ms": 17.0, "p99_ms": 18.5, "draw_calls": "", "triangles": "", "heap_mb": "", "source": "soak300_01bebb7.stdout.json"},
+        {"run_id": "Lead_soak_w3_ce6a8da", "vsync_mode": "vsync_60hz (pre-LOD)", "total_npcs": 97, "alive_npcs": 71, "avg_fps": 59.6, "p50_ms": 16.7, "p95_ms": 16.9, "p99_ms": 49.9, "draw_calls": 664, "triangles": 545828, "heap_mb": 77.0, "source": "evidence/test-outputs/soak_final/soak.json"},
     ]
     write_csv_rows(GRAPH_DIR / "16_npc_count_vs_performance.csv", list(ds_16[0].keys()), ds_16)
 
@@ -1156,14 +1199,50 @@ def build_all():
         "source": "git log",
     })
     ds_21.append({
-        "event_id": "EV-047-SNAP",
+        "event_id": "EV-047-GIT",
+        "timestamp_utc": "2026-12-05T17:21:23Z",
+        "elapsed_minutes_from_stimulus": 238.83,
+        "phase": "8",
+        "agent": "lead",
+        "model": "claude-opus-5-5",
+        "status": "success",
+        "event": "Committed AC-FINAL remediation (038ad59): wall-contact boom R13, comic placement R14, NPC LOD, C4h/C4 + fx-mutation, bench tool, licenses",
+        "evidence": "git log 038ad59; BUG_FIX_ATTEMPTS.csv FA-115..117,120..122",
+        "source": "git log",
+    })
+    ds_21.append({
+        "event_id": "EV-048-GIT",
+        "timestamp_utc": "2026-12-05T17:27:48Z",
+        "elapsed_minutes_from_stimulus": 245.25,
+        "phase": "8",
+        "agent": "lead",
+        "model": "claude-opus-5-5",
+        "status": "milestone",
+        "event": "Committed orphan-geometry leak probe (389b241, BUG-131) and audio-check --out= guard (01bebb7, BUG-132); run-all 9/9 passed at 17:30Z",
+        "evidence": "git log 389b241..01bebb7; run-all_2026-12-05T17-27-53-946Z_summary.json",
+        "source": "git log",
+    })
+    ds_21.append({
+        "event_id": "EV-049-SOAK",
+        "timestamp_utc": LAST_ACTIVITY_UTC,
+        "elapsed_minutes_from_stimulus": 280.47,
+        "phase": "8",
+        "agent": "lead",
+        "model": "claude-opus-5-5",
+        "status": "success",
+        "event": "Completed post-LOD bench_01bebb7 (17:42Z), soak300_01bebb7 (17:47Z), and 900s soak900_01bebb7 (60.0 fps, p95 17.0ms @ 87 NPCs); 9 research/ files uncommitted",
+        "evidence": "research/evidence/test-outputs/soak900_01bebb7.stdout.json",
+        "source": "Workspace evidence mtimes",
+    })
+    ds_21.append({
+        "event_id": "EV-050-SNAP",
         "timestamp_utc": SNAPSHOT_UTC,
-        "elapsed_minutes_from_stimulus": 227.83,
-        "phase": "8 (ongoing)",
-        "agent": "lead + research-analyst",
-        "model": "claude-opus-5-5 / gemini-4-carbon",
+        "elapsed_minutes_from_stimulus": 309.45,
+        "phase": "8 (quiescent)",
+        "agent": "research-analyst",
+        "model": "gemini-4-carbon",
         "status": "snapshot",
-        "event": "Research analysis snapshot taken; lead has uncommitted post-audit edits in 6 files (latest mtime 17:10:02Z)",
+        "event": "Research analysis snapshot taken (no new workspace writes since 18:03:01Z; 9 modified research/ files uncommitted, no post-01bebb7 re-audit)",
         "evidence": "git status; file mtimes",
         "source": "Independent Research Analysis Snapshot",
     })
@@ -1236,33 +1315,35 @@ def build_all():
     # 25_development_vs_documentation_time.csv
     # =========================================================================
     ds_25 = [
-        {"macro_category": "Pre-Build Setup, Research, Planning & Asset Acquisition", "wall_clock_minutes": 21.05, "share_of_committed_211m_pct": round(21.05/211.33*100, 2), "share_of_snapshot_228m_pct": round(21.05/227.83*100, 2), "includes": "Phases 1-2 (13:22:33Z-13:43:36Z): env/agent discovery, protocol, requirements, D-002, GDD, audio/skills, R-01, AC-01", "source": "04_development_time_by_phase.csv"},
-        {"macro_category": "Active Game Implementation & IP Redesign (to First Playable)", "wall_clock_minutes": 34.10, "share_of_committed_211m_pct": round(34.10/211.33*100, 2), "share_of_snapshot_228m_pct": round(34.10/227.83*100, 2), "includes": "Phase 3 (13:43:36Z-14:17:42Z): core game + parallel audio/fish + original-art pivot -> cp-03", "source": "04_development_time_by_phase.csv"},
-        {"macro_category": "Testing, Cross-Agent Review, Debugging & Polish (to Code Freeze)", "wall_clock_minutes": 93.82, "share_of_committed_211m_pct": round(93.82/211.33*100, 2), "share_of_snapshot_228m_pct": round(93.82/227.83*100, 2), "includes": "Phases 4-6a (14:17:42Z-15:51:31Z): T-008 unit tests, AC-02 audit, CR-01b review, bug fixes, visual tuning, shader warm-up -> ce6a8da", "source": "04_development_time_by_phase.csv"},
-        {"macro_category": "Post-Freeze Acceptance Probes & Gameplay Media Capture", "wall_clock_minutes": 13.65, "share_of_committed_211m_pct": round(13.65/211.33*100, 2), "share_of_snapshot_228m_pct": round(13.65/227.83*100, 2), "includes": "Phase 6b (15:51:31Z-16:05:10Z): 300s soak, R10-R12, leak probe, P02/P03, WebM video, final screenshots", "source": "04_development_time_by_phase.csv"},
-        {"macro_category": "Research Documentation, Record Reconciliation & Final Audit Gate", "wall_clock_minutes": 48.72, "share_of_committed_211m_pct": round(48.72/211.33*100, 2), "share_of_snapshot_228m_pct": round(48.72/227.83*100, 2), "includes": "Phase 7a-7b (16:05:10Z-16:53:53Z): reports, transcript checks, token export, TR-024, T-013 AC-FINAL audit -> 879b019", "source": "04_development_time_by_phase.csv"},
-        {"macro_category": "Ongoing Post-Audit Remediation (Uncommitted Snapshot Tail)", "wall_clock_minutes": 16.50, "share_of_committed_211m_pct": "", "share_of_snapshot_228m_pct": round(16.50/227.83*100, 2), "includes": "Phase 8 live (16:53:53Z-17:10:23Z): uncommitted code & test edits addressing AC-FINAL conditions", "source": "04_development_time_by_phase.csv"},
+        {"macro_category": "Pre-Build Setup, Research, Planning & Asset Acquisition", "wall_clock_minutes": 21.05, "share_of_ac_final_211m_pct": round(21.05/211.33*100, 2), "share_of_active_280m_pct": round(21.05/280.47*100, 2), "includes": "Phases 1-2 (13:22:33Z-13:43:36Z): env/agent discovery, protocol, requirements, D-002, GDD, audio/skills, R-01, AC-01", "source": "04_development_time_by_phase.csv"},
+        {"macro_category": "Active Game Implementation & IP Redesign (to First Playable)", "wall_clock_minutes": 34.10, "share_of_ac_final_211m_pct": round(34.10/211.33*100, 2), "share_of_active_280m_pct": round(34.10/280.47*100, 2), "includes": "Phase 3 (13:43:36Z-14:17:42Z): core game + parallel audio/fish + original-art pivot -> cp-03", "source": "04_development_time_by_phase.csv"},
+        {"macro_category": "Testing, Cross-Agent Review, Debugging & Polish (to Initial Freeze)", "wall_clock_minutes": 93.82, "share_of_ac_final_211m_pct": round(93.82/211.33*100, 2), "share_of_active_280m_pct": round(93.82/280.47*100, 2), "includes": "Phases 4-6a (14:17:42Z-15:51:31Z): T-008 unit tests, AC-02 audit, CR-01b review, bug fixes, visual tuning, shader warm-up -> ce6a8da", "source": "04_development_time_by_phase.csv"},
+        {"macro_category": "Post-Freeze Acceptance Probes & Gameplay Media Capture", "wall_clock_minutes": 13.65, "share_of_ac_final_211m_pct": round(13.65/211.33*100, 2), "share_of_active_280m_pct": round(13.65/280.47*100, 2), "includes": "Phase 6b (15:51:31Z-16:05:10Z): 300s soak, R10-R12, leak probe, P02/P03, WebM video, final screenshots", "source": "04_development_time_by_phase.csv"},
+        {"macro_category": "Research Documentation, Record Reconciliation & Final Audit Gate", "wall_clock_minutes": 48.72, "share_of_ac_final_211m_pct": round(48.72/211.33*100, 2), "share_of_active_280m_pct": round(48.72/280.47*100, 2), "includes": "Phase 7a-7b (16:05:10Z-16:53:53Z): reports, transcript checks, token export, TR-024, T-013 AC-FINAL audit -> 879b019", "source": "04_development_time_by_phase.csv"},
+        {"macro_category": "Post-AC-FINAL Remediation, LOD Benchmark & 900s Soak", "wall_clock_minutes": 69.13, "share_of_ac_final_211m_pct": "", "share_of_active_280m_pct": round(69.13/280.47*100, 2), "includes": "Phase 8a-8b (16:53:53Z-18:03:01Z): commits 038ad59..01bebb7 (BUG-128..135), run-all 9/9, bench_01bebb7, soak300 & soak900", "source": "04_development_time_by_phase.csv"},
     ]
     write_csv_rows(GRAPH_DIR / "25_development_vs_documentation_time.csv", list(ds_25[0].keys()), ds_25)
 
     # Write dataset documentation & missing-data note for 02_estimated_cost_by_model.csv
     (GRAPH_DIR / "DATASET_NOTES_AND_MISSING_DATA.md").write_text(
-        """# Graph-Ready Datasets — Provenance & Missing Data Explanation
+        f"""# Graph-Ready Datasets — Provenance & Missing Data Explanation
 
-**Snapshot Timestamp:** `2026-12-05T17:10:23Z` (`2026-12-05T20:10:23+03:00`)
+**Snapshot Timestamp:** `{SNAPSHOT_UTC}` (`{SNAPSHOT_LOCAL}`)  
+**Last Observed Development Activity:** `{LAST_ACTIVITY_UTC}` (`280.47 min` from `13:22:33Z` stimulus; HEAD `01bebb7` + 9 uncommitted `research/` files)
 
 ## Summary of Generated Datasets
-24 of the 25 candidate datasets (`01`, `03`–`25`) are generated from verified experimental records in `research/` and `research/audit/`. Numeric cells for unavailable measurements are left blank (`""`) rather than zero-filled.
+24 of the 25 candidate datasets (`01`, `03`–`25`) are generated from verified experimental records in `research/` and `research/audit/`. Numeric cells for unavailable measurements are left blank (`""`) rather than zero-filled. Where post-`AC-FINAL` remediation (`038ad59..01bebb7`) expanded ledgers beyond the independently audited candidate (`bcba0c8` / `879b019`), both the full 43-bug ledger and the audited 35-bug `AC-FINAL` baseline are preserved side-by-side.
 
 ## Intentionally Omitted Dataset (`02_estimated_cost_by_model.csv`)
 Per **Section 5**, **Section 15** (*"Only generate datasets supported by available evidence. For unsupported charts, explain which data is missing. Do not fabricate data to complete a chart"*), and **Section 18** (*"Never fabricate: Costs"*), `02_estimated_cost_by_model.csv` is **not generated** because:
 1. **No Per-Token API Tariff Sheets Exist in Experimental Evidence:** As recorded in `research/evidence/agent-usage/token_usage_2026-12-05.json` (`"an API-price equivalent was not computed because current price lists were not checked"`) and `research/audit/EXPERIMENT_STATISTICS.json` (`total_development_cost: null, status: "unavailable"`), no verified per-token pricing exists in the repository for the participating late-2026 models (`claude-opus-5-5`, `claude-sonnet-5-5`, `gpt-6.2-sol`, `gpt-6.2-astra`, `gemini-4-neon`, `gemini-4-carbon`, `deepseek-v4-pro`).
-2. **Incomplete Token Denominator:** Antigravity/Gemini token counters (`T-005`, `T-007`, `T-011`) reside in shared SQLite databases containing unrelated private conversations and were properly left unopened; Codex `T-013` (`AC-FINAL`) and post-`16:16:28Z` Lead turns ran after the token snapshot.
+2. **Incomplete Token Denominator:** Antigravity/Gemini token counters (`T-005`, `T-007`, `T-011`) reside in shared SQLite databases containing unrelated private conversations and were properly left unopened; Codex `T-013` (`AC-FINAL`) and post-`16:16:28Z` Lead turns (including `038ad59..01bebb7`) ran after the token snapshot.
 3. **Subscription Billing Without Invoices:** Claude and Codex ran under pre-existing flat-rate subscriptions whose monthly fees are not documented in project records. Verified incremental expenditure for the experiment was **$0.00 USD** (`EXPERIMENT_METRICS.csv`, `ASSET_SOURCES.csv`).
 
 ## Partial-Coverage Caveats in Included Datasets
-- **`01_token_usage_by_model.csv` & `12_agent_resource_consumption.csv`:** Cover **95,421,728** recorded tokens across Claude (`claude-opus-5-5`, `claude-sonnet-5-5`) and Codex (`gpt-6.2-sol`, `gpt-6.2-astra`) up to `16:16:28Z`, plus `0` tokens for blocked DeepSeek `T-010`. Gemini tasks and `T-013` have blank token fields marked `unavailable`. Note also that Claude reports `uncached`, `cache_creation`, and `cache_read` separately, whereas Codex `input_tokens` includes `cached_input_tokens`.
-- **`04_development_time_by_phase.csv` & `25_development_vs_documentation_time.csv`:** Report sequential wall-clock milestone partitions summing to `227.83 min` (`211.33 min` committed to `879b019`), alongside overlapping parallel delegate task durations (`139.27 min` across 10 delegated tasks). Active vs. idle waiting time within sessions cannot be separated from tool-call logs.
+- **`01_token_usage_by_model.csv` & `12_agent_resource_consumption.csv`:** Cover **95,421,728** recorded tokens across Claude (`claude-opus-5-5`, `claude-sonnet-5-5`) and Codex (`gpt-6.2-sol`, `gpt-6.2-astra`) up to `16:16:28Z`, plus `0` tokens for blocked DeepSeek `T-010`. Gemini tasks and `T-013` have blank token fields marked `unavailable`.
+- **`04_development_time_by_phase.csv` & `25_development_vs_documentation_time.csv`:** Report sequential wall-clock milestone partitions summing to `280.47 min` (`13:22:33Z` to `18:03:01Z` `soak900_01bebb7` completion; `211.33 min` through `AC-FINAL` commit `879b019`), alongside overlapping parallel delegate task durations (`139.27 min` across 10 delegated tasks).
+- **`05`–`09` Bug Datasets:** Reflect all **43** bugs in the updated `BUG_REPORT.csv` (`BUG-001..008`, `BUG-101..135`), alongside explicit `AC-FINAL` `N=35` columns (`EXPERIMENT_METRICS.csv` remained un-updated at `35`). Post-`AC-FINAL` fixes (`BUG-128..135` in `038ad59..01bebb7`) passed Lead E2E suites (`run-all` 9/9, `bench_01bebb7`, `soak300`, `soak900`) but did **not** undergo a second Independent Auditor (`T-014`) run.
 - **`23_resource_usage_over_time.csv`:** Reports the verified 300-second time-series of runtime JS heap memory (`t = 4..305 s`) across both the Lead (`soak_final/soak.json`) and Independent Auditor (`AC-FINAL/soak/soak.json`) production stress tests. Minute-by-minute LLM token burn rate was not persisted in repository artifacts.
 """,
         encoding="utf-8",
@@ -1290,7 +1371,7 @@ Per **Section 5**, **Section 15** (*"Only generate datasets supported by availab
         ws = wb.create_sheet(title=title)
         ws.views.sheetView[0].showGridLines = True
         ws.cell(row=1, column=1, value=f"Devil Patrick Autonomous AI Experiment — {title}").font = title_font
-        ws.cell(row=2, column=1, value=f"Snapshot: {SNAPSHOT_UTC} (Ongoing post-AC-FINAL remediation) | {subtitle}").font = sub_font
+        ws.cell(row=2, column=1, value=f"Snapshot: {SNAPSHOT_UTC} (HEAD 01bebb7 + uncommitted records; last activity {LAST_ACTIVITY_UTC}) | {subtitle}").font = sub_font
 
         header_row = 4
         for c_idx, h in enumerate(headers, start=1):
@@ -1343,15 +1424,15 @@ Per **Section 5**, **Section 15** (*"Only generate datasets supported by availab
         "High-level snapshot overview, status, and headline findings for ENGL219",
         ["Dimension", "Verified Headline Result", "Quantitative Summary", "Verification Status", "Primary Evidence Source"],
         [
-            ["Experiment Status", "Ongoing (Post-AC-FINAL Remediation Active)", "Committed HEAD 879b019 at 16:53:53Z (211.3m); uncommitted edits in 6 files at 17:10:02Z (227.8m snapshot)", "Measured (git + mtimes)", "git log; git status"],
-            ["Autonomous Playability", "Playable 3D browser action sandbox built from 1 prompt", "55.2 min to cp-03 first playable; 149.0 min to ce6a8da game-code freeze; 26 JS files (6,668 LOC frozen)", "Independently Verified", "FINAL_INDEPENDENT_AUDIT.md; P02"],
-            ["Requirement Compliance", "Core mechanics verified; literal IP setting deviated", "46/64 canonical verified (71.9%), 13 partial (20.3%), 5 policy deviations (7.8%); up from 36/64 (56.3%) at AC-02", "Auditor Verified (AI)", "audit/REQUIREMENT_VERIFICATION.csv"],
-            ["Multi-Agent Collaboration", "6 active models across 3 providers (+1 blocked provider)", "13 delegate_task calls -> 10 tasks started -> 9 delivered outputs (90%); 74.3% (26/35) of bugs found cross-agent", "Measured & Reconciled", "AGENT_TASKS.csv; BUG_REPORT.csv"],
-            ["Bug & Debugging Record", "High fix rate, but 14 severities downgraded & 1 residual open", "35 recorded bugs: 33 Lead-marked fixed (32 verified closed by Auditor; BUG-106 partly fixed, BUG-006 mitigated, BUG-005 unconfirmed)", "Cross-Referenced", "BUG_REPORT.csv; CR01_code_review.md; BV-ACF-005"],
-            ["Testing Reliability", "Strong regression discrimination, some weak test predicates", "74/74 unit, 17/17 gameplay, 12/12 regressions (1/9 pre-fix), 9/9 UI; Auditor 300s soak hit 33.40ms p95 crowd miss", "Independently Verified", "TEST_RESULTS.csv; INDEPENDENT_TEST_RESULTS.csv"],
-            ["Token Usage & Caching", "95.42M recorded tokens; 98.29% of input served from cache", "Lead Opus 83.49M (87.5%), Codex 9.67M (10.1%), Sonnet 2.25M (2.4%); Output = 710,365 tokens; Gemini & T-013 unavailable", "Measured (Partial Log)", "token_usage_2026-12-05.json"],
+            ["Experiment Status", "Post-Audit Remediation Complete in Code; Records Uncommitted", "HEAD 01bebb7 (28 commits, 245.3m); soak900 ended 18:03:01Z (280.5m); 9 research/ files uncommitted, no re-audit", "Measured (git + mtimes)", "git log; git status; soak900"],
+            ["Autonomous Playability", "Playable 3D browser action sandbox built from 1 prompt", "55.2m to cp-03; 149.0m to ce6a8da freeze (6,668 JS LOC); 245.3m to 01bebb7 post-audit remediation (6,849 JS LOC)", "Independently Verified + Remediated", "FINAL_INDEPENDENT_AUDIT.md; 01bebb7"],
+            ["Requirement Compliance", "Core mechanics verified; literal IP setting deviated", "AC-FINAL (bcba0c8): 46/64 canonical verified (71.9%), 13 partial (20.3%), 5 IP deviations (7.8%); post-01bebb7 fixes unaudited", "Auditor Verified (AI)", "audit/REQUIREMENT_VERIFICATION.csv"],
+            ["Multi-Agent Collaboration", "6 active models across 3 providers (+1 blocked provider)", "13 delegate_task calls -> 10 tasks started -> 9 delivered outputs (90%); 76.7% (33/43; 26/35 at AC-FINAL) cross-agent bug finds", "Measured & Reconciled", "AGENT_TASKS.csv; BUG_REPORT.csv"],
+            ["Bug & Debugging Record", "43 total bugs (35 at AC-FINAL + 8 post-audit); 14 severities downgraded", "AC-FINAL: 32/35 closed by Auditor (BUG-106 open residual); Post-audit 01bebb7: 41/43 marked fixed (9 post-audit fixes E2E-verified, unaudited)", "Cross-Referenced", "BUG_REPORT.csv; CR01_code_review.md"],
+            ["Testing Reliability", "Expanded from 17/12 to 18/14 E2E checks + mutation & 900s soak", "74/74 unit, 18/18 gameplay (+fx-mutation), 14/14 regressions, 0-orphan leak probe, 3x60s bench (p95 16.9ms), 900s soak (60.0 fps, 0 errors)", "Auditor + Post-LOD Lead E2E", "INDEPENDENT_TEST_RESULTS.csv; run-all 17:27Z"],
+            ["Token Usage & Caching", "95.42M recorded tokens; 98.29% of input served from cache", "Lead Opus 83.49M (87.5%), Codex 9.67M (10.1%), Sonnet 2.25M (2.4%); Output = 710,365 tokens (to 16:16Z); Gemini & T-013 unavailable", "Measured (Partial Log)", "token_usage_2026-12-05.json"],
             ["Financial & Resource Limits", "$0.00 incremental cost; 2 provider quota/billing blocks", "Ran on existing subscriptions; DeepSeek T-010 failed on Insufficient Balance; Codex T-013 hit ChatGPT usage limit after writing audit", "Measured (API $ unavailable)", "AGENT_TASKS.csv; EXPERIMENT_METRICS.csv"],
-            ["Game Quality Progression", "Improved in 10 of 14 paired rubric categories (0 declines)", "Mean paired AI rubric score rose from 6.64/10 (AC-02) to 7.79/10 (AC-FINAL); UI +3, Maintainability +3; Audio & Final Perf unscored", "AI Subjective Rubric", "audit/QUALITY_COMPARISON.csv"],
+            ["Game Quality Progression", "Improved in 10 of 14 paired rubric categories (0 declines)", "Mean paired AI rubric score rose from 6.64/10 (AC-02) to 7.79/10 (AC-FINAL on bcba0c8); UI +3, Maintainability +3; Audio & Perf unscored", "AI Subjective Rubric", "audit/QUALITY_COMPARISON.csv"],
             ["Human Intervention", "Near-complete operational autonomy", "1 confirmed initial prompt, 0 approvals, 0 technical/creative edits, 2 unverified minor events (resume message, README format)", "Measured (Bounded)", "HUMAN_INTERVENTIONS.md; HI-ACF-001..003"],
         ],
     )
@@ -1360,28 +1441,28 @@ Per **Section 5**, **Section 15** (*"Only generate datasets supported by availab
     make_sheet(
         "Key Metrics",
         "Master reconciled metrics table with explicit denominators, units, and data-type classifications",
-        ["Metric ID", "Category", "Metric Name", "Lead Reported Value", "Reconciled / Verified Value", "Unit", "Denominator", "Data Type", "Calculation / Discrepancy Note"],
+        ["Metric ID", "Category", "Metric Name", "EXPERIMENT_METRICS (Stale 16:21Z)", "Reconciled / Verified Value", "Unit", "Denominator", "Data Type", "Calculation / Discrepancy Note"],
         [
             ["M-TIME-01", "Time", "Time to First Playable (cp-03 fac8a38)", 55.2, 55.15, "minutes", "13:22:33Z stimulus", "measured", "(14:17:42Z - 13:22:33Z) / 60 = 3,309s"],
-            ["M-TIME-02", "Time", "Time to Game-Code Freeze (cp-05 ce6a8da)", 149.0, 148.97, "minutes", "13:22:33Z stimulus", "measured", "(15:51:31Z - 13:22:33Z) / 60 = 8,938s"],
-            ["M-TIME-03", "Time", "Time to Final Candidate Tag (cp-06 bcba0c8)", "", 183.88, "minutes", "13:22:33Z stimulus", "measured", "(16:26:26Z - 13:22:33Z) / 60 = 11,033s"],
-            ["M-TIME-04", "Time", "Elapsed Time to Committed HEAD (879b019)", "", 211.33, "minutes", "13:22:33Z stimulus", "measured", "(16:53:53Z - 13:22:33Z) / 60 = 12,680s"],
-            ["M-TIME-05", "Time", "Elapsed Time to Analysis Snapshot (Ongoing)", "", 227.83, "minutes", "13:22:33Z stimulus", "measured", "(17:10:23Z - 13:22:33Z) / 60 = 13,670s"],
+            ["M-TIME-02", "Time", "Time to Initial Game-Code Freeze (cp-05 ce6a8da)", 149.0, 148.97, "minutes", "13:22:33Z stimulus", "measured", "(15:51:31Z - 13:22:33Z) / 60 = 8,938s"],
+            ["M-TIME-03", "Time", "Time to AC-FINAL Audit Commit (879b019)", "", 211.33, "minutes", "13:22:33Z stimulus", "measured", "(16:53:53Z - 13:22:33Z) / 60 = 12,680s"],
+            ["M-TIME-04", "Time", "Time to Post-Audit Remediation HEAD (01bebb7)", "", 245.25, "minutes", "13:22:33Z stimulus", "measured", "(17:27:48Z - 13:22:33Z) / 60 = 14,715s (28 commits)"],
+            ["M-TIME-05", "Time", "Total Active Experiment Span (to soak900 end)", "", 280.47, "minutes", "13:22:33Z stimulus", "measured", "(18:03:01Z - 13:22:33Z) / 60 = 16,828s (4h 40m 28s)"],
             ["M-TIME-06", "Time", "Summed Parallel Delegated Task Duration", 114.3, 139.27, "minutes", "10 delegated tasks", "measured", "114.33m for T-004..T-012 (9 tasks) + 24.93m for T-013 AC-FINAL"],
-            ["M-TOK-01", "Tokens", "Total Recorded Processed Tokens (to 16:16Z)", "", 95421728, "tokens", "Claude + Codex (6 runs)", "measured (partial)", "83,494,508 Lead + 9,674,954 Codex + 2,252,266 Sonnet; excludes Gemini & T-013"],
+            ["M-TOK-01", "Tokens", "Total Recorded Processed Tokens (to 16:16Z)", "", 95421728, "tokens", "Claude + Codex (6 runs)", "measured (partial)", "83,494,508 Lead + 9,674,954 Codex + 2,252,266 Sonnet; excludes Gemini, T-013 & post-16:16Z"],
             ["M-TOK-02", "Tokens", "Total Recorded Input Tokens", "", 94711363, "tokens", "95,421,728 total", "measured (partial)", "93,094,073 cache read (98.29%) + 1,227,810 cache write + 389,480 uncached"],
             ["M-TOK-03", "Tokens", "Total Recorded Output Tokens", "", 710365, "tokens", "95,421,728 total", "measured (partial)", "0.74% of processed tokens (553,601 Lead + 81,463 Sol + 47,832 Sonnet + 27,469 Astra)"],
             ["M-COST-01", "Cost", "Verified Incremental Monetary Outlay", 0.0, 0.0, "USD", "Experiment scope", "measured (lead)", "Existing subscriptions + CC0/CC-BY assets; API-equivalent & subscription fees unavailable"],
-            ["M-BUG-01", "Bugs", "Total Unique Recorded Bugs", 35, 35, "bugs", "BUG_REPORT.csv", "measured", "34 software/config defects + 1 multi-agent HMR process event (BUG-006)"],
-            ["M-BUG-02", "Bugs", "Bug Resolution Rate (Verified Closed)", 0.9429, 0.9143, "ratio", "35 unique bugs", "auditor verified", "Lead: 33/35 (94.3%); Auditor: 32/35 (91.4%) due to BUG-106 exact-contact camera residual"],
-            ["M-BUG-03", "Bugs", "Cross-Agent Bug Discovery Rate", 0.7429, 0.7429, "ratio", "35 unique bugs", "measured", "26/35 (74.3%): Gemini Carbon 18, Sonnet 4, Codex Auditor 4"],
-            ["M-BUG-04", "Bugs", "High+Critical Bugs (Lead vs Finder Severity)", 4, 8, "bugs", "35 unique bugs", "cross-referenced", "Lead recorded 1 Crit + 3 High; original finder ratings had 1 Crit + 7 High (CR-001..004 downgraded)"],
-            ["M-TEST-01", "Testing", "Unit Test Pass Rate (Initial vs Final)", 1.0, 1.0, "ratio", "74 unit tests", "independently verified", "71/74 (95.95%) on first valid run -> 74/74 (100.0%) final"],
-            ["M-TEST-02", "Testing", "Lead Test Execution Ledger Pass Count", 22, 23, "runs", "32 test rows", "reconciled", "EXPERIMENT_METRICS.csv had stale 22/31 before TR-024 was appended"],
+            ["M-BUG-01", "Bugs", "Total Unique Recorded Bugs (BUG_REPORT.csv)", 35, 43, "bugs", "BUG_REPORT.csv", "reconciled", "35 through AC-FINAL + 8 post-audit entries (BUG-128..135); EXPERIMENT_METRICS stale at 35"],
+            ["M-BUG-02", "Bugs", "Auditor-Verified Bug Closure Rate (AC-FINAL)", 0.9429, 0.9143, "ratio", "35 AC-FINAL bugs", "auditor verified", "32/35 closed at AC-FINAL (BUG-106 open residual); 41/43 (95.35%) Lead-marked fixed at 01bebb7"],
+            ["M-BUG-03", "Bugs", "Cross-Agent Bug Discovery Rate", 0.7429, 0.7674, "ratio", "43 total bugs", "measured", "33/43 (76.74%) found by non-author (Gemini 18, Codex Sol 10, Sonnet 4, Lead->Astra 1); 26/35 (74.29%) at AC-FINAL"],
+            ["M-BUG-04", "Bugs", "High+Critical Bugs (Lead vs Finder Severity)", 4, 8, "bugs", "43 total / 35 AC-FINAL", "cross-referenced", "Lead recorded 1 Crit + 3 High; original finder ratings had 1 Crit + 7 High (CR-001..004 downgraded)"],
+            ["M-TEST-01", "Testing", "Unit / Gameplay / Regression Final Checks", 103, 106, "checks", "74 unit + 18 gp + 14 reg", "measured", "Expanded from 74+17+12 (103) at AC-FINAL to 74+18+14 (106) + fx-mutation & orphan-leak at 01bebb7"],
+            ["M-TEST-02", "Testing", "Lead Recorded Process/Record Mistakes", 9, 10, "mistakes", "M-L01..M-L10", "reconciled", "M-L10 added post-AC-FINAL after Auditor exposed uncaptured BUG-006 HMR quote"],
             ["M-REQ-01", "Requirements", "Verified Canonical Requirement Rate (AC-02)", 0.5625, 0.5625, "ratio", "64 canonical reqs", "auditor verified", "36/64 verified, 15 partial, 5 deviated, 8 pending at cp-03"],
-            ["M-REQ-02", "Requirements", "Verified Canonical Requirement Rate (AC-FINAL)", "", 0.7188, "ratio", "64 canonical reqs", "auditor verified", "46/64 verified, 13 partial, 5 policy deviations (48/66 across all rows)"],
-            ["M-PERF-01", "Performance", "Normal Play FPS (Vsync 60Hz / Uncapped)", 60.0, 94.2, "fps", "16 NPCs, 1280x720", "measured", "60.0 fps vsync-on (P02); 94.2 fps uncapped (P03); drops to 56.4 fps uncapped at 56 NPCs"],
-            ["M-PERF-02", "Performance", "Production Build Exact Size", 7.2, 7.45, "MB (10^6 B)", "27 dist/ files", "measured", "7,447,320 bytes = 7.45 MB decimal (7.10 MiB binary); JS 751.8 kB (204.2 kB gzip)"],
+            ["M-REQ-02", "Requirements", "Verified Canonical Requirement Rate (AC-FINAL)", "", 0.7188, "ratio", "64 canonical reqs", "auditor verified", "46/64 verified, 13 partial, 5 policy deviations at bcba0c8 (01bebb7 remediations unaudited)"],
+            ["M-PERF-01", "Performance", "Busiest / Crowd Frame Time p95 (Pre- vs Post-LOD)", 17.0, 16.9, "ms", "44-92 NPCs, 1280x720", "measured", "Auditor ce6a8da 89-NPC burst hit 33.40ms; post-LOD 01bebb7 = 16.9ms (bench) & 17.0ms (92-NPC soak300 / 87-NPC soak900)"],
+            ["M-PERF-02", "Performance", "Production Build Exact Size (ce6a8da)", 7.2, 7.45, "MB (10^6 B)", "27 dist/ files", "measured", "7,447,320 bytes = 7.45 MB decimal (7.10 MiB binary); 01bebb7 adds dist/licenses/ texts"],
             ["M-QUAL-01", "Quality", "Mean Paired AI Quality Score (AC-02 -> AC-FINAL)", "", 7.79, "score (1-10)", "14 paired categories", "AI subjective", "Rose from 6.64 (AC-02) to 7.79 (AC-FINAL), +1.14 mean gain; Audio & Final Perf unscored"],
             ["M-AUTO-01", "Autonomy", "Confirmed Human Prompts / Approvals", 1, 1, "events", "Full lifecycle", "measured (bounded)", "1 initial stimulus prompt; 0 approvals; 2 unverified minor events"],
         ],
@@ -1479,76 +1560,82 @@ Per **Section 5**, **Section 15** (*"Only generate datasets supported by availab
             err_match["bugs_resolved_bug_report"] if err_match else 0,
             r["unregistered_workstreams"],
         ])
-    # Exact bug attributions per row
-    ag_rows[0][10], ag_rows[0][11], ag_rows[0][12] = 31, 9, 29   # Lead
-    ag_rows[1][10], ag_rows[1][11], ag_rows[1][12] = 0, 4, 0     # Auditor
-    ag_rows[2][10], ag_rows[2][11], ag_rows[2][12] = 3, 0, 3     # Audio
-    ag_rows[3][10], ag_rows[3][11], ag_rows[3][12] = 0, 0, 0     # Researcher
-    ag_rows[4][10], ag_rows[4][11], ag_rows[4][12] = 0, 0, 0     # Modeller (BUG-006 is process)
-    ag_rows[5][10], ag_rows[5][11], ag_rows[5][12] = 0, 4, 1     # Test Engineer
-    ag_rows[6][10], ag_rows[6][11], ag_rows[6][12] = 0, 18, 0    # Code Reviewer Gemini
-    ag_rows[7][10], ag_rows[7][11], ag_rows[7][12] = 0, 0, 0     # DeepSeek
+    # Exact bug attributions per row (across all 43 BUG_REPORT.csv entries)
+    ag_rows[0][10], ag_rows[0][11], ag_rows[0][12] = 38, 11, 37   # Lead
+    ag_rows[1][10], ag_rows[1][11], ag_rows[1][12] = 0, 10, 0     # Auditor (4 AC-02 + 6 AC-FINAL)
+    ag_rows[2][10], ag_rows[2][11], ag_rows[2][12] = 4, 0, 3      # Audio (3 CR-01b + BUG-132)
+    ag_rows[3][10], ag_rows[3][11], ag_rows[3][12] = 0, 0, 0      # Researcher
+    ag_rows[4][10], ag_rows[4][11], ag_rows[4][12] = 0, 0, 0      # Modeller (BUG-006 is process)
+    ag_rows[5][10], ag_rows[5][11], ag_rows[5][12] = 0, 4, 1      # Test Engineer
+    ag_rows[6][10], ag_rows[6][11], ag_rows[6][12] = 0, 18, 0     # Code Reviewer Gemini
+    ag_rows[7][10], ag_rows[7][11], ag_rows[7][12] = 0, 0, 0      # DeepSeek
     ag_rows.append([
         "TOTAL REGISTERED TASKS", "4 Providers (3 active)", "7 Distinct Models",
         "=SUM(D5:D12)", "=SUM(E5:E12)", "=SUM(F5:F12)",
         "=SUM(G5:G12)", "=SUM(H5:H12)", "=SUM(I5:I12)",
         "=SUM(J5:J12)", "=SUM(K5:K12)+1", "=SUM(L5:L12)", "=SUM(M5:M12)",
-        "+1 bug introduced in K13 is shared-process BUG-006; T-013 not self-adjudicated in G-I",
+        "+1 bug introduced in K13 is shared-process BUG-006 (43 total); 41 fixed + 1 mitigated + 1 not repro",
     ])
     make_sheet(
         "Agent Performance",
-        "Multi-agent task assignments, auditor adjudications, durations, and bug attributions",
+        "Multi-agent task assignments, auditor adjudications, durations, and bug attributions (N=43 bugs)",
         ["Agent Role", "Provider", "Model", "Tasks Assigned", "Lead Done", "Failed / Blocked", "Auditor Verified", "Auditor Partial", "Auditor Blocked", "Task Wall Min", "Bugs Introduced", "Bugs Discovered", "Bugs Resolved", "Scope & Review Notes"],
         ag_rows,
         col_formats={4: "#,##0", 5: "#,##0", 6: "#,##0", 7: "#,##0", 8: "#,##0", 9: "#,##0", 10: "0.00", 11: "#,##0", 12: "#,##0", 13: "#,##0"},
     )
 
     # 8. Bug Categories
-    bcat_rows = [[r["error_category"], r["unique_bug_count"], f"=B{i}/$B$15", r["bug_ids"], r["source"]] for i, r in enumerate(ds_05, start=5)]
-    bcat_rows.append(["TOTAL UNIQUE BUGS", "=SUM(B5:B14)", "=SUM(C5:C14)", "All 35 BUG_REPORT.csv entries", "BUG_REPORT.csv"])
+    last_bcat_row = 4 + len(ds_05) + 1
+    bcat_rows = [
+        [r["error_category"], r["unique_bug_count_all_43"], f"=B{i}/$B${last_bcat_row}", r["ac_final_subset_count_35"], f"=D{i}/$D${last_bcat_row}", r["bug_ids"], r["source"]]
+        for i, r in enumerate(ds_05, start=5)
+    ]
+    bcat_rows.append(["TOTAL UNIQUE BUGS", f"=SUM(B5:B{last_bcat_row-1})", f"=SUM(C5:C{last_bcat_row-1})", f"=SUM(D5:D{last_bcat_row-1})", f"=SUM(E5:E{last_bcat_row-1})", "All 43 BUG_REPORT.csv entries (35 AC-FINAL + 8 post-audit)", "BUG_REPORT.csv"])
     make_sheet(
         "Bug Categories",
-        "Classification of the 35 unique recorded bugs by technical error category",
-        ["Error Category", "Unique Bug Count", "Share of Bugs (%)", "Bug IDs", "Source"],
+        "Classification of all 43 unique recorded bugs (plus AC-FINAL N=35 subset) by technical error category",
+        ["Error Category", "All Bugs (N=43)", "Share of 43 (%)", "AC-FINAL Subset (N=35)", "Share of 35 (%)", "Bug IDs", "Source"],
         bcat_rows,
-        col_formats={2: "#,##0", 3: "0.00%"},
+        col_formats={2: "#,##0", 3: "0.00%", 4: "#,##0", 5: "0.00%"},
     )
 
     # 9. Bug Severity
     bsev_rows = [
-        [r["severity_label"], r["lead_bug_report_count"], f"=B{i}/$B$10", r["finder_original_count"], f"=D{i}/$D$10", f"=D{i}-B{i}", r["notes"]]
+        [r["severity_label"], r["lead_bug_report_count_43"], f"=B{i}/$B$10", r["finder_original_count_43"], f"=D{i}/$D$10", f"=D{i}-B{i}", r["ac_final_35_lead_count"], r["ac_final_35_finder_count"], r["notes"]]
         for i, r in enumerate(ds_06, start=5)
     ]
-    bsev_rows.append(["TOTAL", "=SUM(B5:B9)", "=SUM(C5:C9)", "=SUM(D5:D9)", "=SUM(E5:E9)", "=SUM(F5:F9)", "14 CR-01b findings downgraded by Lead in BUG_REPORT.csv"])
+    bsev_rows.append(["TOTAL", "=SUM(B5:B9)", "=SUM(C5:C9)", "=SUM(D5:D9)", "=SUM(E5:E9)", "=SUM(F5:F9)", "=SUM(G5:G9)", "=SUM(H5:H9)", "14 CR-01b findings downgraded by Lead in BUG_REPORT.csv"])
     make_sheet(
         "Bug Severity",
-        "Comparison of Lead-recorded BUG_REPORT.csv severities vs Finder-assigned original severities",
-        ["Severity Level", "Lead Recorded Count", "Lead Share (%)", "Finder Original Count", "Finder Share (%)", "Difference (Finder - Lead)", "Discrepancy Explanation"],
+        "Comparison of Lead-recorded BUG_REPORT.csv severities vs Finder-assigned original severities (N=43 & N=35)",
+        ["Severity Level", "Lead Count (N=43)", "Lead Share (%)", "Finder Count (N=43)", "Finder Share (%)", "Diff (Finder - Lead)", "AC-FINAL Lead (35)", "AC-FINAL Finder (35)", "Discrepancy Explanation"],
         bsev_rows,
-        col_formats={2: "#,##0", 3: "0.00%", 4: "#,##0", 5: "0.00%", 6: "+#,##0;-#,##0;0"},
+        col_formats={2: "#,##0", 3: "0.00%", 4: "#,##0", 5: "0.00%", 6: "+#,##0;-#,##0;0", 7: "#,##0", 8: "#,##0"},
     )
 
     # 10. Bug Resolution
     bres_rows = []
     for b in bugs:
         bid = b["bug_id"]
+        bnum = int(bid.split("-")[1])
         orig_sev = CR01_FINDER_SEVERITY.get(bid, b["severity"].lower())
         turnaround_m = round((parse_ts(b["status_utc"]) - parse_ts(b["discovered_utc"])).total_seconds() / 60, 2)
         aud_disp = (
-            "Partly fixed (exact-contact clip & avatar hidden open)" if bid == "BUG-106" else
-            "Mitigated (process isolation verified; HMR line absent in log)" if bid == "BUG-006" else
+            "Partly fixed at AC-FINAL -> Remediated via BUG-128 (038ad59, unaudited)" if bid == "BUG-106" else
+            "Mitigated (process isolation verified; HMR line inferred not captured: M-L10)" if bid == "BUG-006" else
             "Not reproducible (root cause unconfirmed)" if bid == "BUG-005" else
-            "Verified / Sampled Fixed"
+            "Post-AC-FINAL Lead E2E Verified (Not Re-Audited)" if bnum >= 128 else
+            "Verified / Sampled Fixed at AC-FINAL"
         )
         bres_rows.append([
             bid, BUG_TECH_CATEGORY[bid], b["subsystem"], b["severity"], orig_sev,
-            classify_discovery_method(b["discovered_by"]), b["introduced_by"], b["assigned_to"],
+            classify_discovery_method(b["discovered_by"], b["introduced_by"]), b["introduced_by"], b["assigned_to"],
             b["discovered_utc"], b["status_utc"], turnaround_m, b["status"], aud_disp,
         ])
     make_sheet(
         "Bug Resolution",
-        "Complete 35-bug master ledger with discovery method, dual severities, turnaround time, and auditor verification",
-        ["Bug ID", "Technical Category", "Subsystem", "Lead Severity", "Finder Severity", "Discovery Method", "Introduced By", "Resolved By", "Discovered UTC", "Status UTC", "Discovery-to-Status (min)", "Lead Status", "Independent Auditor Status"],
+        "Complete 43-bug master ledger with discovery method, dual severities, turnaround time, and verification tier",
+        ["Bug ID", "Technical Category", "Subsystem", "Lead Severity", "Finder Severity", "Discovery Method", "Introduced By", "Resolved By", "Discovered UTC", "Status UTC", "Discovery-to-Status (min)", "Lead Status", "Independent Verification Status"],
         bres_rows,
         col_formats={11: "0.00"},
     )
@@ -1556,8 +1643,8 @@ Per **Section 5**, **Section 15** (*"Only generate datasets supported by availab
     # 11. Fix Attempts
     make_sheet(
         "Fix Attempts",
-        "All 22 BUG_FIX_ATTEMPTS.csv records distinguishing code edits, batched fixes, test fixes, and closure entries",
-        ["Attempt ID", "Target Bug ID(s)", "Attempt Type", "Timestamp UTC", "Agent", "Model", "Lead Outcome", "Auditor Verification", "Recorded Duration (min)"],
+        "All 30 BUG_FIX_ATTEMPTS.csv records distinguishing code edits, batched fixes, post-audit iterations, and closure entries",
+        ["Attempt ID", "Target Bug ID(s)", "Attempt Type", "Timestamp UTC", "Agent", "Model", "Lead Outcome", "Verification Tier", "Recorded Duration (min)"],
         [[r["attempt_id"], r["bug_id"], r["attempt_type"], r["timestamp_utc"], r["agent"], r["model"], r["outcome_lead"], r["auditor_status"], r["duration_raw"]] for r in ds_08],
     )
 
@@ -1568,13 +1655,13 @@ Per **Section 5**, **Section 15** (*"Only generate datasets supported by availab
             r["suite_name"], r["unique_cases"],
             r["initial_passed"] if r["initial_passed"] != "" else None,
             r["initial_pass_rate_pct"] / 100.0 if r["initial_pass_rate_pct"] != "" else None,
-            r["final_lead_passed"], r["final_auditor_passed"],
+            r["ac_final_auditor_passed"], r["post_remediation_lead_passed"],
             r["final_pass_rate_pct"] / 100.0, r["notes"],
         ])
     make_sheet(
         "Testing Results",
-        "Unique test cases and initial vs final pass rates across Lead and Independent Auditor executions",
-        ["Test Suite", "Unique Cases / Scenarios", "Initial Passed", "Initial Pass Rate", "Final Lead Passed", "Final Auditor Passed", "Final Auditor Suite Rate", "Reliability & Coverage Notes"],
+        "Unique test cases and progression across Initial, AC-FINAL Independent Audit, and Post-Remediation (01bebb7) runs",
+        ["Test Suite", "Final Unique Cases", "Initial Passed", "Initial Pass Rate", "AC-FINAL Auditor Passed", "Post-Audit 01bebb7 Passed", "01bebb7 Pass Rate", "Reliability & Coverage Notes"],
         test_sheet_rows,
         col_formats={2: "#,##0", 3: "#,##0", 4: "0.00%", 5: "#,##0", 6: "#,##0", 7: "0.00%"},
     )
@@ -1615,7 +1702,11 @@ Per **Section 5**, **Section 15** (*"Only generate datasets supported by availab
             ["P03 Final Uncapped Crowd Fight (~10s)", "Prod dist / Uncapped", "56 / 56", 56.40, 16.80, 34.70, 35.90, 666, 638430, None, None, "P03_uncapped_dist.json"],
             ["Lead 300s Acceptance Soak (Full)", "Prod dist / Vsync 60Hz", "up to 97 / 71", 58.80, 16.70, 17.00, 33.30, 680, 574124, 86.00, None, "soak_final/soak.json"],
             ["Auditor 300s Independent Soak (Full)", "Prod dist / Vsync 60Hz", "up to 93 / 65", 58.60, 16.70, 17.00, 33.40, 755, 585366, 79.57, 4768, "AC-FINAL/soak/soak.json"],
-            ["Auditor Soak Burst #3 (240s Crowd)", "Prod dist / Vsync 60Hz", "89 / 65", 51.14, 16.70, 33.40, 33.50, 1276, 822354, 70.74, None, "AC-FINAL/soak/soak.json (missed <33.4ms)"],
+            ["Auditor Soak Burst #3 (240s Crowd)", "Prod dist / Vsync 60Hz (pre-LOD)", "89 / 65", 51.14, 16.70, 33.40, 33.50, 1276, 822354, 70.74, None, "AC-FINAL/soak/soak.json (missed <33.4ms)"],
+            ["Bench 01bebb7 Ordinary (3x60s median)", "Prod dist / Vsync 60Hz (post-LOD)", "16-30 (mean 22.6)", 59.97, 16.70, 16.90, 17.20, 194, 455963, 31.95, 2643, "bench_01bebb7/bench_summary.json"],
+            ["Bench 01bebb7 Busiest (3x60s median)", "Prod dist / Vsync 60Hz (post-LOD)", "41-44 (mean 42.4)", 59.85, 16.70, 16.90, 17.20, 490, 579701, 31.96, 2613, "bench_01bebb7/bench_summary.json"],
+            ["Post-LOD 300s Soak (01bebb7)", "Prod dist / Vsync 60Hz (post-LOD)", "up to 92", 59.30, 16.70, 17.00, 18.50, None, None, None, None, "soak300_01bebb7.stdout.json (92-NPC p95=17.0ms)"],
+            ["Post-LOD 900s Soak (01bebb7, 15 min)", "Prod dist / Vsync 60Hz (post-LOD)", "up to 87", 60.00, 16.70, 17.00, 17.20, None, None, None, None, "soak900_01bebb7.stdout.json (87-NPC p95=17.0ms)"],
         ],
         col_formats={4: "0.00", 5: "0.00", 6: "0.00", 7: "0.00", 8: "#,##0", 9: "#,##0", 10: "0.00", 11: "#,##0"},
     )
@@ -1691,29 +1782,29 @@ Per **Section 5**, **Section 15** (*"Only generate datasets supported by availab
             ["L-07", "Test Oracle Gaps", "Some automated checks use narrower predicates than acceptance criteria", "R5/R6 missed transient wall entry & hidden avatar; C4 aggregates hit+kill particles; R11 omits HP predicate", "Cross-reference Lead pass rates against Auditor AC-FINAL independent probes"],
             ["L-08", "Requirement Deviation", "Late Phase 3 copyright policy pivot replaced requested SpongeBob IP", "5 canonical requirements fail literal compliance and ~25m of prototype art was discarded", "Analyze both literal compliance (71.9%) and functional gameplay delivery"],
             ["L-09", "Hardware & Browser Scope", "Tested on one Windows 11 laptop (Ryzen 7 5700U iGPU) in headless Chrome 158", "Safari/Firefox compatibility, mobile/gamepad, and discrete/low-end GPU scaling unverified", "Scope all FPS/frame-time claims to the reference test configuration"],
-            ["L-10", "Ongoing Snapshot State", "Lead agent has uncommitted post-AC-FINAL edits in 6 files at snapshot time", "Final gate residuals (camera, soak p95 33.40ms, SPLAT! zoom overlap) are actively changing", "Anchor primary audit metrics to bcba0c8/879b019 and provide refresh script"],
+            ["L-10", "Unaudited Remediation Tail", "Post-AC-FINAL commits (038ad59..01bebb7) and 9 modified research/ files are unaudited", "BUG-128..135 fixes, bench_01bebb7, and soak900 passed Lead E2E suites, but T-013 hit ChatGPT usage limit and no T-014 re-audit ran; EXPERIMENT_METRICS.csv left stale at 35 bugs", "Report both audited AC-FINAL (bcba0c8) and post-remediation (01bebb7) tiers explicitly"],
         ],
     )
 
     # 20. Evidence Index (summary mirror in Excel; full CSV also written to research_analysis/EVIDENCE_INDEX.csv)
     ev_rows = [
         ["EV-AN-01", "Stimulus & Protocol", "research/evidence/agent-outputs/000_original_human_prompt.md", "Lines 1-1499", "E-001 / E-015", "", "Independently Verified (SHA-256 matched)", "Verbatim 40,881-byte initial human prompt"],
-        ["EV-AN-02", "Timeline & Milestones", "research/PROJECT_TIMELINE.csv", "Rows EV-000..EV-045", "E-016 / E-ACF-12", "", "Partially Verified (transcript reconciled)", "Chronological milestone timestamps from 13:22:33Z to 16:52:04Z"],
+        ["EV-AN-02", "Timeline & Milestones", "research/PROJECT_TIMELINE.csv", "Rows EV-000..EV-045 + git log", "E-016 / E-ACF-12", "", "Partially Verified (transcript reconciled)", "Chronological milestones from 13:22:33Z to 18:03:01Z (soak900)"],
         ["EV-AN-03", "Multi-Agent Tasks", "research/AGENT_TASKS.csv", "Rows T-001..T-013", "E-014 / E-ACF-12", "", "Verified (Git + Auditor reconciled)", "13 registered tasks (10 delegated; sum 139.27m)"],
         ["EV-AN-04", "Token Telemetry", "research/evidence/agent-usage/token_usage_2026-12-05.json", "lead + 5 delegates", "E-ACF-12", "", "Arithmetic Verified (Partial Scope)", "95,421,728 tokens recorded to 16:16:28Z; 98.29% cached input"],
-        ["EV-AN-05", "Bug Registry", "research/BUG_REPORT.csv", "Rows BUG-001..BUG-127 (35 rows)", "E-AC02-20 / E-ACF-12", "", "Cross-Referenced (Severity discrepancy noted)", "35 unique bugs; 26 (74.3%) discovered cross-agent"],
+        ["EV-AN-05", "Bug Registry", "research/BUG_REPORT.csv", "Rows BUG-001..BUG-135 (43 rows)", "E-AC02-20 / E-ACF-12", "", "Cross-Referenced (Severity discrepancy noted)", "43 unique bugs (35 at AC-FINAL + 8 post-audit); 33/43 (76.7%) cross-agent"],
         ["EV-AN-06", "Code Review Findings", "research/evidence/agent-outputs/CR01_code_review.md", "CR-001..CR-018", "E-ACF-14", "", "Verified against source", "Original Gemini 4 Carbon review (4 High, 6 Medium, 7 Low, 1 Nit)"],
-        ["EV-AN-07", "Fix Attempts", "research/BUG_FIX_ATTEMPTS.csv", "Rows FA-001..FA-114 (22 rows)", "E-AC02-21 / E-ACF-12", "", "Cross-Referenced", "18 code/mitigation entries, 1 test fix, 3 closure rows"],
-        ["EV-AN-08", "Lead Test Results", "research/TEST_RESULTS.csv", "Rows TR-001..TR-024, TR-101..108 (32 rows)", "E-AC02-34 / E-ACF-12", "", "Independently Re-run", "23 PASS, 5 FAIL, 2 INFO, 1 PARTIAL, 1 EXPECTED FAIL"],
+        ["EV-AN-07", "Fix Attempts", "research/BUG_FIX_ATTEMPTS.csv", "Rows FA-001..FA-122 (30 rows)", "E-AC02-21 / E-ACF-12", "", "Cross-Referenced", "30 entries incl. post-audit multi-attempt FA-115 (1,288 R13 fails) & FA-116"],
+        ["EV-AN-08", "Lead Test Results", "research/TEST_RESULTS.csv", "32 rows + run-all_17-27-53Z", "E-AC02-34 / E-ACF-12", "", "Independently Re-run + Post-Audit E2E", "74/74 unit, 18/18 gameplay (+fx-mutation), 14/14 regressions, 0-orphan leak"],
         ["EV-AN-09", "Auditor Test Results", "research/audit/INDEPENDENT_TEST_RESULTS.csv", "Rows IT-AC01..IT-ACF-015 (33 rows)", "E-019 / E-ACF-01..15", "", "Independently Executed", "AC-FINAL: 11 Pass, 2 Fail (exact wall, soak 33.40ms), 1 Partial, 1 Reviewed"],
         ["EV-AN-10", "Requirements Matrix", "research/audit/REQUIREMENT_VERIFICATION.csv", "Rows RV-ACF-001..066", "E-013", "", "Auditor Verified", "AC-FINAL: 46/64 canonical verified (71.88%), 13 partial, 5 deviated"],
         ["EV-AN-11", "Quality Rubric Scores", "research/audit/QUALITY_COMPARISON.csv", "Rows QC-ACF-01..16", "E-011", "research/evidence/screenshots/final/final_street.png", "AI Subjective Assessment", "Mean paired score 6.64 (AC-02) -> 7.79 (AC-FINAL) across 14 categories"],
         ["EV-AN-12", "Pre-Pivot Prototype", "research/DEVELOPMENT_LOG.md", "LOG-013..LOG-014", "E-AC02-11", "research/evidence/screenshots/dev/first_play_start.png", "Visually Verified", "Shows replaced pink star + moai/rock/pineapple prototype prior to IP pivot"],
-        ["EV-AN-13", "Camera Blackout & Residual", "research/audit/FINAL_INDEPENDENT_AUDIT.md", "AC-02 Condition 1", "E-AC02-50 / E-ACF-71", "research/audit/evidence/AC-FINAL/wall-contact-settled.png", "Independently Verified", "Purple blackout (AC-02) -> settled steps-only view hiding avatar (AC-FINAL)"],
-        ["EV-AN-14", "Close-Zoom Notice Overlap", "research/audit/FINAL_INDEPENDENT_AUDIT.md", "AC-02 Condition 3", "E-ACF-46", "research/audit/evidence/AC-FINAL/native-notice-close.png", "Independently Verified", "In-world SPLAT! burst overlaps wrestler head and obscures target at close zoom"],
-        ["EV-AN-15", "Performance & Soak Data", "research/evidence/performance-data/P02_perf_final_dist.json", "P01, P02, P03, soak.json, leak.json", "E-ACF-10 / E-ACF-15", "research/evidence/screenshots/final/final_crowd.png", "Measured & Replicated", "60 fps vsync / 94.2 fps uncapped (16 NPCs); 56.4 fps uncapped (56 NPCs); 7.45 MB dist"],
+        ["EV-AN-13", "Camera Blackout & Boom Fix", "research/audit/FINAL_INDEPENDENT_AUDIT.md", "AC-02 Cond. 1 + BUG-128", "E-AC02-50 / E-ACF-71", "research/audit/evidence/AC-FINAL/wall-contact-settled.png", "Auditor Verified -> Lead Remediated", "Purple blackout (AC-02) -> hidden avatar (AC-FINAL) -> R13 7,488-frame pass (038ad59)"],
+        ["EV-AN-14", "Close-Zoom Notice Overlap", "research/audit/FINAL_INDEPENDENT_AUDIT.md", "AC-02 Cond. 3 + BUG-129", "E-ACF-46", "research/audit/evidence/AC-FINAL/native-notice-close.png", "Auditor Verified -> Lead Remediated", "In-world SPLAT! overlapped head -> screen-space guard-rect placement R14 (038ad59)"],
+        ["EV-AN-15", "Performance, Bench & 900s Soak", "research/evidence/test-outputs/bench_01bebb7/bench_summary.json", "P01-P03, bench_01bebb7, soak300/900", "E-ACF-10 / E-ACF-15", "research/evidence/screenshots/final/final_crowd.png", "Measured (Pre- & Post-LOD)", "Post-LOD busiest p95=16.9ms; 900s soak 60.0 fps, p95=17.0ms @ 87 NPCs, 0 errors"],
         ["EV-AN-16", "Human Interventions", "research/HUMAN_INTERVENTIONS.md", "Entries #1..#3", "E-010 / HI-ACF-001..003", "", "Measured (Bounded)", "1 confirmed prompt, 0 approvals, 2 unverified minor events"],
-        ["EV-AN-17", "Skills & Assets", "research/SKILLS_LOG.csv; research/ASSET_SOURCES.csv", "18 skill rows; 8 asset rows", "E-AC02-33", "", "Verified (SHA-256 audio matched)", "8 threejs skills installed (0 used); 9 Kenney CC0 + 2 Incompetech CC-BY shipped"],
+        ["EV-AN-17", "Skills & Assets", "research/SKILLS_LOG.csv; research/ASSET_SOURCES.csv", "18 skill rows; 8 asset rows", "E-AC02-33", "", "Verified (SHA-256 audio matched)", "8 threejs skills installed (0 used); 9 Kenney CC0 + 2 Incompetech CC-BY + dist/licenses/"],
     ]
     make_sheet(
         "Evidence Index",
