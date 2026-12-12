@@ -9,7 +9,7 @@ export default defineConfig(({ command, isPreview }) => ({
     generateBundle() {
       this.emitFile({
         type: 'asset',
-        fileName: 'licenses/Devil-Patrick-MIT.txt',
+        fileName: 'licenses/Project-MIT.txt',
         source: readFileSync(new URL('./LICENSE', import.meta.url), 'utf8'),
       });
     },

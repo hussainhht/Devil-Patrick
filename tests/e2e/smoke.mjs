@@ -24,7 +24,7 @@ try {
   res.npcs = await page.evaluate(() => window.__GAME__.npcs().length);
   res.perf = await page.evaluate(() => window.__GAME__.perf());
   // assertions (previously only recorded)
-  if (res.title !== 'Devil Patrick') { res.ok = false; res.fail = `title was ${res.title}`; }
+  if (res.title !== 'Coral Row Rumble') { res.ok = false; res.fail = `title was ${res.title}`; }
   if (res.stateAfterPlay !== 'playing') { res.ok = false; res.fail = `state after Play was ${res.stateAfterPlay}`; }
   if (!(res.npcs >= 10)) { res.ok = false; res.fail = `only ${res.npcs} NPCs`; }
   if (!(Math.hypot(res.player.x - 0, res.player.z - 7) > 3)) { res.ok = false; res.fail = 'player did not move'; }

@@ -1,3 +1,6 @@
+> **Playable release · [Coral Row Rumble](https://hussainhht.github.io/Devil-Patrick/)**
+> See [release notes and build instructions](RELEASE.md) and [controls and credits](release/itch.md). The original research description below documents the earlier experimental version.
+
 <div align="center">
 
 <img src="research/evidence/screenshots/test-runs/2026-12-05T17-27-53-946Z/smoke_menu.png" alt="Devil Patrick main menu" width="860">

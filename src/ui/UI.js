@@ -1,11 +1,14 @@
+import { BUBBLE_CONFIG } from '../game/Bubbles.js';
+import { buildReef } from './Reef.js';
 // DOM user interface: menus, HUD, toasts, overlays. Talks to the Game through its public methods.
 import './ui.css';
+import './release.css';
 import { TouchControls } from './TouchControls.js';
 
 const CONTROLS = [
-  ['W A S D', 'Move'], ['Shift', 'Run'], ['Space', 'Jump'], ['Left click', 'Punch combo (jab, jab, HAYMAKER)'],
+  ['W A S D', 'Move'], ['Shift', 'Run'], ['Space', 'Jump'], ['J / Left click', 'Punch combo (jab, jab, HAYMAKER)'],
   ['Left click in air / F', 'Belly slam'], ['Right click / E', 'Star Spin'], ['Q', 'Devil Mode (when the meter is full)'],
-  ['Mouse', 'Look around'], ['Mouse wheel', 'Zoom'], ['Esc / P', 'Pause'], ['M', 'Mute'], ['F3', 'Performance overlay'],
+  ['K / L or mouse', 'Look around'], ['Mouse wheel', 'Zoom'], ['Esc / P', 'Pause'], ['M', 'Mute'], ['F3', 'Performance overlay'],
 ];
 const TOUCH_CONTROLS = [
   ['Joystick', 'Move'], ['Drag the scene', 'Look around'], ['Sprint', 'Toggle running'], ['Jump', 'Jump'],
@@ -29,28 +32,31 @@ export class UI {
     const g = this.game;
     const controlsHtml = (kind, controls) => `<div class="controls-grid ${kind}">${controls.map(([k, v]) => `<kbd>${k}</kbd><span>${v}</span>`).join('')}</div>`;
 
-    this.screens.loading = h(`<div class="screen loading"><div class="title-wrap"><h1 class="title">Devil Patrick</h1><p class="sub">Loading Coral Row…</p></div></div>`);
+    this.screens.loading = h(`<div class="screen loading"><div class="title-wrap"><h1 class="title">Coral Row Rumble</h1><p class="sub">Loading Coral Row…</p></div></div>`);
 
     this.screens.menu = h(`
       <div class="screen menu">
         <div class="title-wrap">
-          <div class="horns"><span></span><span></span></div>
-          <h1 class="title" data-testid="title">Devil Patrick</h1>
-          <p class="tagline">Coral Row will never be the same.</p>
+          <h1 class="title" data-testid="title">Coral Row Rumble</h1>
+          <p class="tagline">Grab pearls. Build combos. Escape the patrol.</p>
         </div>
         <div class="menu-buttons">
           <button class="btn big" data-act="play" data-testid="btn-play">Play</button>
+          <button class="btn mode" data-act="difficulty" data-ref="difficulty"></button>
+          <button class="btn" data-act="skins">Skins</button>
+          <button class="btn" data-act="reef" data-ref="pass"></button>
           <button class="btn" data-act="controls" data-testid="btn-controls">Controls</button>
           <button class="btn" data-act="settings" data-testid="btn-settings">Settings</button>
           <button class="btn" data-act="credits" data-testid="btn-credits">Credits</button>
         </div>
         <div class="best" data-ref="best"></div>
-        <div class="disclaimer">An academic AI-development experiment. All characters, buildings and art are original procedural designs.</div>
+        <div class="disclaimer">Cartoon violence & blood · M to mute</div>
       </div>`);
 
+    buildReef(this, h);
     this.screens.controls = h(`<div class="screen panel-screen"><div class="panel"><h2>Controls</h2>
       ${controlsHtml('desktop-guide', CONTROLS)}${controlsHtml('touch-guide', TOUCH_CONTROLS)}
-      <p class="hint">Cause chaos to fill the <b>Devil Meter</b>. Violence raises your <b>Heat</b> and the police fish come running. Out-run them or fight back! Your health slowly regenerates when you avoid damage.</p>
+      <p class="hint">Cause chaos to fill the <b>Devil Meter</b>. Violence raises your <b>Heat</b> and the police fish come running. Out-run them or fight back! Gold rings heal 12 HP. On Hard, move off the marked path or jump over police bubbles.</p>
       <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
     this.screens.settings = h(`<div class="screen panel-screen"><div class="panel"><h2>Settings</h2>
@@ -67,17 +73,18 @@ export class UI {
       <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
     this.screens.credits = h(`<div class="screen panel-screen"><div class="panel credits"><h2>Credits</h2>
-      <p>Designed, coded and tested by an autonomous multi-agent AI team (Claude Opus 5.5 lead, Codex, Gemini, independent auditor) as an academic experiment.</p>
-      <p><b>Music:</b> "Carefree" and "Daily Beetle" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 — creativecommons.org/licenses/by/4.0/</p>
+      <p>AI-assisted game design, code, procedural art and testing by Codex, Gemini and the original research team.</p>
+      <p><b>Music:</b> "Carefree" and "Daily Beetle" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 — creativecommons.org/licenses/by/4.0/ · Re-encoded as Ogg Vorbis, metadata removed.</p>
       <p><b>Sound effects:</b> Kenney (kenney.nl), CC0; remaining sounds procedurally synthesised.</p>
       <p><b>Fonts:</b> Luckiest Guy (Apache 2.0), Fredoka (SIL OFL 1.1).</p>
       <p><b>Engine:</b> three.js (MIT), Vite (MIT).</p>
-      <p>All characters, buildings, textures and the town of Coral Row are original procedural designs made for this experiment.</p>
+      <p>All characters, buildings, textures and the town of Coral Row are original procedural designs made for this game.</p>
       <p><a href="${import.meta.env.BASE_URL}licenses/THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">Third-party notices and licences</a></p>
       <button class="btn" data-act="back" data-testid="btn-back">Back</button></div></div>`);
 
     this.screens.hud = h(`
       <div class="screen hud">
+        <div class="warning" role="status" data-ref="warning"></div>
         <div class="hud-tl">
           <div class="bar hp"><div class="fill" data-ref="hp"></div><span class="label">HP</span></div>
           <div class="bar devil" data-ref="devilBar"><div class="fill" data-ref="devil"></div><span class="label" data-ref="devilLabel">DEVIL</span></div>
@@ -87,6 +94,7 @@ export class UI {
           <div class="score" data-ref="score" data-testid="score">0</div>
           <div class="mult" data-ref="mult"></div>
           <div class="defeats" data-ref="defeats" data-testid="defeats">KO'd: 0</div>
+          <div class="earnings" data-ref="xp"></div>
           <div class="timer" data-ref="timer">0:00</div>
         </div>
         <div class="hud-left">
@@ -94,8 +102,8 @@ export class UI {
           <div class="challenges" id="challenge-list" data-ref="challenges"></div>
         </div>
         <div class="rotate-tip">Rotate to landscape for more room</div>
-        <div class="hud-bottom" data-ref="hint">Left click: punch · Right click: spin · Q: Devil Mode · Esc: pause</div>
-        <div class="lockhint" data-ref="lockhint">Click to look around</div>
+        <div class="hud-bottom" data-ref="hint">J / click: punch · Right click: spin · Q: Devil Mode · Esc: pause</div>
+        <div class="lockhint" data-ref="lockhint">Click for mouse look · K / L to turn</div>
       </div>`);
 
     this.screens.pause = h(`<div class="screen panel-screen"><div class="panel"><h2>Paused</h2>
@@ -106,7 +114,7 @@ export class UI {
       <button class="btn" data-act="menu" data-testid="btn-menu">Main Menu</button></div></div>`);
 
     this.screens.gameover = h(`<div class="screen panel-screen gameover"><div class="panel">
-      <h2 class="go-title">K.O.!</h2><p class="go-sub">Patrick has been taken down.</p>
+      <h2 class="go-title">K.O.!</h2><p class="go-sub">The reef fights back.</p>
       <div class="stats" data-ref="stats"></div>
       <button class="btn big" data-act="restart" data-testid="btn-restart-go">Play again</button>
       <button class="btn" data-act="menu" data-testid="btn-menu-go">Main Menu</button></div></div>`);
@@ -146,7 +154,8 @@ export class UI {
       case 'resume': g.resume(); break;
       case 'restart': this._startWithAudio(() => g.restart()); break;
       case 'menu': g.enterMenu(); break;
-      case 'controls': case 'settings': case 'credits': this.returnTo = this.current; this.show(act); break;
+      case 'difficulty': g.settings.hard = !g.settings.hard; g.saveSettings(); this.refreshReef('menu'); break;
+      case 'skins': case 'reef': case 'controls': case 'settings': case 'credits': this.returnTo = this.current; this.show(act); break;
       case 'back': this.show(this.returnTo || 'menu'); break;
       case 'challenges': this.setChallengesOpen(this.refs.challengeToggle.getAttribute('aria-expanded') !== 'true'); break;
       case 'fullscreen': void this.toggleFullscreen(); break;
@@ -189,6 +198,7 @@ export class UI {
     if (name === 'pause' || name === 'gameover' || name === 'controls' || name === 'settings' || name === 'credits') this.screens.hud.style.display = this.game.state === 'menu' ? 'none' : '';
     if (name === 'pause' || name === 'gameover') this.screens.hud.style.display = '';
     this.current = name;
+    this.refreshReef(name);
     this.updateInputMethod();
     if (name === 'menu') { const b = this.game.bestScore; this.refs.best.textContent = b ? `Best rampage: ${b.toLocaleString()} pts` : ''; }
     if (name === 'gameover' && data) this.renderStats(data);
@@ -211,6 +221,7 @@ export class UI {
       <div><b>Best</b><span>${sum.best.toLocaleString()}${sum.newBest ? ' ★ NEW!' : ''}</span></div>
       <div><b>Fish KO'd</b><span>${d.total} (citizens ${d.citizen} · toughs ${d.tough} · police ${d.police})</span></div>
       <div><b>Survived</b><span>${fmtTime(sum.time)}</span></div>
+      <div><b>Run XP</b><span>+${this.game.runXP}</span></div>
       <div><b>Best combo</b><span>×${sum.bestMultiplier}</span></div>
       <div><b>Challenges</b><span>${sum.challenges}/${sum.challengesTotal}</span></div>`;
   }
@@ -254,7 +265,7 @@ export class UI {
     if (rising && level > 0) this.toast(`HEAT LEVEL ${level}`, '', '#ff7a3d');
     this.refs.heat.classList.remove('pulse'); void this.refs.heat.offsetWidth; this.refs.heat.classList.add('pulse');
   }
-  onDevil(active) { this.refs.devilTint.classList.toggle('on', active); if (active) this.toast('DEVIL PATRICK!', 'x2 damage', '#ff3b3b'); }
+  onDevil(active) { this.refs.devilTint.classList.toggle('on', active); if (active) this.toast('DEVIL MODE!', 'x2 damage', '#ff3b3b'); }
   onMultiplier(m) { const el = this.refs.mult; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); void m; }
   onScore() { const el = this.refs.score; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 
@@ -273,7 +284,20 @@ export class UI {
     if (g.state !== 'playing' && g.state !== 'paused') return;
     const r = g.rules, p = g.player;
     const set = (k, v, fn) => { if (this.lastHud[k] !== v) { this.lastHud[k] = v; fn(v); } };
-    set('hp', Math.round(p.hp), (v) => { this.refs.hp.style.width = `${v}%`; this.refs.hp.parentElement.classList.toggle('low', v < 30); });
+    const b = g.bubbles;
+    let warning = '';
+    if (b.warning) {
+      const dx = p.pos.x - b.pos.x, dz = p.pos.z - b.pos.z;
+      const distance = dx * b.dir.x + dz * b.dir.z;
+      const inLane = Math.abs(dx * b.dir.z - dz * b.dir.x) < 1.1;
+      if (b.phase === 'telegraph') warning = 'Bubble path! Sidestep';
+      else if (inLane && distance > 0) {
+        warning = distance / BUBBLE_CONFIG.bubbleSpeed <= 0.5 ? 'Jump now!' : 'Incoming bubble! Sidestep';
+      }
+    }
+    set('warning', warning, v => { this.refs.warning.textContent = v; });
+    set('xp', (g.settings.hard ? 'Hard' : 'Normal') + ' · +' + g.runXP + ' XP · ' + g.trail.count + '/5 pearls', v => { this.refs.xp.textContent = v; });
+    set('hp', Math.round(p.hp * 100 / p.maxHp), (v) => { this.refs.hp.style.width = `${v}%`; this.refs.hp.parentElement.classList.toggle('low', v < 30); });
     set('devil', Math.round(r.devilMeter), (v) => { this.refs.devil.style.width = `${v}%`; });
     set('devilReady', r.devilReady, (v) => {
       this.refs.devilBar.classList.toggle('ready', v);

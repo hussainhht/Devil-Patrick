@@ -52,7 +52,10 @@ export class NPCManager {
   }
 
   spawnInitial() {
-    for (let i = 0; i < NPC_CONFIG.initialCitizens; i++) {
+    // Keep the first pearl clear and put a pair of pedestrians in view.
+    this.spawn('citizen', -4, 1);
+    this.spawn('citizen', 5, -2);
+    for (let i = 2; i < NPC_CONFIG.initialCitizens; i++) {
       const sp = this.randomSpawnPoint(8); if (sp) this.spawn('citizen', sp.x, sp.z);
     }
     for (let i = 0; i < NPC_CONFIG.initialToughs; i++) {

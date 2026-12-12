@@ -10,22 +10,36 @@ export const SOUND_NAMES = Object.freeze([
 ]);
 
 const samples = {
-  footstep: ['footstep_snow_002', 0.28],
-  footstep_road: ['footstep_concrete_001', 0.32],
-  punch: ['impactPunch_medium_000', 0.82],
-  punch_heavy: ['impactPunch_heavy_003', 0.94],
-  body_fall: ['impactSoft_heavy_001', 0.67],
-  baton_hit: ['impactWood_medium_002', 0.70],
-  ui_click: ['click_002', 0.47],
-  ui_hover: ['tick_001', 0.25],
-  ui_back: ['back_002', 0.42],
+  footstep: ['footstep_snow_002', 0.24],
+  footstep_road: ['footstep_concrete_001', 0.27],
+  punch: ['impactPunch_medium_000', 0.78],
+  punch_heavy: ['impactPunch_heavy_003', 0.90],
+  body_fall: ['impactSoft_heavy_001', 0.58],
+  baton_hit: ['impactWood_medium_002', 0.64],
+  ui_click: ['click_002', 0.42],
+  ui_hover: ['tick_001', 0.20],
+  ui_back: ['back_002', 0.38],
 };
 const intervals = {
-  footstep: 0.06, footstep_road: 0.06, scream: 0.16, gasp: 0.12,
-  police_whistle: 0.24, ui_hover: 0.07, spin: 0.19, game_over: 0.8,
+  footstep: 0.06, footstep_road: 0.06, scream: 0.16, yelp: 0.10, gasp: 0.12,
+  splat: 0.07, body_fall: 0.08, police_whistle: 0.24, ui_hover: 0.07,
+  spin: 0.19, game_over: 0.8, bubble: 0.25,
+};
+// Brief music ducking (target gain, hold seconds) for high-impact stingers.
+const duckCues = {
+  devil_on: [0.52, 0.9],
+  slam: [0.70, 0.35],
+  challenge: [0.68, 0.5],
+  game_over: [0.45, 1.2],
 };
 const tracks = { menu: 'daily-beetle', game: 'carefree' };
-const audioRoot = (import.meta.env?.BASE_URL ?? '/') + 'audio/';
+
+// Direct import.meta.env.BASE_URL reference so Vite statically substitutes './' for itch builds
+// and '/' in dev, falling back to a relative path outside Vite.
+const rawBase = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : './';
+const audioBase = rawBase && rawBase !== '' ? (rawBase.endsWith('/') ? rawBase : rawBase + '/') : './';
+const audioRoot = audioBase + 'audio/';
+
 const fadeSeconds = 1.5;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -94,18 +108,37 @@ export class AudioEngine {
         this.sfx = ctx.createGain();
         this.music = ctx.createGain();
         this.ambience = ctx.createGain();
+
+        // Warm tone-shaping and headroom management across buses.
         this.musicFilter = ctx.createBiquadFilter();
         this.musicFilter.type = 'lowpass';
         this.musicFilter.Q.value = 0.65;
         this.musicFilter.frequency.value = Math.min(20000, ctx.sampleRate / 2);
+
+        this.musicDuck = ctx.createGain();
+        this.musicDuck.gain.value = 1;
+
+        this.sfxTone = ctx.createBiquadFilter();
+        this.sfxTone.type = 'highshelf';
+        this.sfxTone.frequency.value = 6500;
+        this.sfxTone.gain.value = -2.5;
+
+        const subFilter = ctx.createBiquadFilter();
+        subFilter.type = 'highpass';
+        subFilter.frequency.value = 28;
+        subFilter.Q.value = 0.7;
+
         const compressor = ctx.createDynamicsCompressor();
-        compressor.threshold.value = -9;
-        compressor.knee.value = 9;
-        compressor.ratio.value = 5;
-        this.musicFilter.connect(this.music).connect(this.master);
-        this.sfx.connect(this.master);
+        compressor.threshold.value = -10;
+        compressor.knee.value = 12;
+        compressor.ratio.value = 4.5;
+        compressor.attack.value = 0.004;
+        compressor.release.value = 0.14;
+
+        this.musicFilter.connect(this.musicDuck).connect(this.music).connect(this.master);
+        this.sfx.connect(this.sfxTone).connect(this.master);
         this.ambience.connect(this.master);
-        this.master.connect(compressor).connect(ctx.destination);
+        this.master.connect(subFilter).connect(compressor).connect(ctx.destination);
       }
       if (this.ctx.state !== 'running') await this.ctx.resume();
       if (this._ready || this.hiddenSuspended || this.ctx.state !== 'running') return;
@@ -209,6 +242,14 @@ export class AudioEngine {
     adjust(this.ambience, this.paused ? 0 : this.volumes.sfx);
   }
 
+  _duckMusic(level, hold, now) {
+    if (!this.musicDuck) return;
+    const param = this.musicDuck.gain;
+    param.cancelScheduledValues(now);
+    param.setTargetAtTime(level, now, 0.03);
+    param.setTargetAtTime(1, now + hold, 0.28);
+  }
+
   setListener(pos, forward) {
     if (pos && Number.isFinite(pos.x + pos.y + pos.z)) {
       this.listener.x = pos.x;
@@ -275,6 +316,10 @@ export class AudioEngine {
         const render = Object.hasOwn(samples, name) ? sampleFallback : synthesize;
         duration = render(ctx, output, name, now, { rate });
       }
+      if (Object.hasOwn(duckCues, name)) {
+        const [duckLevel, duckHold] = duckCues[name];
+        this._duckMusic(duckLevel, duckHold, now);
+      }
       this.voices.add({ end: now + duration + 0.01, pos, level, output, panner });
       this.lastPlayed.set(name, now);
       this.played++;
@@ -311,7 +356,7 @@ export class AudioEngine {
         gain.gain.value = 0;
         const source = this.ctx.createMediaElementSource(element);
         source.connect(gain).connect(this.musicFilter);
-        deck = { track, element, source, gain, from: 0, to: 0, start: 0, playRevision: 0 };
+        deck = { track, element, source, gain, from: 0, mid: 0, to: 0, start: 0, playRevision: 0 };
         this.decks.set(track, deck);
       }
       deck.element.playbackRate = this.mood === 'devil' ? 0.963 : 1;
@@ -359,12 +404,18 @@ export class AudioEngine {
 
   _fadeDeck(deck, target) {
     const now = this.ctx.currentTime;
-    const current = deck.from + (deck.to - deck.from) * clamp((now - deck.start) / fadeSeconds, 0, 1);
+    const u = clamp((now - deck.start) / fadeSeconds, 0, 1);
+    const current = u <= 0.5
+      ? deck.from + (deck.mid - deck.from) * (u * 2)
+      : deck.mid + (deck.to - deck.mid) * ((u - 0.5) * 2);
+    // Two-segment equal-power approximation avoids a mid-crossfade volume dip.
+    const mid = current + (target - current) * (target > current ? 0.68 : 0.32);
     const param = deck.gain.gain;
     param.cancelScheduledValues(now);
     param.setValueAtTime(current, now);
+    param.linearRampToValueAtTime(mid, now + fadeSeconds * 0.5);
     param.linearRampToValueAtTime(target, now + fadeSeconds);
-    Object.assign(deck, { from: current, to: target, start: now });
+    Object.assign(deck, { from: current, mid, to: target, start: now });
   }
 
   setMusicMood(mood) {
@@ -375,7 +426,9 @@ export class AudioEngine {
 
   _applyMood() {
     const devil = this.mood === 'devil';
-    smooth(this.musicFilter.frequency, devil ? 1550 : Math.min(20000, this.ctx.sampleRate / 2), this.ctx.currentTime, 0.16);
+    const now = this.ctx.currentTime;
+    smooth(this.musicFilter.frequency, devil ? 1550 : Math.min(20000, this.ctx.sampleRate / 2), now, 0.16);
+    smooth(this.musicFilter.Q, devil ? 0.85 : 0.65, now, 0.16);
     for (const { element } of this.decks.values()) element.playbackRate = devil ? 0.963 : 1;
     this._tension();
   }
@@ -393,15 +446,15 @@ export class AudioEngine {
       const gain = ctx.createGain();
       bass.type = 'triangle';
       bass.frequency.value = 73.42;
-      pulse.frequency.value = 2.3;
-      depth.gain.value = 0.4;
-      tremolo.gain.value = 0.6;
+      pulse.frequency.value = 2.6;
+      depth.gain.value = 0.35;
+      tremolo.gain.value = 0.65;
       gain.gain.value = 0;
       pulse.connect(depth).connect(tremolo.gain);
       bass.connect(tremolo).connect(gain).connect(this.music);
       disconnectOnEnd(bass, tremolo, gain);
       disconnectOnEnd(pulse, depth);
-      gain.gain.setTargetAtTime(0.17, now, 0.18);
+      gain.gain.setTargetAtTime(0.20, now, 0.18);
       bass.start();
       pulse.start();
       this.tension = { gain, bass, pulse };
@@ -428,16 +481,16 @@ export class AudioEngine {
     const depth = ctx.createGain();
     const gain = ctx.createGain();
     filter.type = 'lowpass';
-    filter.frequency.value = 370;
-    filter.Q.value = 0.65;
+    filter.frequency.value = 310;
+    filter.Q.value = 0.7;
     tide.frequency.value = 0.095;
-    depth.gain.value = 145;
+    depth.gain.value = 115;
     gain.gain.value = 0;
     tide.connect(depth).connect(filter.frequency);
     noise.connect(filter).connect(gain).connect(this.ambience);
     disconnectOnEnd(noise, filter, gain);
     disconnectOnEnd(tide, depth);
-    gain.gain.setTargetAtTime(0.22, ctx.currentTime, 0.19);
+    gain.gain.setTargetAtTime(0.14, ctx.currentTime, 0.19);
     tide.start();
     noise.start();
     this.bed = { gain, noise, tide };
@@ -453,9 +506,9 @@ export class AudioEngine {
     if (this.bubbleTimer != null) return;
     this.bubbleTimer = setTimeout(() => {
       this.bubbleTimer = null;
-      this._play('bubble', { rate: 0.65 + Math.random(), volume: 0.18 }, this.ambience);
+      this._play('bubble', { rate: 0.7 + Math.random() * 0.85, volume: 0.13 }, this.ambience);
       this._scheduleBubble();
-    }, 900 + Math.random() * 2500);
+    }, 1100 + Math.random() * 2200);
   }
 
   stopAmbience() {
