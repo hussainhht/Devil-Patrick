@@ -13,7 +13,7 @@ const res = { width, height, secs, dist: process.argv.includes('--dist') };
 try {
   res.loadMs = await openGame(page, srv.url);
   if (quality) await page.evaluate((q) => window.__GAME__.setQuality(q), quality);
-  await page.click('[data-testid=btn-play]');
+  await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]');
   await page.waitForTimeout(1500);
   res.breakdown = await page.evaluate(() => {
     const g = window.__GAME__.game; const rows = {};

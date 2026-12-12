@@ -118,6 +118,7 @@ export class NPCManager {
       if (this.list[i].removed) { this.list[i].dispose(); this.list.splice(i, 1); }
     }
 
+    if (game.director?.managed) return;
     // respawn citizens at the edge so the street stays busy
     this.respawnT -= dt;
     if (citizens < NPC_CONFIG.minCitizens && this.respawnT <= 0) {
@@ -147,12 +148,15 @@ export class NPCManager {
   /** Resolve a player attack. Returns the list of hit results. */
   resolveAttack(attack, origin, yaw, { devil = false, fallHeight = 0, rangeOverride } = {}) {
     const targets = this._targets; targets.length = 0;
-    for (const n of this.list) if (n.alive) targets.push({ pos: n.pos, radius: n.radius, alive: true, npc: n });
+    for (const n of this.list) if (n.alive && !n.shielded) targets.push({ pos: n.pos, radius: n.radius, alive: true, npc: n });
     const hits = findTargets(targets, origin, yaw, attack, rangeOverride);
     const results = [];
     for (const h of hits) {
       const n = h.target.npc;
-      const damage = computeDamage(attack, { devil, fallHeight, distance: h.distance });
+      const perks = this.game.profile;
+      const bonus = attack.name === 'slam' && perks.has('slam') ? 1.25 :
+        ['jab','jab2','haymaker'].includes(attack.name) && perks.has('punch') ? 1.2 : 1;
+      const damage = Math.round(computeDamage(attack, { devil, fallHeight, distance: h.distance }) * bonus);
       const kb = knockback(origin, n.pos, attack, devil);
       const r = n.takeHit({ damage, knock: kb, attack, from: origin });
       results.push({ npc: n, damage, killed: r.killed, knock: kb, distance: h.distance });
@@ -164,7 +168,7 @@ export class NPCManager {
   aimAssist(pos, yaw) {
     let best = null, bestScore = Infinity;
     for (const n of this.list) {
-      if (!n.alive) continue;
+      if (!n.alive || n.shielded) continue;
       const dx = n.pos.x - pos.x, dz = n.pos.z - pos.z;
       const d = Math.hypot(dx, dz);
       if (d > 4.5) continue;
@@ -209,7 +213,7 @@ export class NPCManager {
   }
 
   counts() {
-    const c = { citizen: 0, tough: 0, police: 0, corpses: 0, total: this.list.length };
+    const c = { citizen: 0, tough: 0, police: 0, tank: 0, flanker: 0, elite: 0, corpses: 0, total: this.list.length };
     for (const n of this.list) { if (n.alive) c[n.type]++; else c.corpses++; }
     return c;
   }

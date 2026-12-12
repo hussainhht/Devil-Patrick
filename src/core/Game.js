@@ -1,3 +1,4 @@
+import { Director } from '../game/Director.js';
 import { Profile, TRACK } from '../game/Profile.js';
 import { Bubbles } from '../game/Bubbles.js';
 import { PearlTrail } from '../world/PearlTrail.js';
@@ -27,7 +28,7 @@ export class Game {
     this.timeScale = 1; this.hitStopT = 0;
     this.manual = false;
     this._resolving = false; this._pendingDefeats = []; this.fireAcc = 0;
-    this.settings = { hard: false, quality: 'auto', controls: 'auto', master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false };
+    this.settings = { map: 'coral', mode: 'mission', time: 'afternoon', hard: false, quality: 'auto', controls: 'auto', master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false };
     this.perf = { frames: 0, fpsWindow: [], fps: 0, frameMs: 0, lowFpsT: 0, pixelRatio: 1 };
     this.rng = new RNG(99);
     this.loadSettings();
@@ -47,12 +48,18 @@ export class Game {
     this.camCtl = new ThirdPersonCamera(this.camera, this.world.colliders, this.world.heightAt);
     this.rules = new GameRules((type, payload) => this.events.emit(`rules:${type}`, payload));
     this.profile = new Profile();
+    if (!this.profile.dark && this.settings.map === 'dark') {
+      this.settings.map = 'coral';
+      this.settings.time = 'afternoon';
+    }
+    this.world.configure(this.settings.map,this.settings.time);
     this.player = new Player(this);
     this.player.model.setSkin(this.profile.skin);
     this.bubbles = new Bubbles(this);
     this.trail = new PearlTrail(this);
     this.scene.add(this.player.root);
     this.npcs = new NPCManager(this);
+    this.director = new Director(this);
     this.fx = new FX(this.scene, this.world.heightAt);
     this.fx.screenGuard = (out) => this._comicGuard(out);
     this.audio = new AudioEngine();
@@ -81,7 +88,7 @@ export class Game {
     };
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
-      if (e.code === 'Escape' && ['controls', 'settings', 'credits', 'reef', 'skins'].includes(this.ui?.current)) {
+      if (e.code === 'Escape' && ['controls', 'settings', 'credits', 'reef', 'skins', 'setup', 'tree'].includes(this.ui?.current)) {
         this.ui.onAction('back');
         return;
       }
@@ -95,12 +102,10 @@ export class Game {
 
     // menu backdrop: the player stands in front of the urchin-dome home, citizens wander
     this.player.reset({ x: PLAYER_START.x, z: PLAYER_START.z, yaw: PLAYER_START.yaw });
-    // Shader warm-up: tough and police fish first appear mid-run; compiling their programs then
-    // caused a 60-100 ms frame. Spawn one of each, compile, then clear (the NPC RNG is re-seeded).
-    for (const t of ['citizen', 'tough', 'police']) this.npcs.spawn(t, PLAYER_START.x, PLAYER_START.z - 6);
-    this.renderer.compile(this.scene, this.camera);
-    this.npcs.clear();
+    // Warm the live roster. Disposing temporary rigs during parallel shader
+    // compilation can invalidate pending programs in embedded Chromium.
     this.npcs.spawnInitial();
+    this.renderer.compile(this.scene, this.camera);
     this.camCtl.reset(this.player.pos, 0);
     this.warmupDone = performance.now() - t0;
     this.last = performance.now();
@@ -169,7 +174,10 @@ export class Game {
   }
 
   start() {
+    if (this.settings.map === 'dark' && !this.profile.dark) return;
+    this.world.configure(this.settings.map, this.settings.time);
     this.resetRun();
+    this.director.begin();
     this.state = 'playing';
     this.input.requestLock();
     this.audio.setPaused(false);
@@ -184,6 +192,7 @@ export class Game {
     this.npcs.clear();
     this.fx.clear();
     this.rules.reset();
+    this.director.reset();
     this.runXP = 0;
     this.bubbles.reset();
     this.trail.reset();
@@ -216,15 +225,16 @@ export class Game {
   }
   restart() { this.audio.setPaused(false); this.start(); }
 
-  gameOver() {
+  gameOver(won = false) {
     this.state = 'gameover';
     this.input.exitLock();
     const sum = this.rules.summary();
+    sum.won = won;
     const best = this.bestScore;
     sum.newBest = sum.score > best;
     if (sum.newBest) this.bestScore = sum.score;
     sum.best = Math.max(best, sum.score);
-    this.audio.play('game_over');
+    this.audio.play(won ? 'challenge' : 'game_over');
     this.audio.playMusic(null);
     this.ui?.show('gameover', sum);
     this.events.emit('game:over', sum);
@@ -411,18 +421,28 @@ export class Game {
       this.npcs.update(dt);
       if (playing && !this.player.dead) {
         this.trail.update(dt);
-        if (this.settings.hard) this.bubbles.update(dt);
+        this.director.update(dt);
+        if (this.settings.hard && this.state === 'playing') this.bubbles.update(dt);
       }
       this.fx.update(dt, this.camera);
       if (this.rules.devilActive && playing) { this.fireAcc = (this.fireAcc || 0) + dt * 36; while (this.fireAcc >= 1) { this.fx.fire(this.player.pos, 1); this.fireAcc -= 1; } } // CR-006
     }
     if (playing || this.state === 'gameover') this.camCtl.update(rawDt, playing ? this.input : null, this.player.pos, { speed: this.player.speed, devil: this.rules.devilActive });
+    else if (this.ui?.current === 'menu' && this.camera.aspect > 1.1) {
+      const {x,y,z} = this.player.pos;
+      this.camera.position.set(x + .7,y+1.28,z-3.45);
+      this.camera.lookAt(x + this.camera.aspect * .91,y+.98,z);
+    }
     else if (this.ui?.current === 'skins') {
       const { x, y, z } = this.player.pos;
       this.camera.position.set(x + 0.45, y + 1.42, z - Math.max(3.2, 2 / this.camera.aspect));
       this.camera.lookAt(x, y + 0.9, z);
     }
-    else if (this.state === 'menu' || this.state === 'loading') this.camCtl.orbit(rawDt, { x: HOUSES.buoy.x, z: HOUSES.buoy.z + 8 }, 30, 9);
+    else if (this.ui?.current === 'setup' && this.camera.aspect < .95) {
+      this.camera.position.set(12,16,22);
+      this.camera.lookAt(0,-9,-10);
+    }
+    else if (this.state === 'menu' || this.state === 'loading') this.camCtl.orbit(rawDt, { x: 0, z: -7 }, 30, 9);
     // when walls squeeze the camera right up to the player, hide the model instead of filling the screen with it
     this.player.model.root.visible = !(playing || this.state === 'gameover') || this.camera.position.distanceTo(this.camCtl.target) > 1.9;
     this.fx.placeComics(this.camera); // after the camera and player visibility are final for this frame

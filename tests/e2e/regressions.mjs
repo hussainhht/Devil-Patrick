@@ -60,7 +60,7 @@ try {
   check('R4', 'Saved sensitivity / invert-Y are applied to the camera at boot', boot.sens === 2.1 && boot.inv === true, boot);
 
   // ---------- start a run (manual stepping) ----------
-  await page.click('[data-testid=btn-play]');
+  await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]');
   await page.waitForTimeout(300);
   await G(() => { const g = window.__GAME__; g.setManual(true); g.clearNpcs(); g.teleport(0, 7, Math.PI); g.advance(0.3); });
 
@@ -194,7 +194,7 @@ try {
     g.start(); g.setManual(true); g.clearNpcs(); game.rules.heat = 0;
     let frames = 0; const fails = []; const contacts = [];
     const frameCheck = (label) => {
-      g.advance(1 / 60, 1 / 60); frames++;
+      game.update(1 / 60); frames++; // inspect every camera pose without submitting thousands of redundant GPU frames
       const cam = game.camera.position, hit = inside(cam);
       game.camera.updateMatrixWorld(); // manual stepping renders nothing, so refresh the view matrix
       const p = game.player.pos; chest.set(p.x, p.y + 1.0, p.z).project(game.camera);
@@ -212,7 +212,7 @@ try {
         g.teleport(sx, sz, 0); g.setCamera(yawIn, 0.3, 6.8);
         g.setInput({ forward: 1, right: 0 });
         let last = 1e9;
-        for (let i = 0; i < 400; i++) { g.advance(1 / 30, 1 / 30); const d = Math.hypot(game.player.pos.x - h.x, game.player.pos.z - h.z); if (Math.abs(last - d) < 1e-3) break; last = d; }
+        for (let i = 0; i < 400; i++) { game.update(1 / 30); const d = Math.hypot(game.player.pos.x - h.x, game.player.pos.z - h.z); if (Math.abs(last - d) < 1e-3) break; last = d; }
         g.setInput({ forward: 0 }); g.advance(0.3);
         contacts.push({ house: name, side: k, dist: +Math.hypot(game.player.pos.x - h.x, game.player.pos.z - h.z).toFixed(2) });
         for (const dist of [6.8, 3.2]) for (const pitch of [0.3, 0.9]) {
@@ -228,7 +228,7 @@ try {
     // leave the camera pressed into the buoy-house wall for the screenshot
     const b = g.houses.buoy; const yb = 0;
     g.teleport(b.x, b.z + 9, 0); g.setCamera(yb, 0.3, 6.8); g.setInput({ forward: 1 });
-    for (let i = 0; i < 300; i++) g.advance(1 / 30, 1 / 30);
+    for (let i = 0; i < 300; i++) game.update(1 / 30);
     g.setInput({ forward: 0 }); g.setCamera(yb + Math.PI, 0.3); g.advance(0.8);
     return { frames, failures: fails.length, firstFails: fails.slice(0, 8), contacts };
   });

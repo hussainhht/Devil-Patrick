@@ -114,7 +114,7 @@ async function oneRun(scene, run) {
     rec.harnessLoadMs = await openGame(page, srv.url);
     rec.coldLaunch = await page.evaluate(() => { const nav = performance.getEntriesByType('navigation')[0]; return { navToReadyMs: +(window.__READY_AT__ ?? performance.now()).toFixed(1), domContentLoadedMs: +nav.domContentLoadedEventEnd.toFixed(1), loadEventMs: +nav.loadEventEnd.toFixed(1), readyMarkKnown: window.__READY_AT__ !== undefined, transferKB: +(performance.getEntriesByType('resource').reduce((a, r) => a + (r.transferSize || 0), 0) / 1024).toFixed(1) }; });
     rec.devicePixelRatio = await page.evaluate(() => window.devicePixelRatio);
-    await page.click('[data-testid=btn-play]');
+    await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]');
     await page.waitForTimeout(300);
     rec.staging = scene === 'busiest' ? await stageBusiest(page) : { npcs: await page.evaluate(() => window.__GAME__.game.npcs.list.length) };
     await startBot(page, { seed: 1000 + run, holdHp: scene === 'busiest', anchor: scene === 'busiest' ? rec.staging.centre : null });

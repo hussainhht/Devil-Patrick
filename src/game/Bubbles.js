@@ -7,13 +7,13 @@ import { RNG, clamp } from '../core/rng.js';
 
 export const BUBBLE_CONFIG = Object.freeze({
   initialCooldown: 1.05,
-  cooldownMin: 3.0,
-  cooldownMax: 4.8,
+  cooldownMin: 2.2,
+  cooldownMax: 3.6,
   recoveryTime: 1.5,
   hitRecoveryTime: 1.85,
   retryDelay: 0.15,
-  telegraphTime: 0.88,
-  bubbleSpeed: 6.1,
+  telegraphTime: 1.02,
+  bubbleSpeed: 8.4,
   maxFlightTime: 3.8,
   bubbleRadius: 0.46,
   bubbleHeight: 0.48,        // waist-low skim above terrain so standard jumps clear cleanly

@@ -2,7 +2,7 @@
   "name": "devil-patrick",
   "private": true,
   "version": "0.1.0",
-  "description": "Devil Patrick - a small 3D cartoon underwater rampage sandbox (private academic AI-development experiment)",
+  "description": "Devil Patrick — a 3D underwater arcade brawler with Mission Mode and Infinite Play.",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173 --strictPort",

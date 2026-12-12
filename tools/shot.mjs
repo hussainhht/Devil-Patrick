@@ -14,7 +14,7 @@ const views = [
 ];
 try {
   await openGame(page, srv.url);
-  await page.click('[data-testid=btn-play]');
+  await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]');
   await page.waitForTimeout(300);
   await page.evaluate(() => { const g = window.__GAME__; g.setManual(true); g.clearNpcs(); });
   for (const v of views) {

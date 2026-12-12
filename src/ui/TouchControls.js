@@ -1,6 +1,8 @@
 import './touch.css';
 
 const icons = {
+  dash: '<path d="m4 5 7 7-7 7m9-14 7 7-7 7"/>',
+  dodge: '<path d="M20 17C18 4 7 4 4 12m0-7v7h7"/>',
   attack: '<path d="M4 12a2 2 0 0 1 4 0V9a2 2 0 0 1 4 0V7a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v5l-3 5H8l-4-4z"/><path d="M8 12v2m4-5v4m4-4v4"/>',
   jump: '<path d="M12 18V5m-5 5 5-5 5 5M6 21h12"/>',
   spin: '<path d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/><circle cx="12" cy="12" r="1"/>',
@@ -25,7 +27,7 @@ export class TouchControls {
     this.element.hidden = true;
     this.element.innerHTML = `
       <div class="touch-movement">
-        ${button('sprint', 'Sprint')}
+        <div class="mobility">${button('sprint', 'Sprint')}${button('dash', 'Dash')}${button('dodge', 'Dodge')}</div>
         <div class="touch-stick" role="img" aria-label="Movement joystick"><div class="touch-knob"></div></div>
       </div>
       <div class="touch-combat">

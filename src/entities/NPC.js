@@ -1,17 +1,71 @@
-// Fish citizen / tough / police NPC: AI state machine, health, procedural animation, ragdoll-lite defeat.
+// Fish citizen / tough / police / raid ('tank', 'flanker', 'elite') NPC:
+// AI state machine, tactics, telegraphed attacks, hard scaling, health, procedural animation, ragdoll-lite defeat.
 import * as THREE from 'three';
 import { createFish } from '../characters/FishModel.js';
+import { createRaidFish, attachHardPoliceGear } from '../characters/RaidModels.js';
+import { createRaidTelegraph, TELEGRAPH_COLORS } from '../characters/RaidTelegraph.js';
 import { emoteTexture } from '../render/textures.js';
 import { clamp, dampAngle, RNG } from '../core/rng.js';
 import { wrapAngle } from '../combat/Combat.js';
 
 const STEER_OFFSETS = [0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.4, -2.4]; // probe angles for _steer (hoisted, CR-012)
 
-const TYPES = {
-  citizen: { hp: [30, 55], walk: [1.3, 2.0], run: [4.6, 5.6], aggressive: false },
-  tough:   { hp: [90, 90], walk: [1.2, 1.5], run: [5.4, 5.4], aggressive: true, damage: 10, range: 1.7, cooldown: 1.25, windup: 0.38 },
-  police:  { hp: [60, 60], walk: [1.6, 1.8], run: [6.3, 6.3], aggressive: true, damage: 8, range: 1.85, cooldown: 1.0, windup: 0.3 },
-};
+export const RAID_TYPES = Object.freeze(['tank', 'flanker', 'elite']);
+
+export function isRaidType(type) {
+  return type === 'tank' || type === 'flanker' || type === 'elite';
+}
+
+export const NPC_TYPES = Object.freeze({
+  citizen: { hp: [30, 55], walk: [1.3, 2.0], run: [4.6, 5.6], aggressive: false, alwaysHostile: false, knockResist: 1, poise: 0 },
+  tough:   { hp: [90, 90], walk: [1.2, 1.5], run: [5.4, 5.4], aggressive: true, alwaysHostile: false, damage: 10, range: 1.7, cooldown: 1.25, windup: 0.38, knockResist: 1, poise: 0 },
+  police:  { hp: [60, 60], walk: [1.6, 1.8], run: [6.3, 6.3], aggressive: true, alwaysHostile: false, damage: 8, range: 1.85, cooldown: 1.0, windup: 0.3, specialCooldown: 4.5, knockResist: 1, poise: 0 },
+  tank:    { hp: [185, 205], walk: [1.25, 1.4], run: [4.35, 4.65], aggressive: true, alwaysHostile: true, damage: 18, slamDamage: 22, range: 2.25, slamRange: 3.8, cooldown: 1.75, windup: 0.66, slamWindup: 0.84, specialCooldown: 5.2, knockResist: 0.38, poise: 38 },
+  flanker: { hp: [85, 95], walk: [2.0, 2.3], run: [6.85, 7.25], aggressive: true, alwaysHostile: true, damage: 11, lungeDamage: 16, range: 1.85, lungeTrigger: 5.8, lungeDist: 5.2, lungeHalfW: 0.85, cooldown: 1.15, windup: 0.46, lungeWindup: 0.56, specialCooldown: 4.2, knockResist: 0.95, poise: 0 },
+  elite:   { hp: [155, 170], walk: [1.7, 1.9], run: [5.75, 6.1], aggressive: true, alwaysHostile: true, damage: 15, novaDamage: 22, range: 2.3, novaRange: 4.2, cooldown: 1.25, windup: 0.50, novaWindup: 0.78, specialCooldown: 5.5, rallyCooldown: 9.5, knockResist: 0.58, poise: 26 },
+});
+
+export const HARD_SCALING = Object.freeze({
+  citizen: { hp: 1.0,  damage: 1.0,  speed: 1.0,  cooldown: 1.0,  windup: 1.0 },
+  tough:   { hp: 1.25, damage: 1.25, speed: 1.08, cooldown: 0.88, windup: 0.94 },
+  police:  { hp: 1.5,  damage: 1.5,  speed: 1.14, cooldown: 0.80, windup: 1.0 },
+  tank:    { hp: 1.35, damage: 1.35, speed: 1.12, cooldown: 0.82, windup: 0.88 },
+  flanker: { hp: 1.35, damage: 1.35, speed: 1.12, cooldown: 0.82, windup: 0.88 },
+  elite:   { hp: 1.35, damage: 1.35, speed: 1.12, cooldown: 0.80, windup: 0.86 },
+});
+
+/** Pure difficulty stat resolver for any NPC type. */
+export function getNpcStats(type, hard = false) {
+  const base = NPC_TYPES[type] || NPC_TYPES.citizen;
+  const sc = hard ? (HARD_SCALING[type] || HARD_SCALING.citizen) : HARD_SCALING.citizen;
+  return {
+    type,
+    hp: [Math.round(base.hp[0] * sc.hp), Math.round(base.hp[1] * sc.hp)],
+    walk: [base.walk[0] * sc.speed, base.walk[1] * sc.speed],
+    run: [base.run[0] * sc.speed, base.run[1] * sc.speed],
+    aggressive: base.aggressive,
+    alwaysHostile: base.alwaysHostile,
+    damage: base.damage ? Math.round(base.damage * sc.damage) : 0,
+    slamDamage: base.slamDamage ? Math.round(base.slamDamage * sc.damage) : 0,
+    lungeDamage: base.lungeDamage ? Math.round(base.lungeDamage * sc.damage) : 0,
+    novaDamage: base.novaDamage ? Math.round(base.novaDamage * sc.damage) : 0,
+    range: base.range || 0,
+    slamRange: base.slamRange || 0,
+    lungeTrigger: base.lungeTrigger || 0,
+    lungeDist: base.lungeDist || 0,
+    lungeHalfW: base.lungeHalfW || 0.8,
+    novaRange: base.novaRange || 0,
+    cooldown: (base.cooldown || 1.0) * sc.cooldown,
+    windup: (base.windup || 0.35) * sc.windup,
+    slamWindup: base.slamWindup ? base.slamWindup * sc.windup : 0,
+    lungeWindup: base.lungeWindup ? base.lungeWindup * sc.windup : 0,
+    novaWindup: base.novaWindup ? base.novaWindup * sc.windup : 0,
+    specialCooldown: (base.specialCooldown || 5.0) * sc.cooldown,
+    rallyCooldown: (base.rallyCooldown || 10.0) * sc.cooldown,
+    knockResist: base.knockResist ?? 1,
+    poise: base.poise ?? 0,
+  };
+}
 
 const emoteMats = new Map();
 function emoteMat(text, bg) {
@@ -34,9 +88,17 @@ export class NPC {
     this.manager = manager;
     this.game = manager.game;
     this.type = type;
-    this.def = TYPES[type];
+    this.isRaid = isRaidType(type);
+    this.def = NPC_TYPES[type] || NPC_TYPES.citizen;
+    this.hardScaled = !!this.game?.settings?.hard;
+    this.stats = getNpcStats(type, this.hardScaled);
     this.rng = new RNG(seed * 7919 + this.id);
-    this.rig = createFish({ seed, archetype: type });
+
+    this.rig = this.isRaid
+      ? createRaidFish({ seed, archetype: type })
+      : createFish({ seed, archetype: type });
+    this.policeGear = (type === 'police' && this.hardScaled) ? attachHardPoliceGear(this.rig) : null;
+
     this.root = this.rig.root;
     this.pos = this.root.position;
     this.radius = this.rig.radius || 0.55;
@@ -45,18 +107,27 @@ export class NPC {
     this.vel = new THREE.Vector3();
     this.yaw = this.rng.float(0, Math.PI * 2);
     this.root.rotation.y = this.yaw;
-    this.maxHp = Math.round(this.rng.float(...this.def.hp));
+
+    this._hpRoll = this.rng.next();
+    this._walkRoll = this.rng.next();
+    this._runRoll = this.rng.next();
+    this.maxHp = Math.round(this.stats.hp[0] + (this.stats.hp[1] - this.stats.hp[0]) * this._hpRoll);
     this.hp = this.maxHp;
-    this.walkSpeed = this.rng.float(...this.def.walk);
-    this.runSpeed = this.rng.float(...this.def.run);
+    this.walkSpeed = this.stats.walk[0] + (this.stats.walk[1] - this.stats.walk[0]) * this._walkRoll;
+    this.runSpeed = this.stats.run[0] + (this.stats.run[1] - this.stats.run[0]) * this._runRoll;
+
     this.alive = true;
-    this.state = 'idle'; this.stateT = 0; this.stateDur = this.rng.float(0.5, 3);
+    this.state = this.isRaid ? 'chase' : 'idle';
+    this.stateT = 0;
+    this.stateDur = this.isRaid ? 0 : this.rng.float(0.5, 3);
     this.target = null;
     this.stuckT = 0;
     this.phase = this.rng.float(0, 6);
     this.flash = 0;
-    this.aggro = this.type === 'police';
+    this.aggro = this.type === 'police' || this.isRaid;
     this.attackCD = 0; this.windupT = 0;
+    this.specialCD = this.isRaid ? this.rng.float(1.2, 2.8) : 2.5;
+    this.rallyCD = this.type === 'elite' ? this.rng.float(2.0, 4.0) : 99;
     this.screamCD = 0;
     this.lastHitT = 99;
     this.lastHitBy = null;
@@ -68,6 +139,24 @@ export class NPC {
     this.removed = false;
     this.headLook = 0;
     this.countedDefeat = false;
+
+    // tactical & telegraph state
+    this.flankSign = (this.id % 2 === 0) ? 1 : -1;
+    this.flankFlipT = this.rng.float(2.2, 4.0);
+    this.poiseDmg = 0;
+    this.activeAttack = null;
+    this.lockedYaw = this.yaw;
+    this.lungeDir = { x: 0, z: 1 };
+    this.lungeActive = false;
+    this._strikeHitDone = false;
+
+    this.telegraph = (this.isRaid || type === 'police') ? createRaidTelegraph() : null;
+    if (this.telegraph) {
+      this.root.add(this.telegraph.root);
+      const origOwned = this.rig.ownedGeometries;
+      const tg = this.telegraph;
+      this.rig.ownedGeometries = () => [...(origOwned ? origOwned() : []), ...tg.ownedGeometries()];
+    }
 
     // emote bubble + health bar
     this.emote = new THREE.Sprite(emoteMat('!', '#ffffff'));
@@ -85,11 +174,52 @@ export class NPC {
     this.hbT = 0;
   }
 
+  /** Synchronize stats & hard-mode gear if `game.settings.hard` changes after spawn. */
+  syncDifficulty(hard = !!this.game?.settings?.hard) {
+    const h = !!hard;
+    if (h === this.hardScaled) return;
+    this.hardScaled = h;
+    const prevMax = Math.max(1, this.maxHp);
+    this.stats = getNpcStats(this.type, h);
+    this.maxHp = Math.round(this.stats.hp[0] + (this.stats.hp[1] - this.stats.hp[0]) * this._hpRoll);
+    if (this.alive) this.hp = Math.min(this.maxHp, Math.max(1, Math.round(this.hp * (this.maxHp / prevMax))));
+    this.walkSpeed = this.stats.walk[0] + (this.stats.walk[1] - this.stats.walk[0]) * this._walkRoll;
+    this.runSpeed = this.stats.run[0] + (this.stats.run[1] - this.stats.run[0]) * this._runRoll;
+    if (this.type === 'police' && h && !this.policeGear) {
+      this.policeGear = attachHardPoliceGear(this.rig);
+      this._lodParts = null; // refresh LOD mesh cache if already computed
+    }
+  }
+
+  /** Read-only snapshot of current active telegraph for HUD/accessibility/tests. */
+  getTelegraphState() {
+    if (!this.activeAttack || this.state !== 'windup') return null;
+    const progress = clamp(this.stateT / Math.max(0.05, this.stateDur), 0, 1);
+    return {
+      active: true,
+      kind: this.activeAttack.kind,
+      attack: this.activeAttack.name,
+      progress,
+      dangerPos: { x: this.pos.x, y: this.pos.y, z: this.pos.z },
+      dir: { x: this.lungeDir.x, z: this.lungeDir.z },
+      radius: this.activeAttack.radius || 0,
+      length: this.activeAttack.length || 0,
+      halfWidth: this.activeAttack.halfWidth || 0,
+    };
+  }
+
   setState(s, dur = 0) { this.state = s; this.stateT = 0; this.stateDur = dur; }
 
   showEmote(text, bg = '#ffffff', dur = 1.3) {
     this.emote.material = emoteMat(text, bg);
     this.emote.visible = true; this.emoteT = dur;
+  }
+
+  _clearTelegraph() {
+    this.telegraph?.hide();
+    this.rig.setTelegraph?.(false, 0);
+    this.activeAttack = null;
+    this.lungeActive = false;
   }
 
   /** React to violence seen at `pos`. */
@@ -117,22 +247,33 @@ export class NPC {
     this.lastHitT = 0;
     this.hbT = 3.5;
     this.lastHitBy = attack?.name;
-    this.vel.set(knock.x, 0, knock.z);
-    if (knock.y > 3.2) { this.vel.y = knock.y; this.airborne = true; }
+    const kr = this.stats.knockResist ?? 1;
+    this.vel.set(knock.x * kr, 0, knock.z * kr);
+    if (knock.y * kr > 3.2) { this.vel.y = knock.y * kr; this.airborne = true; }
     this.aggro = this.type !== 'citizen' ? true : this.aggro;
     if (this.hp <= 0) {
       this.hp = 0;
       this.die(knock, from);
       return { killed: true };
     }
-    this.setState('stagger', attack?.name === 'haymaker' ? 0.7 : 0.45);
-    this.rig.setExpression?.('hurt');
+
+    const poise = this.stats.poise || 0;
+    this.poiseDmg += damage;
+    const heavy = attack?.name === 'haymaker' || attack?.name === 'slam';
+    const breakPoise = poise <= 0 || heavy || this.airborne || this.poiseDmg >= poise;
+    if (breakPoise) {
+      this.poiseDmg = 0;
+      this._clearTelegraph();
+      this.setState('stagger', attack?.name === 'haymaker' ? (poise > 0 ? 0.5 : 0.7) : (poise > 0 ? 0.25 : 0.45));
+      this.rig.setExpression?.('hurt');
+    }
     if (this.rng.chance(0.7)) this.game.events.emit('npc:yelp', { npc: this });
     return { killed: false };
   }
 
   die(knock, from) {
     this.alive = false;
+    this._clearTelegraph();
     this.phys = this.pos.clone();
     this.setState('dead');
     this.airborne = true;
@@ -146,20 +287,228 @@ export class NPC {
     this.game.events.emit('npc:defeated', { npc: this, from });
   }
 
+  _startTelegraphAttack(spec, toP) {
+    this.activeAttack = spec;
+    this.lockedYaw = Math.atan2(toP.x, toP.z);
+    this.lungeDir.x = Math.sin(this.lockedYaw);
+    this.lungeDir.z = Math.cos(this.lockedYaw);
+    this.lungeActive = false;
+    this._strikeHitDone = false;
+
+    const pal = TELEGRAPH_COLORS[this.type] || TELEGRAPH_COLORS.police;
+    if (this.telegraph && spec.showTelegraph !== false) {
+      const invScale = 1 / Math.max(0.1, this.root.scale.x || 1);
+      this.telegraph.root.scale.setScalar(invScale);
+      this.telegraph.show({
+        kind: spec.kind,
+        radius: spec.radius || 2.2,
+        length: spec.length || 4.0,
+        halfWidth: spec.halfWidth || 0.8,
+        color: pal.main,
+        accentColor: pal.accent,
+        darkColor: pal.dark,
+      });
+    }
+    if (spec.emote) this.showEmote(spec.emote, spec.emoteBg || '#fff2a8', Math.max(0.7, spec.windup));
+    this.rig.setExpression?.('angry');
+    this.rig.setTelegraph?.(true, 0, spec.pose);
+    this.setState('windup', spec.windup);
+    this.game.events.emit('npc:telegraph', {
+      npc: this,
+      kind: spec.kind,
+      attack: spec.name,
+      duration: spec.windup,
+      range: spec.radius || spec.length || this.stats.range,
+      pos: this.pos,
+      dir: this.lungeDir,
+    });
+  }
+
+  _tryEliteRally() {
+    const list = this.manager?.list;
+    if (!list) return;
+    let rallied = 0;
+    for (let i = 0; i < list.length; i++) {
+      const other = list[i];
+      if (!other || other === this || !other.alive || other.type === 'citizen') continue;
+      const d = Math.hypot(other.pos.x - this.pos.x, other.pos.z - this.pos.z);
+      if (d <= 13) {
+        other.aggro = true;
+        other.attackCD = Math.max(0, other.attackCD - 0.45);
+        rallied++;
+      }
+    }
+    this.rallyCD = this.stats.rallyCooldown;
+    if (rallied > 0) {
+      this.showEmote('RALLY!', '#ffd6ef', 1.2);
+      this.game.events.emit('npc:rally', { npc: this, allies: rallied });
+    }
+  }
+
+  _pickChaseAttack(dP, toP) {
+    const st = this.stats;
+    if (this.type === 'tank') {
+      if (dP < st.slamRange * 0.90 && this.specialCD <= 0) {
+        this._startTelegraphAttack({
+          name: 'tank_slam', kind: 'ring', pose: 'slam',
+          radius: st.slamRange, damage: st.slamDamage, windup: st.slamWindup,
+          strikeDur: 0.40, emote: 'SLAM!', emoteBg: '#ffe2a8',
+        }, toP);
+        return true;
+      }
+      if (dP < st.range) {
+        this._startTelegraphAttack({
+          name: 'tank_smash', kind: 'arc', pose: 'cleave',
+          radius: st.range + 0.35, damage: st.damage, windup: st.windup,
+          strikeDur: 0.34, emote: 'SMASH!', emoteBg: '#ffe2a8',
+        }, toP);
+        return true;
+      }
+    } else if (this.type === 'flanker') {
+      if (dP >= 2.1 && dP <= st.lungeTrigger && this.specialCD <= 0) {
+        this._startTelegraphAttack({
+          name: 'flanker_lunge', kind: 'lane', pose: 'lunge',
+          length: st.lungeDist, halfWidth: st.lungeHalfW,
+          damage: st.lungeDamage, windup: st.lungeWindup,
+          strikeDur: 0.36, emote: 'DASH!', emoteBg: '#ccfbf1',
+        }, toP);
+        return true;
+      }
+      if (dP < st.range) {
+        this._startTelegraphAttack({
+          name: 'flanker_slash', kind: 'arc', pose: 'cleave',
+          radius: st.range + 0.30, damage: st.damage, windup: st.windup,
+          strikeDur: 0.28, emote: 'SLASH!', emoteBg: '#ccfbf1',
+        }, toP);
+        return true;
+      }
+    } else if (this.type === 'elite') {
+      if (dP < st.novaRange * 0.88 && this.specialCD <= 0) {
+        this._startTelegraphAttack({
+          name: 'elite_nova', kind: 'ring', pose: 'slam',
+          radius: st.novaRange, damage: st.novaDamage, windup: st.novaWindup,
+          strikeDur: 0.38, emote: 'NOVA!', emoteBg: '#ffd6ef',
+        }, toP);
+        return true;
+      }
+      if (dP < st.range) {
+        this._startTelegraphAttack({
+          name: 'elite_cleave', kind: 'arc', pose: 'cleave',
+          radius: st.range + 0.35, damage: st.damage, windup: st.windup,
+          strikeDur: 0.32, emote: 'STRIKE!', emoteBg: '#ffd6ef',
+        }, toP);
+        return true;
+      }
+    } else if (this.type === 'police') {
+      if (this.hardScaled && dP >= 2.1 && dP <= 4.2 && this.specialCD <= 0) {
+        this._startTelegraphAttack({
+          name: 'police_lunge', kind: 'lane', pose: 'lunge',
+          length: 3.8, halfWidth: 0.72,
+          damage: Math.round(st.damage * 1.25), windup: 0.42,
+          strikeDur: 0.34, emote: 'HALT!', emoteBg: '#dbeafe',
+        }, toP);
+        return true;
+      }
+      if (dP < st.range) {
+        if (this.hardScaled) {
+          this._startTelegraphAttack({
+            name: 'police_baton', kind: 'arc', pose: 'cleave',
+            radius: st.range + 0.30, damage: st.damage, windup: st.windup,
+            strikeDur: 0.30,
+          }, toP);
+        } else {
+          this.activeAttack = null;
+          this.setState('windup', st.windup);
+          this.rig.setExpression?.('angry');
+        }
+        return true;
+      }
+    } else if (dP < st.range) {
+      this.activeAttack = null;
+      this.setState('windup', st.windup);
+      this.rig.setExpression?.('angry');
+      return true;
+    }
+    return false;
+  }
+
+  _computeChaseMove(world, player, toP, dP) {
+    const rx = toP.x / (dP || 1), rz = toP.z / (dP || 1);
+    const tx = -rz * this.flankSign, tz = rx * this.flankSign;
+
+    if (this.type === 'flanker') {
+      if (dP > 2.4 && dP < 11.5) {
+        const pFwdX = Math.sin(player.yaw || 0), pFwdZ = Math.cos(player.yaw || 0);
+        const facingFlanker = -(rx * pFwdX + rz * pFwdZ);
+        const tWeight = facingFlanker > 0.45 ? 0.80 : 0.56;
+        const rWeight = 0.52;
+        const bx = rx * rWeight + tx * tWeight, bz = rz * rWeight + tz * tWeight;
+        const bl = Math.hypot(bx, bz) || 1;
+        return { dir: this._steer(world, bx / bl, bz / bl), speed: this.runSpeed };
+      }
+      if (dP > this.stats.range * 0.85) return { dir: this._steer(world, rx, rz), speed: this.runSpeed };
+      return { dir: null, speed: 0 };
+    }
+
+    if (this.type === 'elite') {
+      if (this.attackCD > 0.25 && dP < 4.8) {
+        const bx = tx * 0.85 + rx * (dP > 3.2 ? 0.3 : -0.15);
+        const bz = tz * 0.85 + rz * (dP > 3.2 ? 0.3 : -0.15);
+        const bl = Math.hypot(bx, bz) || 1;
+        return { dir: this._steer(world, bx / bl, bz / bl), speed: this.runSpeed * 0.64 };
+      }
+      if (dP > this.stats.range * 0.85) return { dir: this._steer(world, rx, rz), speed: this.runSpeed };
+      return { dir: null, speed: 0 };
+    }
+
+    if (this.type === 'police' && this.hardScaled && dP > 2.3 && dP < 9.5) {
+      // Fan police officers into surround slots instead of stacking onto one line
+      const slotAng = ((this.id % 4) - 1.5) * 0.42;
+      const c = Math.cos(slotAng), s = Math.sin(slotAng);
+      const fx = rx * c - rz * s, fz = rx * s + rz * c;
+      return { dir: this._steer(world, fx, fz), speed: this.runSpeed };
+    }
+
+    if (dP > this.stats.range * 0.85) return { dir: this._steer(world, rx, rz), speed: this.runSpeed };
+    return { dir: null, speed: 0 };
+  }
+
   update(dt, ctx) {
     const { player, world } = ctx;
+    const hard = !!this.game?.settings?.hard;
+    if (hard !== this.hardScaled) this.syncDifficulty(hard);
+
     this.stateT += dt;
-    this.screamCD -= dt; this.attackCD -= dt; this.lastHitT += dt;
+    this.screamCD -= dt;
+    this.attackCD = Math.max(0, this.attackCD - dt);
+    this.specialCD = Math.max(0, this.specialCD - dt);
+    this.rallyCD = Math.max(0, this.rallyCD - dt);
+    this.lastHitT += dt;
     this.flash = Math.max(0, this.flash - dt * 5);
     this.rig.setFlash?.(this.flash);
+    if (this.policeGear) this.policeGear.setSiren(this.aggro || this.state === 'windup' || this.state === 'strike', this.game.time);
 
     if (!this.alive) { this._updateDead(dt, world); this.rig.update?.(dt, this.game.time); return; }
+
+    this.flankFlipT -= dt;
+    if (this.flankFlipT <= 0) {
+      this.flankSign = -this.flankSign;
+      this.flankFlipT = this.rng.float(2.4, 4.4);
+    }
 
     const toP = this._toP || (this._toP = { x: 0, z: 0 }); // scratch objects: no per-frame allocation (CR-012)
     toP.x = player.pos.x - this.pos.x; toP.z = player.pos.z - this.pos.z;
     const dP = Math.hypot(toP.x, toP.z);
     let desiredSpeed = 0, faceYaw = null, moveDir = null;
     const heat = this.game.rules.heatLevel;
+
+    // Raid types are ALWAYS hostile & chasing the player regardless of heat or distance
+    if (this.isRaid) {
+      this.aggro = true;
+      if (player.alive && (this.state === 'idle' || this.state === 'wander' || this.state === 'notice')) {
+        this.setState('chase');
+      }
+    }
 
     // ---------------- decide ----------------
     switch (this.state) {
@@ -192,27 +541,94 @@ export class NPC {
       }
       case 'chase': {
         if (!player.alive) { this.setState('idle', 2); break; }
-        if (dP > 34 && this.type === 'tough') { this.aggro = false; this.setState('idle', 2); this.rig.setExpression?.('normal'); break; }
-        if (this.type === 'police' && heat === 0 && this.stateT > 4) { this.aggro = false; this.setState('idle', 2); this.rig.setExpression?.('normal'); break; }
+        if (!this.isRaid) {
+          if (dP > 34 && this.type === 'tough') { this.aggro = false; this.setState('idle', 2); this.rig.setExpression?.('normal'); break; }
+          if (this.type === 'police' && heat === 0 && this.stateT > 4) { this.aggro = false; this.setState('idle', 2); this.rig.setExpression?.('normal'); break; }
+        }
+        if (this.type === 'elite' && this.rallyCD <= 0 && dP < 20) this._tryEliteRally();
         faceYaw = Math.atan2(toP.x, toP.z);
-        if (dP > this.def.range * 0.85) { moveDir = this._steer(world, toP.x / dP, toP.z / dP); desiredSpeed = this.runSpeed; }
-        if (dP < this.def.range && this.attackCD <= 0) { this.setState('windup', this.def.windup); this.rig.setExpression?.('angry'); }
+        const mv = this._computeChaseMove(world, player, toP, dP);
+        moveDir = mv.dir; desiredSpeed = mv.speed;
+        if (this.attackCD <= 0) this._pickChaseAttack(dP, toP);
         break;
       }
       case 'windup': {
-        faceYaw = Math.atan2(toP.x, toP.z);
+        const atk = this.activeAttack;
+        const progress = clamp(this.stateT / Math.max(0.05, this.stateDur), 0, 1);
+        if (atk) {
+          // Track early in windup, then lock direction so the player can cleanly sidestep
+          if (progress < 0.28 && atk.kind !== 'ring') {
+            this.lockedYaw = Math.atan2(toP.x, toP.z);
+            this.lungeDir.x = Math.sin(this.lockedYaw);
+            this.lungeDir.z = Math.cos(this.lockedYaw);
+          }
+          faceYaw = this.lockedYaw;
+          this.telegraph?.update(progress, dt);
+          this.rig.setTelegraph?.(true, progress, atk.pose);
+        } else {
+          faceYaw = Math.atan2(toP.x, toP.z);
+        }
+
         if (this.stateT >= this.stateDur) {
-          this.setState('strike', 0.3);
-          this.game.events.emit('npc:strike', { npc: this });
-          // resolve the hit now: in range + roughly in front
-          const ang = Math.abs(wrapAngle(Math.atan2(toP.x, toP.z) - this.yaw)); // CR-003: yaw is unbounded
-          if (dP < this.def.range + 0.45 && ang < 1.1 && player.alive) player.takeDamage(this.def.damage, this.pos);
-          this.attackCD = this.def.cooldown;
+          this.telegraph?.hide();
+          this.rig.setTelegraph?.(false, 0);
+          this._strikeHitDone = false;
+          this.setState('strike', atk?.strikeDur || 0.3);
+          this.game.events.emit('npc:strike', { npc: this, attack: atk });
+
+          if (!atk) {
+            const ang = Math.abs(wrapAngle(Math.atan2(toP.x, toP.z) - this.yaw)); // CR-003: yaw is unbounded
+            if (dP < this.stats.range + 0.45 && ang < 1.1 && player.alive) player.takeDamage(this.stats.damage, this.pos);
+          } else if (atk.kind === 'ring') {
+            this.specialCD = this.stats.specialCooldown;
+            const playerGround = world.heightAt(player.pos.x, player.pos.z);
+            const playerAir = player.pos.y - playerGround;
+            let hit = false;
+            if (dP <= atk.radius + 0.35 && playerAir < 0.75 && player.alive) {
+              hit = player.takeDamage(atk.damage, this.pos);
+            }
+            this.game.fx?.shockwave?.(this.pos, atk.radius);
+            this.game.fx?.dust?.(this.pos, 14, 0xf1dfb0, 3.2);
+            this.game.events.emit('npc:attack_impact', { npc: this, kind: 'ring', attack: atk.name, pos: this.pos, radius: atk.radius, hit });
+          } else if (atk.kind === 'arc') {
+            const ang = Math.abs(wrapAngle(Math.atan2(toP.x, toP.z) - this.lockedYaw));
+            const dy = Math.abs(player.pos.y - this.pos.y);
+            let hit = false;
+            if (dP <= atk.radius + 0.35 && ang < 1.15 && dy < 1.8 && player.alive) {
+              hit = player.takeDamage(atk.damage, this.pos);
+            }
+            this.game.events.emit('npc:attack_impact', { npc: this, kind: 'arc', attack: atk.name, pos: this.pos, radius: atk.radius, hit });
+          } else if (atk.kind === 'lane') {
+            this.specialCD = this.stats.specialCooldown;
+            this.lungeActive = true;
+          }
+          this.attackCD = this.stats.cooldown;
         }
         break;
       }
       case 'strike': {
-        if (this.stateT >= this.stateDur) this.setState('chase');
+        const atk = this.activeAttack;
+        if (this.lungeActive && atk?.kind === 'lane') {
+          faceYaw = this.lockedYaw;
+          if (this.stateT < 0.24) {
+            moveDir = this.lungeDir;
+            desiredSpeed = (atk.length / 0.24) * 0.92;
+          }
+          if (!this._strikeHitDone && player.alive) {
+            const hitR = Math.max(this.radius + 0.65, atk.halfWidth + 0.35);
+            const dy = Math.abs(player.pos.y - this.pos.y);
+            if (dP <= hitR && dy < 1.7) {
+              this._strikeHitDone = true;
+              const hit = player.takeDamage(atk.damage, this.pos);
+              this.game.events.emit('npc:attack_impact', { npc: this, kind: 'lane', attack: atk.name, pos: this.pos, radius: hitR, hit });
+            }
+          }
+        }
+        if (this.stateT >= this.stateDur) {
+          this.lungeActive = false;
+          this.activeAttack = null;
+          this.setState('chase');
+        }
         break;
       }
       case 'stagger': {
@@ -226,8 +642,8 @@ export class NPC {
     }
 
     // aggressive NPCs that are aggro chase; citizens notice Patrick
-    if (this.aggro && this.def.aggressive && ['idle', 'wander', 'notice'].includes(this.state)) this.setState('chase');
-    if (this.type === 'citizen' && ['idle', 'wander'].includes(this.state) && player.alive) {
+    if (this.aggro && this.def.aggressive && (this.state === 'idle' || this.state === 'wander' || this.state === 'notice') && player.alive) this.setState('chase');
+    if (this.type === 'citizen' && (this.state === 'idle' || this.state === 'wander') && player.alive) {
       const close = dP < (player.devil ? 11 : 5.5);
       if (close) {
         if (heat >= 2 || player.devil) this.alarm(player.pos, 0.8);
@@ -241,7 +657,7 @@ export class NPC {
     }
 
     // ---------------- move ----------------
-    const accel = this.airborne ? 2 : 14;
+    const accel = this.airborne ? 2 : (this.lungeActive ? 34 : 14);
     const tvx = moveDir ? moveDir.x * desiredSpeed : 0, tvz = moveDir ? moveDir.z * desiredSpeed : 0;
     if (this.state !== 'stagger' || this.stateT > 0.25) {
       this.vel.x += (tvx - this.vel.x) * Math.min(1, accel * dt);
@@ -255,12 +671,16 @@ export class NPC {
     const speed = moved / Math.max(dt, 1e-4);
     if (moveDir && desiredSpeed > 0.5 && speed < desiredSpeed * 0.25) {
       this.stuckT += dt;
-      if (this.stuckT > 0.8) { this.stuckT = 0; if (this.state === 'wander') this.setState('idle', 0.4); else this.fleeBias = this.rng.sign(); }
+      if (this.stuckT > 0.8) {
+        this.stuckT = 0;
+        if (this.state === 'wander') this.setState('idle', 0.4);
+        else { this.fleeBias = this.rng.sign(); this.flankSign = -this.flankSign; }
+      }
     } else this.stuckT = 0;
     void contact;
 
     // facing
-    if (faceYaw !== null) this.yaw = dampAngle(this.yaw, faceYaw, 10, dt);
+    if (faceYaw !== null) this.yaw = dampAngle(this.yaw, faceYaw, this.state === 'windup' ? 14 : 10, dt);
     else if (speed > 0.4) this.yaw = dampAngle(this.yaw, Math.atan2(this.vel.x, this.vel.z), 8, dt);
     this.root.rotation.set(0, this.yaw, 0);
 
@@ -350,15 +770,39 @@ export class NPC {
     const s = Math.sin(this.phase), c = Math.cos(this.phase);
     const walkAmp = clamp(speed / 2.2, 0, 1) * (run ? 0.85 : 0.55);
     p.legL.rotation.set(s * walkAmp, 0, 0); p.legR.rotation.set(-s * walkAmp, 0, 0);
-    p.hips.position.y = (p.hips.userData.baseY ??= p.hips.position.y) + Math.abs(c) * walkAmp * 0.08;
+    const baseHipY = (p.hips.userData.baseY ??= p.hips.position.y);
+    let hipDrop = 0;
     let aLx = -s * walkAmp * 0.9, aRx = s * walkAmp * 0.9, aLz = 0.08, aRz = -0.08;
     let torsoX = run ? 0.18 : 0.03, torsoY = 0;
     const scared = this.state === 'flee';
     if (scared) { aLz = 2.5 + Math.sin(this.phase * 2.1) * 0.35; aRz = -2.5 - Math.cos(this.phase * 2.3) * 0.35; aLx = 0; aRx = 0; torsoX = 0.05; }
-    if (this.state === 'windup') { aRx = -2.4; aRz = -0.3; torsoY = 0.45; torsoX = -0.1; }
-    if (this.state === 'strike') { aRx = -1.55; aRz = 0.1; torsoY = -0.5; torsoX = 0.25; }
+    if (this.state === 'windup') {
+      const pose = this.activeAttack?.pose;
+      if (pose === 'slam') {
+        aLx = -2.65; aRx = -2.65; aLz = 0.28; aRz = -0.28; torsoX = -0.30; hipDrop = -0.06;
+      } else if (pose === 'lunge') {
+        aLx = 1.15; aRx = 1.15; aLz = 0.42; aRz = -0.42; torsoX = 0.48; hipDrop = -0.14;
+      } else if (pose === 'cleave') {
+        aRx = -1.25; aRz = -1.15; aLx = 0.35; aLz = 0.40; torsoY = 0.78; torsoX = -0.12;
+      } else {
+        aRx = -2.4; aRz = -0.3; torsoY = 0.45; torsoX = -0.1;
+      }
+    }
+    if (this.state === 'strike') {
+      const pose = this.activeAttack?.pose;
+      if (pose === 'slam') {
+        aLx = 0.65; aRx = 0.65; aLz = 0.15; aRz = -0.15; torsoX = 0.52;
+      } else if (pose === 'lunge') {
+        aLx = -1.45; aRx = -1.45; aLz = 0.18; aRz = -0.18; torsoX = 0.38;
+      } else if (pose === 'cleave') {
+        aRx = -1.45; aRz = 0.45; aLx = 0.25; torsoY = -0.82; torsoX = 0.28;
+      } else {
+        aRx = -1.55; aRz = 0.1; torsoY = -0.5; torsoX = 0.25;
+      }
+    }
     if (this.state === 'stagger') { torsoX = -0.45; aLz = 1.0; aRz = -1.0; aLx = -0.4; aRx = -0.4; }
     if (this.state === 'notice') { aLx = -0.2; aRx = -0.2; aLz = 0.35; aRz = -0.35; }
+    p.hips.position.y = baseHipY + Math.abs(c) * walkAmp * 0.08 + hipDrop;
     const k = 1 - Math.exp(-14 * dt);
     p.armL.rotation.x += (aLx - p.armL.rotation.x) * k; p.armR.rotation.x += (aRx - p.armR.rotation.x) * k;
     p.armL.rotation.z += (aLz - p.armL.rotation.z) * k; p.armR.rotation.z += (aRz - p.armR.rotation.z) * k;
@@ -382,6 +826,7 @@ export class NPC {
   }
 
   dispose() {
+    this.telegraph?.dispose?.();
     this.root.parent?.remove(this.root);
     this.rig.dispose?.();
   }

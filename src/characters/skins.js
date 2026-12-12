@@ -10,6 +10,10 @@ export const SKINS = Object.freeze([
   Object.freeze({ id: 'pink', name: 'Pink Jelly' }),
   Object.freeze({ id: 'tide', name: 'Tide Reef' }),
   Object.freeze({ id: 'gold', name: 'Gold Champ' }),
+  Object.freeze({ id: 'star', name: 'Rose Knight' }),
+  Object.freeze({ id: 'crab', name: 'Baron Brine' }),
+  Object.freeze({ id: 'sponge', name: 'Kelp Scout' }),
+  Object.freeze({ id: 'squirrel', name: 'Orbit Acorn' }),
 ]);
 
 export const SKIN_CONFIGS = Object.freeze({
@@ -100,6 +104,110 @@ export const SKIN_CONFIGS = Object.freeze({
     cheek: 0xffd25a,
     jellyTail: 0xffe07d,
     crestColor: 0xffd53d,
+  }),
+  star: Object.freeze({
+    id: 'star',
+    name: 'Rose Knight',
+    swatch: '#f786b4',
+    silhouette: 'starKnight',
+    hasMask: false,
+    crest: null,
+    body: 0xf786b4,
+    devilBody: 0xd91c48,
+    mask: 0x182b59,
+    devilMask: 0x220714,
+    trim: 0xffe9a8,
+    brow: 0x5c1a42,
+    glove: 0x1f366e,
+    boot: 0x1a2e61,
+    speckles: 0xffc7df,
+    outline: 0x231036,
+    gill: 0xe84a8a,
+    devilGill: 0x990b22,
+    cheek: 0xff629e,
+    jellyTail: 0xffb3d6,
+    crestColor: 0xffe9a8,
+    fur: 0xf786b4,
+    devilFur: 0xd91c48,
+    dome: 0xa6f2ff,
+  }),
+  crab: Object.freeze({
+    id: 'crab',
+    name: 'Baron Brine',
+    swatch: '#8266d9',
+    silhouette: 'crab',
+    hasMask: false,
+    crest: null,
+    body: 0x8266d9,
+    devilBody: 0xff1c24,
+    mask: 0x155e4f,
+    devilMask: 0x240610,
+    trim: 0xf5c43d,
+    brow: 0x2b0f18,
+    glove: 0x8266d9,
+    boot: 0x2a1a28,
+    speckles: 0xf07a68,
+    outline: 0x2e0f1c,
+    gill: 0x8266d9,
+    devilGill: 0x990b22,
+    cheek: 0xf57369,
+    jellyTail: 0x8266d9,
+    crestColor: 0xf5c43d,
+    fur: 0x8266d9,
+    devilFur: 0xff1c24,
+    dome: 0xa6f2ff,
+  }),
+  sponge: Object.freeze({
+    id: 'sponge',
+    name: 'Kelp Scout',
+    swatch: '#67d6ac',
+    silhouette: 'sponge',
+    hasMask: false,
+    crest: null,
+    body: 0x67d6ac,
+    devilBody: 0xd92a1c,
+    mask: 0x167a8a,
+    devilMask: 0x1c0816,
+    trim: 0xdba43b,
+    brow: 0x6b3b0e,
+    glove: 0x167a8a,
+    boot: 0xc98e2c,
+    speckles: 0xb5681a,
+    outline: 0x2e1c0e,
+    gill: 0x67d6ac,
+    devilGill: 0x990b22,
+    cheek: 0xf57c58,
+    jellyTail: 0x67d6ac,
+    crestColor: 0xdba43b,
+    fur: 0x67d6ac,
+    devilFur: 0xd92a1c,
+    dome: 0x8ff2ff,
+  }),
+  squirrel: Object.freeze({
+    id: 'squirrel',
+    name: 'Orbit Acorn',
+    swatch: '#2252b5',
+    silhouette: 'squirrel',
+    hasMask: false,
+    crest: null,
+    body: 0xff7749,
+    devilBody: 0xe03248,
+    mask: 0x2252b5,
+    devilMask: 0x1e0614,
+    trim: 0x2be0d8,
+    brow: 0x5c230e,
+    glove: 0x2252b5,
+    boot: 0x2252b5,
+    speckles: 0xd5e4f5,
+    outline: 0x172447,
+    gill: 0xc45d2c,
+    devilGill: 0x990b22,
+    cheek: 0xff9d78,
+    jellyTail: 0xc45d2c,
+    crestColor: 0xffb533,
+    fur: 0xc45d2c,
+    devilFur: 0xd9182e,
+    dome: 0x9ef0ff,
   }),
 });
 
@@ -234,45 +342,188 @@ export function getSkinTrunksTexture(id) {
     });
   }
 
-  // gold: Championship obsidian trunks with gold chevrons & ruby-plated gold belt
-  return makeTrunksCanvas('gold', (g, w, h) => {
-    g.fillStyle = '#1c162b';
-    g.fillRect(0, 0, w, h);
-    for (let x = 0; x < w; x += 8) {
-      g.fillStyle = 'rgba(255,220,100,0.05)';
-      g.fillRect(x, 0, 3, h);
-    }
-    // Bold championship chevrons along the hem
-    for (const [col, height, inset] of [
-      ['#f7c531', 96, 0],
-      ['#ffe885', 56, 0],
-      ['#c81e3a', 28, 0],
-    ]) {
-      g.fillStyle = col;
-      g.beginPath();
-      g.moveTo(0, h);
-      for (let x = 0; x <= w; x += 64) {
-        g.lineTo(x + 32, h - height + inset);
-        g.lineTo(x + 64, h - height * 0.35 + inset);
+  if (skinId === 'gold') {
+    // gold: Championship obsidian trunks with gold chevrons & ruby-plated gold belt
+    return makeTrunksCanvas('gold', (g, w, h) => {
+      g.fillStyle = '#1c162b';
+      g.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 8) {
+        g.fillStyle = 'rgba(255,220,100,0.05)';
+        g.fillRect(x, 0, 3, h);
       }
-      g.lineTo(w, h);
-      g.closePath();
-      g.fill();
+      // Bold championship chevrons along the hem
+      for (const [col, height, inset] of [
+        ['#f7c531', 96, 0],
+        ['#ffe885', 56, 0],
+        ['#c81e3a', 28, 0],
+      ]) {
+        g.fillStyle = col;
+        g.beginPath();
+        g.moveTo(0, h);
+        for (let x = 0; x <= w; x += 64) {
+          g.lineTo(x + 32, h - height + inset);
+          g.lineTo(x + 64, h - height * 0.35 + inset);
+        }
+        g.lineTo(w, h);
+        g.closePath();
+        g.fill();
+      }
+      // Gold championship belt waistband + ruby center emblem plates
+      g.fillStyle = '#f5bd25';
+      g.fillRect(0, 0, w, 44);
+      g.fillStyle = '#fff3b0';
+      g.fillRect(0, 44, w, 6);
+      g.fillStyle = '#b87d0b';
+      g.fillRect(0, 6, w, 4);
+      g.fillRect(0, 34, w, 4);
+      for (let x = 14; x < w; x += 64) {
+        g.fillStyle = '#d92042';
+        g.fillRect(x, 12, 34, 20);
+        g.strokeStyle = '#fff3b0';
+        g.lineWidth = 2;
+        g.strokeRect(x, 12, 34, 20);
+      }
+    });
+  }
+
+  if (skinId === 'star') {
+    // Rose Knight: midnight navy armored tassets with quilted seams, celestial stars & pale-gold trim
+    return makeTrunksCanvas('star', (g, w, h) => {
+      g.fillStyle = '#14244d';
+      g.fillRect(0, 0, w, h);
+      // Segmented knight tasset plates
+      for (let x = 0; x < w; x += 64) {
+        g.fillStyle = '#1d346b';
+        g.fillRect(x + 4, 48, 56, h - 68);
+        g.strokeStyle = '#ffe9a8';
+        g.lineWidth = 3;
+        g.strokeRect(x + 6, 50, 52, h - 72);
+        // Four-point celestial star motif centered on each tasset panel
+        const cx = x + 32, cy = 128;
+        g.fillStyle = '#ffd97d';
+        g.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          const r = i % 2 === 0 ? 18 : 6;
+          const px = cx + Math.cos(a) * r;
+          const py = cy + Math.sin(a) * r;
+          if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+        }
+        g.closePath();
+        g.fill();
+        // Corner rivets
+        g.fillStyle = '#d9e7ff';
+        for (const [rx, ry] of [[x + 12, 58], [x + 52, 58], [x + 12, h - 30], [x + 52, h - 30]]) {
+          g.beginPath(); g.arc(rx, ry, 3, 0, Math.PI * 2); g.fill();
+        }
+      }
+      // Pale-gold knight belt + rose emblem buckles
+      g.fillStyle = '#ffe9a8';
+      g.fillRect(0, 0, w, 40);
+      g.fillStyle = '#9aaed9';
+      g.fillRect(0, 40, w, 6);
+      g.fillStyle = '#f786b4';
+      for (let x = 18; x < w; x += 64) g.fillRect(x, 10, 28, 20);
+      // Hem border
+      g.fillStyle = '#ffe9a8';
+      g.fillRect(0, h - 14, w, 14);
+    });
+  }
+
+  if (skinId === 'crab') {
+    // Baron Brine: emerald velvet pinstripe breeches with burgundy sash & gilded coin belt
+    return makeTrunksCanvas('crab', (g, w, h) => {
+      g.fillStyle = '#114d40';
+      g.fillRect(0, 0, w, h);
+      // Fine gold-green aristocrat pinstripes
+      for (let x = 0; x < w; x += 16) {
+        g.fillStyle = x % 32 === 0 ? 'rgba(245,196,61,0.28)' : 'rgba(255,255,255,0.06)';
+        g.fillRect(x, 44, 3, h - 44);
+      }
+      // Scalloped burgundy & gold hem trim
+      g.fillStyle = '#5e142d';
+      g.fillRect(0, h - 46, w, 46);
+      g.fillStyle = '#f5c43d';
+      g.fillRect(0, h - 50, w, 6);
+      for (let x = 16; x < w; x += 32) {
+        g.beginPath(); g.arc(x, h - 22, 7, 0, Math.PI * 2); g.fill();
+      }
+      // Burgundy silk cummerbund + gilded coin medallions
+      g.fillStyle = '#6e1634';
+      g.fillRect(0, 0, w, 42);
+      g.fillStyle = '#f5c43d';
+      g.fillRect(0, 38, w, 6);
+      for (let x = 24; x < w; x += 48) {
+        g.beginPath(); g.arc(x, 19, 11, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#b57b12';
+        g.beginPath(); g.arc(x, 19, 6, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f5c43d';
+      }
+    });
+  }
+
+  if (skinId === 'sponge') {
+    // Kelp Scout: deep oceanic teal neoprene shorts with coral safety stripes & brass weight belt
+    return makeTrunksCanvas('sponge', (g, w, h) => {
+      g.fillStyle = '#146978';
+      g.fillRect(0, 0, w, h);
+      // Neoprene seam ribs
+      for (let x = 0; x < w; x += 32) {
+        g.fillStyle = 'rgba(143,242,255,0.10)';
+        g.fillRect(x, 46, 4, h - 46);
+      }
+      // Coral-orange & cream diver visibility stripes near hem
+      g.fillStyle = '#ef5b3c';
+      g.fillRect(0, h - 56, w, 24);
+      g.fillStyle = '#fff0d1';
+      g.fillRect(0, h - 32, w, 10);
+      g.fillStyle = '#0e4c59';
+      g.fillRect(0, h - 22, w, 22);
+      // Heavy canvas belt + riveted brass diving weight pockets
+      g.fillStyle = '#332820';
+      g.fillRect(0, 0, w, 46);
+      g.fillStyle = '#dba43b';
+      g.fillRect(0, 42, w, 6);
+      for (let x = 10; x < w; x += 64) {
+        g.fillStyle = '#dba43b';
+        g.fillRect(x, 8, 42, 28);
+        g.fillStyle = '#8c5c12';
+        g.fillRect(x + 4, 12, 34, 20);
+        g.fillStyle = '#ffe599';
+        g.beginPath(); g.arc(x + 12, 22, 3.5, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(x + 30, 22, 3.5, 0, Math.PI * 2); g.fill();
+      }
+    });
+  }
+
+  // squirrel: Orbit Acorn cobalt & pearl-white segmented space-diver utility belt/shorts
+  return makeTrunksCanvas('squirrel', (g, w, h) => {
+    g.fillStyle = '#1f49a3';
+    g.fillRect(0, 0, w, h);
+    // Pearl ceramic armor panels with cyan telemetry piping
+    for (let x = 0; x < w; x += 64) {
+      g.fillStyle = '#e8f1fa';
+      g.fillRect(x + 8, 54, 48, h - 86);
+      g.strokeStyle = '#2be0d8';
+      g.lineWidth = 4;
+      g.strokeRect(x + 8, 54, 48, h - 86);
+      // Diagonal accent slash
+      g.fillStyle = '#ffb533';
+      g.fillRect(x + 16, h - 60, 32, 12);
     }
-    // Gold championship belt waistband + ruby center emblem plates
-    g.fillStyle = '#f5bd25';
-    g.fillRect(0, 0, w, 44);
-    g.fillStyle = '#fff3b0';
-    g.fillRect(0, 44, w, 6);
-    g.fillStyle = '#b87d0b';
-    g.fillRect(0, 6, w, 4);
-    g.fillRect(0, 34, w, 4);
+    // High-tech silver-white utility belt with cyan & amber clasps
+    g.fillStyle = '#cfdceb';
+    g.fillRect(0, 0, w, 42);
+    g.fillStyle = '#2be0d8';
+    g.fillRect(0, 40, w, 6);
     for (let x = 14; x < w; x += 64) {
-      g.fillStyle = '#d92042';
-      g.fillRect(x, 12, 34, 20);
-      g.strokeStyle = '#fff3b0';
-      g.lineWidth = 2;
-      g.strokeRect(x, 12, 34, 20);
+      g.fillStyle = '#18367a';
+      g.fillRect(x, 8, 36, 26);
+      g.fillStyle = '#ffb533';
+      g.fillRect(x + 6, 14, 24, 14);
     }
+    // Cobalt cuff hem
+    g.fillStyle = '#2be0d8';
+    g.fillRect(0, h - 14, w, 14);
   });
 }

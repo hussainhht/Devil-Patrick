@@ -4,7 +4,8 @@ npm.cmd run build -- --base=./ --outDir=dist/itch
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = (Resolve-Path 'dist/itch').Path
-$zip = Join-Path (Resolve-Path 'dist').Path 'coral-row-rumble.zip'
+New-Item -ItemType Directory -Path 'artifacts' -Force | Out-Null
+$zip = Join-Path (Resolve-Path 'artifacts').Path 'devil-patrick.zip'
 $names = @('index.html','licenses/Project-MIT.txt')
 $names += git ls-files public/audio public/licenses | ForEach-Object { $_.Substring(7) }
 $files = Get-ChildItem -LiteralPath $root -Recurse -File -Force

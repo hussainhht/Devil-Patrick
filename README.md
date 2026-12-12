@@ -1,5 +1,18 @@
-> **Playable release · [Coral Row Rumble](https://hussainhht.github.io/Devil-Patrick/)**
-> See [release notes and build instructions](RELEASE.md) and [controls and credits](release/itch.md). The original research description below documents the earlier experimental version.
+# Devil Patrick
+
+[Play in your browser](https://hussainhht.github.io/Devil-Patrick/) · [Release notes](RELEASE.md) · [Controls and credits](release/itch.md)
+
+![Devil Patrick main menu](release/menu.png)
+
+Restore three beacons and face the Tide Regent in Mission Mode, or fight for a personal wave record in Infinite Play. Explore the extended Coral Row and unlock The Dark at 40 XP. Both maps support morning, afternoon, dusk and night.
+
+Choose from eight original fighters. Unlock new looks on the free Reef Pass, then build Movement, Combat and Survival skills. Saves stay in the browser. No account, payment or seasonal reset. Contains cartoon violence and blood.
+
+![The Dark](release/dark.png)
+
+## Original experiment
+
+The following archived description and evidence cover the original release. For current packaging, controls, testing and screenshots use the links above.
 
 <div align="center">
 

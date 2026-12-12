@@ -33,7 +33,7 @@ test('TRACK and SKILLS exports match progression spec', () => {
   assert.ok(Array.isArray(TRACK));
   assert.deepEqual(
     TRACK.map((m) => m.xp),
-    [50, 100, 150, 250, 300, 400],
+    [40, 50, 75, 100, 150, 200, 250, 300, 350, 400, 500, 550, 600, 700, 800, 900],
   );
   for (const item of TRACK) {
     assert.equal(typeof item.xp, 'number');
@@ -42,9 +42,9 @@ test('TRACK and SKILLS exports match progression spec', () => {
   }
 
   assert.ok(Array.isArray(SKILLS));
-  assert.equal(SKILLS.length, 4);
+  assert.equal(SKILLS.length, 9);
   const byId = new Map(SKILLS.map((s) => [s.id, s]));
-  assert.deepEqual([...byId.keys()], ['speed', 'health', 'jump', 'regen']);
+  assert.deepEqual([...byId.keys()], ['speed', 'health', 'jump', 'regen', 'flow', 'punch', 'spin', 'slam', 'guard']);
   for (const skill of SKILLS) {
     assert.equal(typeof skill.id, 'string');
     assert.equal(typeof skill.name, 'string');
@@ -103,9 +103,9 @@ test('earn awards skill points at 50, 150, 250, 400 and ignores invalid amounts'
   assert.equal(profile.xp, 400);
   assert.equal(profile.points, 4);
 
-  profile.earn(500); // 900 -> no extra points past 400
+  profile.earn(500); // 900 -> complete all three branches
   assert.equal(profile.xp, 900);
-  assert.equal(profile.points, 4);
+  assert.equal(profile.points, 9);
 });
 
 test('skins unlock at thresholds and equip returns boolean', () => {

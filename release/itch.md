@@ -1,21 +1,28 @@
-# Coral Row Rumble
+# Devil Patrick
 
-Brawl your way down an underwater main street. Chain punches into a haymaker, send a crowd flying with a belly slam, or sprint for the five healing pearls. The higher your Heat climbs, the more patrol fish join the chase.
+Light the reef. Dodge a patrol bubble. Take on the Tide Regent.
 
-Play Normal for close combat or Hard for police bubbles. When the warning appears, leave the marked path or jump over the bubble. Pick Ember Star or Pink Jelly from the start. Earn Tide Reef, Gold Champ and four permanent skills on the free Reef Pass. No purchases, timers or account required.
+**Mission Mode** sends you across three districts to restore their beacons. Clear the guards and return to the plaza for a two-stage showdown. Watch for the expanding ring when the Regent charges up.
 
-**Controls**
+**Infinite Play** pits you against rotating raids. Flankers rush your blind side, tanks send out shockwaves and elites rally the group. Recover between waves and beat your local record for each map and difficulty.
 
-Move with WASD or arrows. Shift runs, Space jumps, J or left click punches, E spins, F slams and Q activates a full Devil Meter. Turn with K/L or the mouse. P pauses and M toggles sound. Touch controls are available.
+Explore Coral Row at four times of day. At 40 XP, unlock The Dark, a second map that opens at night. Collect healing pearls, try eight original looks and spend points on Movement, Combat or Survival. The Reef Pass is free, local and never expires.
 
-**Before you play**
+## Controls
 
-Requires WebGL 2. Progress saves in this browser when local storage is available. Clearing site data can erase it. Contains cartoon violence against fish characters, red blood splashes, flashing hit effects and camera shake.
+- Move with WASD or arrows. Hold Shift to sprint. Use Space to jump, C to dash and R to dodge.
+- Punch with J or left click. Spin with E or right click. Slam with F or punch in the air. Q activates a full Devil Meter.
+- Look with the mouse or K/L. P pauses. M toggles audio. Touch players can use the joystick, camera drag and labeled action buttons.
+- On Hard, leave the marked bubble path or use the timed jump or dodge cue. Look for the distinct warning shapes before a raid attack.
 
-**Generative AI disclosure**
+## Before you play
 
-AI agents generated and revised the game code, design, procedural 3D characters, scenery, animations, synthesized sound cues, writing and tests. Screenshots are browser captures of the game. Music and sampled effects are licensed works by their credited creators.
+Requires WebGL 2. Progress is stored in this browser when local storage is available. Different hosts keep separate saves. Contains cartoon brawling, red blood splashes, flashing effects and camera shake.
 
-**Credits**
+## Generative AI disclosure
 
-“Carefree” and “Daily Beetle” by Kevin MacLeod ([incompetech](https://incompetech.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Re-encoded to Ogg Vorbis with metadata removed. Sampled sounds by Kenney (CC0). Fonts are Fredoka and Luckiest Guy. Built with Three.js and Vite. Full notices are available from Credits.
+AI agents generated and revised the design, source code, procedural models, environments, animations, synthesized cues, UI, writing and tests. The screenshots and title cover come from the game rendered in a browser. Sampled effects and music are licensed works by the creators below.
+
+## Credits
+
+“Carefree” and “Daily Beetle” by Kevin MacLeod ([incompetech](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Re-encoded to Ogg Vorbis and stripped of metadata. Sampled effects by Kenney (CC0). Fredoka and Luckiest Guy fonts. Three.js and Vite. Full notices in Credits.

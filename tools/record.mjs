@@ -16,7 +16,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 try {
   await openGame(page, srv.url);
   await page.waitForTimeout(2500); // title screen
-  await page.click('[data-testid=btn-play]');
+  await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]');
   await page.evaluate(() => {
     const g = window.__GAME__, game = g.game;
     let seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);

@@ -1,11 +1,14 @@
 // Player character: original cartoon sea-brawler with switchable skins ("Patrick" is only the project's working name).
 // Default skin ("ember"): tangerine sea star with a V-shaped torso, crimson luchador mask, purple flame trunks,
-// red boxing gloves and red boots. Alternate skins include "pink" (original round jelly/axolotl silhouette, non-star),
-// "tide" (ocean reef wrestler), and "gold" (championship gold wrestler). Faces +Z, feet at y = 0.
+// red boxing gloves and red boots. Alternate skins include "pink" (original round jelly/axolotl silhouette),
+// "tide" (ocean reef wrestler), "gold" (championship gold wrestler), "star" (five-ray celestial rose star knight
+// in navy armor), "crab" (wealthy merchant crab), "sponge" (cheerful sea-sponge diver), and "squirrel"
+// (squirrel-inspired space diver). Faces +Z, feet at y = 0.
 import * as THREE from 'three';
 import { toonMat, addOutline, outlineMaterial, mergeColored, limbGeometry } from '../render/toon.js';
 import { damp, clamp } from '../core/rng.js';
 import { SKINS, DEFAULT_SKIN_ID, getSkinConfig, getSkinTrunksTexture } from './skins.js';
+import { buildExtraSkinGeometries, EXTRA_SKIN_META } from './skinGeometries.js';
 
 export { SKINS, DEFAULT_SKIN_ID };
 
@@ -319,13 +322,14 @@ const _up = new THREE.Vector3(0, 1, 0);
 
 function setMeshVis(obj, visible) {
   obj.visible = visible;
-  for (const child of obj.children) child.visible = visible;
+  for (const child of obj.children) setMeshVis(child, visible);
 }
 
 export function createPatrick(skinOrOpts) {
   const initialSkinId = typeof skinOrOpts === 'string' ? skinOrOpts : skinOrOpts?.skin;
   const initCfg = getSkinConfig(initialSkinId);
   const g = buildGeometries();
+  const eg = buildExtraSkinGeometries();
 
   // Per-instance unique materials so skins update live and dispose cleanly without leaking.
   const bodyMat = toonMat(initCfg.body, { unique: true });
@@ -334,17 +338,23 @@ export function createPatrick(skinOrOpts) {
   const trimMat = toonMat(initCfg.trim, { unique: true });
   const browMat = toonMat(initCfg.brow, { unique: true });
   const gloveMat = toonMat(initCfg.glove, { unique: true });
-  const speckleMat = toonMat(initCfg.speckles, { unique: true });
+  const bootMat = toonMat(initCfg.boot ?? initCfg.glove, { unique: true });
+  const speckleMat = toonMat(initCfg.speckles, { vertexColors: true, unique: true });
   const gillMat = toonMat(initCfg.gill, { unique: true });
   const cheekMat = toonMat(initCfg.cheek, { unique: true });
   const jellyTailMat = toonMat(initCfg.jellyTail, { unique: true });
   const crestMat = toonMat(initCfg.crestColor, { vertexColors: true, unique: true });
+  const furMat = toonMat(initCfg.fur ?? initCfg.body, { unique: true });
+  const domeMat = toonMat(initCfg.dome ?? 0xa6f2ff, {
+    transparent: true, opacity: 0.34, emissive: 0x38b6ff, emissiveIntensity: 0.32, unique: true,
+  });
+  domeMat.depthWrite = false;
   const detailMat = toonMat(0xffffff, { vertexColors: true });
   const devilMat = toonMat(0xffffff, { vertexColors: true, emissive: 0x550000, emissiveIntensity: 0.6, tag: 'devil' });
 
   const instanceMaterials = [
-    bodyMat, trunksMat, maskMat, trimMat, browMat, gloveMat, speckleMat,
-    gillMat, cheekMat, jellyTailMat, crestMat,
+    bodyMat, trunksMat, maskMat, trimMat, browMat, gloveMat, bootMat, speckleMat,
+    gillMat, cheekMat, jellyTailMat, crestMat, furMat, domeMat,
   ];
   const outlines = [];
   const outline = (mesh, width) => {
@@ -457,7 +467,193 @@ export function createPatrick(skinOrOpts) {
   jellyMouthMesh.position.z -= 0.032;
   jellyFace.add(jellyMouthMesh);
 
-  // ---------------- shared limbs, gloves, boots ----------------
+  // Helper to assemble standard facial rigs for the 4 extra silhouettes
+  function buildExtraFace(eyesGeo, xeyesGeo, meta, extraChild = null) {
+    const group = new THREE.Group();
+    hips.add(group);
+    if (extraChild) group.add(extraChild);
+    const eyesMesh = new THREE.Mesh(eyesGeo, detailMat);
+    group.add(eyesMesh);
+    const xeyesMesh = new THREE.Mesh(xeyesGeo, detailMat);
+    xeyesMesh.visible = false;
+    group.add(xeyesMesh);
+
+    const browL = new THREE.Mesh(g.brow, browMat);
+    const browR = new THREE.Mesh(g.brow, browMat);
+    browL.position.set(...meta.browL);
+    browR.position.set(...meta.browR);
+    browL.rotation.set(0, meta.browYaw, -0.1);
+    browR.rotation.set(0, -meta.browYaw, 0.1);
+    if (meta.mouthScale < 0.8) {
+      browL.scale.setScalar(0.82);
+      browR.scale.setScalar(0.82);
+    }
+    group.add(browL, browR);
+
+    const mouthMesh = new THREE.Mesh(g.mouth, detailMat);
+    mouthMesh.position.set(...meta.mouthPos);
+    group.add(mouthMesh);
+
+    return {
+      group, eyesMesh, xeyesMesh, browL, browR, mouthMesh,
+      eyeY: meta.eyeY,
+      browLY: meta.browL[1], browRY: meta.browR[1], browYaw: meta.browYaw,
+      mouthBase: meta.mouthScale,
+    };
+  }
+
+  // ---------------- Star Knight ("star") meshes ----------------
+  const knightBodyMesh = new THREE.Mesh(eg.knightBody, bodyMat);
+  hips.add(knightBodyMesh);
+  outline(knightBodyMesh, 0.022);
+
+  const knightTrunksMesh = new THREE.Mesh(eg.knightTrunks, trunksMat);
+  hips.add(knightTrunksMesh);
+  outline(knightTrunksMesh, 0.02);
+
+  const knightArmorMesh = new THREE.Mesh(eg.knightArmor, maskMat);
+  hips.add(knightArmorMesh);
+  outline(knightArmorMesh, 0.015);
+
+  const knightCapePivot = new THREE.Object3D();
+  knightCapePivot.position.set(0, 0.72, -0.25);
+  hips.add(knightCapePivot);
+  const knightCapeMesh = new THREE.Mesh(eg.knightCape, maskMat);
+  knightCapePivot.add(knightCapeMesh);
+  outline(knightCapeMesh, 0.014);
+
+  const knightTrimMesh = new THREE.Mesh(eg.knightTrim, trimMat);
+  hips.add(knightTrimMesh);
+  outline(knightTrimMesh, 0.01);
+
+  const knightCheeksMesh = new THREE.Mesh(eg.knightCheeks, cheekMat);
+  const knightFaceRig = buildExtraFace(eg.knightEyes, eg.knightXeyes, EXTRA_SKIN_META.starKnight, knightCheeksMesh);
+
+  // ---------------- Baron Crab ("crab") meshes ----------------
+  const crabBodyMesh = new THREE.Mesh(eg.crabBody, bodyMat);
+  hips.add(crabBodyMesh);
+  outline(crabBodyMesh, 0.022);
+
+  const crabTrunksMesh = new THREE.Mesh(eg.crabTrunks, trunksMat);
+  hips.add(crabTrunksMesh);
+  outline(crabTrunksMesh, 0.02);
+
+  const crabCoatMesh = new THREE.Mesh(eg.crabCoat, maskMat);
+  hips.add(crabCoatMesh);
+  outline(crabCoatMesh, 0.018);
+
+  const crabTrimMesh = new THREE.Mesh(eg.crabTrim, trimMat);
+  hips.add(crabTrimMesh);
+
+  const crabDetailMesh = new THREE.Mesh(eg.crabDetail, detailMat);
+  hips.add(crabDetailMesh);
+
+  const crabFaceRig = buildExtraFace(eg.crabEyes, eg.crabXeyes, EXTRA_SKIN_META.crab);
+
+  // ---------------- Sponge Diver ("sponge") meshes ----------------
+  const spongeBodyMesh = new THREE.Mesh(eg.spongeBody, bodyMat);
+  hips.add(spongeBodyMesh);
+  outline(spongeBodyMesh, 0.022);
+
+  const spongeTrunksMesh = new THREE.Mesh(eg.spongeTrunks, trunksMat);
+  hips.add(spongeTrunksMesh);
+  outline(spongeTrunksMesh, 0.02);
+
+  const spongePoresMesh = new THREE.Mesh(eg.spongePores, speckleMat);
+  hips.add(spongePoresMesh);
+
+  const spongeGearMesh = new THREE.Mesh(eg.spongeGear, maskMat);
+  hips.add(spongeGearMesh);
+  outline(spongeGearMesh, 0.012);
+
+  const spongeBrassMesh = new THREE.Mesh(eg.spongeBrass, trimMat);
+  hips.add(spongeBrassMesh);
+  outline(spongeBrassMesh, 0.014);
+
+  const spongeDetailMesh = new THREE.Mesh(eg.spongeDetail, detailMat);
+  hips.add(spongeDetailMesh);
+
+  const spongeTanksPivot = new THREE.Object3D();
+  spongeTanksPivot.position.set(0, 0.48, -0.49);
+  hips.add(spongeTanksPivot);
+  const spongeTanksMesh = new THREE.Mesh(eg.spongeTanks, detailMat);
+  spongeTanksPivot.add(spongeTanksMesh);
+  outline(spongeTanksMesh, 0.014);
+
+  const spongeCheeksMesh = new THREE.Mesh(eg.spongeCheeks, cheekMat);
+  const spongeFaceRig = buildExtraFace(eg.spongeEyes, eg.spongeXeyes, EXTRA_SKIN_META.sponge, spongeCheeksMesh);
+
+  // ---------------- Astro Squirrel ("squirrel") meshes ----------------
+  const squirrelBodyMesh = new THREE.Mesh(eg.squirrelBody, bodyMat);
+  hips.add(squirrelBodyMesh);
+  outline(squirrelBodyMesh, 0.022);
+
+  const squirrelTrunksMesh = new THREE.Mesh(eg.squirrelTrunks, trunksMat);
+  hips.add(squirrelTrunksMesh);
+  outline(squirrelTrunksMesh, 0.02);
+
+  const squirrelSuitMesh = new THREE.Mesh(eg.squirrelSuit, maskMat);
+  hips.add(squirrelSuitMesh);
+  outline(squirrelSuitMesh, 0.015);
+
+  const squirrelDetailMesh = new THREE.Mesh(eg.squirrelDetail, detailMat);
+  hips.add(squirrelDetailMesh);
+
+  const squirrelHeadMesh = new THREE.Mesh(eg.squirrelHead, furMat);
+  hips.add(squirrelHeadMesh);
+  outline(squirrelHeadMesh, 0.014);
+
+  const squirrelDomeRimMesh = new THREE.Mesh(eg.squirrelDomeRim, trimMat);
+  hips.add(squirrelDomeRimMesh);
+  outline(squirrelDomeRimMesh, 0.012);
+
+  const squirrelDomeMesh = new THREE.Mesh(eg.squirrelDome, domeMat);
+  squirrelDomeMesh.renderOrder = 2;
+  squirrelDomeMesh.userData.noShadow = true;
+  hips.add(squirrelDomeMesh);
+
+  const squirrelDomeGlintMesh = new THREE.Mesh(eg.squirrelDomeGlint, detailMat);
+  squirrelDomeGlintMesh.renderOrder = 3;
+  squirrelDomeGlintMesh.userData.noShadow = true;
+  hips.add(squirrelDomeGlintMesh);
+
+  const squirrelTailPivot = new THREE.Object3D();
+  squirrelTailPivot.position.set(0, 0.16, -0.34);
+  hips.add(squirrelTailPivot);
+  const squirrelTailMesh = new THREE.Mesh(eg.squirrelTail, furMat);
+  squirrelTailPivot.add(squirrelTailMesh);
+  outline(squirrelTailMesh, 0.016);
+  const squirrelTailStripeMesh = new THREE.Mesh(eg.squirrelTailStripe, detailMat);
+  squirrelTailPivot.add(squirrelTailStripeMesh);
+  const squirrelTailRingPivot = new THREE.Object3D();
+  squirrelTailRingPivot.position.set(0, 0.48, -0.45);
+  squirrelTailRingPivot.rotation.set(0.72, 0, 0);
+  squirrelTailPivot.add(squirrelTailRingPivot);
+  const squirrelTailRingMesh = new THREE.Mesh(eg.squirrelTailRing, detailMat);
+  squirrelTailRingPivot.add(squirrelTailRingMesh);
+  outline(squirrelTailRingMesh, 0.01);
+
+  const squirrelFaceRig = buildExtraFace(eg.squirrelEyes, eg.squirrelXeyes, EXTRA_SKIN_META.squirrel);
+
+  // Unified facial rig table across all 6 silhouettes
+  const faceRigs = {
+    star: {
+      group: starFace, eyesMesh: starEyesMesh, xeyesMesh: starXeyesMesh,
+      browL: starBrowL, browR: starBrowR, mouthMesh: starMouthMesh,
+      eyeY: starEyePivot.y, browLY: starBL.y, browRY: starBR.y, browYaw: 0.25, mouthBase: 1.0,
+    },
+    jelly: {
+      group: jellyFace, eyesMesh: jellyEyesMesh, xeyesMesh: jellyXeyesMesh,
+      browL: jellyBrowL, browR: jellyBrowR, mouthMesh: jellyMouthMesh,
+      eyeY: jellyEyePivot.y, browLY: jellyBL.y, browRY: jellyBR.y, browYaw: 0.28, mouthBase: 0.92,
+    },
+    starKnight: knightFaceRig,
+    crab: crabFaceRig,
+    sponge: spongeFaceRig,
+    squirrel: squirrelFaceRig,
+  };
+
+  // ---------------- shared limbs, gloves/gauntlets/claws, boots ----------------
   const mkLimb = (geo, pos, mat, outlineW) => {
     const pivot = new THREE.Object3D();
     pivot.position.copy(pos);
@@ -470,7 +666,10 @@ export function createPatrick(skinOrOpts) {
 
   const armL = mkLimb(g.arm, new THREE.Vector3(0.4, 0.64, 0), bodyMat, 0.02);
   const armR = mkLimb(g.arm, new THREE.Vector3(-0.4, 0.64, 0), bodyMat, 0.02);
-  for (const arm of [armL, armR]) {
+  const handAttachments = { glove: [], gauntlet: [], claw: [] };
+  const crabClawMeshes = [];
+  for (const [arm, isLeft] of [[armL, true], [armR, false]]) {
+    // Classic boxing glove + cuff
     const gl = new THREE.Mesh(g.gloveMain, gloveMat);
     gl.position.y = 0.6;
     arm.pivot.add(gl);
@@ -479,6 +678,32 @@ export function createPatrick(skinOrOpts) {
     cuff.position.y = 0.6;
     arm.pivot.add(cuff);
     outline(cuff, 0.014);
+    handAttachments.glove.push(gl, cuff);
+
+    // Armored knight gauntlet + celestial trim ("star")
+    const gaunt = new THREE.Mesh(eg.knightGauntletMain, gloveMat);
+    gaunt.position.y = 0.58;
+    if (!isLeft) gaunt.scale.x = -1;
+    arm.pivot.add(gaunt);
+    outline(gaunt, 0.016);
+    const gTrim = new THREE.Mesh(eg.knightGauntletTrim, trimMat);
+    gTrim.position.y = 0.58;
+    if (!isLeft) gTrim.scale.x = -1;
+    arm.pivot.add(gTrim);
+    outline(gTrim, 0.01);
+    handAttachments.gauntlet.push(gaunt, gTrim);
+
+    // Giant articulated crimson crab pincer claw + gold cuff ("crab")
+    const claw = new THREE.Mesh(isLeft ? eg.crabClawL : eg.crabClawR, bodyMat);
+    claw.position.y = 0.54;
+    arm.pivot.add(claw);
+    outline(claw, 0.018);
+    const clawCuff = new THREE.Mesh(eg.crabCuff, trimMat);
+    clawCuff.position.y = 0.54;
+    arm.pivot.add(clawCuff);
+    outline(clawCuff, 0.012);
+    handAttachments.claw.push(claw, clawCuff);
+    crabClawMeshes.push(claw);
   }
 
   const legL = mkLimb(g.leg, new THREE.Vector3(0.24, 0.0, 0), bodyMat, 0.02);
@@ -487,7 +712,7 @@ export function createPatrick(skinOrOpts) {
   legL.mesh.rotation.z = Math.PI + 0.22;
   legR.mesh.rotation.z = Math.PI - 0.22;
   for (const leg of [legL, legR]) {
-    const boot = new THREE.Mesh(g.bootMain, gloveMat);
+    const boot = new THREE.Mesh(g.bootMain, bootMat);
     boot.rotation.copy(leg.mesh.rotation);
     leg.pivot.add(boot);
     outline(boot, 0.015);
@@ -514,7 +739,7 @@ export function createPatrick(skinOrOpts) {
   hips.add(tail);
 
   root.traverse((o) => {
-    if (o.isMesh && !o.userData.isOutline) {
+    if (o.isMesh && !o.userData.isOutline && !o.userData.noShadow) {
       o.castShadow = true;
       o.receiveShadow = true;
     }
@@ -536,12 +761,16 @@ export function createPatrick(skinOrOpts) {
   const maskDevilC = new THREE.Color(initCfg.devilMask);
   const gillC = new THREE.Color(initCfg.gill);
   const gillDevilC = new THREE.Color(initCfg.devilGill);
+  const furC = new THREE.Color(initCfg.fur ?? initCfg.body);
+  const furDevilC = new THREE.Color(initCfg.devilFur ?? initCfg.devilBody);
 
   function applyColors() {
     bodyMat.color.copy(bodyC).lerp(devilC, st.devilAmt * 0.75);
     maskMat.color.copy(maskC).lerp(maskDevilC, st.devilAmt * 0.8);
     gillMat.color.copy(gillC).lerp(gillDevilC, st.devilAmt * 0.75);
+    furMat.color.copy(furC).lerp(furDevilC, st.devilAmt * 0.75);
     bodyMat.emissive.setRGB(st.flash + st.devilAmt * 0.18, st.flash * 0.9, st.flash * 0.9);
+    furMat.emissive.setRGB(st.flash + st.devilAmt * 0.16, st.flash * 0.9, st.flash * 0.9);
   }
 
   function applyExpression(name) {
@@ -549,27 +778,24 @@ export function createPatrick(skinOrOpts) {
     const hurt = name === 'hurt';
     const dead = name === 'dead';
     const open = name === 'angry' || name === 'devil' || name === 'shout';
-    const isJelly = st.silhouette === 'jelly';
+    const activeSil = st.silhouette;
 
-    // Star face
-    starBrowL.rotation.set(0, 0.25, angry ? 0.42 : hurt ? -0.42 : -0.1);
-    starBrowR.rotation.set(0, -0.25, angry ? -0.42 : hurt ? 0.42 : 0.1);
-    starBrowL.position.y = starBL.y - (angry ? 0.025 : 0);
-    starBrowR.position.y = starBR.y - (angry ? 0.025 : 0);
-    starMouthMesh.scale.set(hurt ? 0.55 : 1, open ? 1.25 : hurt ? 0.9 : dead ? 0.5 : 0.62, 1);
-
-    // Jelly face
-    jellyBrowL.rotation.set(0, 0.28, angry ? 0.42 : hurt ? -0.42 : -0.1);
-    jellyBrowR.rotation.set(0, -0.28, angry ? -0.42 : hurt ? 0.42 : 0.1);
-    jellyBrowL.position.y = jellyBL.y - (angry ? 0.022 : 0);
-    jellyBrowR.position.y = jellyBR.y - (angry ? 0.022 : 0);
-    jellyMouthMesh.scale.set(hurt ? 0.55 : 0.92, open ? 1.18 : hurt ? 0.85 : dead ? 0.48 : 0.58, 1);
-
-    // Explicitly set visibility on each eye mesh so bounding-box traversals never see inactive faces
-    starEyesMesh.visible = !isJelly && !dead;
-    starXeyesMesh.visible = !isJelly && dead;
-    jellyEyesMesh.visible = isJelly && !dead;
-    jellyXeyesMesh.visible = isJelly && dead;
+    for (const [sil, rig] of Object.entries(faceRigs)) {
+      const isActive = sil === activeSil;
+      rig.browL.rotation.set(0, rig.browYaw, angry ? 0.42 : hurt ? -0.42 : -0.1);
+      rig.browR.rotation.set(0, -rig.browYaw, angry ? -0.42 : hurt ? 0.42 : 0.1);
+      rig.browL.position.y = rig.browLY - (angry ? 0.022 : 0);
+      rig.browR.position.y = rig.browRY - (angry ? 0.022 : 0);
+      const mb = rig.mouthBase;
+      rig.mouthMesh.scale.set(
+        (hurt ? 0.55 : 1) * mb,
+        (open ? 1.24 : hurt ? 0.88 : dead ? 0.48 : 0.60) * mb,
+        mb,
+      );
+      // Explicitly set visibility on each eye mesh so bounding-box traversals never see inactive faces
+      rig.eyesMesh.visible = isActive && !dead;
+      rig.xeyesMesh.visible = isActive && dead;
+    }
   }
 
   function setExpression(name) {
@@ -583,6 +809,7 @@ export function createPatrick(skinOrOpts) {
     st.devilOn = active;
     hornL.visible = hornR.visible = tail.visible = active;
     setMeshVis(jellyTailMesh, st.silhouette === 'jelly' && !active);
+    setMeshVis(squirrelTailPivot, st.silhouette === 'squirrel' && !active);
   }
 
   function setDevil(on) {
@@ -594,9 +821,15 @@ export function createPatrick(skinOrOpts) {
 
   function setSkin(id) {
     const cfg = getSkinConfig(id);
+    const sil = cfg.silhouette;
     st.skinId = cfg.id;
-    st.silhouette = cfg.silhouette;
-    const isJelly = cfg.silhouette === 'jelly';
+    st.silhouette = sil;
+    const isStar = sil === 'star';
+    const isJelly = sil === 'jelly';
+    const isKnight = sil === 'starKnight';
+    const isCrab = sil === 'crab';
+    const isSponge = sil === 'sponge';
+    const isSquirrel = sil === 'squirrel';
 
     bodyC.setHex(cfg.body);
     devilC.setHex(cfg.devilBody);
@@ -604,60 +837,121 @@ export function createPatrick(skinOrOpts) {
     maskDevilC.setHex(cfg.devilMask);
     gillC.setHex(cfg.gill);
     gillDevilC.setHex(cfg.devilGill);
+    furC.setHex(cfg.fur ?? cfg.body);
+    furDevilC.setHex(cfg.devilFur ?? cfg.devilBody);
 
     trunksMat.map = getSkinTrunksTexture(cfg.id);
     trunksMat.needsUpdate = true;
     trimMat.color.setHex(cfg.trim);
     browMat.color.setHex(cfg.brow);
     gloveMat.color.setHex(cfg.glove);
+    bootMat.color.setHex(cfg.boot ?? cfg.glove);
     speckleMat.color.setHex(cfg.speckles);
     cheekMat.color.setHex(cfg.cheek);
     jellyTailMat.color.setHex(cfg.jellyTail);
     crestMat.color.setHex(cfg.crestColor);
+    domeMat.color.setHex(cfg.dome ?? 0xa6f2ff);
 
     for (const o of outlines) {
       o.mesh.material = outlineMaterial(o.width, cfg.outline);
     }
 
-    // Toggle silhouette meshes explicitly (including their outline children)
-    setMeshVis(starBodyMesh, !isJelly);
-    setMeshVis(starTrunksMesh, !isJelly);
-    maskMesh.visible = !isJelly && cfg.hasMask;
-    starSpeckles.visible = !isJelly;
-    setMeshVis(tideCrestMesh, !isJelly && cfg.crest === 'tide');
-    setMeshVis(goldCrestMesh, !isJelly && cfg.crest === 'gold');
+    // Toggle classic star meshes
+    setMeshVis(starBodyMesh, isStar);
+    setMeshVis(starTrunksMesh, isStar);
+    maskMesh.visible = isStar && cfg.hasMask;
+    starSpeckles.visible = isStar;
+    setMeshVis(tideCrestMesh, isStar && cfg.crest === 'tide');
+    setMeshVis(goldCrestMesh, isStar && cfg.crest === 'gold');
+    starFace.visible = isStar;
+    starTrimMesh.visible = isStar && cfg.hasMask;
+    starBrowL.visible = isStar;
+    starBrowR.visible = isStar;
+    starMouthMesh.visible = isStar;
 
-    starFace.visible = !isJelly;
-    starTrimMesh.visible = !isJelly && cfg.hasMask;
-    starBrowL.visible = !isJelly;
-    starBrowR.visible = !isJelly;
-    starMouthMesh.visible = !isJelly;
-
+    // Toggle pink jelly / axolotl meshes
     setMeshVis(jellyBodyMesh, isJelly);
     setMeshVis(jellyTrunksMesh, isJelly);
     setMeshVis(jellyGillsMesh, isJelly);
     jellySpotsMesh.visible = isJelly;
-
     jellyFace.visible = isJelly;
     jellyCheeksMesh.visible = isJelly;
     jellyBrowL.visible = isJelly;
     jellyBrowR.visible = isJelly;
     jellyMouthMesh.visible = isJelly;
 
-    // Position devil horns cleanly on the active head shape
-    if (isJelly) {
-      hornL.position.set(0.20, 1.27, 0.04);
-      hornR.position.set(-0.20, 1.27, 0.04);
+    // Toggle Star Knight ("star") meshes
+    setMeshVis(knightBodyMesh, isKnight);
+    setMeshVis(knightTrunksMesh, isKnight);
+    setMeshVis(knightArmorMesh, isKnight);
+    setMeshVis(knightCapePivot, isKnight);
+    setMeshVis(knightTrimMesh, isKnight);
+    setMeshVis(knightFaceRig.group, isKnight);
+
+    // Toggle Baron Crab ("crab") meshes
+    setMeshVis(crabBodyMesh, isCrab);
+    setMeshVis(crabTrunksMesh, isCrab);
+    setMeshVis(crabCoatMesh, isCrab);
+    crabTrimMesh.visible = isCrab;
+    crabDetailMesh.visible = isCrab;
+    setMeshVis(crabFaceRig.group, isCrab);
+
+    // Toggle Sponge Diver ("sponge") meshes
+    setMeshVis(spongeBodyMesh, isSponge);
+    setMeshVis(spongeTrunksMesh, isSponge);
+    spongePoresMesh.visible = isSponge;
+    setMeshVis(spongeGearMesh, isSponge);
+    setMeshVis(spongeBrassMesh, isSponge);
+    spongeDetailMesh.visible = isSponge;
+    setMeshVis(spongeTanksPivot, isSponge);
+    setMeshVis(spongeFaceRig.group, isSponge);
+
+    // Toggle Astro Squirrel ("squirrel") meshes
+    setMeshVis(squirrelBodyMesh, isSquirrel);
+    setMeshVis(squirrelTrunksMesh, isSquirrel);
+    setMeshVis(squirrelSuitMesh, isSquirrel);
+    squirrelDetailMesh.visible = isSquirrel;
+    setMeshVis(squirrelHeadMesh, isSquirrel);
+    setMeshVis(squirrelDomeRimMesh, isSquirrel);
+    squirrelDomeMesh.visible = isSquirrel;
+    squirrelDomeGlintMesh.visible = isSquirrel;
+    setMeshVis(squirrelFaceRig.group, isSquirrel);
+
+    // Toggle hand style (gloves vs knight gauntlets vs crab pincer claws) & shoulder/leg placement
+    const meta = EXTRA_SKIN_META[sil] || null;
+    const handStyle = meta ? meta.handStyle : 'glove';
+    for (const [style, meshes] of Object.entries(handAttachments)) {
+      const show = style === handStyle;
+      for (const m of meshes) setMeshVis(m, show);
+    }
+    if (meta) {
+      armL.pivot.position.set(meta.armPos[0], meta.armPos[1], meta.armPos[2]);
+      armR.pivot.position.set(-meta.armPos[0], meta.armPos[1], meta.armPos[2]);
+      legL.pivot.position.set(meta.legX, 0, 0);
+      legR.pivot.position.set(-meta.legX, 0, 0);
+      hornL.position.set(...meta.hornL);
+      hornR.position.set(...meta.hornR);
+      tail.position.set(0, 0.05, meta.tailZ);
     } else {
-      hornL.position.set(0.10, 1.33, 0.02);
-      hornR.position.set(-0.10, 1.33, 0.02);
+      armL.pivot.position.set(0.4, 0.64, 0);
+      armR.pivot.position.set(-0.4, 0.64, 0);
+      legL.pivot.position.set(0.24, 0, 0);
+      legR.pivot.position.set(-0.24, 0, 0);
+      if (isJelly) {
+        hornL.position.set(0.20, 1.27, 0.04);
+        hornR.position.set(-0.20, 1.27, 0.04);
+      } else {
+        hornL.position.set(0.10, 1.33, 0.02);
+        hornR.position.set(-0.10, 1.33, 0.02);
+      }
+      tail.position.set(0, 0.05, -0.42);
     }
 
-    // Reset blink transform cleanly so mid-blink skin swaps never leave squinted eyes
-    starEyesMesh.scale.y = 1;
-    starEyesMesh.position.y = 0;
-    jellyEyesMesh.scale.y = 1;
-    jellyEyesMesh.position.y = 0;
+    // Reset blink transform cleanly on every face so mid-blink skin swaps never leave squinted eyes
+    for (const rig of Object.values(faceRigs)) {
+      rig.eyesMesh.scale.y = 1;
+      rig.eyesMesh.position.y = 0;
+    }
 
     // Re-apply active expression and devil visual state immediately (live preview + mid-devil swaps)
     applyExpression(st.expression);
@@ -749,24 +1043,36 @@ export function createPatrick(skinOrOpts) {
     const sq = st.squash;
     hips.scale.set(1 + sq * 0.25, 1 - sq * 0.3 + breathe, 1 + sq * 0.25);
 
-    // subtle organic gill & tail sway for the jelly/axolotl silhouette
+    // subtle organic secondary motion per silhouette
     if (st.silhouette === 'jelly') {
       const wag = Math.sin(st.t * (moving ? 9 : 3.2));
       jellyGillsMesh.rotation.z = wag * 0.035;
       jellyTailMesh.rotation.y = wag * (moving ? 0.28 : 0.12);
+    } else if (st.silhouette === 'starKnight') {
+      const flutter = Math.sin(st.t * (moving ? 10 : 3.0));
+      knightCapePivot.rotation.x = 0.14 + (moving ? 0.34 * speedN : 0) + (!s.grounded ? 0.35 : 0) + flutter * 0.06;
+      knightCapePivot.rotation.z = Math.cos(st.t * (moving ? 7 : 2.2)) * 0.05;
+    } else if (st.silhouette === 'crab') {
+      const snap = Math.sin(st.t * (a ? 18 : moving ? 8 : 3.6));
+      crabClawMeshes[0].rotation.y = snap * (a ? 0.22 : 0.08);
+      crabClawMeshes[1].rotation.y = -snap * (a ? 0.22 : 0.08);
+    } else if (st.silhouette === 'sponge') {
+      const bob = Math.sin(st.t * (moving ? 10 : 3.2));
+      spongeTanksPivot.rotation.z = bob * (moving ? 0.06 : 0.02);
+    } else if (st.silhouette === 'squirrel') {
+      const wag = Math.sin(st.t * (moving ? 9 : 3.4));
+      squirrelTailPivot.rotation.y = wag * (moving ? 0.24 : 0.11);
+      squirrelTailPivot.rotation.x = (moving ? -0.14 * speedN : 0) + Math.cos(st.t * 3.0) * 0.05;
+      squirrelTailRingPivot.rotation.z = st.t * 2.2;
     }
 
     // blink on active face
     st.blinkT -= dt;
     if (st.blinkT < 0) { st.blinkT = 2 + Math.random() * 3; }
     const blinking = st.blinkT < 0.11;
-    if (st.silhouette === 'jelly') {
-      jellyEyesMesh.scale.y = blinking ? 0.15 : 1;
-      jellyEyesMesh.position.y = blinking ? jellyEyePivot.y * 0.85 : 0;
-    } else {
-      starEyesMesh.scale.y = blinking ? 0.15 : 1;
-      starEyesMesh.position.y = blinking ? starEyePivot.y * 0.85 : 0;
-    }
+    const activeFace = faceRigs[st.silhouette] || faceRigs.star;
+    activeFace.eyesMesh.scale.y = blinking ? 0.15 : 1;
+    activeFace.eyesMesh.position.y = blinking ? activeFace.eyeY * 0.85 : 0;
 
     // devil tint + flash (always lerps cleanly back to active skin colors when devil ends)
     st.devilAmt = damp(st.devilAmt, s.devil ? 1 : 0, 4, dt);

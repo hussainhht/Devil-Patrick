@@ -1,7 +1,7 @@
 // Pure gameplay rules: score, combo multiplier, heat (wanted level), devil meter, challenges.
 // No DOM / three.js dependencies so it is unit-testable in Node.
 
-export const SCORE = Object.freeze({ citizen: 100, tough: 250, police: 300 });
+export const SCORE = Object.freeze({ citizen: 100, tough: 250, police: 300, tank: 400, flanker: 325, elite: 650 });
 export const CHALLENGE_BONUS = 500;
 export const MAX_MULT = 5;
 export const COMBO_TIMEOUT = 3.0;
