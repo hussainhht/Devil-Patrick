@@ -35,7 +35,8 @@ export class Player {
     this.vel.set(0, 0, 0);
     this.yaw = start.yaw ?? 0;
     this.root.rotation.set(0, this.yaw, 0);
-    this.hp = PLAYER.maxHp;
+    this.maxHp = PLAYER.maxHp + (this.game.profile.has('health') ? 25 : 0);
+    this.hp = this.maxHp;
     this.dead = false; this.deadT = 0;
     this.grounded = true; this.coyoteT = 0; this.jumpBufT = 0;
     this.action = null; this.comboStep = 0; this.comboT = 0; this.queued = null;
@@ -70,7 +71,7 @@ export class Player {
     this.hurtT = Math.max(0, this.hurtT - dt * 2.5);
     this.invulnT = Math.max(0, this.invulnT - dt);
     this.sinceDamage += dt;
-    if (this.sinceDamage > PLAYER.regenDelay && this.hp < PLAYER.maxHp) this.hp = Math.min(PLAYER.maxHp, this.hp + PLAYER.regenRate * dt);
+    if (this.sinceDamage > PLAYER.regenDelay && this.hp < this.maxHp) this.hp = Math.min(this.maxHp, this.hp + PLAYER.regenRate * dt * (this.game.profile.has('regen') ? 2 : 1));
 
     // ---------------- input → intent ----------------
     const f = cam.forward, r = cam.right;
@@ -78,7 +79,7 @@ export class Player {
     const ml = Math.hypot(mx, mz);
     if (ml > 1) { mx /= ml; mz /= ml; }
     const running = !!st.run;
-    let maxSpeed = (running ? PLAYER.run : PLAYER.walk) * (this.devil ? PLAYER.devilSpeedMult : 1);
+    let maxSpeed = (running ? PLAYER.run * (this.game.profile.has('speed') ? 1.15 : 1) : PLAYER.walk) * (this.devil ? PLAYER.devilSpeedMult : 1);
 
     if (st.jump) this.jumpBufT = PLAYER.jumpBuffer;
     else this.jumpBufT = Math.max(0, this.jumpBufT - dt);
@@ -178,7 +179,7 @@ export class Player {
     // ---------------- vertical ----------------
     if (this.grounded) this.coyoteT = PLAYER.coyote; else this.coyoteT = Math.max(0, this.coyoteT - dt);
     if (this.jumpBufT > 0 && this.coyoteT > 0 && (!act || act.type === 'jab' || act.type === 'jab2')) {
-      this.vel.y = PLAYER.jumpV; this.grounded = false; this.coyoteT = 0; this.jumpBufT = 0;
+      this.vel.y = PLAYER.jumpV * (this.game.profile.has('jump') ? Math.sqrt(1.15) : 1); this.grounded = false; this.coyoteT = 0; this.jumpBufT = 0;
       ev.emit('player:jump', { pos: this.pos }); this.model.impulse('jump');
     }
     this._integrateVertical(dt);

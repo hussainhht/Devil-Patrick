@@ -1,5 +1,5 @@
 // Keyboard, mouse and touch feed the same gameplay actions. Virtual input is for tests.
-const desktopKeys = /^(Key[WASDEFQ]|Arrow(Up|Down|Left|Right)|Space|Shift(Left|Right))$/;
+const desktopKeys = /^(Key[WASDEFQJLK]|Arrow(Up|Down|Left|Right)|Space|Shift(Left|Right))$/;
 
 export class Input {
   constructor(canvas) {
@@ -117,7 +117,7 @@ export class Input {
       right: v.right ?? (t.right || r),
       run: v.run ?? (t.run || this.down('ShiftLeft') || this.down('ShiftRight')),
       jump: !!v.jump || t.pressed.has('jump') || this.hit('Space'),
-      attack: !!v.attack || t.pressed.has('attack') || this.mousePressed.has(0),
+      attack: !!v.attack || t.pressed.has('attack') || this.mousePressed.has(0) || this.hit('KeyJ'),
       spin: !!v.spin || t.pressed.has('spin') || this.mousePressed.has(2) || this.hit('KeyE'),
       slam: !!v.slam || t.pressed.has('slam') || this.hit('KeyF'),
       devil: !!v.devil || t.pressed.has('devil') || this.hit('KeyQ'),

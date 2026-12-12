@@ -1,3 +1,6 @@
+import { Profile, TRACK } from '../game/Profile.js';
+import { Bubbles } from '../game/Bubbles.js';
+import { PearlTrail } from '../world/PearlTrail.js';
 // Game orchestrator: renderer, state machine, main loop, event wiring between systems, debug API.
 import * as THREE from 'three';
 import { Events } from './events.js';
@@ -13,7 +16,7 @@ import { globalUniforms } from '../render/toon.js';
 import { AudioEngine } from '../audio/AudioEngine.js';
 import { RNG } from './rng.js';
 
-const BEST_KEY = 'devil-patrick-best';
+const BEST_KEY = 'coral-row-best';
 
 export class Game {
   constructor(canvas) {
@@ -24,7 +27,7 @@ export class Game {
     this.timeScale = 1; this.hitStopT = 0;
     this.manual = false;
     this._resolving = false; this._pendingDefeats = []; this.fireAcc = 0;
-    this.settings = { quality: 'auto', controls: 'auto', master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false };
+    this.settings = { hard: false, quality: 'auto', controls: 'auto', master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false };
     this.perf = { frames: 0, fpsWindow: [], fps: 0, frameMs: 0, lowFpsT: 0, pixelRatio: 1 };
     this.rng = new RNG(99);
     this.loadSettings();
@@ -43,7 +46,11 @@ export class Game {
     this.world = new World(this.scene).build();
     this.camCtl = new ThirdPersonCamera(this.camera, this.world.colliders, this.world.heightAt);
     this.rules = new GameRules((type, payload) => this.events.emit(`rules:${type}`, payload));
+    this.profile = new Profile();
     this.player = new Player(this);
+    this.player.model.setSkin(this.profile.skin);
+    this.bubbles = new Bubbles(this);
+    this.trail = new PearlTrail(this);
     this.scene.add(this.player.root);
     this.npcs = new NPCManager(this);
     this.fx = new FX(this.scene, this.world.heightAt);
@@ -73,6 +80,11 @@ export class Game {
       if (!locked && this.state === 'playing' && this.hadLock) this.pause();
     };
     window.addEventListener('keydown', (e) => {
+      if (e.repeat) return;
+      if (e.code === 'Escape' && ['controls', 'settings', 'credits', 'reef', 'skins'].includes(this.ui?.current)) {
+        this.ui.onAction('back');
+        return;
+      }
       if (e.code === 'KeyP' || (e.code === 'Escape' && !this.input.locked)) {
         if (this.state === 'playing') this.pause(); else if (this.state === 'paused') this.resume();
       }
@@ -97,10 +109,10 @@ export class Game {
 
   // ------------------------------------------------------------------ settings
   loadSettings() {
-    try { const s = JSON.parse(localStorage.getItem('devil-patrick-settings') || 'null'); if (s) Object.assign(this.settings, s); } catch { /* storage unavailable */ }
+    try { const s = JSON.parse(localStorage.getItem('coral-row-settings') || 'null'); if (s) Object.assign(this.settings, s); } catch { /* storage unavailable */ }
   }
   saveSettings() {
-    try { localStorage.setItem('devil-patrick-settings', JSON.stringify(this.settings)); } catch { /* ignore */ }
+    try { localStorage.setItem('coral-row-settings', JSON.stringify(this.settings)); } catch { /* ignore */ }
   }
   applySettings() {
     this.input.setPreference(this.settings.controls);
@@ -172,6 +184,10 @@ export class Game {
     this.npcs.clear();
     this.fx.clear();
     this.rules.reset();
+    this.runXP = 0;
+    this.bubbles.reset();
+    this.trail.reset();
+    this.player.model.setSkin(this.profile.skin);
     this.player.reset({ x: PLAYER_START.x, z: PLAYER_START.z, yaw: PLAYER_START.yaw });
     this.camCtl.reset(this.player.pos, 0);
     this.npcs.spawnInitial();
@@ -215,6 +231,19 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ events
+  award(amount) {
+    if (this.state !== 'playing') return;
+    const before = this.profile.xp;
+    this.profile.earn(amount);
+    this.runXP += amount;
+    for (const tier of TRACK) {
+      if (before < tier.xp && tier.xp <= this.profile.xp) {
+        this.ui.toast('REEF PASS', tier.label, '#73ffdb');
+        this.audio.play('challenge');
+      }
+    }
+  }
+
   wireEvents() {
     const E = this.events;
     const A = () => this.audio;
@@ -241,6 +270,8 @@ export class Game {
     E.on('rules:devil', ({ active }) => { if (!active) { A().play('devil_off'); A().setMusicMood(this.rules.heatLevel >= 3 ? 'danger' : 'normal'); } this.ui?.onDevil(active); });
     E.on('rules:heat', ({ level, rising }) => { if (!this.rules.devilActive) A().setMusicMood(level >= 3 ? 'danger' : 'normal'); this.ui?.onHeat(level, rising); });
     E.on('rules:multiplier', ({ multiplier }) => { if (multiplier > 1) A().play('combo', { rate: 1 + (multiplier - 1) * 0.18 }); this.ui?.onMultiplier(multiplier); });
+    E.on('rules:challenge', () => this.award(20));
+    E.on('rules:score', () => this.award(this.settings.hard ? 15 : 10));
     E.on('rules:challenge', (c) => { A().play('challenge'); this.ui?.toast(`CHALLENGE COMPLETE: ${c.text}`, `+${c.bonus}`); });
     E.on('rules:score', (s) => this.ui?.onScore(s));
     E.on('npc:defeated', ({ npc, from }) => {
@@ -378,10 +409,19 @@ export class Game {
         this.player.model.animate(dt, { speed: 0, grounded: true, vy: 0, dead: this.player.dead, hurtT: 0 });
       }
       this.npcs.update(dt);
+      if (playing && !this.player.dead) {
+        this.trail.update(dt);
+        if (this.settings.hard) this.bubbles.update(dt);
+      }
       this.fx.update(dt, this.camera);
       if (this.rules.devilActive && playing) { this.fireAcc = (this.fireAcc || 0) + dt * 36; while (this.fireAcc >= 1) { this.fx.fire(this.player.pos, 1); this.fireAcc -= 1; } } // CR-006
     }
     if (playing || this.state === 'gameover') this.camCtl.update(rawDt, playing ? this.input : null, this.player.pos, { speed: this.player.speed, devil: this.rules.devilActive });
+    else if (this.ui?.current === 'skins') {
+      const { x, y, z } = this.player.pos;
+      this.camera.position.set(x + 0.45, y + 1.42, z - Math.max(3.2, 2 / this.camera.aspect));
+      this.camera.lookAt(x, y + 0.9, z);
+    }
     else if (this.state === 'menu' || this.state === 'loading') this.camCtl.orbit(rawDt, { x: HOUSES.buoy.x, z: HOUSES.buoy.z + 8 }, 30, 9);
     // when walls squeeze the camera right up to the player, hide the model instead of filling the screen with it
     this.player.model.root.visible = !(playing || this.state === 'gameover') || this.camera.position.distanceTo(this.camCtl.target) > 1.9;

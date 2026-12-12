@@ -100,7 +100,7 @@ try {
     if (message.type() === 'info' && message.text().includes('Ogg Vorbis music')) infos.push(message.text());
   });
   for (const failure of ['unsupported type', 'rejected play']) {
-    await page.goto(server.url + '/tools/audio-test.html');
+    await page.goto(new URL('/tools/audio-test.html', server.url).href);
     await page.getByRole('button', { name: 'Enable audio' }).click();
     await page.waitForFunction(() => engine.ready);
     await page.evaluate((mode) => {

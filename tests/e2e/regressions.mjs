@@ -52,11 +52,11 @@ try {
   check('R3', 'Keyboard Tab + Enter on Back returns to the main menu', onBack && backToMenu, { onBack, backToMenu });
 
   // ---------- R4 (CR-005): persisted settings take effect at boot ----------
-  await G(() => localStorage.setItem('devil-patrick-settings', JSON.stringify({ sensitivity: 2.1, invertY: true })));
+  await G(() => localStorage.setItem('coral-row-settings', JSON.stringify({ sensitivity: 2.1, invertY: true })));
   await page.reload();
   await page.waitForFunction(() => window.__READY__ === true && window.__GAME__, null, { timeout: 90000 });
   const boot = await G(() => ({ sens: window.__GAME__.game.camCtl.sensitivity, inv: window.__GAME__.game.camCtl.invertY }));
-  await G(() => localStorage.removeItem('devil-patrick-settings'));
+  await G(() => localStorage.removeItem('coral-row-settings'));
   check('R4', 'Saved sensitivity / invert-Y are applied to the camera at boot', boot.sens === 2.1 && boot.inv === true, boot);
 
   // ---------- start a run (manual stepping) ----------

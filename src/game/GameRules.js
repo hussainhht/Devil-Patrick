@@ -15,7 +15,7 @@ export const CHALLENGES = Object.freeze([
   { id: 'slam3', text: 'Belly-slam 3 fish at once' },
   { id: 'heat3', text: 'Reach Heat level 3' },
   { id: 'police', text: 'Defeat a police fish' },
-  { id: 'devil', text: 'Become Devil Patrick' },
+  { id: 'devil', text: 'Activate Devil Mode' },
   { id: 'defeat30', text: 'Defeat 30 fish' },
 ]);
 

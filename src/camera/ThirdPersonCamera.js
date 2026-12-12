@@ -47,7 +47,7 @@ export class ThirdPersonCamera {
     this.time += dt;
     if (input) {
       const s = 0.0023 * this.sensitivity;
-      this.yaw -= input.lookX * s;
+      this.yaw -= input.lookX * s + (Number(input.down('KeyL')) - Number(input.down('KeyK'))) * dt * 2.4;
       this.pitch = clamp(this.pitch + input.lookY * s * (this.invertY ? -1 : 1), -0.35, 1.2);
       if (input.wheel) this.targetDist = clamp(this.targetDist + input.wheel * 0.8, this.minDist, this.maxDist);
     }
