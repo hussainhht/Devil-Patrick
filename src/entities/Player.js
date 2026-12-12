@@ -45,6 +45,7 @@ export class Player {
     this.stepAcc = 0; this.airTime = 0; this.peakY = this.pos.y;
     this.speed = 0;
     this.distanceWalked = 0;
+    this.dashCD = this.dodgeCD = this.burstT = 0;
   }
 
   get alive() { return !this.dead; }
@@ -78,6 +79,21 @@ export class Player {
     let mx = f.x * st.forward + r.x * st.right, mz = f.z * st.forward + r.z * st.right;
     const ml = Math.hypot(mx, mz);
     if (ml > 1) { mx /= ml; mz /= ml; }
+    this.dashCD = Math.max(0, this.dashCD - dt);
+    this.dodgeCD = Math.max(0, this.dodgeCD - dt);
+    const evade = st.dodge && !this.dodgeCD;
+    if (!this.burstT && (evade || (st.dash && !this.dashCD)) && this.grounded && !this.slamQueued) {
+      const dir = ml > .1 ? { x: mx / Math.min(1, ml), z: mz / Math.min(1, ml) } : (evade ? r : f);
+      this.burstX = dir.x; this.burstZ = dir.z;
+      this.burstT = evade ? .2 : .27;
+      if (evade) {
+        this.invulnT = .34;
+        this.dodgeCD = 1.65;
+        this.action = this.queued = null;
+      } else this.dashCD = this.game.profile.has('flow') ? 1.3 : 2;
+      this.game.audio.play('whoosh', { rate: evade ? 1.45 : .9 });
+      this.game.fx.dust(this.pos, 9, evade ? 0x81fff1 : 0xffdb65, 2);
+    }
     const running = !!st.run;
     let maxSpeed = (running ? PLAYER.run * (this.game.profile.has('speed') ? 1.15 : 1) : PLAYER.walk) * (this.devil ? PLAYER.devilSpeedMult : 1);
 
@@ -99,7 +115,7 @@ export class Player {
       else if (!this.action) { this.vel.y = PLAYER.jumpV * 0.95; this.grounded = false; this.coyoteT = 0; this.slamQueued = true; ev.emit('player:jump', { pos: this.pos }); this.model.impulse('jump'); }
     }
     if (st.spin && this.spinCD <= 0 && (!this.action || this.action.t > this.action.duration * 0.6) && this.grounded) {
-      this.startAction('spin'); this.spinCD = ATTACKS.spin.cooldown; this.queued = null;
+      this.startAction('spin'); this.spinCD = ATTACKS.spin.cooldown * (this.game.profile.has('spin') ? .7 : 1); this.queued = null;
     }
     if (this.queued === 'attack' && this.grounded) {
       const canChain = !this.action || (this.action.attack && ['jab', 'jab2'].includes(this.action.type) && this.action.t > this.action.duration * 0.55);
@@ -164,6 +180,11 @@ export class Player {
     }
     this.root.rotation.y = this.yaw;
 
+    if (this.burstT > 0) {
+      const speed = 17 * Math.min(1, this.burstT / dt);
+      this.vel.x = this.burstX * speed; this.vel.z = this.burstZ * speed;
+      this.burstT = Math.max(0, this.burstT - dt);
+    }
     const ox = this.pos.x, oz = this.pos.z;
     this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
     const contact = world.colliders.resolve(this.pos, PLAYER.radius, PLAYER.height);
@@ -244,7 +265,7 @@ export class Player {
 
   takeDamage(amount, from) {
     if (this.dead || this.invulnT > 0) return false;
-    const dmg = this.devil ? amount * 0.5 : amount;
+    const dmg = amount * (this.devil ? .5 : 1) * (this.game.profile.has('guard') ? .8 : 1);
     this.hp = Math.max(0, this.hp - dmg);
     this.sinceDamage = 0; this.hurtT = 1; this.invulnT = 0.35;
     if (from) {

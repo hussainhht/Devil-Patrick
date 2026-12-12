@@ -29,7 +29,7 @@ test('U-201 initial state is empty and the default emitter is optional', () => {
 });
 
 test('U-202 score per NPC type; unknown types score as citizens', () => {
-  assert.deepEqual({ ...SCORE }, { citizen: 100, tough: 250, police: 300 });
+  assert.deepEqual({ ...SCORE }, { citizen: 100, tough: 250, police: 300, tank: 400, flanker: 325, elite: 650 });
   for (const [type, pts] of Object.entries(SCORE)) {
     const r = new GameRules();
     assert.equal(r.onDefeat(type), pts);

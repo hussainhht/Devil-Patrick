@@ -24,7 +24,7 @@ try {
     check(`U-${name}-back`, `Back returns to menu`, await page.isVisible('[data-testid=btn-play]'), null);
   }
   // real-time play with violence
-  await page.click('[data-testid=btn-play]'); await page.waitForTimeout(600);
+  await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]'); await page.waitForTimeout(600);
   await page.evaluate(() => { const g = window.__GAME__; g.teleport(-6, 4, Math.PI); });
   for (let i = 0; i < 24; i++) {
     await page.evaluate((i) => { const g = window.__GAME__; const p = g.player(); const t = g.npcs().filter((n) => n.alive).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; if (t) { const yaw = Math.atan2(t.x - p.x, t.z - p.z); g.teleport(t.x - Math.sin(yaw) * 1.4, t.z - Math.cos(yaw) * 1.4, yaw); g.setCamera(yaw + Math.PI); } g.setInput({ attack: true }); }, i);

@@ -1,40 +1,37 @@
-# Coral Row Rumble · RC checklist
-
-Base b5394a4 on t3/devil-patrick-itch-release-candidate. Preserve research history. Integrate through a pull request only.
-
-- [x] Inspect combat, model, town, licences and working title
-- [x] Implement local profile and validation tests
-- [x] Integrate skins, skills, audio, hazards and pearl route
-- [x] Test keyboard, browser saves, rewards, difficulty and ZIP
-- [x] Capture screenshots, review credits and draft itch copy
-- [x] Commit RC on isolated branch
-- [ ] Merge through GitHub after required checks and verify Pages online
-- [ ] Dot verifies artifact and publishes separately on itch.io
+# Devil Patrick
 
 ## Release notes
 
-The public game is now Coral Row Rumble. Two pedestrians and a five-pearl healing route bring the existing street into play from spawn. Map bounds are unchanged. J punches and K/L turn the camera without mouse capture. Audio now ducks music for major cues and limits repeated effects.
+Restore three district beacons in the expanded Coral Row or explore The Dark under luminous towers. Choose morning, afternoon, dusk or night. Defeat the Tide Regent, break the shield by clearing the guards, then finish the fight and replay. Infinite Play cycles through raids with recovery breaks and records by map and difficulty.
 
-The menu offers four live skin previews, including a round Pink Jelly with side gills. Normal retains close combat. Hard adds a locked patrol lane, an incoming bubble, a timed jump prompt and recovery. A KO pays 10 XP on Normal or 15 on Hard. Each challenge pays 20 XP. A full pearl route pays 50 XP. Rewards arrive automatically up to 400 XP. Spend the four points on two branches for sprint speed, jump height, health and regeneration. Saves are local to the current browser origin. The new title has separate save keys from the experiment.
+Hard adds faster patrol bubbles and stronger opposition. Watch the marked lane, move clear or jump. Tanks telegraph ground attacks, flankers circle and rush, and elites rally other enemies. Dash with C and dodge with R, or use the touch buttons. Both moves are available to new players.
 
-## Rebuild and verify
+## Local progression
 
-Use Node 22, npm, Windows PowerShell, tar and installed Chrome. Run from the checkout root.
+The Dark opens at 40 XP in either mode. The Reef Pass keeps the original automatic unlocks at 100 and 300 XP. Preview and claim Rose Knight at 75, Baron Brine at 200, Kelp Scout at 350 and Orbit Acorn at 550. Each skill costs one point. Nine points are available from 50 through 900 XP across Movement, Combat and Survival. No payments, account or expiry.
+
+Existing browser saves retain XP, skins and purchased perks on the same origin. When storage is blocked, progress lasts for the session. A save on GitHub Pages does not transfer to itch.io.
+
+## Verification
+
+Run from the repository root after `npm ci` with Chrome available. Keep development evidence outside the original research directory.
 
 ```powershell
-npm.cmd ci
 npm.cmd run test:unit
 npm.cmd run build -- --outDir=dist/pages
-powershell.exe -NoProfile -File tools/itch.ps1
-node tests/e2e/itch.mjs
-node tests/e2e/gameplay.mjs dist/qa gameplay
-node tests/e2e/regressions.mjs dist/qa regressions
+foreach ($suite in 'smoke','gameplay','regressions','ui-screens') {
+  node "tests/e2e/$suite.mjs" dist/checks
+}
 node tests/e2e/audio-check.mjs
 node tests/e2e/audio-visibility.mjs
+powershell.exe -NoProfile -File tools/itch.ps1
+node tests/e2e/itch.mjs
 ```
 
-Use separate output directories so the default Pages build does not clear the local ZIP. The ZIP test extracts into a fresh folder, serves only its entries under a nested URL and refreshes the listing images. The cover uses the in-game camera and title font. The patrol screenshots stage a stationary officer using the existing simulation test API.
+The ZIP test serves the archive at a nested path and refreshes the page screenshots. Automated browser checks cover both Mission victories, replay, four Infinite waves, both difficulties, lighting, unlocks, saves, movement, mobile layouts and an embedded frame with storage blocked. Touch was emulated in Chrome on Windows. Physical mobile performance and the itch.io host still need verification.
 
-## Handoff
+## itch.io handoff
 
-Upload only `dist/coral-row-rumble.zip` as HTML5. Use a 16:9 embed (1280×720 or 960×540) with fullscreen available. Use [page copy and disclosures](release/itch.md), [cover](release/cover.png), [street](release/road.png), [preview](release/jelly.png), [warning](release/warning.png), [bubble](release/bubble.png) and [menu](release/menu.png). See the [asset review](release/audit.md). The title review is preliminary. WebGL 2 is required. Testing covered Chrome on Windows, including an embedded frame. Physical mobile devices and the live itch host remain unverified.
+Use only `artifacts/devil-patrick.zip` as HTML5. It has 36 entries, root index.html and relative assets. Enable fullscreen and a 16:9 frame at 1280×720 or 960×540. Requires WebGL 2.
+
+Use the [page description, controls, credits and disclosures](release/itch.md) and [cover](release/cover.png). Suggested gallery order is [Coral Row](release/road.png), [The Dark](release/dark.png), [Regent](release/regent.png), [Reef Pass](release/pass.png) and [Skill Tree](release/tree.png). See the [asset and name review](release/audit.md) for provenance and title risk.

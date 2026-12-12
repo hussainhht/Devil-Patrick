@@ -15,7 +15,7 @@ async function boot() {
     game = new Game(canvas);
   } catch (err) {
     console.error(err);
-    uiRoot.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#123;color:#fff;font:18px sans-serif;padding:24px;text-align:center">Coral Row Rumble could not start: ${String(err.message || err)}<br>WebGL 2 is required.</div>`;
+    uiRoot.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#123;color:#fff;font:18px sans-serif;padding:24px;text-align:center">Devil Patrick could not start: ${String(err.message || err)}<br>WebGL 2 is required.</div>`;
     return;
   }
   const ui = new UI(uiRoot, game);

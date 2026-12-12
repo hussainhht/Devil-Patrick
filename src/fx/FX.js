@@ -215,7 +215,7 @@ export class FX {
       const x0 = _ndc.x, y0 = _ndc.y, z = _ndc.z;
       const avoid = this._avoid; avoid.length = 0;
       for (const r of rects) avoid.push(r);
-      if (c.owner && c.owner.pos && this.screenBox(camera, c.owner.pos.x, c.owner.pos.z, c.owner.pos.y, c.owner.pos.y + 1.9, 0.55, this._ownerRect)) avoid.push(this._ownerRect);
+      if (c.owner && c.owner.pos && this.screenBox(camera, c.owner.pos.x, c.owner.pos.z, c.owner.pos.y, c.owner.pos.y + Math.max(2.25, c.owner.height || 0) * (c.owner.root?.scale.y || 1), Math.max(0.7, c.owner.radius || 0), this._ownerRect)) avoid.push(this._ownerRect);
       // Search: x from {current, beside each rectangle} x y from {current, above/below each rectangle};
       // take the nearest on-screen spot that clears every rectangle (sticking to the side used before).
       // If nothing fits, shrink the word and search again.

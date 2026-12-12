@@ -18,7 +18,7 @@ const mutate = (process.argv.find((a) => a.startsWith('--mutate=')) || '').slice
 
 try {
   await openGame(page, srv.url);
-  await page.click('[data-testid=btn-play]');
+  await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]');
   await page.waitForTimeout(300);
   await G(() => { const g = window.__GAME__; g.setManual(true); g.clearNpcs(); g.teleport(0, 7, Math.PI); g.advance(0.3); });
   if (mutate) await G((m) => {
@@ -106,9 +106,9 @@ try {
   check('C9', 'Player cannot walk through the buoy-lighthouse house (collider radius 3.3 + player radius 0.58)', dBuoy >= 3.3 + 0.5, { distanceToCentre: dBuoy, player: pAfterWall });
 
   // ---------- C10: boundary ----------
-  await G(() => { const g = window.__GAME__; g.teleport(0, 60, 0); g.setCamera(Math.PI, 0.3, 6.8); g.setInput({ forward: 1, run: true }); g.advance(4); g.setInput({ forward: 0, run: false }); });
+  await G(() => { const g = window.__GAME__; g.teleport(0, 84, 0); g.setCamera(Math.PI, 0.3, 6.8); g.setInput({ forward: 1, run: true }); g.advance(4); g.setInput({ forward: 0, run: false }); });
   const pEdge = await G(() => window.__GAME__.player());
-  check('C10', 'Player running at the map edge stops at the boundary (radius 72); must have moved outward first', pEdge.z > 64 && Math.hypot(pEdge.x, pEdge.z) <= 72.01, pEdge);
+  check('C10', 'Player running at the map edge stops at the boundary (radius 96); must have moved outward first', pEdge.z > 94 && Math.hypot(pEdge.x, pEdge.z) <= 96.01, pEdge);
 
   // ---------- C11: jump ----------
   await G(() => { const g = window.__GAME__; g.teleport(0, 10, 0); g.advance(0.2); g.setInput({ jump: true }); g.advance(0.25); });

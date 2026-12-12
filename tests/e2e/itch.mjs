@@ -1,4 +1,5 @@
 // Run after tools/itch.ps1. Test the actual ZIP under an arbitrary host path.
+import { campaign, mobile } from './campaign.mjs';
 import { launch, openGame } from './lib.mjs';
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -7,9 +8,9 @@ import { extname, resolve } from 'node:path';
 import assert from 'node:assert/strict';
 
 const root = mkdtempSync('dist/qa-');
-const files = execFileSync('tar', ['-tf', 'dist/coral-row-rumble.zip'], { encoding: 'utf8' }).trim().split(/\r?\n/);
+const files = execFileSync('tar', ['-tf', 'artifacts/devil-patrick.zip'], { encoding: 'utf8' }).trim().split(/\r?\n/);
 assert(files.includes('index.html') && files.every(f => !f.includes('..') && /^[\w./-]+$/.test(f) && !f.startsWith('/')));
-execFileSync('tar', ['-xf', 'dist/coral-row-rumble.zip', '-C', root]);
+execFileSync('tar', ['-xf', 'artifacts/devil-patrick.zip', '-C', root]);
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.ogg': 'audio/ogg', '.woff2': 'font/woff2', '.woff': 'font/woff' };
 const server = createServer((req, res) => {
   if (req.url === '/frame') {
@@ -36,8 +37,13 @@ page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
 page.on('pageerror', e => console.error(e.message));
 try {
   await openGame(page, url);
-  assert.equal(await page.title(), 'Coral Row Rumble');
+  assert.equal(await page.title(), 'Devil Patrick');
   await shot('menu');
+  await click('play');
+  await page.click('[data-value=dark]');
+  assert(await page.isDisabled('[data-act=start]'));
+  assert.match(await page.innerText('.brief'),/40 XP/);
+  await click('back');
   await page.keyboard.press('m');
   await click('settings');
   assert(await page.isChecked('[data-set=muted]'));
@@ -57,7 +63,7 @@ try {
     const title = document.createElement('div');
     title.id = 'cover';
     title.className = 'title';
-    title.innerHTML = 'Coral Row<br><span style="color:#ffe14d">Rumble</span>';
+    title.innerHTML = 'Devil<br><span style="color:#ffe14d">Patrick</span>';
     title.style.cssText = 'position:absolute;inset:44px 0 auto;text-align:center;animation:none;font-size:164px;line-height:.85';
     document.body.append(title);
     document.querySelector('#ui-root').hidden = true;
@@ -73,6 +79,7 @@ try {
   assert(await page.isDisabled('[data-equip]'));
   await click('back');
   await click('play');
+  await click('start');
   await run(() => { __GAME__.setManual(true); __GAME__.advance(.2); });
   assert.equal(await run(() => __GAME__.game.settings.hard), false);
   assert.equal(await run(() => __GAME__.game.player.model.getSkin()), 'pink');
@@ -91,13 +98,26 @@ try {
     for (const x of [-10, 10, -20, 20]) { __GAME__.teleport(x, 0); __GAME__.advance(.1); }
   });
   assert.equal(await run(() => __GAME__.game.profile.xp), 50);
+  assert(await run(() => __GAME__.game.profile.dark));
+  for (const [key,cd] of [['c','dashCD'],['r','dodgeCD']]) {
+    const before = await run(() => __GAME__.player());
+    await page.keyboard.press(key);
+    await run(() => __GAME__.advance(.18));
+    const after = await run(() => __GAME__.player());
+    assert(Math.hypot(before.x-after.x,before.z-after.z)>2);
+    assert(await page.evaluate(k => __GAME__.game.player[k]>0,cd));
+    await run(() => __GAME__.advance(.55));
+  }
   await page.keyboard.press('p');
   await click('menu');
   await click('reef');
+  await click('tree');
   await page.click('[data-buy=health]');
   assert(await page.isDisabled('[data-buy=regen]'));
   await click('back');
-  await click('difficulty');
+  await click('play');
+  await page.click('[data-value=true]');
+  await click('start');
   await page.reload();
   await page.waitForFunction(() => window.__READY__);
   assert.deepEqual(await run(() => {
@@ -106,6 +126,7 @@ try {
   }), [true, true, 'pink', 50, true, 0]);
   await page.keyboard.press('m');
   await click('play');
+  await click('start');
   await run(() => { __GAME__.setManual(true); __GAME__.advance(.2); });
   assert.equal(await run(() => __GAME__.player().hp), 125);
   await page.keyboard.press('Space');
@@ -136,7 +157,7 @@ try {
   await run(() => __GAME__.advance(2));
   assert.equal(await run(() => __GAME__.player().hp), 125, 'sidestep failed');
   assert(await run(patrol));
-  await run(() => __GAME__.advance(1.85));
+  await run(() => __GAME__.advance(1.67));
   assert.equal(await run(() => __GAME__.game.bubbles.phase), 'active');
   await shot('bubble');
   await run(() => {
@@ -166,6 +187,17 @@ try {
   assert.equal(await run(() => __GAME__.state), 'gameover');
   await click('restart');
   assert.equal(await run(() => __GAME__.state), 'playing');
+  await page.keyboard.press('p');
+  await click('menu');
+  await click('reef');
+  await page.click('[data-tier="2"]');
+  await page.click('[data-redeem]');
+  await page.click('[data-redeem]');
+  await page.reload();
+  await page.waitForFunction(() => window.__READY__);
+  assert.equal(await run(() => __GAME__.game.profile.skin), 'star');
+  await campaign(page, shot);
+  await mobile(browser,url);
   // Host page embedding and storage-denied fallback.
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
@@ -173,9 +205,10 @@ try {
   await page.goto(new URL('/frame', url).href);
   const frame = page.frameLocator('iframe');
   await frame.locator('[data-act=reef]').click();
-  assert.match(await frame.locator('[data-save]').innerText(), /session only/);
-  await frame.locator('.reef [data-act=back]').click();
+  assert.match(await frame.locator('[data-save]').innerText(), /session only/i);
+  await frame.locator('.progress:visible [data-act=back]').click();
   await frame.locator('[data-act=play]').click();
+  await frame.locator('[data-act=start]').click();
   await frame.locator('.hud').waitFor({state:'visible'});
   assert.deepEqual(errors, []);
   console.log('ZIP browser checks passed', files.length, 'entries');

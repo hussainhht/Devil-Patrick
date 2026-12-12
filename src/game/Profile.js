@@ -1,49 +1,33 @@
 const STORAGE_KEY = 'coral-row-profile-v1';
 
-const POINT_MILESTONES = Object.freeze([50, 150, 250, 400]);
+const POINT_MILESTONES = Object.freeze([50, 150, 250, 400, 500, 600, 700, 800, 900]);
 
-const SKIN_COSTS = Object.freeze({
+export const DARK_XP = 40;
+export const SKIN_COSTS = Object.freeze({
   ember: 0,
   pink: 0,
   tide: 100,
   gold: 300,
+  star: 75, crab: 200, sponge: 350, squirrel: 550,
 });
 
 export const TRACK = Object.freeze([
-  Object.freeze({ xp: 50, label: '+1 Skill Point' }),
-  Object.freeze({ xp: 100, label: 'Tide Skin' }),
-  Object.freeze({ xp: 150, label: '+1 Skill Point' }),
-  Object.freeze({ xp: 250, label: '+1 Skill Point' }),
-  Object.freeze({ xp: 300, label: 'Gold Skin' }),
-  Object.freeze({ xp: 400, label: '+1 Skill Point' }),
-]);
+  { xp: DARK_XP, label: 'The Dark', map: true },
+  ...POINT_MILESTONES.map(xp => ({ xp, label: '+1 Skill Point' })),
+  ...Object.entries(SKIN_COSTS).filter(([, xp]) => xp).map(([skin, xp]) => ({ xp, skin, label: 'Skin · ' + skin })),
+].sort((a, b) => a.xp - b.xp));
 
 export const SKILLS = Object.freeze([
-  Object.freeze({
-    id: 'speed',
-    name: 'Swift Fins',
-    description: '+15% run speed',
-    requires: null,
-  }),
-  Object.freeze({
-    id: 'health',
-    name: 'Tough Shell',
-    description: '+25 max HP',
-    requires: null,
-  }),
-  Object.freeze({
-    id: 'jump',
-    name: 'Spring Leap',
-    description: '+15% jump height',
-    requires: 'speed',
-  }),
-  Object.freeze({
-    id: 'regen',
-    name: 'Rapid Regen',
-    description: 'Double HP regeneration',
-    requires: 'health',
-  }),
-]);
+  ['speed', 'Swift Fins', '+15% sprint speed', null, 'Movement'],
+  ['health', 'Tough Shell', '+25 max HP', null, 'Survival'],
+  ['jump', 'Spring Leap', '+15% jump height', 'speed', 'Movement'],
+  ['regen', 'Rapid Regen', 'Double regeneration', 'health', 'Survival'],
+  ['flow', 'Slipstream', 'Dash recovers 35% faster', 'jump', 'Movement'],
+  ['punch', 'Power Punch', '+20% punch damage', null, 'Combat'],
+  ['spin', 'Whirlpool', 'Spin recovers 30% faster', 'punch', 'Combat'],
+  ['slam', 'Aftershock', '+25% slam damage', 'spin', 'Combat'],
+  ['guard', 'Pearl Guard', 'Take 20% less damage', 'regen', 'Survival'],
+].map(([id, name, description, requires, branch]) => Object.freeze({id, name, description, requires, branch})));
 
 const SKILL_BY_ID = new Map(SKILLS.map((skill) => [skill.id, skill]));
 
@@ -102,6 +86,22 @@ function validateSkills(rawSkills, maxPoints) {
 export class Profile {
   #storage;
   #skills;
+  #claimed = new Set();
+  #records = {};
+  get dark() { return this.xp >= DARK_XP; }
+  best(map, hard) { return this.#records[map + Number(hard)] || 0; }
+  record(map, hard, wave) {
+    if (wave > this.best(map, hard)) {
+      this.#records[map + Number(hard)] = wave;
+      this.#save();
+    }
+  }
+  claim(id) {
+    if (this.unlocked(id) || !isUnlockedAtXp(id, this.xp)) return false;
+    this.#claimed.add(id);
+    this.#save();
+    return true;
+  }
 
   constructor(storage = resolveDefaultStorage()) {
     this.#storage = storage ?? null;
@@ -146,7 +146,7 @@ export class Profile {
   }
 
   unlocked(skinId) {
-    return isUnlockedAtXp(skinId, this.xp);
+    return isUnlockedAtXp(skinId, this.xp) && (['ember', 'pink', 'tide', 'gold'].includes(skinId) || this.#claimed.has(skinId));
   }
 
   equip(skinId) {
@@ -190,12 +190,18 @@ export class Profile {
         : 0;
     const earnedPoints = pointsEarnedForXp(xp);
     const skills = validateSkills(parsed.skills, earnedPoints);
-    const skin = isUnlockedAtXp(parsed.skin, xp) ? parsed.skin : 'ember';
 
     this.xp = xp;
     this.#skills = skills;
     this.points = earnedPoints - skills.size;
-    this.skin = skin;
+    for (const id of Array.isArray(parsed.claimed) ? parsed.claimed : []) {
+      if (isUnlockedAtXp(id, xp)) this.#claimed.add(id);
+    }
+    for (const key of ['coral0','coral1','dark0','dark1']) {
+      const value = parsed.records?.[key];
+      if (Number.isSafeInteger(value) && value > 0) this.#records[key] = value;
+    }
+    this.skin = this.unlocked(parsed.skin) ? parsed.skin : 'ember';
   }
 
   #save() {
@@ -208,6 +214,7 @@ export class Profile {
       points: this.points,
       skin: this.skin,
       skills: [...this.#skills],
+      claimed: [...this.#claimed], records: this.#records,
     });
 
     try {

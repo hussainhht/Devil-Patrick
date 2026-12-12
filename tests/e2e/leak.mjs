@@ -22,7 +22,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 let result;
 try {
   await openGame(page, srv.url);
-  await page.click('[data-testid=btn-play]');
+  await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]');
   await page.waitForTimeout(500);
   result = await page.evaluate(async ([cycles, mutate]) => {
     const g = window.__GAME__, game = g.game, R = game.renderer;

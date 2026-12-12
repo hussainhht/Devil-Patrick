@@ -15,7 +15,7 @@ const result = { secs, dist: process.argv.includes('--dist'), startedUtc: new Da
 
 try {
   await openGame(page, srv.url);
-  await page.click('[data-testid=btn-play]');
+  await page.click('[data-testid=btn-play]'); await page.click('[data-act=start]');
   await page.waitForTimeout(500);
   await G(() => {
     const g = window.__GAME__, game = g.game;
