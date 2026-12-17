@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Devil Patrick research case study: one multi-agent AI development run, its results, and its limitations.">
+<meta property="og:title" content="Devil Patrick | Research case study">
+<meta property="og:description" content="55 minutes to a first playable 3D browser game. What one multi-agent experiment measured, and what it did not.">
+<meta property="og:url" content="https://hussainhht.github.io/Devil-Patrick/research/">
+<title>Devil Patrick | Research case study</title>
+<style>
+:root{color-scheme:dark;--ink:#f0fbff;--muted:#adcad5;--card:#102936;--teal:#76efd8;--line:#315866}*{box-sizing:border-box}body{margin:0;background:#071721;color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:var(--teal);text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--teal);outline-offset:5px}nav,main,footer{max-width:65rem;margin:auto;padding-inline:clamp(1rem,5vw,3rem)}nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.25rem}header{border-block:1px solid var(--line);background:radial-gradient(ellipse at 84% 0%,#174c51,transparent 65%),#0a222f}header section{max-width:65rem;margin:auto;padding:clamp(2.5rem,8vw,6rem) clamp(1rem,5vw,3rem)}h1{font-size:clamp(2.6rem,8vw,6rem);line-height:1;margin:.4rem 0 1rem;letter-spacing:-.06em}h2{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2;margin:0 0 .8rem}p{margin:.35rem 0 .85rem;max-width:70ch}.eyebrow{color:var(--teal);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}.lede{font-size:1.2rem}.muted,small{color:var(--muted)}main section{padding-block:1.65rem;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-block:1.2rem}.card{padding:1.15rem;background:var(--card);border:1px solid var(--line);border-radius:.85rem}.metric{font-size:2rem;color:var(--teal);font-weight:780;line-height:1.1}.card p{margin-bottom:0}.timeline{list-style:none;padding:0}.timeline li{border-left:3px solid var(--teal);padding:.35rem .9rem;margin:.85rem 0}.sources{padding-left:1.3rem}footer{padding-block:1.5rem}
+</style>
+</head>
+<body>
+<nav aria-label="Primary"><a href="../">← Back to the game</a><a href="#sources">Research sources</a></nav>
+<header><section><p class="eyebrow">ENGL 219 · University of Bahrain · Case study</p><h1>Devil Patrick</h1><p class="lede">How quickly could a team of AI agents turn a brief into a playable 3D browser game?</p><p class="muted">One exploratory development run, documented from the initial brief through testing.</p></section></header>
+<main>
+<section aria-labelledby="results"><h2 id="results">What the run produced</h2>
+<div class="grid">
+<article class="card"><div class="metric">55 min</div><strong>First playable build</strong><p>Elapsed time from the initial prompt to the first playable prototype.</p></article>
+<article class="card"><div class="metric">149 min</div><strong>Game-code freeze</strong><p>Elapsed time from the prompt to the recorded freeze, not to the end of testing.</p></article>
+<article class="card"><div class="metric">46 / 64</div><strong>Requirements verified</strong><p>Canonical requirements verified at the final audit. Later fixes were not re-audited.</p></article>
+</div>
+<p>The accepted experimental build passed all nine stages of its recorded test suite. Those stages included unit, gameplay, UI and regression checks, as well as audio and leak checks. This is evidence of those checks passing, not a measure of how enjoyable the game was.</p>
+</section>
+<section aria-labelledby="method"><h2 id="method">How the experiment worked</h2>
+<p>A human-authored brief set the game requirements and research logging rules. One AI lead assigned work to five participating delegate models; a separate AI auditor set a 16-category rubric before the build and reviewed checkpoints. The team used commits, test output, screenshots and recordings to document progress.</p>
+<ol class="timeline">
+<li><strong>55 min:</strong> <a href="https://github.com/hussainhht/Devil-Patrick/commit/fac8a38">first playable checkpoint</a>.</li>
+<li><strong>149 min:</strong> <a href="https://github.com/hussainhht/Devil-Patrick/commit/ce6a8da">game-code freeze</a>.</li>
+<li><strong>280 min:</strong> recorded active span through the end of final soak testing.</li>
+</ol></section>
+<section aria-labelledby="limits"><h2 id="limits">What the results can tell us</h2><p>This case shows that the workflow reached a playable prototype and a documented test suite on one machine. It cannot establish that AI agents are faster than human developers or other workflows: there was one run and no control condition. The development auditor was itself an AI model, and this run’s automated checks do not substitute for human feedback.</p></section>
+<section aria-labelledby="release"><h2 id="release">The game today</h2><p>Mission Mode, Infinite Play, and the unlockable night map The Dark are part of the expanded release. The 55-minute result applies to the original prototype, not to this later release.</p><p><a href="https://hussainhht.itch.io/devil-patrick">Play free on itch.io</a> · <a href="../">Play on GitHub Pages</a></p></section>
+<section aria-labelledby="sources"><h2 id="sources">Research sources</h2><ul class="sources">
+<li><a href="https://github.com/hussainhht/Devil-Patrick#experimental-results">Reconciled results in the project repository</a></li>
+<li><a href="https://github.com/hussainhht/Devil-Patrick/blob/main/research/EXPERIMENT_PROTOCOL.md">Experiment protocol</a></li>
+<li><a href="https://github.com/hussainhht/Devil-Patrick/blob/main/research_analysis/EXECUTIVE_SUMMARY.md">Public analysis summary</a></li>
+</ul></section>
+</main><footer class="muted">Devil Patrick · Development experiment and released browser game</footer>
+</body></html>
