@@ -92,7 +92,7 @@ export class TouchControls {
 
   move(e) {
     const rect = this.stick.getBoundingClientRect();
-    const radius = rect.width * 0.32;
+    const radius = Math.max(1, rect.width * 0.32);
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
     const distance = Math.hypot(x, y);

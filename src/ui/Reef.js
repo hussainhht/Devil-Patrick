@@ -3,7 +3,7 @@ import { SKINS } from '../characters/skins.js';
 import { SKILLS, TRACK, SKIN_COSTS } from '../game/Profile.js';
 
 // Capture each live rig once with the same renderer. No separate WebGL contexts.
-function portraitFactory(game) {
+export function portraitFactory(game) {
   const cards = new Map();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(43,1,.1,12);
@@ -43,9 +43,9 @@ function portraitFactory(game) {
 }
 
 export function buildReef(ui,h) {
-  const {game:g,screens} = ui;
-  const {profile:p,player} = g;
-  const portrait = portraitFactory(g);
+  const { game: g, screens } = ui;
+  const { profile: p, player } = g;
+  const portrait = ui.portrait || (ui.portrait = portraitFactory(g));
   const skinName = id => SKINS.find(s => s.id === id)?.name || id;
   screens.skins = h(`<div class="screen wardrobe">
     <div class="skin-name" aria-live="polite"></div>
@@ -57,13 +57,16 @@ export function buildReef(ui,h) {
     </div></div>`);
   let index;
   const showSkin = () => {
-    const {id,name} = SKINS[index];
+    const { id, name } = SKINS[index];
     player.model.setSkin(id);
     screens.skins.querySelector('.skin-name').textContent = name + ' · ' + (index + 1) + ' / ' + SKINS.length;
     const btn = screens.skins.querySelector('[data-equip]');
-    btn.disabled = p.xp < SKIN_COSTS[id] || p.skin === id;
-    btn.textContent = p.skin === id ? 'Equipped' : p.unlocked(id) ? 'Equip' :
-      btn.disabled ? SKIN_COSTS[id] + ' XP' : 'Claim & equip';
+    const xpCost = SKIN_COSTS[id];
+    const isOwned = p.unlocked(id);
+    const canClaimXp = xpCost !== undefined && p.xp >= xpCost && !isOwned;
+    btn.disabled = p.skin === id || (!isOwned && !canClaimXp);
+    btn.textContent = p.skin === id ? 'Equipped' : isOwned ? 'Equip' :
+      canClaimXp ? 'Claim & equip' : (xpCost !== undefined ? xpCost + ' XP' : 'Shop / Unlock');
   };
   screens.skins.addEventListener('click',e => {
     if (e.target.dataset.step) index = (index + Number(e.target.dataset.step) + SKINS.length) % SKINS.length;
@@ -113,8 +116,9 @@ export function buildReef(ui,h) {
     const panel = screens.reef;
     const next = TRACK.find(t => t.xp > p.xp);
     panel.querySelector('[data-save]').textContent = p.sessionOnly ? 'Session only' : 'Local save';
-    panel.querySelector('.pass-summary').innerHTML = `<strong>${p.xp} XP</strong>
-      <progress aria-label="Reef Pass XP" value="${Math.min(p.xp,900)}" max="900"></progress>
+    const maxXp = TRACK[TRACK.length - 1]?.xp || 900;
+    panel.querySelector('.pass-summary').innerHTML = `<strong>${p.xp} XP · Lv ${p.level}</strong>
+      <progress aria-label="Reef Pass XP" value="${Math.min(p.xp, maxXp)}" max="${maxXp}"></progress>
       <span>${next ? (next.xp - p.xp) + ' XP to ' + rewardName(next) : 'All tiers reached'}</span>`;
     const track = panel.querySelector('.track');
     track.replaceChildren();
@@ -171,6 +175,8 @@ export function buildReef(ui,h) {
     if (name === 'menu') {
       player.model.setSkin(p.skin);
       ui.refs.pass.textContent = p.xp + ' XP · ' + p.points + ' SP';
+      if (ui.refs.menuCoins) ui.refs.menuCoins.textContent = `🪙 ${p.coins.toLocaleString()} Coins`;
+      if (ui.refs.menuLevel) ui.refs.menuLevel.textContent = `Lv ${p.level}`;
     }
   };
 }

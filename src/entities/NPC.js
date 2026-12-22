@@ -3,17 +3,20 @@
 import * as THREE from 'three';
 import { createFish } from '../characters/FishModel.js';
 import { createRaidFish, attachHardPoliceGear } from '../characters/RaidModels.js';
+import { createChristmasMonster, isChristmasType, attachFestiveGear } from '../characters/ChristmasModels.js';
 import { createRaidTelegraph, TELEGRAPH_COLORS } from '../characters/RaidTelegraph.js';
+import { getDifficultyConfig, normalizeDifficulty } from '../game/Difficulty.js';
 import { emoteTexture } from '../render/textures.js';
 import { clamp, dampAngle, RNG } from '../core/rng.js';
 import { wrapAngle } from '../combat/Combat.js';
 
-const STEER_OFFSETS = [0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.4, -2.4]; // probe angles for _steer (hoisted, CR-012)
+const STEER_OFFSETS = [0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.3, -2.3, 2.9, -2.9]; // probe angles for _steer (hoisted, CR-012)
+const _losA = new THREE.Vector3(), _losB = new THREE.Vector3();
 
 export const RAID_TYPES = Object.freeze(['tank', 'flanker', 'elite']);
 
 export function isRaidType(type) {
-  return type === 'tank' || type === 'flanker' || type === 'elite';
+  return type === 'tank' || type === 'flanker' || type === 'elite' || isChristmasType(type);
 }
 
 export const NPC_TYPES = Object.freeze({
@@ -23,6 +26,11 @@ export const NPC_TYPES = Object.freeze({
   tank:    { hp: [185, 205], walk: [1.25, 1.4], run: [4.35, 4.65], aggressive: true, alwaysHostile: true, damage: 18, slamDamage: 22, range: 2.25, slamRange: 3.8, cooldown: 1.75, windup: 0.66, slamWindup: 0.84, specialCooldown: 5.2, knockResist: 0.38, poise: 38 },
   flanker: { hp: [85, 95], walk: [2.0, 2.3], run: [6.85, 7.25], aggressive: true, alwaysHostile: true, damage: 11, lungeDamage: 16, range: 1.85, lungeTrigger: 5.8, lungeDist: 5.2, lungeHalfW: 0.85, cooldown: 1.15, windup: 0.46, lungeWindup: 0.56, specialCooldown: 4.2, knockResist: 0.95, poise: 0 },
   elite:   { hp: [155, 170], walk: [1.7, 1.9], run: [5.75, 6.1], aggressive: true, alwaysHostile: true, damage: 15, novaDamage: 22, range: 2.3, novaRange: 4.2, cooldown: 1.25, windup: 0.50, novaWindup: 0.78, specialCooldown: 5.5, rallyCooldown: 9.5, knockResist: 0.58, poise: 26 },
+  frost_brute:     { hp: [200, 220], walk: [1.2, 1.35], run: [4.25, 4.55], aggressive: true, alwaysHostile: true, damage: 19, slamDamage: 24, range: 2.35, slamRange: 4.1, cooldown: 1.8, windup: 0.68, slamWindup: 0.88, specialCooldown: 5.0, knockResist: 0.34, poise: 42 },
+  jingle_stalker:  { hp: [90, 100], walk: [2.1, 2.35], run: [7.0, 7.35], aggressive: true, alwaysHostile: true, damage: 11, lungeDamage: 17, range: 1.9, lungeTrigger: 6.2, lungeDist: 5.4, lungeHalfW: 0.85, cooldown: 1.1, windup: 0.44, lungeWindup: 0.56, specialCooldown: 4.0, knockResist: 0.92, poise: 0 },
+  haunted_snowman: { hp: [115, 130], walk: [1.3, 1.5], run: [5.2, 5.5], aggressive: true, alwaysHostile: false, ambush: true, triggerDist: 9.5, damage: 13, slamDamage: 18, range: 2.0, slamRange: 3.5, cooldown: 1.35, windup: 0.52, slamWindup: 0.74, specialCooldown: 4.8, knockResist: 0.72, poise: 18 },
+  gift_mimic:      { hp: [95, 110], walk: [1.6, 1.8], run: [6.4, 6.8], aggressive: true, alwaysHostile: false, ambush: true, triggerDist: 8.0, damage: 12, lungeDamage: 18, range: 1.9, lungeTrigger: 5.6, lungeDist: 5.0, lungeHalfW: 0.85, cooldown: 1.15, windup: 0.45, lungeWindup: 0.55, specialCooldown: 3.8, knockResist: 0.88, poise: 0 },
+  frost_regent:    { hp: [185, 200], walk: [1.7, 1.9], run: [5.8, 6.15], aggressive: true, alwaysHostile: true, damage: 17, novaDamage: 24, range: 2.45, novaRange: 4.5, cooldown: 1.25, windup: 0.50, novaWindup: 0.80, specialCooldown: 5.2, rallyCooldown: 9.0, knockResist: 0.48, poise: 34 },
 });
 
 export const HARD_SCALING = Object.freeze({
@@ -32,12 +40,43 @@ export const HARD_SCALING = Object.freeze({
   tank:    { hp: 1.35, damage: 1.35, speed: 1.12, cooldown: 0.82, windup: 0.88 },
   flanker: { hp: 1.35, damage: 1.35, speed: 1.12, cooldown: 0.82, windup: 0.88 },
   elite:   { hp: 1.35, damage: 1.35, speed: 1.12, cooldown: 0.80, windup: 0.86 },
+  frost_brute:     { hp: 1.35, damage: 1.35, speed: 1.10, cooldown: 0.82, windup: 0.88 },
+  jingle_stalker:  { hp: 1.35, damage: 1.35, speed: 1.12, cooldown: 0.82, windup: 0.88 },
+  haunted_snowman: { hp: 1.30, damage: 1.30, speed: 1.10, cooldown: 0.84, windup: 0.90 },
+  gift_mimic:      { hp: 1.30, damage: 1.30, speed: 1.12, cooldown: 0.82, windup: 0.88 },
+  frost_regent:    { hp: 1.35, damage: 1.35, speed: 1.12, cooldown: 0.80, windup: 0.86 },
 });
 
-/** Pure difficulty stat resolver for any NPC type. */
-export function getNpcStats(type, hard = false) {
+/** Pure difficulty stat resolver for any NPC type ('easy' | 'normal' | 'hard' | 'nightmare' or boolean). */
+export function getNpcStats(type, difficultyOrHard = false) {
   const base = NPC_TYPES[type] || NPC_TYPES.citizen;
-  const sc = hard ? (HARD_SCALING[type] || HARD_SCALING.citizen) : HARD_SCALING.citizen;
+  const diffId = normalizeDifficulty(difficultyOrHard);
+  const diffCfg = getDifficultyConfig(diffId);
+  const hardSc = HARD_SCALING[type] || HARD_SCALING.citizen;
+  let sc;
+  if (type === 'citizen') {
+    sc = HARD_SCALING.citizen;
+  } else if (diffId === 'hard') {
+    sc = hardSc;
+  } else if (diffId === 'nightmare') {
+    sc = {
+      hp: hardSc.hp * 1.14,
+      damage: hardSc.damage * 1.15,
+      speed: hardSc.speed * 1.06,
+      cooldown: hardSc.cooldown * 0.90,
+      windup: hardSc.windup * 0.93,
+    };
+  } else if (diffId === 'easy') {
+    sc = {
+      hp: diffCfg.enemyHp,
+      damage: diffCfg.enemyDamage,
+      speed: diffCfg.enemySpeed,
+      cooldown: diffCfg.enemyCooldown,
+      windup: diffCfg.enemyWindup,
+    };
+  } else {
+    sc = HARD_SCALING.citizen;
+  }
   return {
     type,
     hp: [Math.round(base.hp[0] * sc.hp), Math.round(base.hp[1] * sc.hp)],
@@ -88,16 +127,23 @@ export class NPC {
     this.manager = manager;
     this.game = manager.game;
     this.type = type;
+    this.isChristmas = isChristmasType(type);
     this.isRaid = isRaidType(type);
     this.def = NPC_TYPES[type] || NPC_TYPES.citizen;
-    this.hardScaled = !!this.game?.settings?.hard;
-    this.stats = getNpcStats(type, this.hardScaled);
+    this.difficultyId = normalizeDifficulty(this.game?.settings?.difficulty, !!this.game?.settings?.hard);
+    this.hardScaled = getDifficultyConfig(this.difficultyId).hardFlag;
+    this.stats = getNpcStats(type, this.difficultyId);
     this.rng = new RNG(seed * 7919 + this.id);
 
-    this.rig = this.isRaid
-      ? createRaidFish({ seed, archetype: type })
-      : createFish({ seed, archetype: type });
+    this.rig = this.isChristmas
+      ? createChristmasMonster({ seed, archetype: type })
+      : this.isRaid
+        ? createRaidFish({ seed, archetype: type })
+        : createFish({ seed, archetype: type });
     this.policeGear = (type === 'police' && this.hardScaled) ? attachHardPoliceGear(this.rig) : null;
+    this.festiveGear = (!this.isChristmas && this.game?.world?.map === 'frozen' && (type === 'police' || type === 'tough'))
+      ? attachFestiveGear(this.rig)
+      : null;
 
     this.root = this.rig.root;
     this.pos = this.root.position;
@@ -117,17 +163,19 @@ export class NPC {
     this.runSpeed = this.stats.run[0] + (this.stats.run[1] - this.stats.run[0]) * this._runRoll;
 
     this.alive = true;
-    this.state = this.isRaid ? 'chase' : 'idle';
+    this.disguised = !!this.def.ambush;
+    if (this.disguised) this.rig.setDisguised?.(true);
+    this.state = this.disguised ? 'ambush' : (this.def.alwaysHostile ? 'chase' : 'idle');
     this.stateT = 0;
-    this.stateDur = this.isRaid ? 0 : this.rng.float(0.5, 3);
+    this.stateDur = (this.disguised || this.def.alwaysHostile) ? 0 : this.rng.float(0.5, 3);
     this.target = null;
     this.stuckT = 0;
     this.phase = this.rng.float(0, 6);
     this.flash = 0;
-    this.aggro = this.type === 'police' || this.isRaid;
+    this.aggro = this.type === 'police' || !!this.def.alwaysHostile;
     this.attackCD = 0; this.windupT = 0;
     this.specialCD = this.isRaid ? this.rng.float(1.2, 2.8) : 2.5;
-    this.rallyCD = this.type === 'elite' ? this.rng.float(2.0, 4.0) : 99;
+    this.rallyCD = (this.type === 'elite' || this.type === 'frost_regent') ? this.rng.float(2.0, 4.0) : 99;
     this.screamCD = 0;
     this.lastHitT = 99;
     this.lastHitBy = null;
@@ -139,6 +187,13 @@ export class NPC {
     this.removed = false;
     this.headLook = 0;
     this.countedDefeat = false;
+
+    // Nightmare & Smart AI memory / investigation state
+    this.lastKnownPos = null;
+    this.memoryT = 0;
+    this.investigatePos = null;
+    this.detourTarget = null;
+    this.detourT = 0;
 
     // tactical & telegraph state
     this.flankSign = (this.id % 2 === 0) ? 1 : -1;
@@ -174,21 +229,60 @@ export class NPC {
     this.hbT = 0;
   }
 
-  /** Synchronize stats & hard-mode gear if `game.settings.hard` changes after spawn. */
-  syncDifficulty(hard = !!this.game?.settings?.hard) {
-    const h = !!hard;
-    if (h === this.hardScaled) return;
+  /** Synchronize stats & hard-mode gear if difficulty changes after spawn. */
+  syncDifficulty(difficultyOrHard = normalizeDifficulty(this.game?.settings?.difficulty, !!this.game?.settings?.hard)) {
+    const dId = normalizeDifficulty(difficultyOrHard);
+    const h = getDifficultyConfig(dId).hardFlag;
+    if (dId === this.difficultyId && h === this.hardScaled) return;
+    this.difficultyId = dId;
     this.hardScaled = h;
     const prevMax = Math.max(1, this.maxHp);
-    this.stats = getNpcStats(this.type, h);
+    this.stats = getNpcStats(this.type, dId);
     this.maxHp = Math.round(this.stats.hp[0] + (this.stats.hp[1] - this.stats.hp[0]) * this._hpRoll);
     if (this.alive) this.hp = Math.min(this.maxHp, Math.max(1, Math.round(this.hp * (this.maxHp / prevMax))));
     this.walkSpeed = this.stats.walk[0] + (this.stats.walk[1] - this.stats.walk[0]) * this._walkRoll;
     this.runSpeed = this.stats.run[0] + (this.stats.run[1] - this.stats.run[0]) * this._runRoll;
     if (this.type === 'police' && h && !this.policeGear) {
       this.policeGear = attachHardPoliceGear(this.rig);
-      this._lodParts = null; // refresh LOD mesh cache if already computed
+      this._lodParts = null;
+      this.lod = undefined; // Audit fix: force LOD cache rebuild on next updateLod()
     }
+  }
+
+  awakenAmbush(targetPos = null) {
+    if (!this.disguised || !this.alive) return;
+    this.disguised = false;
+    this.aggro = true;
+    this.rig.setDisguised?.(false);
+    this.rig.setExpression?.('angry');
+    if (targetPos) this.lastKnownPos = { x: targetPos.x, z: targetPos.z };
+    this.showEmote(this.type === 'gift_mimic' ? 'SURPRISE!' : 'FROST!', '#a8f0ff', 1.2);
+    this.game.audio?.playExtra?.(this.type === 'gift_mimic' ? 'frost_crack' : 'snowman_wake', { pos: this.pos });
+    this.setState('awaken', 0.65);
+  }
+
+  hearNoise(pos, radius) {
+    if (!this.alive || this.type === 'citizen') return;
+    const d = Math.hypot(this.pos.x - pos.x, this.pos.z - pos.z);
+    if (d > radius) return;
+    if (this.disguised && d < (this.def.triggerDist || 9) * 1.15) {
+      this.awakenAmbush(pos);
+      return;
+    }
+    if (this.state === 'idle' || this.state === 'wander' || this.state === 'search') {
+      this.investigatePos = { x: pos.x, z: pos.z };
+      this.setState('investigate', 5.5);
+      this.showEmote('?', '#ffe899', 1.1);
+    } else if (this.state === 'chase') {
+      this.lastKnownPos = { x: pos.x, z: pos.z };
+      this.memoryT = Math.max(this.memoryT, 3.0);
+    }
+  }
+
+  _hasLineOfSight(world, player) {
+    _losA.set(this.pos.x, this.pos.y + 1.1, this.pos.z);
+    _losB.set(player.pos.x, player.pos.y + 1.1, player.pos.z);
+    return world.colliders.segmentT(_losA, _losB, 0.35) >= 0.99;
   }
 
   /** Read-only snapshot of current active telegraph for HUD/accessibility/tests. */
@@ -242,6 +336,10 @@ export class NPC {
 
   takeHit({ damage, knock, attack, from }) {
     if (!this.alive) return { killed: false, ignored: true };
+    if (this.disguised) {
+      this.disguised = false;
+      this.rig.setDisguised?.(false);
+    }
     this.hp -= damage;
     this.flash = 1;
     this.lastHitT = 0;
@@ -277,7 +375,8 @@ export class NPC {
     this.phys = this.pos.clone();
     this.setState('dead');
     this.airborne = true;
-    this.vel.set(knock.x * 1.15, Math.max(knock.y, 3.5) + 1.5, knock.z * 1.15);
+    const kr = 0.55 + 0.45 * (this.stats.knockResist ?? 1);
+    this.vel.set(knock.x * 1.15 * kr, Math.max(knock.y * kr, 3.2) + 1.2, knock.z * 1.15 * kr);
     // fall over away from the attacker: tumble axis perpendicular to knock direction
     const kd = Math.hypot(knock.x, knock.z) || 1;
     this.fallDir = { x: knock.x / kd, z: knock.z / kd };
@@ -295,7 +394,7 @@ export class NPC {
     this.lungeActive = false;
     this._strikeHitDone = false;
 
-    const pal = TELEGRAPH_COLORS[this.type] || TELEGRAPH_COLORS.police;
+    const pal = TELEGRAPH_COLORS[this.type] || (this.isChristmas ? TELEGRAPH_COLORS.flanker : TELEGRAPH_COLORS.police);
     if (this.telegraph && spec.showTelegraph !== false) {
       const invScale = 1 / Math.max(0.1, this.root.scale.x || 1);
       this.telegraph.root.scale.setScalar(invScale);
@@ -347,55 +446,56 @@ export class NPC {
 
   _pickChaseAttack(dP, toP) {
     const st = this.stats;
-    if (this.type === 'tank') {
+    if (this.type === 'tank' || this.type === 'frost_brute' || this.type === 'haunted_snowman') {
       if (dP < st.slamRange * 0.90 && this.specialCD <= 0) {
         this._startTelegraphAttack({
-          name: 'tank_slam', kind: 'ring', pose: 'slam',
+          name: `${this.type}_slam`, kind: 'ring', pose: 'slam',
           radius: st.slamRange, damage: st.slamDamage, windup: st.slamWindup,
-          strikeDur: 0.40, emote: 'SLAM!', emoteBg: '#ffe2a8',
+          strikeDur: 0.40, emote: this.type === 'tank' ? 'SLAM!' : 'FROST SLAM!', emoteBg: this.isChristmas ? '#ccf4ff' : '#ffe2a8',
         }, toP);
         return true;
       }
       if (dP < st.range) {
         this._startTelegraphAttack({
-          name: 'tank_smash', kind: 'arc', pose: 'cleave',
+          name: `${this.type}_smash`, kind: 'arc', pose: 'cleave',
           radius: st.range + 0.35, damage: st.damage, windup: st.windup,
-          strikeDur: 0.34, emote: 'SMASH!', emoteBg: '#ffe2a8',
+          strikeDur: 0.34, emote: this.isChristmas ? 'CRUSH!' : 'SMASH!', emoteBg: this.isChristmas ? '#ccf4ff' : '#ffe2a8',
         }, toP);
         return true;
       }
-    } else if (this.type === 'flanker') {
+    } else if (this.type === 'flanker' || this.type === 'jingle_stalker' || this.type === 'gift_mimic') {
       if (dP >= 2.1 && dP <= st.lungeTrigger && this.specialCD <= 0) {
+        if (this.type === 'jingle_stalker') this.game.audio?.playExtra?.('bell_distant', { pos: this.pos, rate: 1.85, volume: 0.5 });
         this._startTelegraphAttack({
-          name: 'flanker_lunge', kind: 'lane', pose: 'lunge',
+          name: `${this.type}_lunge`, kind: 'lane', pose: 'lunge',
           length: st.lungeDist, halfWidth: st.lungeHalfW,
           damage: st.lungeDamage, windup: st.lungeWindup,
-          strikeDur: 0.36, emote: 'DASH!', emoteBg: '#ccfbf1',
+          strikeDur: 0.36, emote: this.type === 'gift_mimic' ? 'SNAP!' : 'DASH!', emoteBg: '#ccfbf1',
         }, toP);
         return true;
       }
       if (dP < st.range) {
         this._startTelegraphAttack({
-          name: 'flanker_slash', kind: 'arc', pose: 'cleave',
+          name: `${this.type}_slash`, kind: 'arc', pose: 'cleave',
           radius: st.range + 0.30, damage: st.damage, windup: st.windup,
           strikeDur: 0.28, emote: 'SLASH!', emoteBg: '#ccfbf1',
         }, toP);
         return true;
       }
-    } else if (this.type === 'elite') {
+    } else if (this.type === 'elite' || this.type === 'frost_regent') {
       if (dP < st.novaRange * 0.88 && this.specialCD <= 0) {
         this._startTelegraphAttack({
-          name: 'elite_nova', kind: 'ring', pose: 'slam',
+          name: `${this.type}_nova`, kind: 'ring', pose: 'slam',
           radius: st.novaRange, damage: st.novaDamage, windup: st.novaWindup,
-          strikeDur: 0.38, emote: 'NOVA!', emoteBg: '#ffd6ef',
+          strikeDur: 0.38, emote: this.type === 'frost_regent' ? 'BLIZZARD!' : 'NOVA!', emoteBg: this.type === 'frost_regent' ? '#ccf4ff' : '#ffd6ef',
         }, toP);
         return true;
       }
       if (dP < st.range) {
         this._startTelegraphAttack({
-          name: 'elite_cleave', kind: 'arc', pose: 'cleave',
+          name: `${this.type}_cleave`, kind: 'arc', pose: 'cleave',
           radius: st.range + 0.35, damage: st.damage, windup: st.windup,
-          strikeDur: 0.32, emote: 'STRIKE!', emoteBg: '#ffd6ef',
+          strikeDur: 0.32, emote: 'STRIKE!', emoteBg: this.type === 'frost_regent' ? '#ccf4ff' : '#ffd6ef',
         }, toP);
         return true;
       }
@@ -436,7 +536,7 @@ export class NPC {
     const rx = toP.x / (dP || 1), rz = toP.z / (dP || 1);
     const tx = -rz * this.flankSign, tz = rx * this.flankSign;
 
-    if (this.type === 'flanker') {
+    if (this.type === 'flanker' || this.type === 'jingle_stalker' || this.type === 'gift_mimic') {
       if (dP > 2.4 && dP < 11.5) {
         const pFwdX = Math.sin(player.yaw || 0), pFwdZ = Math.cos(player.yaw || 0);
         const facingFlanker = -(rx * pFwdX + rz * pFwdZ);
@@ -450,7 +550,7 @@ export class NPC {
       return { dir: null, speed: 0 };
     }
 
-    if (this.type === 'elite') {
+    if (this.type === 'elite' || this.type === 'frost_regent') {
       if (this.attackCD > 0.25 && dP < 4.8) {
         const bx = tx * 0.85 + rx * (dP > 3.2 ? 0.3 : -0.15);
         const bz = tz * 0.85 + rz * (dP > 3.2 ? 0.3 : -0.15);
@@ -475,18 +575,21 @@ export class NPC {
 
   update(dt, ctx) {
     const { player, world } = ctx;
-    const hard = !!this.game?.settings?.hard;
-    if (hard !== this.hardScaled) this.syncDifficulty(hard);
+    const diffId = normalizeDifficulty(this.game?.settings?.difficulty, !!this.game?.settings?.hard);
+    if (diffId !== this.difficultyId) this.syncDifficulty(diffId);
+    const diffCfg = getDifficultyConfig(diffId);
 
     this.stateT += dt;
     this.screamCD -= dt;
     this.attackCD = Math.max(0, this.attackCD - dt);
     this.specialCD = Math.max(0, this.specialCD - dt);
     this.rallyCD = Math.max(0, this.rallyCD - dt);
+    this.detourT = Math.max(0, this.detourT - dt);
     this.lastHitT += dt;
     this.flash = Math.max(0, this.flash - dt * 5);
     this.rig.setFlash?.(this.flash);
     if (this.policeGear) this.policeGear.setSiren(this.aggro || this.state === 'windup' || this.state === 'strike', this.game.time);
+    if (this.festiveGear) this.festiveGear.update?.(this.game.time);
 
     if (!this.alive) { this._updateDead(dt, world); this.rig.update?.(dt, this.game.time); return; }
 
@@ -502,8 +605,8 @@ export class NPC {
     let desiredSpeed = 0, faceYaw = null, moveDir = null;
     const heat = this.game.rules.heatLevel;
 
-    // Raid types are ALWAYS hostile & chasing the player regardless of heat or distance
-    if (this.isRaid) {
+    // Raid types (non-ambush) are ALWAYS hostile & chasing the player
+    if (this.def.alwaysHostile) {
       this.aggro = true;
       if (player.alive && (this.state === 'idle' || this.state === 'wander' || this.state === 'notice')) {
         this.setState('chase');
@@ -512,6 +615,69 @@ export class NPC {
 
     // ---------------- decide ----------------
     switch (this.state) {
+      case 'ambush': {
+        // Motionless Christmas disguise (Haunted Snowman / Gift Mimic) until approached with clear telegraph
+        desiredSpeed = 0;
+        if (player.alive && dP < (this.def.triggerDist || 9.0) * (diffId === 'nightmare' ? 1.25 : 1.0)) {
+          if (dP < 4.5 || this._hasLineOfSight(world, player)) {
+            this.awakenAmbush(player.pos);
+          }
+        }
+        break;
+      }
+      case 'awaken': {
+        faceYaw = Math.atan2(toP.x, toP.z);
+        desiredSpeed = 0;
+        if (this.stateT >= this.stateDur) {
+          this.setState('chase');
+          this.attackCD = 0.35;
+        }
+        break;
+      }
+      case 'investigate': {
+        // Move to a heard sound or last-known position; switch to chase immediately on LOS!
+        if (player.alive && dP < diffCfg.sightRange && this._hasLineOfSight(world, player)) {
+          this.aggro = true;
+          this.lastKnownPos = { x: player.pos.x, z: player.pos.z };
+          this.memoryT = diffCfg.memorySec;
+          this.setState('chase');
+          this.showEmote('!', '#ff9b85', 1.0);
+          break;
+        }
+        if (!this.investigatePos || this.stateT > this.stateDur) {
+          this.investigatePos = null;
+          this.setState('search', diffCfg.searchSec);
+          break;
+        }
+        const ix = this.investigatePos.x - this.pos.x, iz = this.investigatePos.z - this.pos.z;
+        const id = Math.hypot(ix, iz);
+        if (id < 1.5) {
+          this.investigatePos = null;
+          this.setState('search', diffCfg.searchSec);
+          break;
+        }
+        moveDir = this._steer(world, ix / id, iz / id);
+        desiredSpeed = this.runSpeed * 0.82;
+        break;
+      }
+      case 'search': {
+        // Actively scan left/right after losing the player around cover
+        this.headLook = Math.sin(this.stateT * 3.0) * 0.95;
+        faceYaw = this.yaw + Math.sin(this.stateT * 2.1) * 0.08;
+        if (player.alive && dP < diffCfg.sightRange && this._hasLineOfSight(world, player)) {
+          this.aggro = true;
+          this.lastKnownPos = { x: player.pos.x, z: player.pos.z };
+          this.memoryT = diffCfg.memorySec;
+          this.setState('chase');
+          this.showEmote('FOUND YOU!', '#ff9b85', 1.0);
+          break;
+        }
+        if (this.stateT >= this.stateDur) {
+          if (this.def.alwaysHostile && this.game.director?.managed) this.setState('chase');
+          else this.setState('idle', 1.5);
+        }
+        break;
+      }
       case 'idle': {
         if (this.stateT > this.stateDur) this._pickWander(world);
         this.headLook = Math.sin(this.stateT * 1.3 + this.phase) * 0.6;
@@ -532,7 +698,6 @@ export class NPC {
       }
       case 'flee': {
         let ax = -toP.x, az = -toP.z; const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
-        // steer around obstacles by sampling directions near "away"
         moveDir = this._steer(world, ax, az);
         desiredSpeed = this.runSpeed * (dP < 10 ? 1 : 0.8);
         if (this.stateT > this.stateDur && dP > 18) { this.setState('idle', this.rng.float(1, 3)); this.rig.setExpression?.('normal'); }
@@ -545,7 +710,42 @@ export class NPC {
           if (dP > 34 && this.type === 'tough') { this.aggro = false; this.setState('idle', 2); this.rig.setExpression?.('normal'); break; }
           if (this.type === 'police' && heat === 0 && this.stateT > 4) { this.aggro = false; this.setState('idle', 2); this.rig.setExpression?.('normal'); break; }
         }
-        if (this.type === 'elite' && this.rallyCD <= 0 && dP < 20) this._tryEliteRally();
+        // Smart AI LOS + Last-Known-Position memory (non-omniscient chase around cover outside Director wave lock!)
+        const hasLos = dP < 6.0 || this._hasLineOfSight(world, player);
+        if (hasLos) {
+          this.lastKnownPos = { x: player.pos.x, z: player.pos.z };
+          this.memoryT = diffCfg.memorySec;
+        } else {
+          this.memoryT = Math.max(0, this.memoryT - dt);
+        }
+
+        if (diffCfg.smartAI && !hasLos && !this.game.director?.managed && this.lastKnownPos && this.memoryT > 0 && dP > 8) {
+          const lx = this.lastKnownPos.x - this.pos.x, lz = this.lastKnownPos.z - this.pos.z;
+          const ld = Math.hypot(lx, lz);
+          if (ld < 1.8) {
+            this.lastKnownPos = null;
+            this.setState('search', diffCfg.searchSec);
+            this.showEmote('?', '#ffe899', 1.2);
+            break;
+          }
+          faceYaw = Math.atan2(lx, lz);
+          moveDir = this._steer(world, lx / ld, lz / ld);
+          desiredSpeed = this.runSpeed;
+          break;
+        }
+
+        if ((this.type === 'elite' || this.type === 'frost_regent') && this.rallyCD <= 0 && dP < 20) this._tryEliteRally();
+        if (this.detourT > 0 && this.detourTarget) {
+          const dtx = this.detourTarget.x - this.pos.x, dtz = this.detourTarget.y - this.pos.z;
+          const dtd = Math.hypot(dtx, dtz);
+          if (dtd < 1.4) this.detourT = 0;
+          else {
+            faceYaw = Math.atan2(dtx, dtz);
+            moveDir = this._steer(world, dtx / dtd, dtz / dtd);
+            desiredSpeed = this.runSpeed;
+            break;
+          }
+        }
         faceYaw = Math.atan2(toP.x, toP.z);
         const mv = this._computeChaseMove(world, player, toP, dP);
         moveDir = mv.dir; desiredSpeed = mv.speed;
@@ -563,6 +763,8 @@ export class NPC {
             this.lungeDir.z = Math.cos(this.lockedYaw);
           }
           faceYaw = this.lockedYaw;
+          // Audit fix: align telegraph directly with lockedYaw regardless of yaw damping!
+          if (this.telegraph) this.telegraph.root.rotation.y = this.lockedYaw - this.yaw;
           this.telegraph?.update(progress, dt);
           this.rig.setTelegraph?.(true, progress, atk.pose);
         } else {
@@ -667,14 +869,31 @@ export class NPC {
     this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
     const contact = world.colliders.resolve(this.pos, this.radius, this.height);
     this._vertical(dt, world);
+    // Audit fix: swept segment check during high-speed lunge prevents tunneling past player at low FPS!
+    if (this.state === 'strike' && this.lungeActive && this.activeAttack?.kind === 'lane' && !this._strikeHitDone && player.alive) {
+      const svx = this.pos.x - ox, svz = this.pos.z - oz, l2 = svx * svx + svz * svz;
+      const t = l2 > 1e-6 ? clamp(((player.pos.x - ox) * svx + (player.pos.z - oz) * svz) / l2, 0, 1) : 0;
+      const sweptD = Math.hypot(player.pos.x - (ox + svx * t), player.pos.z - (oz + svz * t));
+      const hitR = Math.max(this.radius + 0.65, (this.activeAttack.halfWidth || 0.8) + 0.35);
+      if (sweptD <= hitR && Math.abs(player.pos.y - this.pos.y) < 1.7) {
+        this._strikeHitDone = true;
+        const hit = player.takeDamage(this.activeAttack.damage, this.pos);
+        this.game.events.emit('npc:attack_impact', { npc: this, kind: 'lane', attack: this.activeAttack.name, pos: this.pos, radius: hitR, hit });
+      }
+    }
     const moved = Math.hypot(this.pos.x - ox, this.pos.z - oz);
     const speed = moved / Math.max(dt, 1e-4);
     if (moveDir && desiredSpeed > 0.5 && speed < desiredSpeed * 0.25) {
       this.stuckT += dt;
-      if (this.stuckT > 0.8) {
+      if (this.stuckT > 0.7) {
         this.stuckT = 0;
         if (this.state === 'wander') this.setState('idle', 0.4);
-        else { this.fleeBias = this.rng.sign(); this.flankSign = -this.flankSign; }
+        else {
+          this.fleeBias = this.rng.sign();
+          this.flankSign = -this.flankSign;
+          const nav = world.randomNavTarget(this.pos.x, this.pos.z, 4, 14, () => this.rng.next());
+          if (nav) { this.detourTarget = nav; this.detourT = 1.6; }
+        }
       }
     } else this.stuckT = 0;
     void contact;
@@ -807,9 +1026,10 @@ export class NPC {
     p.armL.rotation.x += (aLx - p.armL.rotation.x) * k; p.armR.rotation.x += (aRx - p.armR.rotation.x) * k;
     p.armL.rotation.z += (aLz - p.armL.rotation.z) * k; p.armR.rotation.z += (aRz - p.armR.rotation.z) * k;
     p.torso.rotation.x += (torsoX - p.torso.rotation.x) * k; p.torso.rotation.y += (torsoY - p.torso.rotation.y) * k;
-    if (p.head && p.head !== p.torso) p.head.rotation.y += ((this.state === 'idle' ? this.headLook : 0) - p.head.rotation.y) * k;
-    if (p.tail) p.tail.rotation.y = Math.sin(this.phase * 1.5) * (0.25 + walkAmp * 0.4);
+    if (p.head && p.head !== p.torso) p.head.rotation.y += (((this.state === 'idle' || this.state === 'search') ? this.headLook : 0) - p.head.rotation.y) * k;
     this.rig.update?.(dt, this.game.time);
+    // Audit fix: apply stride tail sway AFTER rig.update so idle sway doesn't overwrite it!
+    if (p.tail) p.tail.rotation.y = Math.sin(this.phase * 1.5) * (0.25 + walkAmp * 0.4);
   }
 
   _updateUi(dt, player) {

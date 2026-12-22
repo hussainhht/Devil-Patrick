@@ -2,6 +2,12 @@ import { Director } from '../game/Director.js';
 import { Profile, TRACK } from '../game/Profile.js';
 import { Bubbles } from '../game/Bubbles.js';
 import { PearlTrail } from '../world/PearlTrail.js';
+import { LostVisitor } from '../entities/LostVisitor.js';
+import { SecretManager } from '../game/Secrets.js';
+import { RandomEventManager } from '../game/RandomEvents.js';
+import { getDifficultyConfig, normalizeDifficulty } from '../game/Difficulty.js';
+import { evaluateAchievements } from '../game/Achievements.js';
+import { CATALOG_BY_ID } from '../game/Catalog.js';
 // Game orchestrator: renderer, state machine, main loop, event wiring between systems, debug API.
 import * as THREE from 'three';
 import { Events } from './events.js';
@@ -14,6 +20,7 @@ import { FX } from '../fx/FX.js';
 import { GameRules } from '../game/GameRules.js';
 import { ATTACKS } from '../combat/Combat.js';
 import { globalUniforms } from '../render/toon.js';
+import { comicTexture, emoteTexture } from '../render/textures.js';
 import { AudioEngine } from '../audio/AudioEngine.js';
 import { RNG } from './rng.js';
 
@@ -28,7 +35,16 @@ export class Game {
     this.timeScale = 1; this.hitStopT = 0;
     this.manual = false;
     this._resolving = false; this._pendingDefeats = []; this.fireAcc = 0;
-    this.settings = { map: 'coral', mode: 'mission', time: 'afternoon', hard: false, quality: 'auto', controls: 'auto', master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false };
+    this._matchCommitted = false;
+    this.runXP = 0; this.runCoins = 0;
+    this._runNewAchievements = []; this._runNewCosmetics = [];
+    this._survivalMinT = 0; this._survivalDistMark = 0; this._survivalHitsMark = 0;
+    this.settings = {
+      map: 'coral', mode: 'mission', time: 'afternoon', hard: false, difficulty: 'normal',
+      quality: 'auto', controls: 'auto',
+      master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false,
+      subtitles: true, reducedFlashing: false, reducedShake: false, reducedMotion: false,
+    };
     this.perf = { frames: 0, fpsWindow: [], fps: 0, frameMs: 0, lowFpsT: 0, pixelRatio: 1 };
     this.rng = new RNG(99);
     this.loadSettings();
@@ -52,11 +68,14 @@ export class Game {
       this.settings.map = 'coral';
       this.settings.time = 'afternoon';
     }
-    this.world.configure(this.settings.map,this.settings.time);
+    this.world.configure(this.settings.map, this.settings.time, this.settings.difficulty);
     this.player = new Player(this);
     this.player.model.setSkin(this.profile.skin);
     this.bubbles = new Bubbles(this);
     this.trail = new PearlTrail(this);
+    this.visitor = new LostVisitor(this);
+    this.secrets = new SecretManager(this);
+    this.randomEvents = new RandomEventManager(this);
     this.scene.add(this.player.root);
     this.npcs = new NPCManager(this);
     this.director = new Director(this);
@@ -88,7 +107,13 @@ export class Game {
     };
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
-      if (e.code === 'Escape' && ['controls', 'settings', 'credits', 'reef', 'skins', 'setup', 'tree'].includes(this.ui?.current)) {
+      // Dialogue controls while playing (non-blocking — player can still close/advance anytime)
+      if (this.ui?.dialogue?.open && this.state === 'playing') {
+        if (e.code === 'Space' || e.code === 'Enter') { this.ui.advanceDialogue(); e.preventDefault(); return; }
+        if (e.code === 'Tab') { this.ui.closeDialogue(); e.preventDefault(); return; }
+        if (e.code === 'Escape') { this.ui.closeDialogue(); e.preventDefault(); return; }
+      }
+      if (e.code === 'Escape' && ['controls', 'settings', 'credits', 'reef', 'skins', 'setup', 'tree', 'shop', 'inventory', 'achievements', 'stats'].includes(this.ui?.current)) {
         this.ui.onAction('back');
         return;
       }
@@ -105,6 +130,19 @@ export class Game {
     // Warm the live roster. Disposing temporary rigs during parallel shader
     // compilation can invalidate pending programs in embedded Chromium.
     this.npcs.spawnInitial();
+    // Pre-upload KO comic & witness emote textures during boot warmup to avoid mid-combat GPU upload hitches
+    for (const word of ['K.O.!', 'SPLAT!', 'FWOOMP!', 'BYE!']) {
+      this.renderer.initTexture(comicTexture(word, '#ffffff', '#3a0d0d', '#c0102a'));
+    }
+    for (const txt of ['AAH!', 'HELP!', 'EEK!', '!!']) {
+      this.renderer.initTexture(emoteTexture(txt, '#ffe3e3'));
+    }
+    for (const txt of ['STOP!', 'HEY!']) {
+      this.renderer.initTexture(emoteTexture(txt, '#fff2a8'));
+    }
+    for (const txt of ['?', 'Hi!', '?!', 'Uh...']) {
+      this.renderer.initTexture(emoteTexture(txt, '#ffffff'));
+    }
     this.renderer.compile(this.scene, this.camera);
     this.camCtl.reset(this.player.pos, 0);
     this.warmupDone = performance.now() - t0;
@@ -113,19 +151,50 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ settings
+  getDifficulty() {
+    return getDifficultyConfig(this.settings);
+  }
+
   loadSettings() {
-    try { const s = JSON.parse(localStorage.getItem('coral-row-settings') || 'null'); if (s) Object.assign(this.settings, s); } catch { /* storage unavailable */ }
+    try {
+      const s = JSON.parse(localStorage.getItem('coral-row-settings') || 'null');
+      if (!s || typeof s !== 'object' || Array.isArray(s)) return;
+      if (['coral', 'dark', 'frozen'].includes(s.map)) this.settings.map = s.map;
+      if (['mission', 'infinite'].includes(s.mode)) this.settings.mode = s.mode;
+      if (['morning', 'afternoon', 'dusk', 'night'].includes(s.time)) this.settings.time = s.time;
+      if (['auto', 'high', 'medium', 'low'].includes(s.quality)) this.settings.quality = s.quality;
+      if (['auto', 'touch', 'desktop'].includes(s.controls)) this.settings.controls = s.controls;
+      for (const k of ['master', 'music', 'sfx']) {
+        if (typeof s[k] === 'number' && Number.isFinite(s[k])) this.settings[k] = Math.max(0, Math.min(1, s[k]));
+      }
+      if (typeof s.sensitivity === 'number' && Number.isFinite(s.sensitivity)) {
+        this.settings.sensitivity = Math.max(0.3, Math.min(2.5, s.sensitivity));
+      }
+      for (const k of ['invertY', 'muted', 'subtitles', 'reducedFlashing', 'reducedShake', 'reducedMotion']) {
+        if (typeof s[k] === 'boolean') this.settings[k] = s[k];
+      }
+      const diff = normalizeDifficulty(s.difficulty, !!s.hard);
+      this.settings.difficulty = diff;
+      this.settings.hard = getDifficultyConfig(diff).hardFlag;
+    } catch { /* storage unavailable */ }
   }
   saveSettings() {
+    this.settings.difficulty = normalizeDifficulty(this.settings.difficulty, !!this.settings.hard);
+    this.settings.hard = getDifficultyConfig(this.settings.difficulty).hardFlag;
     try { localStorage.setItem('coral-row-settings', JSON.stringify(this.settings)); } catch { /* ignore */ }
   }
   applySettings() {
     this.input.setPreference(this.settings.controls);
-    this.camCtl && (this.camCtl.sensitivity = this.settings.sensitivity, this.camCtl.invertY = this.settings.invertY);
+    if (this.camCtl) {
+      this.camCtl.sensitivity = this.settings.sensitivity;
+      this.camCtl.invertY = this.settings.invertY;
+      this.camCtl.reducedShake = !!this.settings.reducedShake;
+    }
     this.audio?.setVolumes({ master: this.settings.master, music: this.settings.music, sfx: this.settings.sfx });
     this.audio?.setMuted(this.settings.muted);
     this.applyQuality();
     this.saveSettings();
+    this.ui?.refreshSettings?.();
   }
   applyQuality() {
     const q = this.settings.quality === 'auto' ? (this.input.touchDevice ? 'low' : 'high') : this.settings.quality;
@@ -134,6 +203,7 @@ export class Game {
     this.renderer.setPixelRatio(pr);
     this.renderer.shadowMap.enabled = q !== 'low';
     if (this.fx) this.fx.quality = q === 'low' ? 0.5 : 1;
+    this.world?.snowfall?.setDensity?.(q === 'low' ? 0.45 : q === 'medium' ? 0.75 : 1.0);
     if (this.world?.sun) {
       const size = q === 'high' ? 2048 : 1024;
       if (this.world.sun.shadow.mapSize.x !== size) {
@@ -175,7 +245,10 @@ export class Game {
 
   start() {
     if (this.settings.map === 'dark' && !this.profile.dark) return;
-    this.world.configure(this.settings.map, this.settings.time);
+    this.settings.difficulty = normalizeDifficulty(this.settings.difficulty, !!this.settings.hard);
+    this.settings.hard = this.getDifficulty().hardFlag;
+    this.world.configure(this.settings.map, this.settings.time, this.settings.difficulty);
+    this.audio.setEnvironment?.(this.settings.map);
     this.resetRun();
     this.director.begin();
     this.state = 'playing';
@@ -188,14 +261,25 @@ export class Game {
 
   resetRun() {
     this.hadLock = false;
+    this._matchCommitted = false;
     this.input.clear();
     this.npcs.clear();
     this.fx.clear();
     this.rules.reset();
     this.director.reset();
     this.runXP = 0;
+    this.runCoins = 0;
+    this._runNewAchievements = [];
+    this._runNewCosmetics = [];
+    this._survivalMinT = 0;
+    this._survivalDistMark = 0;
+    this._survivalHitsMark = 0;
     this.bubbles.reset();
     this.trail.reset();
+    this.visitor?.syncMap();
+    this.secrets?.resetRun();
+    this.randomEvents?.reset();
+    this.player.model.setDevil(false);
     this.player.model.setSkin(this.profile.skin);
     this.player.reset({ x: PLAYER_START.x, z: PLAYER_START.z, yaw: PLAYER_START.yaw });
     this.camCtl.reset(this.player.pos, 0);
@@ -203,6 +287,7 @@ export class Game {
     this.timeScale = 1; this.hitStopT = 0; this.gameOverT = 0; this.fireAcc = 0;
     this._resolving = false; this._pendingDefeats = [];
     this.ui?.onDevil(false); // CR-002: clear the devil overlay left by the previous run
+    this.ui?.closeDialogue?.();
     this.audio.setMusicMood('normal');
     this.runs = (this.runs || 0) + 1;
   }
@@ -225,22 +310,47 @@ export class Game {
   }
   restart() { this.audio.setPaused(false); this.start(); }
 
-  gameOver(won = false) {
+  gameOver(won = false, opts = {}) {
+    if (this._matchCommitted) return;
+    this._matchCommitted = true;
     this.state = 'gameover';
     this.input.exitLock();
+    this.ui?.closeDialogue?.();
     const sum = this.rules.summary();
     sum.won = won;
+    sum.secretEnding = Boolean(opts?.secretEnding);
     const best = this.bestScore;
     sum.newBest = sum.score > best;
     if (sum.newBest) this.bestScore = sum.score;
     sum.best = Math.max(best, sum.score);
+
+    // Commit persistent match statistics & achievements BEFORE showing end screen
+    this.profile.recordMatch({
+      map: this.settings.map,
+      won,
+      time: sum.time,
+      defeats: sum.defeats.total,
+      tasks: this.director.index,
+      waves: this.director.cleared,
+      score: sum.score,
+      difficulty: this.getDifficulty().id,
+      secretEnding: sum.secretEnding,
+    });
+    this.checkAchievements();
+
+    sum.runXP = this.runXP;
+    sum.runCoins = this.runCoins;
+    sum.secretsFound = this.secrets?.runSecretsFound || 0;
+    sum.newAchievements = [...this._runNewAchievements];
+    sum.newCosmetics = [...this._runNewCosmetics];
+
     this.audio.play(won ? 'challenge' : 'game_over');
     this.audio.playMusic(null);
     this.ui?.show('gameover', sum);
     this.events.emit('game:over', sum);
   }
 
-  // ------------------------------------------------------------------ events
+  // ------------------------------------------------------------------ events & progression
   award(amount) {
     if (this.state !== 'playing') return;
     const before = this.profile.xp;
@@ -254,17 +364,70 @@ export class Game {
     }
   }
 
+  awardCoins(baseAmount, { scaled = true, silent = false } = {}) {
+    if (this.state !== 'playing') return 0;
+    const mult = scaled ? this.getDifficulty().coinMult : 1;
+    const coins = Math.max(1, Math.round(baseAmount * mult));
+    if (this.profile.addCoins(coins)) {
+      this.runCoins += coins;
+      if (!silent) this.audio?.playExtra?.('coin', { volume: 0.65 });
+      return coins;
+    }
+    return 0;
+  }
+
+  checkAchievements() {
+    const unlocked = evaluateAchievements(this.profile);
+    for (const a of unlocked) {
+      this._runNewAchievements.push(a);
+      if (a.coinReward) this.runCoins += a.coinReward;
+      if (a.xpReward) this.runXP += a.xpReward;
+      if (a.unlockSkin) {
+        const name = CATALOG_BY_ID.get(a.unlockSkin)?.name || a.unlockSkin;
+        this._runNewCosmetics.push(name);
+      }
+      this.audio?.playExtra?.('unlock');
+      this.ui?.toast(`ACHIEVEMENT: ${a.icon} ${a.name}`, a.coinReward ? `+🪙 ${a.coinReward} Coins` : 'Unlocked!', '#ffdc62');
+    }
+    return unlocked;
+  }
+
+  tryContextInteract(explicit = false) {
+    if (this.state !== 'playing' || this.player.dead) return false;
+    if (this.ui?.dialogue?.open) {
+      if (explicit) return this.ui.advanceDialogue();
+      return false;
+    }
+    if (this.visitor?.canInteract?.()) {
+      const dlg = this.visitor.startConversation();
+      if (dlg) {
+        this.ui.openDialogue(dlg);
+        this.checkAchievements();
+        return true;
+      }
+    }
+    if (this.secrets?.interactNearest?.()) {
+      return true;
+    }
+    return false;
+  }
+
   wireEvents() {
     const E = this.events;
     const A = () => this.audio;
     E.on('player:swing', ({ attack, pos }) => A().play(attack.sfx, { pos }));
-    E.on('player:footstep', ({ pos, onRoad, run }) => { A().play(onRoad ? 'footstep_road' : 'footstep', { pos, volume: run ? 0.9 : 0.6 }); if (run && !onRoad && this.rng.chance(0.4)) this.fx.dust(pos, 3, 0xf1dfb0, 1); });
+    E.on('player:footstep', ({ pos, onRoad, run, surface }) => {
+      if (surface === 'snow') A().playExtra('footstep_snow', { pos, volume: run ? 0.85 : 0.55 });
+      else A().play(onRoad ? 'footstep_road' : 'footstep', { pos, volume: run ? 0.9 : 0.6 });
+      if (run && !onRoad && this.rng.chance(0.4)) this.fx.dust(pos, 3, surface === 'snow' ? 0xe8f6ff : 0xf1dfb0, 1);
+    });
     E.on('player:jump', ({ pos }) => A().play('jump', { pos }));
     E.on('player:land', ({ pos, fall }) => { A().play('land', { pos, volume: Math.min(1, 0.4 + fall * 0.3) }); this.fx.dust(pos, 6 + Math.min(14, fall * 4)); });
     E.on('player:slamstart', ({ pos }) => A().play('whoosh_heavy', { pos }));
     E.on('player:hitframe', ({ attack, origin, yaw, finisher }) => this.onPlayerHitframe(attack, origin, yaw, finisher));
     E.on('player:slam', ({ pos, fallHeight }) => this.onPlayerSlam(pos, fallHeight));
     E.on('player:hurt', ({ pos, amount }) => {
+      if (this.ui?.dialogue?.open) this.ui.closeDialogue();
       A().play('player_hurt', { pos }); A().play('baton_hit', { pos, volume: 0.8 });
       this.camCtl.addTrauma(0.35); this.fx.blood({ x: pos.x, y: pos.y + 1.2, z: pos.z }, { x: 0, y: 0, z: 0 }, 6);
       this.ui?.damageFlash(amount);
@@ -280,8 +443,11 @@ export class Game {
     E.on('rules:devil', ({ active }) => { if (!active) { A().play('devil_off'); A().setMusicMood(this.rules.heatLevel >= 3 ? 'danger' : 'normal'); } this.ui?.onDevil(active); });
     E.on('rules:heat', ({ level, rising }) => { if (!this.rules.devilActive) A().setMusicMood(level >= 3 ? 'danger' : 'normal'); this.ui?.onHeat(level, rising); });
     E.on('rules:multiplier', ({ multiplier }) => { if (multiplier > 1) A().play('combo', { rate: 1 + (multiplier - 1) * 0.18 }); this.ui?.onMultiplier(multiplier); });
-    E.on('rules:challenge', () => this.award(20));
-    E.on('rules:score', () => this.award(this.settings.hard ? 15 : 10));
+    E.on('rules:challenge', () => { this.award(20); this.awardCoins(10); });
+    E.on('rules:score', () => {
+      const diff = this.getDifficulty();
+      this.award(Math.round(10 * diff.xpMult));
+    });
     E.on('rules:challenge', (c) => { A().play('challenge'); this.ui?.toast(`CHALLENGE COMPLETE: ${c.text}`, `+${c.bonus}`); });
     E.on('rules:score', (s) => this.ui?.onScore(s));
     E.on('npc:defeated', ({ npc, from }) => {
@@ -334,6 +500,10 @@ export class Game {
   _flushDefeats() { for (const t of this._pendingDefeats) this.rules.onDefeat(t); this._pendingDefeats = []; }
 
   onPlayerHitframe(attack, origin, yaw, finisher) {
+    // Friendly Lost Visitor flinches if punched instead of taking damage
+    if (this.visitor?.visible && Math.hypot(origin.x - this.visitor.pos.x, origin.z - this.visitor.pos.z) < (attack.range || 2.2) + 0.8) {
+      this.visitor.flinch();
+    }
     const res = this._resolve(attack, origin, yaw, { devil: this.rules.devilActive });
     if (!res.length) { this._flushDefeats(); return; }
     const heavy = attack.name === 'haymaker';
@@ -422,16 +592,42 @@ export class Game {
       if (playing && !this.player.dead) {
         this.trail.update(dt);
         this.director.update(dt);
-        if (this.settings.hard && this.state === 'playing') this.bubbles.update(dt);
+        if (this.getDifficulty().patrolBubbles && this.state === 'playing') this.bubbles.update(dt);
+        this.randomEvents?.update(dt);
+        // Anti-AFK survival Coin reward: 5 base Coins per active minute
+        this._survivalMinT += dt;
+        if (this._survivalMinT >= 60) {
+          this._survivalMinT -= 60;
+          const activeMoved = (this.player.distanceWalked - this._survivalDistMark) >= 12;
+          const activeFought = (this.rules.hits - this._survivalHitsMark) >= 1;
+          this._survivalDistMark = this.player.distanceWalked;
+          this._survivalHitsMark = this.rules.hits;
+          if (activeMoved || activeFought) {
+            const c = this.awardCoins(5);
+            if (c) this.ui?.toast('SURVIVAL BONUS', `+🪙 ${c} Coins`, '#ffdc62');
+          }
+        }
       }
+      this.visitor?.update(dt);
+      this.secrets?.update(dt);
       this.fx.update(dt, this.camera);
       if (this.rules.devilActive && playing) { this.fireAcc = (this.fireAcc || 0) + dt * 36; while (this.fireAcc >= 1) { this.fx.fire(this.player.pos, 1); this.fireAcc -= 1; } } // CR-006
     }
     if (playing || this.state === 'gameover') this.camCtl.update(rawDt, playing ? this.input : null, this.player.pos, { speed: this.player.speed, devil: this.rules.devilActive });
     else if (this.ui?.current === 'menu' && this.camera.aspect > 1.1) {
-      const {x,y,z} = this.player.pos;
-      this.camera.position.set(x + .7,y+1.28,z-3.45);
-      this.camera.lookAt(x + this.camera.aspect * .91,y+.98,z);
+      const { x, y, z } = this.player.pos;
+      this.camera.position.set(x + .7, y + 1.28, z - 3.45);
+      this.camera.lookAt(x + this.camera.aspect * .91, y + .98, z);
+    }
+    else if (this.ui?.current === 'shop' || this.ui?.current === 'inventory') {
+      // Frame Patrick squarely inside the right-hand 3D preview stage head-to-toe!
+      const { x, y, z } = this.player.pos;
+      const st = this.ui.shopState || { previewYaw: 0, previewDist: 4.15 };
+      this.player.root.rotation.y = Math.PI + st.previewYaw;
+      const dist = Math.max(2.5, st.previewDist);
+      const wide = this.camera.aspect > 1.15;
+      this.camera.position.set(x + (wide ? 0.55 : 0), y + 1.32, z - dist);
+      this.camera.lookAt(x + (wide ? dist * 0.34 : 0), y + 0.92, z);
     }
     else if (this.ui?.current === 'skins') {
       const { x, y, z } = this.player.pos;
@@ -494,6 +690,10 @@ export class Game {
       groundAt: (x, z) => game.world.heightAt(x, z),
       houses: HOUSES,
       setQuality: (q) => { game.settings.quality = q; game.applyQuality(); },
+      interact: () => game.tryContextInteract(true),
+      visitor: () => game.visitor ? { visible: game.visitor.visible, x: game.visitor.pos.x, z: game.visitor.pos.z, talking: game.visitor.talking } : null,
+      secrets: () => ({ discovered: [...game.profile.secrets], presents: [...game.profile.presents], armed: !!game.secrets?.secretEndingArmed }),
+      economy: () => ({ coins: game.profile.coins, xp: game.profile.xp, level: game.profile.level, owned: game.profile.ownsCount() }),
     };
   }
 }

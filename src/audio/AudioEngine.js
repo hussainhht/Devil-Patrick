@@ -1,6 +1,7 @@
 import { disconnectOnEnd, noiseSource, sampleFallback, synthesize } from './synth.js';
+import { EXTRA_SOUND_NAMES, synthesizeExtra } from './extraSynth.js';
 
-export { synthesize };
+export { synthesize, EXTRA_SOUND_NAMES };
 
 export const SOUND_NAMES = Object.freeze([
   'footstep', 'footstep_road', 'jump', 'land', 'whoosh', 'whoosh_heavy', 'punch',
@@ -270,6 +271,10 @@ export class AudioEngine {
   }
 
   play(name, opts = {}) {
+    if (EXTRA_SOUND_NAMES.includes(name)) {
+      this._play(name, opts, this.sfx, true);
+      return;
+    }
     if (!SOUND_NAMES.includes(name)) {
       if (!this.unknown.has(name)) {
         this.unknown.add(name);
@@ -277,10 +282,15 @@ export class AudioEngine {
       }
       return;
     }
-    this._play(name, opts, this.sfx);
+    this._play(name, opts, this.sfx, false);
   }
 
-  _play(name, opts, bus) {
+  playExtra(name, opts = {}) {
+    if (!EXTRA_SOUND_NAMES.includes(name)) return;
+    this._play(name, opts, this.sfx, true);
+  }
+
+  _play(name, opts, bus, isExtra = false) {
     if (!this.ready || this.hiddenSuspended || this.ctx.state !== 'running' || this.muted) return;
     let output, panner;
     try {
@@ -313,7 +323,7 @@ export class AudioEngine {
         source.start(now);
         duration = sample.buffer.duration / rate;
       } else {
-        const render = Object.hasOwn(samples, name) ? sampleFallback : synthesize;
+        const render = isExtra ? synthesizeExtra : (Object.hasOwn(samples, name) ? sampleFallback : synthesize);
         duration = render(ctx, output, name, now, { rate });
       }
       if (Object.hasOwn(duckCues, name)) {
@@ -467,6 +477,14 @@ export class AudioEngine {
     }
   }
 
+  setEnvironment(map = 'coral') {
+    this.envMap = map;
+    if (!this.ready || !this.bed) return;
+    const now = this.ctx.currentTime;
+    const freq = map === 'frozen' ? 520 : map === 'dark' ? 210 : 310;
+    smooth(this.bed.filter.frequency, freq, now, 0.35);
+  }
+
   startAmbience() {
     this.ambienceWanted = true;
     if (!this.ready || this.hiddenSuspended) return;
@@ -481,7 +499,7 @@ export class AudioEngine {
     const depth = ctx.createGain();
     const gain = ctx.createGain();
     filter.type = 'lowpass';
-    filter.frequency.value = 310;
+    filter.frequency.value = this.envMap === 'frozen' ? 520 : this.envMap === 'dark' ? 210 : 310;
     filter.Q.value = 0.7;
     tide.frequency.value = 0.095;
     depth.gain.value = 115;
@@ -493,7 +511,7 @@ export class AudioEngine {
     gain.gain.setTargetAtTime(0.14, ctx.currentTime, 0.19);
     tide.start();
     noise.start();
-    this.bed = { gain, noise, tide };
+    this.bed = { gain, noise, tide, filter };
     this._scheduleBubble();
   }
 

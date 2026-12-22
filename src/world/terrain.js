@@ -16,7 +16,7 @@ export const roadCorridors = [];
 let activeMap = 'coral';
 
 export function setTerrainState(map = 'coral', zones = null, corridors = null) {
-  activeMap = map === 'dark' ? 'dark' : 'coral';
+  activeMap = map === 'dark' ? 'dark' : map === 'frozen' ? 'frozen' : 'coral';
   if (zones) {
     flatZones.length = 0;
     for (let i = 0; i < zones.length; i++) flatZones.push(zones[i]);
@@ -50,6 +50,12 @@ export function heightAt(x, z) {
       + 0.36 * Math.sin(r * 0.135 - 1.1) * Math.cos(ang * 4 + 0.4)
       + 0.20 * Math.cos(x * 0.23 + z * 0.19);
     h = Math.max(h, -0.32) + 0.32;
+  } else if (activeMap === 'frozen') {
+    // Soft winter snowdrifts + frost ridges (gentle enough for crisp chases & navPoints <= 1.5 m)
+    h = 0.52 * Math.sin(x * 0.062 - 0.4) * Math.cos(z * 0.074 + 0.8)
+      + 0.34 * Math.cos(r * 0.11 + 0.6) * Math.sin(ang * 5 - 0.3)
+      + 0.16 * Math.sin(x * 0.21 + z * 0.17);
+    h = Math.max(h, -0.22) + 0.22;
   } else {
     // Sunny reef sand dunes
     h = 0.56 * Math.sin(x * 0.078 + 0.6) * Math.cos(z * 0.066 - 0.3)
@@ -83,6 +89,8 @@ export function heightAt(x, z) {
   const ridge = smoothstep(MAP_RADIUS - 8, MAP_RADIUS + 16, r);
   if (activeMap === 'dark') {
     h += ridge * (8.4 + 3.1 * Math.sin(ang * 9 + 0.4) + 2.0 * Math.cos(ang * 17 - 0.8));
+  } else if (activeMap === 'frozen') {
+    h += ridge * (7.8 + 2.8 * Math.cos(ang * 8 + 0.5) + 1.9 * Math.sin(ang * 15 - 0.3));
   } else {
     h += ridge * (6.2 + 2.3 * Math.sin(ang * 7) + 1.6 * Math.sin(ang * 13 + 1));
   }
@@ -190,10 +198,50 @@ function getAbyssTerrainTextures() {
   return pair;
 }
 
+function getFrozenSnowTexture() {
+  if (terrainTexCache.has('frozen-snow')) return terrainTexCache.get('frozen-snow');
+  if (typeof document === 'undefined') {
+    const fallback = new THREE.DataTexture(new Uint8Array([215, 232, 248, 255]), 1, 1);
+    fallback.needsUpdate = true;
+    terrainTexCache.set('frozen-snow', fallback);
+    return fallback;
+  }
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#cfe1f2';
+  g.fillRect(0, 0, 512, 512);
+  const rng = new RNG(1225);
+  // Soft wind-sculpted snow drift bands & frost patches
+  for (let i = 0; i < 75; i++) {
+    const x = rng.float(0, 512), y = rng.float(0, 512), r = rng.float(24, 80);
+    const col = rng.chance(0.55) ? '240,248,255' : '165,196,228';
+    for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) {
+      const grd = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
+      grd.addColorStop(0, `rgba(${col},0.46)`);
+      grd.addColorStop(1, `rgba(${col},0)`);
+      g.fillStyle = grd;
+      g.fillRect(x + ox - r, y + oy - r, r * 2, r * 2);
+    }
+  }
+  // Subtle icy sparkle specks & frost ripples
+  for (let i = 0; i < 1800; i++) {
+    g.fillStyle = rng.chance(0.6) ? 'rgba(255,255,255,0.65)' : 'rgba(130,170,215,0.38)';
+    g.fillRect(rng.float(0, 512), rng.float(0, 512), rng.float(1, 2.5), rng.float(1, 2.5));
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(34, 34);
+  t.anisotropy = 4;
+  terrainTexCache.set('frozen-snow', t);
+  return t;
+}
+
 export function buildTerrain(map = activeMap) {
   const prev = activeMap;
-  activeMap = map === 'dark' ? 'dark' : 'coral';
-  const size = 320, seg = 200;
+  activeMap = map === 'dark' ? 'dark' : map === 'frozen' ? 'frozen' : 'coral';
+  const size = 320, seg = 160;
   const geo = new THREE.PlaneGeometry(size, size, seg, seg);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
@@ -206,6 +254,10 @@ export function buildTerrain(map = activeMap) {
     mat = toonMat(0xa8bce0, { map: base, emissive: 0xffffff, emissiveIntensity: 0.52, unique: true, steps: 4 });
     mat.emissiveMap = emissive;
     applyCaustics(mat, 0.25, [0.24, 0.92, 1.0], 0.55);
+  } else if (activeMap === 'frozen') {
+    const tex = getFrozenSnowTexture();
+    mat = toonMat(0xdceeff, { map: tex, emissive: 0x162640, emissiveIntensity: 0.28, unique: true, steps: 4 });
+    applyCaustics(mat, 0.22, [0.58, 0.85, 1.0], 0.35);
   } else {
     const tex = getCoralSandTexture();
     // slight warm multiply + softer caustics: the untone-mapped sand clipped to near-white in sunlit areas

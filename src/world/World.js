@@ -14,6 +14,11 @@ import {
   buildDarkMap,
   DARK_CORRIDORS, DARK_LOTS, DARK_OBJECTIVES,
 } from './darkMap.js';
+import {
+  buildFrozenMap,
+  FROZEN_CORRIDORS, FROZEN_LOTS, FROZEN_OBJECTIVES,
+} from './frozenMap.js';
+import { getDifficultyConfig } from '../game/Difficulty.js';
 import { toonMat, applyCaustics, globalUniforms } from '../render/toon.js';
 import { roadTexture } from '../render/textures.js';
 import { RNG } from '../core/rng.js';
@@ -24,19 +29,20 @@ export const HOUSES = {
   shell: { x: 20, z: -17, name: 'Conch Shell House' },
 };
 export const PLAYER_START = { x: 0, z: 7, yaw: Math.PI };
-export const MAPS = Object.freeze(['coral', 'dark']);
+export const MAPS = Object.freeze(['coral', 'dark', 'frozen']);
 export const TIMES = Object.freeze(['morning', 'afternoon', 'dusk', 'night']);
 
 function normalizeMap(map, fallback = 'coral') {
   if (map == null || map === '') return fallback;
   const s = String(map).toLowerCase();
   if (s === 'dark' || s === 'thedark' || s === 'the-dark' || s === 'the_dark') return 'dark';
+  if (s === 'frozen' || s === 'christmas' || s === 'frozen-night' || s === 'the_frozen_night') return 'frozen';
   if (s === 'coral' || s === 'coralrow' || s === 'coral-row' || s === 'coral_row') return 'coral';
   return fallback;
 }
 
 function defaultTimeForMap(map) {
-  return map === 'dark' ? 'night' : 'afternoon';
+  return (map === 'dark' || map === 'frozen') ? 'night' : 'afternoon';
 }
 
 function normalizeTime(time, map) {
@@ -70,10 +76,12 @@ export class World {
     this.heightAt = heightAt;
     this.map = 'coral';
     this.time = 'afternoon';
+    this.difficulty = 'normal';
     this.mapName = 'Coral Row';
     this.objectives = CORAL_OBJECTIVES.map((o) => ({ ...o }));
     this.navPoints = [];
     this.animated = [];
+    this.snowfall = null;
     this._mapCache = new Map();
     this._activeColliderMap = null;
     this._built = false;
@@ -117,8 +125,9 @@ export class World {
     return this;
   }
 
-  configure(map, time) {
+  configure(map, time, difficulty = this.difficulty) {
     if (map && typeof map === 'object') {
+      difficulty = map.difficulty ?? difficulty;
       time = map.time;
       map = map.map;
     }
@@ -127,7 +136,8 @@ export class World {
 
     this.map = nextMap;
     this.time = nextTime;
-    this.mapName = nextMap === 'dark' ? 'The Dark' : 'Coral Row';
+    this.difficulty = getDifficultyConfig(difficulty).id;
+    this.mapName = nextMap === 'dark' ? 'The Dark' : nextMap === 'frozen' ? 'The Frozen Night' : 'Coral Row';
 
     if (!this._built) {
       return this.build();
@@ -155,6 +165,7 @@ export class World {
     this.navPoints = entry.navPoints;
     this.objectives = entry.objectives.map((o) => ({ x: o.x, z: o.z, name: o.name }));
     this.animated = entry.animated;
+    this.snowfall = entry.snowfall || null;
     this.urchinHouse = entry.heroRefs.urchin;
     this.buoyHouse = entry.heroRefs.buoy;
     this.shellHouse = entry.heroRefs.shell;
@@ -179,7 +190,11 @@ export class World {
 
   _getOrBuildMap(mapId) {
     if (this._mapCache.has(mapId)) return this._mapCache.get(mapId);
-    const entry = mapId === 'dark' ? this._buildDarkEntry() : this._buildCoralEntry();
+    const entry = mapId === 'dark'
+      ? this._buildDarkEntry()
+      : mapId === 'frozen'
+        ? this._buildFrozenEntry()
+        : this._buildCoralEntry();
     this.scene.add(entry.group);
     this._mapCache.set(mapId, entry);
     return entry;
@@ -313,28 +328,56 @@ export class World {
       lampMaterials: built.lampMaterials,
       vents: built.vents,
       heroRefs: built.heroRefs,
+      snowfall: null,
+    };
+  }
+
+  _buildFrozenEntry() {
+    const c = new Colliders(heightAt);
+    c.setBoundary(0, 0, MAP_RADIUS);
+    const zones = [...FROZEN_LOTS];
+    const corridors = [...FROZEN_CORRIDORS];
+    setTerrainState('frozen', zones, corridors);
+
+    const built = buildFrozenMap({ colliders: c, heightAt, playerStart: PLAYER_START });
+    return {
+      group: built.group,
+      terrain: built.terrain,
+      colliders: [...c.list],
+      flatZones: zones,
+      roadCorridors: corridors,
+      navPoints: null,
+      objectives: built.objectives || FROZEN_OBJECTIVES,
+      animated: built.animated,
+      lampMaterials: built.lampMaterials,
+      vents: built.vents,
+      heroRefs: built.heroRefs,
+      snowfall: built.snowfall || null,
     };
   }
 
   _applyAtmosphere(map, time, entry) {
     const p = getAtmospherePreset(map, time);
+    const diff = getDifficultyConfig(this.difficulty);
     const scene = this.scene;
 
-    if (!scene.fog) scene.fog = new THREE.Fog(p.fogColor, p.fogNear, p.fogFar);
+    const fNear = p.fogNear * diff.fogNearMult;
+    const fFar = p.fogFar * diff.fogFarMult;
+    if (!scene.fog) scene.fog = new THREE.Fog(p.fogColor, fNear, fFar);
     else {
       scene.fog.color.set(p.fogColor);
-      scene.fog.near = p.fogNear;
-      scene.fog.far = p.fogFar;
+      scene.fog.near = fNear;
+      scene.fog.far = fFar;
     }
     if (!scene.background || !scene.background.isColor) scene.background = new THREE.Color(p.fogColor);
     else scene.background.set(p.fogColor);
 
     this.hemi.color.set(p.hemiSky);
     this.hemi.groundColor.set(p.hemiGround);
-    this.hemi.intensity = p.hemiIntensity;
+    this.hemi.intensity = p.hemiIntensity * diff.lightMult;
 
     this.sun.color.set(p.sunColor);
-    this.sun.intensity = p.sunIntensity;
+    this.sun.intensity = p.sunIntensity * diff.lightMult;
     this.sunOffset.set(p.sunOffset[0], p.sunOffset[1], p.sunOffset[2]);
 
     this.fill.color.set(p.fillColor);
@@ -412,6 +455,7 @@ export class World {
     if (camera?.position) this.sky.position.copy(camera.position);
     if (camera) this.godRays.update(t, camera);
     if (focus) this.bubbles.update(dt, t, focus);
+    if (this.snowfall && focus) this.snowfall.update(dt, t, focus);
 
     const lamp = this.buoyHouse?.userData?.spinner;
     if (lamp) lamp.rotation.y = t * 0.6;
@@ -423,6 +467,12 @@ export class World {
       } else if (a.type === 'bob') {
         a.obj.position.y = a.baseY + Math.sin(t * a.speed) * a.amp;
         if (a.spinY) a.obj.rotation.y = t * a.spinY;
+      } else if (a.type === 'blink') {
+        const mat = a.mat || a.obj?.material;
+        if (mat && 'emissiveIntensity' in mat) {
+          const pulse = 0.5 + 0.5 * Math.sin(t * (a.speed || 3) + (a.phase || 0));
+          mat.emissiveIntensity = (a.min ?? 0.35) + ((a.max ?? 1.4) - (a.min ?? 0.35)) * pulse;
+        }
       }
     }
   }

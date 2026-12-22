@@ -2,6 +2,13 @@
 // No DOM / three.js dependencies so it is unit-testable in Node.
 
 export const SCORE = Object.freeze({ citizen: 100, tough: 250, police: 300, tank: 400, flanker: 325, elite: 650 });
+export const EXTRA_SCORE = Object.freeze({
+  frost_brute: 450,
+  jingle_stalker: 350,
+  haunted_snowman: 320,
+  gift_mimic: 375,
+  frost_regent: 900,
+});
 export const CHALLENGE_BONUS = 500;
 export const MAX_MULT = 5;
 export const COMBO_TIMEOUT = 3.0;
@@ -94,7 +101,7 @@ export class GameRules {
 
   /** An NPC was defeated. Returns points awarded. */
   onDefeat(type = 'citizen') {
-    const base = SCORE[type] ?? SCORE.citizen;
+    const base = SCORE[type] ?? EXTRA_SCORE[type] ?? SCORE.citizen;
     const pts = base * this.multiplier;
     this.score += pts;
     if (!(type in this.defeats)) this.defeats[type] = 0;

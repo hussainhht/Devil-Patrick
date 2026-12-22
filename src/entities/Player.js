@@ -4,11 +4,24 @@ import { createPatrick } from '../characters/PatrickModel.js';
 import { ATTACKS, COMBO_SEQUENCE, COMBO_WINDOW } from '../combat/Combat.js';
 import { clamp, dampAngle } from '../core/rng.js';
 
-import { ROAD, CROSS_ROAD } from '../world/terrain.js';
+import { ROAD, CROSS_ROAD, roadCorridors } from '../world/terrain.js';
 
-/** CR-013: both roads count as pavement for footsteps. */
+function segDistXZ(px, pz, ax, az, bx, bz) {
+  const vx = bx - ax, vz = bz - az, l2 = vx * vx + vz * vz;
+  let t = l2 > 1e-6 ? ((px - ax) * vx + (pz - az) * vz) / l2 : 0;
+  if (t < 0) t = 0; else if (t > 1) t = 1;
+  return Math.hypot(px - (ax + vx * t), pz - (az + vz * t));
+}
+
+/** CR-013 + Audit AUD-02: detects primary roads and expanded district avenues for footsteps. */
 function onRoadAt(x, z) {
-  return Math.abs(z - ROAD.z) < ROAD.halfWidth || (Math.abs(x - CROSS_ROAD.x) < CROSS_ROAD.halfWidth && z >= CROSS_ROAD.zMin && z <= CROSS_ROAD.zMax);
+  if (Math.abs(z - ROAD.z) < ROAD.halfWidth) return true;
+  if (Math.abs(x - CROSS_ROAD.x) < CROSS_ROAD.halfWidth && z >= CROSS_ROAD.zMin && z <= CROSS_ROAD.zMax) return true;
+  for (let i = 0; i < roadCorridors.length; i++) {
+    const c = roadCorridors[i];
+    if (segDistXZ(x, z, c.ax, c.az, c.bx, c.bz) < (c.halfWidth ?? 3.6)) return true;
+  }
+  return false;
 }
 
 export const PLAYER = Object.freeze({
@@ -115,7 +128,15 @@ export class Player {
       else if (!this.action) { this.vel.y = PLAYER.jumpV * 0.95; this.grounded = false; this.coyoteT = 0; this.slamQueued = true; ev.emit('player:jump', { pos: this.pos }); this.model.impulse('jump'); }
     }
     if (st.spin && this.spinCD <= 0 && (!this.action || this.action.t > this.action.duration * 0.6) && this.grounded) {
-      this.startAction('spin'); this.spinCD = ATTACKS.spin.cooldown * (this.game.profile.has('spin') ? .7 : 1); this.queued = null;
+      // Allow E to interact when directly facing a nearby NPC/secret without breaking Star Spin in combat
+      if (this.game.tryContextInteract?.()) {
+        this.queued = null;
+      } else {
+        this.startAction('spin'); this.spinCD = ATTACKS.spin.cooldown * (this.game.profile.has('spin') ? .7 : 1); this.queued = null;
+      }
+    }
+    if (st.interact) {
+      this.game.tryContextInteract?.(true);
     }
     if (this.queued === 'attack' && this.grounded) {
       const canChain = !this.action || (this.action.attack && ['jab', 'jab2'].includes(this.action.type) && this.action.t > this.action.duration * 0.55);
@@ -205,11 +226,17 @@ export class Player {
     }
     this._integrateVertical(dt);
 
-    // footsteps
+    // footsteps + acoustic alert for Nightmare / smart enemy investigation
     if (this.grounded && this.speed > 0.5) {
       this.stepAcc += moved;
       const stride = running ? 1.35 : 0.95;
-      if (this.stepAcc > stride) { this.stepAcc = 0; ev.emit('player:footstep', { pos: this.pos, run: running, onRoad: onRoadAt(this.pos.x, this.pos.z) }); }
+      if (this.stepAcc > stride) {
+        this.stepAcc = 0;
+        const onRoad = onRoadAt(this.pos.x, this.pos.z);
+        const surface = world.map === 'frozen' && !onRoad ? 'snow' : onRoad ? 'road' : 'sand';
+        ev.emit('player:footstep', { pos: this.pos, run: running, onRoad, surface });
+        if (running) this.game.npcs?.emitNoise?.(this.pos, 14);
+      }
     }
 
     // ---------------- animation ----------------

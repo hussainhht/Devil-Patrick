@@ -23,6 +23,7 @@ export class ThirdPersonCamera {
     this.time = 0;
     this.sensitivity = 1;
     this.invertY = false;
+    this.reducedShake = false;
     this._desired = new THREE.Vector3();
     this._look = new THREE.Vector3();
     this._pos = new THREE.Vector3();
@@ -37,7 +38,10 @@ export class ThirdPersonCamera {
     this.trauma = 0;
   }
 
-  addTrauma(x) { this.trauma = clamp(this.trauma + x, 0, 1); }
+  addTrauma(x) {
+    const mult = this.reducedShake ? 0.2 : 1;
+    this.trauma = clamp(this.trauma + x * mult, 0, 1);
+  }
 
   /** Forward/right vectors on the ground plane (for camera-relative movement). */
   get forward() { return { x: -Math.sin(this.yaw), z: -Math.cos(this.yaw) }; }

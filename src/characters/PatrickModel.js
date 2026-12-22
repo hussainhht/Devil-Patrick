@@ -9,6 +9,7 @@ import { toonMat, addOutline, outlineMaterial, mergeColored, limbGeometry } from
 import { damp, clamp } from '../core/rng.js';
 import { SKINS, DEFAULT_SKIN_ID, getSkinConfig, getSkinTrunksTexture } from './skins.js';
 import { buildExtraSkinGeometries, EXTRA_SKIN_META } from './skinGeometries.js';
+import { createAccessoryAttachment } from './skinAccessories.js';
 
 export { SKINS, DEFAULT_SKIN_ID };
 
@@ -725,6 +726,12 @@ export function createPatrick(skinOrOpts) {
     leg.pivot.add(trim);
   }
 
+  // ---------------- skin accessory attachment cache (18 unlockable/shop skins) ----------------
+  const accessoryGlowMat = new THREE.MeshBasicMaterial({ color: 0xffffff, vertexColors: true, fog: false });
+  instanceMaterials.push(accessoryGlowMat);
+  const accessoryCache = new Map();
+  let activeAccessory = null;
+
   // ---------------- devil mode horns & tail ----------------
   const hornL = new THREE.Mesh(g.horn, devilMat);
   const hornR = new THREE.Mesh(g.horn, devilMat);
@@ -804,8 +811,9 @@ export function createPatrick(skinOrOpts) {
     applyExpression(name);
   }
 
-  function _applyDevilProps(on) {
+  function _applyDevilProps(on, force = false) {
     const active = !!on;
+    if (!force && active === st.devilOn) return;
     st.devilOn = active;
     hornL.visible = hornR.visible = tail.visible = active;
     setMeshVis(jellyTailMesh, st.silhouette === 'jelly' && !active);
@@ -815,7 +823,7 @@ export function createPatrick(skinOrOpts) {
   function setDevil(on) {
     const active = !!on;
     st.devilAmt = active ? 1 : 0;
-    _applyDevilProps(active);
+    _applyDevilProps(active, true);
     applyColors();
   }
 
@@ -851,6 +859,32 @@ export function createPatrick(skinOrOpts) {
     jellyTailMat.color.setHex(cfg.jellyTail);
     crestMat.color.setHex(cfg.crestColor);
     domeMat.color.setHex(cfg.dome ?? 0xa6f2ff);
+
+    // Toggle modular 3D accessory attachment for the 18 unlockable/shop skins (lazy & leak-free)
+    if (activeAccessory) {
+      setMeshVis(activeAccessory.group, false);
+      activeAccessory = null;
+    }
+    if (cfg.accessory) {
+      let att = accessoryCache.get(cfg.accessory);
+      if (!att) {
+        att = createAccessoryAttachment(cfg.accessory, {
+          detailMat,
+          glowMat: accessoryGlowMat,
+          outline,
+          outlineColor: cfg.outline,
+          emissiveColor: cfg.emissiveAccent,
+        });
+        if (att) {
+          hips.add(att.group);
+          accessoryCache.set(cfg.accessory, att);
+        }
+      }
+      if (att) {
+        setMeshVis(att.group, true);
+        activeAccessory = att;
+      }
+    }
 
     for (const o of outlines) {
       o.mesh.material = outlineMaterial(o.width, cfg.outline);
@@ -955,7 +989,7 @@ export function createPatrick(skinOrOpts) {
 
     // Re-apply active expression and devil visual state immediately (live preview + mid-devil swaps)
     applyExpression(st.expression);
-    _applyDevilProps(st.devilOn);
+    _applyDevilProps(st.devilOn, true);
     applyColors();
     return st.skinId;
   }
@@ -1064,6 +1098,10 @@ export function createPatrick(skinOrOpts) {
       squirrelTailPivot.rotation.y = wag * (moving ? 0.24 : 0.11);
       squirrelTailPivot.rotation.x = (moving ? -0.14 * speedN : 0) + Math.cos(st.t * 3.0) * 0.05;
       squirrelTailRingPivot.rotation.z = st.t * 2.2;
+    }
+
+    if (activeAccessory?.animatedPivot) {
+      activeAccessory.animatedPivot.rotation.y += dt * 1.45;
     }
 
     // blink on active face
