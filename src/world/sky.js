@@ -207,6 +207,7 @@ export function buildSky(scene) {
       uStars: { value: 0.0 },
       uAbyss: { value: 0.0 },
       uDevil: { value: 0 },
+      uDim: { value: 1 }, // lowered by the Blackout wave twist
     },
     vertexShader: /* glsl */`
       varying vec3 vDir;
@@ -227,6 +228,7 @@ export function buildSky(scene) {
       uniform float uStars;
       uniform float uAbyss;
       uniform float uDevil;
+      uniform float uDim;
       varying vec3 vDir;
 
       float hash21(vec2 p) {
@@ -273,7 +275,7 @@ export function buildSky(scene) {
         }
 
         col = mix(col, vec3(0.55, 0.08, 0.12) * (0.6 + 0.4 * e), uDevil * 0.55);
-        gl_FragColor = vec4(col, 1.0);
+        gl_FragColor = vec4(col * uDim, 1.0);
         #include <colorspace_fragment>
       }`,
   });

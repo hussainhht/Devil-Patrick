@@ -58,7 +58,7 @@ export class Player {
     this.stepAcc = 0; this.airTime = 0; this.peakY = this.pos.y;
     this.speed = 0;
     this.distanceWalked = 0;
-    this.dashCD = this.dodgeCD = this.burstT = 0;
+    this.dashCD = this.dodgeCD = this.burstT = this.perfectT = 0;
   }
 
   get alive() { return !this.dead; }
@@ -94,6 +94,7 @@ export class Player {
     if (ml > 1) { mx /= ml; mz /= ml; }
     this.dashCD = Math.max(0, this.dashCD - dt);
     this.dodgeCD = Math.max(0, this.dodgeCD - dt);
+    this.perfectT = Math.max(0, this.perfectT - dt);
     const evade = st.dodge && !this.dodgeCD;
     if (!this.burstT && (evade || (st.dash && !this.dashCD)) && this.grounded && !this.slamQueued) {
       const dir = ml > .1 ? { x: mx / Math.min(1, ml), z: mz / Math.min(1, ml) } : (evade ? r : f);
@@ -102,13 +103,16 @@ export class Player {
       if (evade) {
         this.invulnT = .34;
         this.dodgeCD = 1.65;
+        const perfect = !!this.game.evo?.threatened();
+        this.perfectT = perfect ? 0 : .34;
+        this.game.evo?.onDodge(perfect);
         this.action = this.queued = null;
       } else this.dashCD = this.game.profile.has('flow') ? 1.3 : 2;
       this.game.audio.play('whoosh', { rate: evade ? 1.45 : .9 });
       this.game.fx.dust(this.pos, 9, evade ? 0x81fff1 : 0xffdb65, 2);
     }
     const running = !!st.run;
-    let maxSpeed = (running ? PLAYER.run * (this.game.profile.has('speed') ? 1.15 : 1) : PLAYER.walk) * (this.devil ? PLAYER.devilSpeedMult : 1);
+    let maxSpeed = (running ? PLAYER.run * (this.game.profile.has('speed') ? 1.15 : 1) : PLAYER.walk) * (this.devil ? PLAYER.devilSpeedMult : 1) * (this.game.evo?.apex ? 1.1 : 1);
 
     if (st.jump) this.jumpBufT = PLAYER.jumpBuffer;
     else this.jumpBufT = Math.max(0, this.jumpBufT - dt);
@@ -261,7 +265,7 @@ export class Player {
     const world = this.game.world;
     const slamming = this.action && this.action.type === 'slam';
     if (slamming) this.vel.y = Math.max(PLAYER.slamV, this.vel.y - PLAYER.gravity * 3.2 * dt);
-    else this.vel.y -= PLAYER.gravity * dt;
+    else this.vel.y -= PLAYER.gravity * (this.game.gravity ?? 1) * dt;
     this.pos.y += this.vel.y * dt;
     if (!this.grounded) { this.airTime += dt; this.peakY = Math.max(this.peakY, this.pos.y); }
     // CR-007: probe with the full body radius (same as resolve) and only land while falling
@@ -291,8 +295,13 @@ export class Player {
   }
 
   takeDamage(amount, from) {
-    if (this.dead || this.invulnT > 0) return false;
-    const dmg = amount * (this.devil ? .5 : 1) * (this.game.profile.has('guard') ? .8 : 1);
+    if (this.dead) return false;
+    if (this.invulnT > 0) {
+      if (this.perfectT > 0) { this.perfectT = 0; this.game.events.emit('player:perfect', { pos: this.pos }); }
+      return false;
+    }
+    if (this.game.jib?.absorb()) return false;
+    const dmg = amount * (this.game.director?.threat ?? 1) * (this.devil ? .5 : 1) * (this.game.profile.has('guard') ? .8 : 1);
     this.hp = Math.max(0, this.hp - dmg);
     this.sinceDamage = 0; this.hurtT = 1; this.invulnT = 0.35;
     if (from) {

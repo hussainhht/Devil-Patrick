@@ -23,6 +23,9 @@ import { globalUniforms } from '../render/toon.js';
 import { comicTexture, emoteTexture } from '../render/textures.js';
 import { AudioEngine } from '../audio/AudioEngine.js';
 import { RNG } from './rng.js';
+import { Evolution } from '../game/Evolution.js';
+import { PostFX } from '../render/PostFX.js';
+import { Companion } from '../game/Companion.js';
 
 const BEST_KEY = 'coral-row-best';
 
@@ -32,7 +35,8 @@ export class Game {
     this.events = new Events();
     this.state = 'loading';
     this.time = 0;
-    this.timeScale = 1; this.hitStopT = 0;
+    this.timeScale = 1; this.hitStopT = 0; this.slowT = 0; this.slowScale = 1; this.slowPlayer = false;
+    this.gravity = 1; // scaled by the Low Gravity wave twist
     this.manual = false;
     this._resolving = false; this._pendingDefeats = []; this.fireAcc = 0;
     this._matchCommitted = false;
@@ -56,6 +60,7 @@ export class Game {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.post = new PostFX(this.renderer);
     this.applyQuality();
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(62, 16 / 9, 0.1, 600);
@@ -82,6 +87,8 @@ export class Game {
     this.fx = new FX(this.scene, this.world.heightAt);
     this.fx.screenGuard = (out) => this._comicGuard(out);
     this.audio = new AudioEngine();
+    this.evo = new Evolution(this);
+    this.jib = new Companion(this);
     this.buildTimeMs = performance.now() - t0;
 
     this.wireEvents();
@@ -143,11 +150,30 @@ export class Game {
     for (const txt of ['?', 'Hi!', '?!', 'Uh...']) {
       this.renderer.initTexture(emoteTexture(txt, '#ffffff'));
     }
+    if (this.post.enabled) this.renderer.setRenderTarget(this.post.scene); // warm the programs the first frame will use
     this.renderer.compile(this.scene, this.camera);
+    this.renderer.setRenderTarget(null);
+    this._warmPools();
     this.camCtl.reset(this.player.pos, 0);
     this.warmupDone = performance.now() - t0;
     this.last = performance.now();
     this.setupDebugApi();
+  }
+
+  /**
+   * Upload every pooled effect once at boot, so the first lightning bolt or anchor of a run does not
+   * hitch. Draws into the small off-screen target; nothing reaches the canvas.
+   */
+  _warmPools() {
+    if (!this.post.enabled) return;
+    const pool = [...this.evo.pooled, ...this.director.champion.anchors.flatMap((a) => [a.mesh, a.edge, a.fill]), this.jib.root, this.jib.bubble, ...this.fx.numbers.map((n) => n.sprite), ...this.fx.rings.map((r) => r.mesh)];
+    const was = pool.map((o) => o.visible), culled = new Map();
+    for (const o of pool) { o.visible = true; o.traverse((c) => { culled.set(c, c.frustumCulled); c.frustumCulled = false; }); }
+    this.renderer.setRenderTarget(this.post.scene);
+    this.renderer.render(this.scene, this.camera);
+    this.renderer.setRenderTarget(null);
+    for (const [o, c] of culled) o.frustumCulled = c;
+    pool.forEach((o, i) => { o.visible = was[i]; });
   }
 
   // ------------------------------------------------------------------ settings
@@ -202,6 +228,7 @@ export class Game {
     this.perf.pixelRatio = pr;
     this.renderer.setPixelRatio(pr);
     this.renderer.shadowMap.enabled = q !== 'low';
+    if (this.post) this.post.enabled = q !== 'low';
     if (this.fx) this.fx.quality = q === 'low' ? 0.5 : 1;
     this.world?.snowfall?.setDensity?.(q === 'low' ? 0.45 : q === 'medium' ? 0.75 : 1.0);
     if (this.world?.sun) {
@@ -247,6 +274,7 @@ export class Game {
     if (this.settings.map === 'dark' && !this.profile.dark) return;
     this.settings.difficulty = normalizeDifficulty(this.settings.difficulty, !!this.settings.hard);
     this.settings.hard = this.getDifficulty().hardFlag;
+    this.director.twist.end(); // restore borrowed light and fog before the map sets its own
     this.world.configure(this.settings.map, this.settings.time, this.settings.difficulty);
     this.audio.setEnvironment?.(this.settings.map);
     this.resetRun();
@@ -265,6 +293,7 @@ export class Game {
     this.input.clear();
     this.npcs.clear();
     this.fx.clear();
+    this.evo.reset(); this.jib.reset(); this.post.clear();
     this.rules.reset();
     this.director.reset();
     this.runXP = 0;
@@ -284,7 +313,7 @@ export class Game {
     this.player.reset({ x: PLAYER_START.x, z: PLAYER_START.z, yaw: PLAYER_START.yaw });
     this.camCtl.reset(this.player.pos, 0);
     this.npcs.spawnInitial();
-    this.timeScale = 1; this.hitStopT = 0; this.gameOverT = 0; this.fireAcc = 0;
+    this.timeScale = 1; this.hitStopT = 0; this.slowT = 0; this.gameOverT = 0; this.fireAcc = 0;
     this._resolving = false; this._pendingDefeats = [];
     this.ui?.onDevil(false); // CR-002: clear the devil overlay left by the previous run
     this.ui?.closeDialogue?.();
@@ -472,6 +501,11 @@ export class Game {
   }
 
   hitStop(sec) { this.hitStopT = Math.max(this.hitStopT, sec); }
+  /** Bullet time for `sec` real seconds. With `playerFast`, Patrick keeps most of his own speed. */
+  slowmo(sec, scale = 0.3, playerFast = false) {
+    if (this.slowT <= 0 || playerFast) this.slowPlayer = playerFast;
+    this.slowT = Math.max(this.slowT, sec); this.slowScale = scale;
+  }
 
   /**
    * Screen rectangles (NDC) that comic words must not cover: the player, the visible notices and the
@@ -505,6 +539,7 @@ export class Game {
       this.visitor.flinch();
     }
     const res = this._resolve(attack, origin, yaw, { devil: this.rules.devilActive });
+    this.evo.onAttack(attack, origin, yaw, res);
     if (!res.length) { this._flushDefeats(); return; }
     const heavy = attack.name === 'haymaker';
     this.hitStop(heavy ? 0.09 : 0.05);
@@ -537,6 +572,7 @@ export class Game {
     this._flushDefeats();
     if (res.length) this.fx.comic(this.rng.pick(ATTACKS.slam.comic), { x: pos.x, y: pos.y + 1.5, z: pos.z }, 2.2, '#ffffff', '#ff8a00');
     this.rules.onSlam(res.length);
+    this.evo.onSlam(pos, res);
     this.npcs.alert(pos, 20);
   }
 
@@ -564,7 +600,10 @@ export class Game {
     // adaptive resolution when FPS is low for a while during play
     if (this.state === 'playing' && p.fpsWindow.length >= 60) {
       if (p.fps < 38) p.lowFpsT += dt; else p.lowFpsT = Math.max(0, p.lowFpsT - dt);
-      if (p.lowFpsT > 3 && p.pixelRatio > 0.75) {
+      if (p.lowFpsT > 3 && this.post.enabled) { // drop the cinematic pass before touching resolution
+        this.post.enabled = false; p.lowFpsT = 0;
+        this.events.emit('perf:downscale', { pixelRatio: p.pixelRatio, post: false });
+      } else if (p.lowFpsT > 3 && p.pixelRatio > 0.75) {
         p.pixelRatio = Math.max(0.75, p.pixelRatio - 0.15);
         this.renderer.setPixelRatio(p.pixelRatio); this.resize(); p.lowFpsT = 0;
         this.events.emit('perf:downscale', { pixelRatio: p.pixelRatio });
@@ -573,8 +612,11 @@ export class Game {
   }
 
   update(rawDt) {
-    if (this.hitStopT > 0) { this.hitStopT -= rawDt; this.timeScale = 0.08; } else this.timeScale = 1;
+    if (this.hitStopT > 0) { this.hitStopT -= rawDt; this.timeScale = 0.08; }
+    else if (this.slowT > 0) { this.slowT -= rawDt; this.timeScale = this.slowScale; }
+    else this.timeScale = 1;
     const dt = rawDt * this.timeScale;
+    const playerDt = this.slowT > 0 && this.slowPlayer && this.hitStopT <= 0 ? Math.min(rawDt, dt * 3) : dt;
     globalUniforms.uTime.value += rawDt;
     const playing = this.state === 'playing';
     const simulate = playing || this.state === 'menu' || this.state === 'gameover';
@@ -582,7 +624,7 @@ export class Game {
       this.time += dt;
       if (playing) {
         this.rules.update(dt);
-        this.player.update(dt, this.input, this.camCtl);
+        this.player.update(playerDt, this.input, this.camCtl);
         if (this.gameOverT > 0) { this.gameOverT -= rawDt; if (this.gameOverT <= 0) this.gameOver(); }
       } else {
         // menu / gameover: idle Patrick
@@ -610,6 +652,8 @@ export class Game {
       }
       this.visitor?.update(dt);
       this.secrets?.update(dt);
+      this.evo.update(dt, playing && !this.player.dead);
+      this.jib.update(dt, playing && !this.player.dead);
       this.fx.update(dt, this.camera);
       if (this.rules.devilActive && playing) { this.fireAcc = (this.fireAcc || 0) + dt * 36; while (this.fireAcc >= 1) { this.fx.fire(this.player.pos, 1); this.fireAcc -= 1; } } // CR-006
     }
@@ -648,11 +692,12 @@ export class Game {
     const f = this.camCtl.forward;
     this.audio.setListener(this.camera.position, { x: f.x, z: f.z });
     this.audio.update(rawDt);
+    this.post.update(rawDt, { slow: playing && this.slowT > 0 && this.slowPlayer, speed: playing && this.player.burstT > 0 ? 1 : 0, calm: this.settings.reducedFlashing || this.settings.reducedMotion });
     this.ui?.update(rawDt);
     this.input.endFrame();
   }
 
-  render() { this.renderer.render(this.scene, this.camera); }
+  render() { this.post.render(this.scene, this.camera); }
 
   /** Synchronously advance the simulation (tests). */
   advance(seconds, step = 1 / 60) {
@@ -691,6 +736,7 @@ export class Game {
       houses: HOUSES,
       setQuality: (q) => { game.settings.quality = q; game.applyQuality(); },
       interact: () => game.tryContextInteract(true),
+      evolution: () => ({ levels: Object.fromEntries(game.evo.levels), fusions: game.evo.fusions.map((f) => f.id), apex: game.evo.apex, offer: game.evo.choices.map((c) => c.m.id), perfects: game.evo.perfects, dominoes: game.evo.dominoes }),
       visitor: () => game.visitor ? { visible: game.visitor.visible, x: game.visitor.pos.x, z: game.visitor.pos.z, talking: game.visitor.talking } : null,
       secrets: () => ({ discovered: [...game.profile.secrets], presents: [...game.profile.presents], armed: !!game.secrets?.secretEndingArmed }),
       economy: () => ({ coins: game.profile.coins, xp: game.profile.xp, level: game.profile.level, owned: game.profile.ownsCount() }),

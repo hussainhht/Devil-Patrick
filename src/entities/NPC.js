@@ -931,7 +931,7 @@ export class NPC {
   _vertical(dt, world) {
     const g = world.heightAt(this.pos.x, this.pos.z);
     if (this.airborne) {
-      this.vel.y -= 14 * dt;
+      this.vel.y -= 14 * (this.game.gravity ?? 1) * dt;
       this.pos.y += this.vel.y * dt;
       if (this.pos.y <= g && this.vel.y < 0) { this.pos.y = g; this.vel.y = 0; this.airborne = false; this.vel.x *= 0.4; this.vel.z *= 0.4; this.game.events.emit('npc:land', { npc: this }); }
     } else this.pos.y = g;
@@ -944,7 +944,7 @@ export class NPC {
     // face toward the attacker, so falling "backwards" sends the head along the knock direction, face up
     const fy = Math.atan2(-this.fallDir.x, -this.fallDir.z);
     if (this.state === 'dead') {
-      this.vel.y -= 13 * dt;
+      this.vel.y -= 13 * (this.game.gravity ?? 1) * dt;
       const drag = Math.exp(-0.9 * dt);
       this.vel.x *= drag; this.vel.z *= drag;
       ph.addScaledVector(this.vel, dt);

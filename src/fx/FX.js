@@ -80,6 +80,16 @@ export class FX {
     this._ownerRect = { x0: 0, y0: 0, x1: 0, y1: 0 };
     this._avoid = []; this._xs = []; this._ys = [];
 
+    // ---- damage numbers: own small canvas per slot, redrawn on use, so values never pile up textures ----
+    this.numbers = Array.from({ length: 22 }, () => {
+      const canvas = document.createElement('canvas'); canvas.width = 128; canvas.height = 64;
+      const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.generateMipmaps = false; map.minFilter = THREE.LinearFilter;
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthTest: false, depthWrite: false, fog: false }));
+      sprite.visible = false; sprite.renderOrder = 19; scene.add(sprite);
+      return { sprite, map, ctx: canvas.getContext('2d'), life: 0, max: 0.8, base: 1, v: new THREE.Vector3() };
+    });
+    this.numberNext = 0;
+
     // ---- shockwave rings ----
     const rg = new THREE.RingGeometry(0.85, 1, 48); rg.rotateX(-Math.PI / 2);
     this.rings = [];
@@ -178,6 +188,17 @@ export class FX {
     c.sprite.position.copy(c.anchor);
     c.sprite.material.rotation = this.rng.float(-0.25, 0.25);
     c.base = scale; c.life = 0; c.max = 0.75; c.rise = 0; c.owner = owner; c.side = 0; c.sprite.visible = true;
+  }
+
+  /** Floating damage / heal number that pops out of `pos` and arcs away. */
+  number(text, pos, color = '#ffffff', scale = 1) {
+    const n = this.numbers[this.numberNext]; this.numberNext = (this.numberNext + 1) % this.numbers.length;
+    const g = n.ctx; g.clearRect(0, 0, 128, 64);
+    g.font = '46px "Luckiest Guy", "Impact", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.lineWidth = 10; g.strokeStyle = '#1b0f2e'; g.strokeText(text, 64, 36); g.fillStyle = color; g.fillText(text, 64, 36);
+    n.map.needsUpdate = true;
+    n.sprite.position.set(pos.x + this.rng.float(-0.35, 0.35), pos.y + this.rng.float(0, 0.3), pos.z + this.rng.float(-0.35, 0.35));
+    n.v.set(this.rng.float(-1.3, 1.3), 3.6, this.rng.float(-1.3, 1.3)); n.life = 0; n.base = scale; n.sprite.visible = true;
   }
 
   /** Project a vertical box (centre x/z, half-width r, from y0 to y1) to an NDC rectangle. False if behind the camera. */
@@ -343,6 +364,14 @@ export class FX {
       liveComics++;
     }
     this._liveComics = liveComics;
+    for (const n of this.numbers) {
+      if (!n.sprite.visible) continue;
+      n.life += dt; const k = n.life / n.max;
+      if (k >= 1) { n.sprite.visible = false; continue; }
+      n.v.y -= 7 * dt; n.sprite.position.addScaledVector(n.v, dt);
+      const s = n.base * 0.62 * (k < 0.15 ? 0.6 + k / 0.15 * 0.75 : 1.35 - Math.min(1, (k - 0.15) * 3) * 0.35);
+      n.sprite.scale.set(s * 2, s, 1); n.sprite.material.opacity = k > 0.6 ? 1 - (k - 0.6) / 0.4 : 1;
+    }
     // rings
     for (const r of this.rings) {
       if (!r.mesh.visible) continue;
@@ -361,6 +390,7 @@ export class FX {
     this.decals.length = 0; this.dNext = 0; this.dmesh.count = 0;
     for (const c of this.comics) { c.sprite.visible = false; c.owner = null; }
     for (const r of this.rings) r.mesh.visible = false;
+    for (const n of this.numbers) n.sprite.visible = false;
     this.pmesh.count = 0; this.gmesh.count = 0;
   }
 }

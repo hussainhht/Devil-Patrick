@@ -6,6 +6,12 @@
 
 Restore three beacons and face the Tide Regent in Mission Mode, or fight for a personal wave record in Infinite Play. Explore the extended Coral Row and unlock The Dark at 40 XP. Both maps support morning, afternoon, dusk and night.
 
+Patrick evolves as you fight: choose one of three mutations after every wave or beacon, fuse matching pairs, and grow into Apex Form. Jib the baby jellyfish hatches to fight beside you. Infinite Play adds waves with their own rules, and a captain every fifth wave.
+
+![Choosing a mutation](release/evolution-offer.png)
+
+![Jib the baby jellyfish](release/evolution-jib.png)
+
 Choose from eight original fighters. Unlock new looks on the free Reef Pass, then build Movement, Combat and Survival skills. Saves stay in the browser. No account, payment or seasonal reset. Contains cartoon violence and blood.
 
 ![The Dark](release/dark.png)
@@ -111,7 +117,7 @@ The workflow uses Node.js 22, installs from `package-lock.json`, and publishes o
 **Tests** (optional; the browser suites need Google Chrome installed)
 
 ```bash
-npm run test:unit    # 74 node:test unit tests
+npm run test:unit    # node:test unit tests
 npm run test:e2e     # unit tests + production build + browser suites
 ```
 
@@ -128,6 +134,8 @@ npm run test:e2e     # unit tests + production build + browser suites
 | Left click in the air, or `F` | Belly slam |
 | Right click, or `E` | Star Spin (hits everything around you) |
 | `Q` | Devil Mode (when the Devil Meter is full) |
+| `C` / `R` | Dash / Dodge. Dodge just before a hit lands to slow time and counter for 2.5x |
+| `1` `2` `3` | Choose a mutation (or walk into its shell) |
 | Mouse | Look around (click the game view to capture the mouse) |
 | Mouse wheel | Zoom |
 | `Esc` / `P` | Pause |

@@ -27,7 +27,7 @@ export function buildMenu(ui, h) {
   const { screens, game: g } = ui;
   screens.menu = h(`<div class="screen menu">
     <main class="dock">
-      <div class="eyebrow"><span class="spark">✦</span> THE CHRISTMAS NIGHTMARE</div>
+      <div class="eyebrow"><span class="spark">✦</span> THE CHRISTMAS NIGHTMARE · EVOLUTION</div>
       <h1 data-testid="title">Devil <span>Patrick</span></h1>
       <div class="menu-currencies">
         <span class="coin-pill" data-ref="menuCoins" data-testid="menu-coins">🪙 0 Coins</span>

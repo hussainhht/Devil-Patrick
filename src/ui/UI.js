@@ -7,10 +7,12 @@ import { buildExtraScreens } from './Screens.js';
 import './ui.css';
 import './release.css';
 import './christmas.css';
+import './evolution.css';
+import { MUTATION_BY_ID, MAX_LEVEL } from '../game/Mutations.js';
 import { TouchControls } from './TouchControls.js';
 
 const CONTROLS = [
-  ['W A S D', 'Move'], ['Shift', 'Run · C dash · R dodge'], ['Space', 'Jump / Advance dialogue'], ['J / Left click', 'Punch combo (jab, jab, HAYMAKER)'],
+  ['W A S D', 'Move'], ['Shift', 'Run · C dash · R dodge'], ['R at the last moment', 'Perfect dodge: slow time, next hit counters for x2.5'], ['1 2 3 or walk in', 'Choose a mutation'], ['Space', 'Jump / Advance dialogue'], ['J / Left click', 'Punch combo (jab, jab, HAYMAKER)'],
   ['Left click in air / F', 'Belly slam'], ['Right click / E', 'Star Spin (or Talk/Interact near NPC & Secrets)'], ['T / V', 'Talk / Interact'],
   ['Q', 'Devil Mode (when the meter is full)'], ['K / L or mouse', 'Look around'], ['Mouse wheel', 'Zoom'],
   ['Esc / P', 'Pause'], ['M', 'Mute'], ['F3', 'Performance overlay'],
@@ -22,6 +24,8 @@ const TOUCH_CONTROLS = [
 ];
 
 const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const hex = (c) => '#' + c.toString(16).padStart(6, '0');
+const pips = (lv) => `<span class="lv">${Array.from({ length: MAX_LEVEL }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span>`;
 const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export class UI {
@@ -99,6 +103,9 @@ export class UI {
           <button class="challenge-toggle" data-act="challenges" data-ref="challengeToggle" aria-controls="challenge-list" aria-expanded="false">Challenges</button>
           <div class="challenges" id="challenge-list" data-ref="challenges"></div>
         </div>
+        <div class="evo-build" data-ref="evoBuild" aria-label="Mutations"></div>
+        <div class="counter-ready" data-ref="counterReady" hidden>COUNTER READY</div>
+        <div class="evo-offer" data-ref="evoOffer" data-testid="evo-offer" hidden></div>
         <div class="rotate-tip">Rotate to landscape for more room</div>
         <div class="hud-bottom" data-ref="hint">J / click: punch · Right click: spin · E / T: interact · Q: Devil Mode · Esc: pause</div>
         <div class="lockhint" data-ref="lockhint">Click for mouse look · K / L to turn</div>
@@ -148,6 +155,10 @@ export class UI {
       if (e.target.matches?.('.btn, .dock button, .shop-screen button, .progress button')) {
         this.game.audio.play('ui_hover', { volume: 0.4 });
       }
+    });
+    this.refs.evoOffer.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-pick]');
+      if (card && g.state === 'playing') g.evo.take(+card.dataset.pick);
     });
     this.screens.settings.addEventListener('input', (e) => {
       const k = e.target.dataset.set; if (!k) return;
@@ -309,6 +320,9 @@ export class UI {
       ['Coins Earned', `+🪙 ${(sum.runCoins || 0).toLocaleString()} (Bal 🪙 ${profile.coins.toLocaleString()})`],
       ['Challenges', `${sum.challenges}/${sum.challengesTotal}`],
     ];
+    const evo = this.game.evo;
+    if (evo.total) rows.push(['Evolution', `${[...evo.levels].map(([id, lv]) => `${MUTATION_BY_ID.get(id).icon}${lv}`).join(' ')}${evo.fusions.length ? ` · ${evo.fusions.map((f) => f.icon).join('')}` : ''}${evo.apex ? ' · APEX' : ''}`]);
+    if (evo.perfects || evo.dominoes) rows.push(['Style', `${evo.perfects} perfect dodges · ${evo.dominoes} domino hits`]);
     this.refs.stats.innerHTML = rows.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('');
 
     const unlockLines = [];
@@ -325,6 +339,19 @@ export class UI {
     } else {
       ul.hidden = true;
     }
+  }
+
+  /** Redraw the mutation choice row and the build strip. Called by Evolution when either changes. */
+  renderEvolution() {
+    const evo = this.game.evo; if (!evo || !this.refs?.evoOffer) return;
+    this.refs.evoBuild.innerHTML = [...evo.levels].map(([id, lv]) => { const m = MUTATION_BY_ID.get(id); return `<span style="--c:${hex(m.color)}" title="${m.name}">${m.icon}${pips(lv)}</span>`; }).join('')
+      + evo.fusions.map((f) => `<span class="fused" title="${f.name}">${f.icon}</span>`).join('');
+    const box = this.refs.evoOffer;
+    box.hidden = !evo.offering;
+    this.screens.hud.toggleAttribute('data-offer', evo.offering);
+    box.innerHTML = evo.offering ? `<div class="evo-title">Evolve<small>Press 1, 2 or 3, or walk into a shell</small></div><div class="evo-cards">${evo.choices.map(({ m, level, fusion }, i) =>
+      `<button class="evo-card${fusion ? ' fusion' : ''}" data-pick="${i}" tabindex="-1" style="--c:${hex(m.color)}"><kbd>${i + 1}</kbd><span class="ico">${m.icon}</span><span><b>${m.name}${pips(level)}</b>${m.text(m.v[level - 1])}${fusion ? `<span class="fuse">${fusion.icon} Fuses into ${fusion.name}</span>` : ''}</span></button>`).join('')}</div>` : '';
+    this.lastHud.evoNear = undefined;
   }
 
   renderChallenges() {
@@ -421,6 +448,8 @@ export class UI {
         el.querySelector('span').textContent = el.disabled ? cd(p[key + 'CD']) : key;
       }
     });
+    set('evoNear', g.evo.offering ? g.evo.nearest : -1, (v) => this.refs.evoOffer.querySelectorAll('.evo-card').forEach((c, i) => c.classList.toggle('near', i === v)));
+    set('counter', g.evo.counterT > 0, (v) => { this.refs.counterReady.hidden = !v; });
     const b = g.bubbles;
     let warning = '';
     if (b.warning) {

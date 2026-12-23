@@ -29,14 +29,17 @@ export class ThirdPersonCamera {
     this._pos = new THREE.Vector3();
     this._up = new THREE.Vector3();
     this.boom = 0;
-    this.fovBase = 62; this.fovKick = 0;
+    this.fovBase = 62; this.fovKick = 0; this.punchV = 0;
   }
 
   reset(focus, yaw = 0) {
     this.yaw = yaw; this.pitch = 0.3; this.targetDist = this.dist = this.effDist = 6.8; this.boom = 0;
     this.target.set(focus.x, focus.y + 1.55, focus.z);
-    this.trauma = 0;
+    this.trauma = 0; this.punchV = 0;
   }
+
+  /** Snap the lens in by `deg` and ease back out (final blows). */
+  punch(deg) { if (!this.reducedShake) this.punchV = Math.max(this.punchV, deg); }
 
   addTrauma(x) {
     const mult = this.reducedShake ? 0.2 : 1;
@@ -63,7 +66,8 @@ export class ThirdPersonCamera {
     this._place(dt);
     // fov kick when running / devil
     this.fovKick = damp(this.fovKick, clamp((speed - 4.5) / 4, 0, 1) * 6 + (devil ? 4 : 0), 4, dt);
-    const fov = this.fovBase + this.fovKick;
+    this.punchV = damp(this.punchV, 0, 2.6, dt);
+    const fov = this.fovBase + this.fovKick - this.punchV;
     if (Math.abs(this.camera.fov - fov) > 0.05) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
   }
 

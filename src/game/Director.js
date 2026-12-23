@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { getDifficultyConfig, normalizeDifficulty } from './Difficulty.js';
+import { raidTraits } from './Mutations.js';
+import { Champion, isChampionWave } from './Champion.js';
+import { TwistController } from './Twists.js';
 
 export const MAX_RAID = 9;
 const formations = [
@@ -63,6 +66,8 @@ export class Director {
     this.pulse = new THREE.Mesh(new THREE.RingGeometry(.91,1,64), glow(0xff4876));
     this.pulse.rotation.x = -Math.PI / 2;
     game.scene.add(this.marker, this.pulse);
+    this.champion = new Champion(game);
+    this.twist = new TwistController(game);
     this.reset();
   }
 
@@ -72,12 +77,18 @@ export class Director {
     this.timer = 3;
     this.phase = 'idle';
     this.enemies = [];
+    this.reserve = [];
     this.boss = this.target = null;
+    this.champion.reset();
+    this.twist.end();
     this.shield.visible = this.marker.visible = this.pulse.visible = false;
     this.warning = this.label = '';
     this.enraged = false;
     this.spawnAngle = 0;
   }
+
+  /** Damage multiplier for raiders in late Infinite waves, so a growing build keeps meeting resistance. */
+  get threat() { return this.phase === 'raid' ? 1 + Math.min(1.2, Math.max(0, this.wave - 5) * .08) : 1; }
 
   get managed() { return !['idle','route'].includes(this.phase); }
 
@@ -85,6 +96,7 @@ export class Director {
     if (this.g.settings.mode === 'infinite') {
       this.g.npcs.clear();
       this.phase = 'rest';
+      if (this.g.evo?.offer()) this.timer = 12;
     } else this.route();
   }
 
@@ -139,11 +151,13 @@ export class Director {
 
   fight(roles, phase, stats) {
     const g = this.g;
+    g.evo?.settleOffer();
     g.npcs.clear();
     g.bubbles.reset();
     this.marker.visible = false;
     this.phase = phase;
     this.enemies = [];
+    this.reserve = [];
     for (const type of roles) this.spawn(type, stats);
     g.rules.heat = Math.max(1, g.rules.heat);
     g.rules.sinceViolence = 0;
@@ -265,11 +279,27 @@ export class Director {
       this.label = 'Wave ' + (this.wave + 1) + ' · ' + next.name + ' in ' + Math.ceil(this.timer) + 's';
       if (this.timer > 0) return;
       this.wave++;
-      this.fight(next.roles, 'raid', next);
+      // the reef adapts too: tougher raids past wave 4, traits from wave 3, harder hits past wave 5 (see threat)
+      const stats = { hp: next.hp * (1 + Math.max(0, this.wave - 4) * .14), speed: next.speed };
+      this.fight(next.roles, 'raid', stats);
+      // from wave 6 a second squad waits until the first one is nearly gone
+      this.reserveStats = stats;
+      this.reserve = this.wave < 6 ? [] : Array.from({ length: Math.min(6, Math.floor(this.wave / 3)) }, (_, i) => next.roles[(i + 1) % next.roles.length]);
+      const traits = raidTraits(this.wave, this.enemies.length);
+      this.enemies.forEach((n, i) => { if (traits[i]) g.evo?.adapt(n, traits[i]); });
+      this.twist.begin(this.wave);
+      if (isChampionWave(this.wave)) this.boss = this.champion.begin(this.wave, isFrozen);
+      if (this.wave === 3) g.ui.toast('THE REEF ADAPTS', 'Raiders now carry traits', '#ffb02e');
       this.formation = next.name;
     }
     if (!this.managed) return;
     this.enemies = this.enemies.filter(n => n.alive);
+    if (this.reserve.length && this.enemies.length <= 2) {
+      const frenzy = this.twist.active?.id === 'frenzy' ? 1.22 : 1;
+      for (const type of this.reserve.splice(0)) this.spawn(type, { ...this.reserveStats, speed: this.reserveStats.speed * frenzy });
+      g.ui.toast('REINFORCEMENTS', 'A second squad swims in', '#7ec8ff');
+      g.audio.play('police_whistle');
+    }
     this.target = null;
     let near = Infinity;
     for (const n of this.enemies) {
@@ -283,7 +313,8 @@ export class Director {
     }
     if (this.phase === 'boss') { this.bossFight(dt); return; }
     const raidMode = this.phase === 'raid';
-    this.label = (raidMode ? 'Wave ' + this.wave + ' · ' + this.formation : 'Defend ' + (this.index + 1) + '/3') +
+    if (raidMode) this.champion.update(dt);
+    this.label = (raidMode ? 'Wave ' + this.wave + ' · ' + (this.twist.active ? this.twist.active.icon + ' ' : '') + this.formation : 'Defend ' + (this.index + 1) + '/3') +
       ' · ' + this.enemies.length + ' left';
     if (this.enemies.length) return;
     g.bubbles.reset();
@@ -296,7 +327,13 @@ export class Director {
       const coins = g.awardCoins?.(15) || 0;
       g.checkAchievements?.();
       this.phase = 'rest';
-      this.timer = 6;
+      this.boss = null;
+      this.twist.end();
+      const sunk = this.champion.finish();
+      if (g.evo) g.evo.bonusPicks = sunk;
+      if (sunk || this.cleared === 2) g.jib?.grow();
+      this.champion.reset();
+      this.timer = g.evo?.offer() ? 14 : 6;
       g.ui.toast('WAVE CLEAR', `+25 XP${coins ? ` · +🪙 ${coins}` : ''} · recover`);
     } else {
       const lamp = this.beacons[this.index];
@@ -309,6 +346,8 @@ export class Director {
       g.award(20);
       g.awardCoins?.(15);
       this.route();
+      g.jib?.grow();
+      g.evo?.offer();
       g.ui.toast('BEACON ONLINE', this.index === 3 ? 'Return for the final fight' : 'Follow the compass');
     }
   }

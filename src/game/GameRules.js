@@ -43,6 +43,7 @@ export class GameRules {
     this.heat = 0;
     this.sinceViolence = 999;
     this.devilMeter = 0;
+    this.meterGain = 1; // tripled by the Feeding Frenzy twist
     this.devilActive = false;
     this.devilTimer = 0;
     this.devilCount = 0;
@@ -93,7 +94,7 @@ export class GameRules {
     this.combo++;
     this.comboTimer = COMBO_TIMEOUT;
     this._setMult(Math.min(MAX_MULT, 1 + Math.floor(this.combo / 3)));
-    if (!this.devilActive) this.devilMeter = Math.min(100, this.devilMeter + 5 + damage * 0.25);
+    if (!this.devilActive) this.devilMeter = Math.min(100, this.devilMeter + (5 + damage * 0.25) * this.meterGain);
     this._addHeat(0.1);
     if (finisher) this.complete('combo3');
     this.emit('combo', { combo: this.combo, multiplier: this.multiplier });

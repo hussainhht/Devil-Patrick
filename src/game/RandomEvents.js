@@ -71,6 +71,9 @@ export class RandomEventManager {
     this.stepTick = 0;
   }
 
+  /** End any running event now and stay quiet for `sec` seconds. */
+  suspend(sec) { this._endEvent(); this.checkTimer = Math.max(this.checkTimer, sec); }
+
   _eligibleEvents() {
     const g = this.game;
     const map = g.world.map;

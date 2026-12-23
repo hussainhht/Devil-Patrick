@@ -1,5 +1,32 @@
 # Changelog — Devil Patrick: The Christmas Nightmare
 
+## [0.3.0] — Evolution
+
+### Patrick evolves during a run
+- **Mutations.** Every wave (and every beacon in Mission Mode) raises three shells. Walk into one, press `1` `2` `3`, or tap its card. Nine mutations, three levels each: Storm Knuckles, Vent Slam, Urchin Guard, Leech Kiss, Pop Goes the Fish, Cold Current, Whirlpool, Ink Decoy and Titan Mitt. An ignored offer picks for you when the fight starts.
+- **Fusions.** Own both halves of a pair to unlock Maelstrom, Thermal Shock, Blood Moon, Kraken Ink or Thunderfist. Cards that complete a fusion are gold and slightly more likely to appear.
+- **Apex Form.** Patrick grows with every level, wears one orbiting pearl per level, and at six levels becomes bigger, faster and 20% stronger.
+- Builds last for one run. Nothing is bought and saved progress is unchanged.
+
+### Jib, your baby jellyfish
+- Hatches after wave 2 (or the first beacon), floats at Patrick's shoulder and zaps the nearest raider. Every captain or beacon grows it: level 2 also heals you, level 3 also blocks one hit every 14 s.
+
+### Wave twists (Infinite Play)
+- Two waves in every five bend a rule: **Low Gravity**, **Gold Rush** (Shell Coins on every KO), **Blackout** and **Feeding Frenzy** (faster fish, triple Devil Meter). Captain waves never carry one.
+
+### New combat depth
+- **Perfect dodge.** Dodge (`R`) in the last 0.3 s of an enemy windup to slow time; the next hit counters for 2.5x.
+- **Domino KOs.** A flying body damages and bowls over whoever it hits.
+- **Damage numbers** and a slow-motion final blow on the last raider of a wave.
+
+### The reef adapts (Infinite Play)
+- From wave 3 some raiders are **Giant**, **Swift** or **Volatile** (explodes 0.75 s after its KO). Raider health keeps climbing past wave 4 and their damage past wave 5. From wave 6 a second squad arrives when the first is nearly gone.
+- Every fifth wave is led by **Captain Barnacle** (**Captain Krampus** on The Frozen Night), who calls down telegraphed anchors that also hurt his own crew. Sinking him heals you fully and pays two mutations.
+
+### Presentation
+- New HDR bloom, vignette, impact and bullet-time pass. Off on Low quality, dropped automatically before resolution when the frame rate is low, and calmed by the Reduced flash and Reduced motion settings.
+- Six new synthesised sound cues.
+
 ## [0.2.0] — The Christmas Nightmare (Major Content Update)
 
 ### New Playable Map: **The Frozen Night**

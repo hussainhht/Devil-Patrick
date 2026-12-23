@@ -5,6 +5,7 @@ import { disconnectOnEnd, noiseSource } from './synth.js';
 export const EXTRA_SOUND_NAMES = Object.freeze([
   'coin', 'purchase', 'unlock', 'secret', 'npc_talk', 'bell_distant',
   'winter_wind', 'frost_crack', 'snowman_wake', 'gift_open', 'footstep_snow', 'error_buzz',
+  'evolve_offer', 'evolve_take', 'fusion', 'zap', 'boom', 'slowmo',
 ]);
 
 export function synthesizeExtra(ctx, destination, name, when = ctx.currentTime, { rate = 1, volume = 1 } = {}) {
@@ -111,6 +112,36 @@ export function synthesizeExtra(ctx, destination, name, when = ctx.currentTime, 
     case 'footstep_snow':
       hiss(2600, 980, 0.10, 0.26, 0, 0.006, 1.6);
       tone('sine', 165, 82, 0.075, 0.12, 0);
+      break;
+    case 'evolve_offer':
+      [392, 523.25, 783.99].forEach((hz, i) => { tone('sine', hz, hz * 1.5, 0.5, 0.16, i * 0.11, 0.05); tone('triangle', hz * 2, hz * 2, 0.3, 0.06, i * 0.11 + 0.05, 0.03); });
+      hiss(500, 3200, 0.7, 0.10, 0, 0.3, 1.4);
+      break;
+    case 'evolve_take':
+      tone('sawtooth', 110, 440, 0.34, 0.16, 0, 0.02);
+      [523.25, 659.25, 987.77].forEach((hz, i) => tone('triangle', hz, hz * 1.01, 0.34, 0.24, 0.10 + i * 0.05));
+      hiss(300, 4200, 0.3, 0.22, 0, 0.05, 1.1);
+      break;
+    case 'fusion':
+      tone('sine', 62, 40, 0.9, 0.55, 0, 0.01);
+      tone('sawtooth', 146.83, 587.33, 0.55, 0.15, 0, 0.05);
+      [587.33, 880, 1174.66, 1760].forEach((hz, i) => tone('triangle', hz, hz, 0.7 - i * 0.08, 0.20, 0.32 + i * 0.06));
+      hiss(200, 5200, 0.55, 0.26, 0, 0.3, 0.9);
+      break;
+    case 'zap':
+      tone('sawtooth', 1900, 160, 0.13, 0.20, 0, 0.002);
+      tone('square', 2600, 420, 0.07, 0.10, 0.02, 0.002);
+      hiss(6200, 1500, 0.16, 0.34, 0, 0.002, 0.8);
+      break;
+    case 'boom':
+      tone('sine', 150, 38, 0.42, 0.62, 0, 0.003);
+      tone('triangle', 92, 46, 0.26, 0.26, 0.01, 0.003);
+      hiss(1400, 120, 0.36, 0.46, 0, 0.003, 0.7);
+      break;
+    case 'slowmo':
+      tone('sine', 420, 70, 0.75, 0.34, 0, 0.01);
+      tone('triangle', 1318.5, 659.25, 0.5, 0.14, 0, 0.004);
+      hiss(3600, 240, 0.7, 0.20, 0, 0.02, 1.6);
       break;
     case 'error_buzz':
       tone('sawtooth', 165, 132, 0.16, 0.22, 0, 0.006);
