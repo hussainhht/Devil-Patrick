@@ -61,6 +61,18 @@ export class NPCManager {
     for (let i = 0; i < NPC_CONFIG.initialToughs; i++) {
       const sp = this.randomSpawnPoint(16); if (sp) this.spawn('tough', sp.x, sp.z);
     }
+    // On The Frozen Night, plant disguised Haunted Snowmen & Gift Mimics around landmarks!
+    if (this.game.world?.map === 'frozen') {
+      const ambushSpots = [
+        ['haunted_snowman', -14, -14],
+        ['haunted_snowman', 34, 16],
+        ['gift_mimic', 32, -8],
+        ['gift_mimic', -34, 24],
+      ];
+      for (const [type, x, z] of ambushSpots) {
+        if (!this.game.world.colliders.blocked(x, z, 1.0)) this.spawn(type, x, z);
+      }
+    }
   }
 
   clear() {
@@ -73,7 +85,10 @@ export class NPCManager {
   update(dt) {
     const game = this.game;
     const ctx = { player: game.player, world: game.world };
-    for (const n of this.list) n.update(dt, ctx);
+    for (const n of this.list) {
+      if (n.chillT > 0 && n.alive) { n.chillT -= dt; n.flash = Math.max(0, n.flash - dt * 4.5); n.update(dt * 0.1, ctx); } // Cold Current: frozen fish barely move
+      else n.update(dt, ctx);
+    }
 
     // separation between living NPCs and from the player (O(n^2), n <= ~30)
     const live = this._live || (this._live = []); live.length = 0;
@@ -108,8 +123,12 @@ export class NPCManager {
     // CR-008: separation must not push anyone into a wall
     for (const a of live) colliders.resolve(a.pos, a.radius, 2);
 
-    // corpse cap: oldest bodies sink into the sand
-    const down = this.list.filter((n) => !n.alive && n.state === 'down');
+    // corpse cap: oldest bodies sink into the sand (reused scratch array, zero per-frame alloc)
+    const down = this._down || (this._down = []); down.length = 0;
+    for (let i = 0; i < this.list.length; i++) {
+      const n = this.list[i];
+      if (!n.alive && n.state === 'down') down.push(n);
+    }
     if (down.length > NPC_CONFIG.maxCorpses) {
       down.sort((a, b) => b.downT - a.downT);
       for (let i = 0; i < down.length - NPC_CONFIG.maxCorpses; i++) { down[i].setState('sinking'); }
@@ -143,20 +162,37 @@ export class NPCManager {
       const d = Math.hypot(n.pos.x - pos.x, n.pos.z - pos.z);
       if (d < radius) n.alarm(pos, d < radius * 0.5 ? 1 : 0.5);
     }
+    this.emitNoise(pos, radius * 1.15);
+  }
+
+  /** Acoustic sound event that draws Nightmare / smart enemies (and Frozen Night ambushes) to investigate. */
+  emitNoise(pos, baseRadius = 14) {
+    const diff = this.game.getDifficulty?.();
+    const smart = !!diff?.smartAI;
+    if (!smart && this.game.world?.map !== 'frozen') return;
+    const scale = diff ? diff.hearingRange / 15 : 1;
+    const radius = baseRadius * scale;
+    for (let i = 0; i < this.list.length; i++) {
+      const n = this.list[i];
+      if (!n.alive || n.type === 'citizen') continue;
+      if (!smart && !n.disguised) continue;
+      n.hearNoise?.(pos, radius);
+    }
   }
 
   /** Resolve a player attack. Returns the list of hit results. */
   resolveAttack(attack, origin, yaw, { devil = false, fallHeight = 0, rangeOverride } = {}) {
     const targets = this._targets; targets.length = 0;
     for (const n of this.list) if (n.alive && !n.shielded) targets.push({ pos: n.pos, radius: n.radius, alive: true, npc: n });
-    const hits = findTargets(targets, origin, yaw, attack, rangeOverride);
+    const evo = this.game.evo;
+    const hits = findTargets(targets, origin, yaw, attack, rangeOverride ?? evo?.rangeFor(attack));
     const results = [];
     for (const h of hits) {
       const n = h.target.npc;
       const perks = this.game.profile;
       const bonus = attack.name === 'slam' && perks.has('slam') ? 1.25 :
         ['jab','jab2','haymaker'].includes(attack.name) && perks.has('punch') ? 1.2 : 1;
-      const damage = Math.round(computeDamage(attack, { devil, fallHeight, distance: h.distance }) * bonus);
+      const damage = Math.round(computeDamage(attack, { devil, fallHeight, distance: h.distance }) * bonus * (evo?.damageMult(attack, n) ?? 1));
       const kb = knockback(origin, n.pos, attack, devil);
       const r = n.takeHit({ damage, knock: kb, attack, from: origin });
       results.push({ npc: n, damage, killed: r.killed, knock: kb, distance: h.distance });
@@ -213,8 +249,12 @@ export class NPCManager {
   }
 
   counts() {
-    const c = { citizen: 0, tough: 0, police: 0, tank: 0, flanker: 0, elite: 0, corpses: 0, total: this.list.length };
-    for (const n of this.list) { if (n.alive) c[n.type]++; else c.corpses++; }
+    const c = {
+      citizen: 0, tough: 0, police: 0, tank: 0, flanker: 0, elite: 0,
+      frost_brute: 0, jingle_stalker: 0, haunted_snowman: 0, gift_mimic: 0, frost_regent: 0,
+      corpses: 0, total: this.list.length,
+    };
+    for (const n of this.list) { if (n.alive) c[n.type] = (c[n.type] || 0) + 1; else c.corpses++; }
     return c;
   }
 }

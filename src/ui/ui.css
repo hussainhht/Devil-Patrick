@@ -95,7 +95,7 @@ kbd { font-family: var(--ui-font); font-weight: 700; background: #fff; border: 3
 .lockhint { position: absolute; top: 45%; left: 0; right: 0; text-align: center; font-size: 28px; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
 
 /* ---------- overlays ---------- */
-.overlay { position: absolute; inset: 0; pointer-events: none; }
+.overlay { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
 .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(220,0,30,.85) 100%); opacity: 0; transition: opacity .35s; }
 .devil-tint { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(160,0,20,.45) 100%); opacity: 0; transition: opacity .6s; }
 .devil-tint.on { opacity: 1; animation: blink 1.2s infinite; }

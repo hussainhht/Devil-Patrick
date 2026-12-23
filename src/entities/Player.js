@@ -4,11 +4,24 @@ import { createPatrick } from '../characters/PatrickModel.js';
 import { ATTACKS, COMBO_SEQUENCE, COMBO_WINDOW } from '../combat/Combat.js';
 import { clamp, dampAngle } from '../core/rng.js';
 
-import { ROAD, CROSS_ROAD } from '../world/terrain.js';
+import { ROAD, CROSS_ROAD, roadCorridors } from '../world/terrain.js';
 
-/** CR-013: both roads count as pavement for footsteps. */
+function segDistXZ(px, pz, ax, az, bx, bz) {
+  const vx = bx - ax, vz = bz - az, l2 = vx * vx + vz * vz;
+  let t = l2 > 1e-6 ? ((px - ax) * vx + (pz - az) * vz) / l2 : 0;
+  if (t < 0) t = 0; else if (t > 1) t = 1;
+  return Math.hypot(px - (ax + vx * t), pz - (az + vz * t));
+}
+
+/** CR-013 + Audit AUD-02: detects primary roads and expanded district avenues for footsteps. */
 function onRoadAt(x, z) {
-  return Math.abs(z - ROAD.z) < ROAD.halfWidth || (Math.abs(x - CROSS_ROAD.x) < CROSS_ROAD.halfWidth && z >= CROSS_ROAD.zMin && z <= CROSS_ROAD.zMax);
+  if (Math.abs(z - ROAD.z) < ROAD.halfWidth) return true;
+  if (Math.abs(x - CROSS_ROAD.x) < CROSS_ROAD.halfWidth && z >= CROSS_ROAD.zMin && z <= CROSS_ROAD.zMax) return true;
+  for (let i = 0; i < roadCorridors.length; i++) {
+    const c = roadCorridors[i];
+    if (segDistXZ(x, z, c.ax, c.az, c.bx, c.bz) < (c.halfWidth ?? 3.6)) return true;
+  }
+  return false;
 }
 
 export const PLAYER = Object.freeze({
@@ -45,7 +58,7 @@ export class Player {
     this.stepAcc = 0; this.airTime = 0; this.peakY = this.pos.y;
     this.speed = 0;
     this.distanceWalked = 0;
-    this.dashCD = this.dodgeCD = this.burstT = 0;
+    this.dashCD = this.dodgeCD = this.burstT = this.perfectT = 0;
   }
 
   get alive() { return !this.dead; }
@@ -81,6 +94,7 @@ export class Player {
     if (ml > 1) { mx /= ml; mz /= ml; }
     this.dashCD = Math.max(0, this.dashCD - dt);
     this.dodgeCD = Math.max(0, this.dodgeCD - dt);
+    this.perfectT = Math.max(0, this.perfectT - dt);
     const evade = st.dodge && !this.dodgeCD;
     if (!this.burstT && (evade || (st.dash && !this.dashCD)) && this.grounded && !this.slamQueued) {
       const dir = ml > .1 ? { x: mx / Math.min(1, ml), z: mz / Math.min(1, ml) } : (evade ? r : f);
@@ -89,13 +103,16 @@ export class Player {
       if (evade) {
         this.invulnT = .34;
         this.dodgeCD = 1.65;
+        const perfect = !!this.game.evo?.threatened();
+        this.perfectT = perfect ? 0 : .34;
+        this.game.evo?.onDodge(perfect);
         this.action = this.queued = null;
       } else this.dashCD = this.game.profile.has('flow') ? 1.3 : 2;
       this.game.audio.play('whoosh', { rate: evade ? 1.45 : .9 });
       this.game.fx.dust(this.pos, 9, evade ? 0x81fff1 : 0xffdb65, 2);
     }
     const running = !!st.run;
-    let maxSpeed = (running ? PLAYER.run * (this.game.profile.has('speed') ? 1.15 : 1) : PLAYER.walk) * (this.devil ? PLAYER.devilSpeedMult : 1);
+    let maxSpeed = (running ? PLAYER.run * (this.game.profile.has('speed') ? 1.15 : 1) : PLAYER.walk) * (this.devil ? PLAYER.devilSpeedMult : 1) * (this.game.evo?.apex ? 1.1 : 1);
 
     if (st.jump) this.jumpBufT = PLAYER.jumpBuffer;
     else this.jumpBufT = Math.max(0, this.jumpBufT - dt);
@@ -115,7 +132,15 @@ export class Player {
       else if (!this.action) { this.vel.y = PLAYER.jumpV * 0.95; this.grounded = false; this.coyoteT = 0; this.slamQueued = true; ev.emit('player:jump', { pos: this.pos }); this.model.impulse('jump'); }
     }
     if (st.spin && this.spinCD <= 0 && (!this.action || this.action.t > this.action.duration * 0.6) && this.grounded) {
-      this.startAction('spin'); this.spinCD = ATTACKS.spin.cooldown * (this.game.profile.has('spin') ? .7 : 1); this.queued = null;
+      // Allow E to interact when directly facing a nearby NPC/secret without breaking Star Spin in combat
+      if (this.game.tryContextInteract?.()) {
+        this.queued = null;
+      } else {
+        this.startAction('spin'); this.spinCD = ATTACKS.spin.cooldown * (this.game.profile.has('spin') ? .7 : 1); this.queued = null;
+      }
+    }
+    if (st.interact) {
+      this.game.tryContextInteract?.(true);
     }
     if (this.queued === 'attack' && this.grounded) {
       const canChain = !this.action || (this.action.attack && ['jab', 'jab2'].includes(this.action.type) && this.action.t > this.action.duration * 0.55);
@@ -205,11 +230,17 @@ export class Player {
     }
     this._integrateVertical(dt);
 
-    // footsteps
+    // footsteps + acoustic alert for Nightmare / smart enemy investigation
     if (this.grounded && this.speed > 0.5) {
       this.stepAcc += moved;
       const stride = running ? 1.35 : 0.95;
-      if (this.stepAcc > stride) { this.stepAcc = 0; ev.emit('player:footstep', { pos: this.pos, run: running, onRoad: onRoadAt(this.pos.x, this.pos.z) }); }
+      if (this.stepAcc > stride) {
+        this.stepAcc = 0;
+        const onRoad = onRoadAt(this.pos.x, this.pos.z);
+        const surface = world.map === 'frozen' && !onRoad ? 'snow' : onRoad ? 'road' : 'sand';
+        ev.emit('player:footstep', { pos: this.pos, run: running, onRoad, surface });
+        if (running) this.game.npcs?.emitNoise?.(this.pos, 14);
+      }
     }
 
     // ---------------- animation ----------------
@@ -234,7 +265,7 @@ export class Player {
     const world = this.game.world;
     const slamming = this.action && this.action.type === 'slam';
     if (slamming) this.vel.y = Math.max(PLAYER.slamV, this.vel.y - PLAYER.gravity * 3.2 * dt);
-    else this.vel.y -= PLAYER.gravity * dt;
+    else this.vel.y -= PLAYER.gravity * (this.game.gravity ?? 1) * dt;
     this.pos.y += this.vel.y * dt;
     if (!this.grounded) { this.airTime += dt; this.peakY = Math.max(this.peakY, this.pos.y); }
     // CR-007: probe with the full body radius (same as resolve) and only land while falling
@@ -264,8 +295,13 @@ export class Player {
   }
 
   takeDamage(amount, from) {
-    if (this.dead || this.invulnT > 0) return false;
-    const dmg = amount * (this.devil ? .5 : 1) * (this.game.profile.has('guard') ? .8 : 1);
+    if (this.dead) return false;
+    if (this.invulnT > 0) {
+      if (this.perfectT > 0) { this.perfectT = 0; this.game.events.emit('player:perfect', { pos: this.pos }); }
+      return false;
+    }
+    if (this.game.jib?.absorb()) return false;
+    const dmg = amount * (this.game.director?.threat ?? 1) * (this.devil ? .5 : 1) * (this.game.profile.has('guard') ? .8 : 1);
     this.hp = Math.max(0, this.hp - dmg);
     this.sinceDamage = 0; this.hurtT = 1; this.invulnT = 0.35;
     if (from) {

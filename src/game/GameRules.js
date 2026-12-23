@@ -2,6 +2,13 @@
 // No DOM / three.js dependencies so it is unit-testable in Node.
 
 export const SCORE = Object.freeze({ citizen: 100, tough: 250, police: 300, tank: 400, flanker: 325, elite: 650 });
+export const EXTRA_SCORE = Object.freeze({
+  frost_brute: 450,
+  jingle_stalker: 350,
+  haunted_snowman: 320,
+  gift_mimic: 375,
+  frost_regent: 900,
+});
 export const CHALLENGE_BONUS = 500;
 export const MAX_MULT = 5;
 export const COMBO_TIMEOUT = 3.0;
@@ -36,6 +43,7 @@ export class GameRules {
     this.heat = 0;
     this.sinceViolence = 999;
     this.devilMeter = 0;
+    this.meterGain = 1; // tripled by the Feeding Frenzy twist
     this.devilActive = false;
     this.devilTimer = 0;
     this.devilCount = 0;
@@ -86,7 +94,7 @@ export class GameRules {
     this.combo++;
     this.comboTimer = COMBO_TIMEOUT;
     this._setMult(Math.min(MAX_MULT, 1 + Math.floor(this.combo / 3)));
-    if (!this.devilActive) this.devilMeter = Math.min(100, this.devilMeter + 5 + damage * 0.25);
+    if (!this.devilActive) this.devilMeter = Math.min(100, this.devilMeter + (5 + damage * 0.25) * this.meterGain);
     this._addHeat(0.1);
     if (finisher) this.complete('combo3');
     this.emit('combo', { combo: this.combo, multiplier: this.multiplier });
@@ -94,7 +102,7 @@ export class GameRules {
 
   /** An NPC was defeated. Returns points awarded. */
   onDefeat(type = 'citizen') {
-    const base = SCORE[type] ?? SCORE.citizen;
+    const base = SCORE[type] ?? EXTRA_SCORE[type] ?? SCORE.citizen;
     const pts = base * this.multiplier;
     this.score += pts;
     if (!(type in this.defeats)) this.defeats[type] = 0;

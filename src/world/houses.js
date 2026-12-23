@@ -145,7 +145,8 @@ export function buildBuoyHouse(colliders, x, z, rotY = 0) {
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 10), new THREE.MeshBasicMaterial({ color: 0xfff7c8 }));
   lamp.add(bulb);
   const beamGeo = new THREE.ConeGeometry(1.4, 9, 20, 1, true); beamGeo.translate(0, -4.5, 0); beamGeo.rotateZ(Math.PI / 2);
-  const beam = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: 0xfff2a8, map: rayTexture(), transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  const safeRay = typeof document === 'undefined' ? null : rayTexture();
+  const beam = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: 0xfff2a8, map: safeRay, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
   lamp.add(beam);
   group.add(lamp);
   group.userData.spinner = lamp;

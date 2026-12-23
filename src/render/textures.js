@@ -230,3 +230,28 @@ export function emoteTexture(text, bg = '#ffffff', fg = '#222') {
 }
 
 export function clearTextureCache() { cache.forEach((t) => t.dispose()); cache.clear(); }
+
+/** Emoji icon for a mutation shell. */
+export function iconTexture(icon) {
+  return canvasTex(`icon-${icon}`, 128, 128, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.font = '92px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#ffffff'; g.fillText(icon, w / 2, h / 2 + 6);
+  });
+}
+
+/** Spiral arms for the whirlpool disc (additive). */
+export function swirlTexture() {
+  return canvasTex('swirl', 256, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.translate(w / 2, h / 2); g.lineCap = 'round';
+    for (let arm = 0; arm < 5; arm++) {
+      for (let i = 0; i < 60; i++) {
+        const k = i / 60, a = arm * Math.PI * 0.4 + k * 3.6, r = 10 + k * 112;
+        const k2 = (i + 1) / 60, a2 = arm * Math.PI * 0.4 + k2 * 3.6, r2 = 10 + k2 * 112;
+        g.strokeStyle = `rgba(255,255,255,${0.75 * Math.sin(k * Math.PI)})`; g.lineWidth = 3 + k * 11;
+        g.beginPath(); g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a2) * r2, Math.sin(a2) * r2); g.stroke();
+      }
+    }
+  });
+}

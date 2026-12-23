@@ -1,5 +1,5 @@
 // Keyboard, mouse and touch feed the same gameplay actions. Virtual input is for tests.
-const desktopKeys = /^(Key[WASDEFQJLKRC]|Arrow(Up|Down|Left|Right)|Space|Shift(Left|Right))$/;
+const desktopKeys = /^(Key[WASDEFQJLKRCTV]|Arrow(Up|Down|Left|Right)|Space|Shift(Left|Right))$/;
 
 export class Input {
   constructor(canvas) {
@@ -123,6 +123,7 @@ export class Input {
       spin: !!v.spin || t.pressed.has('spin') || this.mousePressed.has(2) || this.hit('KeyE'),
       slam: !!v.slam || t.pressed.has('slam') || this.hit('KeyF'),
       devil: !!v.devil || t.pressed.has('devil') || this.hit('KeyQ'),
+      interact: !!v.interact || t.pressed.has('interact') || this.hit('KeyT') || this.hit('KeyV'),
     };
   }
 
@@ -131,7 +132,7 @@ export class Input {
     this.pressed.clear(); this.mousePressed.clear();
     this.mouseDX = 0; this.mouseDY = 0; this.wheel = 0;
     this.touch.dx = 0; this.touch.dy = 0; this.touch.pressed.clear();
-    if (this.virtual) { this.virtual.jump = false; this.virtual.attack = false; this.virtual.spin = false; this.virtual.slam = false; this.virtual.devil = false; }
+    if (this.virtual) { this.virtual.jump = false; this.virtual.attack = false; this.virtual.spin = false; this.virtual.slam = false; this.virtual.devil = false; this.virtual.interact = false; }
   }
 
   setVirtual(v) { this.virtual = v ? { ...(this.virtual || {}), ...v } : null; }

@@ -1,0 +1,39 @@
+/* Evolution HUD: the mutation choice row and the build strip. */
+.evo-offer { position: absolute; left: 50%; bottom: calc(18px + var(--safe-bottom, 0px)); transform: translateX(-50%); width: min(880px, 94vw); text-align: center; z-index: 5; }
+.evo-offer[hidden] { display: none; }
+.evo-title { font: 24px var(--title-font); color: #fff; letter-spacing: .02em; text-shadow: 0 3px 0 #0b1230, 0 0 18px #35e0c2; margin-bottom: 8px; }
+.evo-title small { font: 600 14px var(--ui-font); color: #bfeef0; margin-left: 10px; text-shadow: 0 1px 3px #000; }
+.evo-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.evo-card { --c: #7df9ff; position: relative; display: grid; grid-template-columns: 50px 1fr; column-gap: 10px; align-items: center; text-align: left; min-height: 92px; padding: 10px 12px; cursor: pointer; pointer-events: auto; color: #fff; background: #0b1636f2; border: 3px solid var(--c); border-radius: 16px; font: 600 14px/1.25 var(--ui-font); transition: transform .14s ease, background .14s ease; animation: evo-in .32s cubic-bezier(.2,1.5,.4,1) backwards; }
+.evo-card:nth-child(2) { animation-delay: .06s; } .evo-card:nth-child(3) { animation-delay: .12s; }
+.evo-card:hover, .evo-card:focus-visible, .evo-card.near { transform: translateY(-8px) scale(1.03); background: #16295cf7; outline: none; }
+.evo-card .ico { font-size: 38px; line-height: 1; text-align: center; }
+.evo-card b { display: block; font: 19px/1.05 var(--title-font); font-weight: 400; color: var(--c); margin-bottom: 3px; }
+.evo-card .lv { display: inline-flex; gap: 3px; margin-left: 7px; vertical-align: 2px; }
+.evo-card .lv i, .evo-build .lv i { width: 8px; height: 8px; border-radius: 50%; background: #ffffff38; }
+.evo-card .lv i.on, .evo-build .lv i.on { background: var(--c); }
+.evo-card kbd { position: absolute; top: -13px; left: 12px; min-width: 25px; padding: 2px 6px; text-align: center; background: var(--c); color: #0b1230; border: 0; border-radius: 8px; font: 17px var(--title-font); }
+.evo-card.fusion { border-color: #ffd84a; background: linear-gradient(120deg, #3a2560f5, #0b1636f5 70%); }
+.evo-card .fuse { display: block; margin-top: 4px; color: #ffd84a; }
+@keyframes evo-in { from { transform: translateY(46px) scale(.8); opacity: 0; } }
+
+.evo-build { position: absolute; left: calc(16px + var(--safe-left, 0px)); bottom: calc(16px + var(--safe-bottom, 0px)); display: flex; flex-wrap: wrap; gap: 7px; max-width: 250px; pointer-events: none; }
+.evo-build:empty { display: none; }
+.evo-build > span { --c: #fff; position: relative; width: 44px; height: 48px; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 22px; line-height: 1; background: #0b1636d9; border: 2px solid var(--c); border-radius: 12px; }
+.evo-build .lv { display: flex; gap: 3px; } .evo-build .lv i { width: 6px; height: 6px; }
+.evo-build .fused { background: #46306fe6; border-color: #ffd84a; box-shadow: 0 0 12px #ffd84a88; }
+.counter-ready { position: absolute; left: 50%; bottom: 31%; transform: translateX(-50%); font: 26px var(--title-font); color: #7dfff0; text-shadow: 0 3px 0 #06322f, 0 0 16px #12e0c8; pointer-events: none; }
+.counter-ready[hidden] { display: none; }
+.hud[data-offer] .cooldowns, .hud[data-offer] .hud-bottom, .hud[data-offer] .lockhint, .hud[data-offer] .evo-build { display: none; }
+
+[data-touch] .evo-offer { bottom: auto; top: calc(var(--safe-top, 0px) + 108px); width: min(640px, 66vw); }
+[data-touch] .evo-title { font-size: 17px; } [data-touch] .evo-title small, [data-touch] .evo-card kbd { display: none; }
+[data-touch] .evo-card { grid-template-columns: 32px 1fr; min-height: 66px; padding: 7px 8px; font-size: 11px; }
+[data-touch] .evo-card .ico { font-size: 25px; } [data-touch] .evo-card b { font-size: 14px; }
+[data-touch] .evo-build { left: auto; bottom: auto; right: calc(10px + var(--safe-right, 0px)); top: calc(var(--safe-top, 0px) + 128px); max-width: 132px; justify-content: flex-end; gap: 4px; }
+[data-touch] .evo-build > span { width: 30px; height: 34px; font-size: 15px; }
+@media (max-width: 760px) and (orientation: portrait) {
+  .evo-cards { grid-template-columns: 1fr; gap: 9px; } .evo-card, [data-touch] .evo-card { min-height: 54px; }
+  [data-touch] .evo-offer { top: 195px; width: 88vw; }
+}
+[data-reduced-motion] .evo-card { animation: none; transition: none; }

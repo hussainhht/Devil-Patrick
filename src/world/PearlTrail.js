@@ -20,23 +20,31 @@ export class PearlTrail {
 
   reset() {
     this.count = 0;
-    for (const item of this.items) item.visible = true;
+    const hAt = this.game.world?.heightAt;
+    for (const item of this.items) {
+      item.visible = true;
+      item.userData.baseY = (hAt ? hAt(item.position.x, item.position.z) : 0) + 1.0;
+      item.position.y = item.userData.baseY;
+    }
   }
 
   update(dt) {
     const { player, time, audio, fx, ui } = this.game;
+    const healMult = this.game.getDifficulty?.().playerHealMult ?? 1;
     for (const item of this.items) {
       if (!item.visible) continue;
       item.rotation.y += dt * 1.6;
-      item.position.y = 1.1 + Math.sin(time * 3 + item.position.x) * 0.16;
-      if (Math.hypot(player.pos.x - item.position.x, player.pos.z) > 1.35 || player.pos.y > 2) continue;
+      const baseY = item.userData.baseY ?? 1.1;
+      item.position.y = baseY + Math.sin(time * 3 + item.position.x) * 0.16;
+      if (Math.hypot(player.pos.x - item.position.x, player.pos.z - item.position.z) > 1.35 || Math.abs(player.pos.y - (baseY - 1.0)) > 2) continue;
       item.visible = false;
       this.count++;
-      player.hp = Math.min(player.maxHp, player.hp + 12);
+      player.hp = Math.min(player.maxHp, player.hp + Math.round(12 * healMult));
       fx.sparks(item.position, 16, 0xffdd55);
       audio.play('combo', { rate: 1 + this.count / 10 });
       const xp = this.count === this.items.length ? 30 : 5;
       this.game.award(xp);
+      this.game.awardCoins?.(this.count === this.items.length ? 15 : 3);
       ui.toast(this.count === 5 ? 'TRAIL COMPLETE' : 'PEARL ' + this.count + '/5', '+' + xp + ' XP');
     }
   }

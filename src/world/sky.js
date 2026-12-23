@@ -107,6 +107,56 @@ export const ATMOSPHERE_PRESETS = {
       lampGlow: 1.18,
     },
   },
+  frozen: {
+    morning: {
+      fogColor: 0x486e96, fogNear: 28, fogFar: 178,
+      skyTop: 0x1a3860, skyMid: 0x44709c, skyHorizon: 0x769ec4,
+      sunGlow: [0.28, 0.32, 0.42], surfaceAlpha: 0.38, stars: 0.28, abyss: 0.25,
+      hemiSky: 0xd0eeff, hemiGround: 0x526b8c, hemiIntensity: 1.02,
+      sunColor: 0xe6f4ff, sunIntensity: 1.48, sunOffset: [40, 34, 20],
+      fillColor: 0x8be2ff, fillIntensity: 0.36, fillOffset: [-26, 18, -22],
+      caustics: 0.20,
+      rayColor: 0xd0f4ff, rayOpacity: 0.14,
+      bubbleColor: 0xeaf8ff, bubbleOpacity: 0.85,
+      lampGlow: 0.88,
+    },
+    afternoon: {
+      fogColor: 0x2f5378, fogNear: 26, fogFar: 172,
+      skyTop: 0x112a4a, skyMid: 0x2b5078, skyHorizon: 0x456e94,
+      sunGlow: [0.18, 0.28, 0.38], surfaceAlpha: 0.34, stars: 0.36, abyss: 0.35,
+      hemiSky: 0xbadfff, hemiGround: 0x3e5576, hemiIntensity: 1.00,
+      sunColor: 0xcce8ff, sunIntensity: 1.40, sunOffset: [26, 48, 20],
+      fillColor: 0x72e6e0, fillIntensity: 0.40, fillOffset: [-26, 18, -20],
+      caustics: 0.18,
+      rayColor: 0xa8e8ff, rayOpacity: 0.12,
+      bubbleColor: 0xdcf6ff, bubbleOpacity: 0.86,
+      lampGlow: 0.98,
+    },
+    dusk: {
+      fogColor: 0x24264e, fogNear: 24, fogFar: 162,
+      skyTop: 0x0b0f2a, skyMid: 0x262254, skyHorizon: 0x463062,
+      sunGlow: [0.36, 0.18, 0.30], surfaceAlpha: 0.24, stars: 0.78, abyss: 0.75,
+      hemiSky: 0x99a4f0, hemiGround: 0x343458, hemiIntensity: 0.96,
+      sunColor: 0xdcb8ff, sunIntensity: 1.24, sunOffset: [-38, 30, 22],
+      fillColor: 0xff9478, fillIntensity: 0.44, fillOffset: [26, 16, -24],
+      caustics: 0.14,
+      rayColor: 0xd8a8ff, rayOpacity: 0.11,
+      bubbleColor: 0xe0e8ff, bubbleOpacity: 0.84,
+      lampGlow: 1.15,
+    },
+    night: {
+      fogColor: 0x0e1c36, fogNear: 22, fogFar: 154,
+      skyTop: 0x050b1c, skyMid: 0x0d2140, skyHorizon: 0x142c4c,
+      sunGlow: [0.10, 0.26, 0.34], surfaceAlpha: 0.18, stars: 1.0, abyss: 0.92,
+      hemiSky: 0x8ad8ff, hemiGround: 0x263858, hemiIntensity: 0.98,
+      sunColor: 0xbce8ff, sunIntensity: 1.28, sunOffset: [-22, 48, 24],
+      fillColor: 0xffb380, fillIntensity: 0.48, fillOffset: [26, 16, -24],
+      caustics: 0.12,
+      rayColor: 0x6effd8, rayOpacity: 0.11,
+      bubbleColor: 0xd4f6ff, bubbleOpacity: 0.88,
+      lampGlow: 1.32,
+    },
+  },
 };
 
 export function getAtmospherePreset(map = 'coral', time = 'afternoon') {
@@ -157,6 +207,7 @@ export function buildSky(scene) {
       uStars: { value: 0.0 },
       uAbyss: { value: 0.0 },
       uDevil: { value: 0 },
+      uDim: { value: 1 }, // lowered by the Blackout wave twist
     },
     vertexShader: /* glsl */`
       varying vec3 vDir;
@@ -177,6 +228,7 @@ export function buildSky(scene) {
       uniform float uStars;
       uniform float uAbyss;
       uniform float uDevil;
+      uniform float uDim;
       varying vec3 vDir;
 
       float hash21(vec2 p) {
@@ -223,7 +275,7 @@ export function buildSky(scene) {
         }
 
         col = mix(col, vec3(0.55, 0.08, 0.12) * (0.6 + 0.4 * e), uDevil * 0.55);
-        gl_FragColor = vec4(col, 1.0);
+        gl_FragColor = vec4(col * uDim, 1.0);
         #include <colorspace_fragment>
       }`,
   });
