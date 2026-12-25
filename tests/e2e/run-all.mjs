@@ -48,7 +48,7 @@ console.log('[run-all] unit tests');
 // Browser suites. Game suites run against the production build (--dist). The audio suites need the
 // dev server because they use tools/audio-test.html, which is not part of the build.
 const SUITES = [
-  { name: 'smoke', dist: true }, { name: 'gameplay', dist: true }, { name: 'ui-screens', dist: true }, { name: 'regressions', dist: true }, { name: 'leak', dist: true, leak: true }, { name: 'evolution', dist: true, plain: true },
+  { name: 'smoke', dist: true }, { name: 'gameplay', dist: true }, { name: 'ui-screens', dist: true }, { name: 'regressions', dist: true }, { name: 'leak', dist: true, leak: true }, { name: 'evolution', dist: true, plain: true }, { name: 'movement', dist: true, plain: true },
   { name: 'audio-check', dist: false }, { name: 'audio-visibility', dist: false, plain: true },
 ];
 for (const { name, dist, plain } of SUITES) {

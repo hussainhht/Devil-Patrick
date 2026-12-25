@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { createPatrick } from '../characters/PatrickModel.js';
 import { ATTACKS, COMBO_SEQUENCE, COMBO_WINDOW } from '../combat/Combat.js';
-import { clamp, dampAngle } from '../core/rng.js';
+import { clamp, damp, dampAngle } from '../core/rng.js';
 
 import { ROAD, CROSS_ROAD, roadCorridors } from '../world/terrain.js';
 
@@ -32,6 +32,8 @@ export const PLAYER = Object.freeze({
   turnRate: 13,
 });
 
+const BURST_SPEED = 17; // dash and dodge
+
 export class Player {
   constructor(game) {
     this.game = game;
@@ -59,6 +61,8 @@ export class Player {
     this.speed = 0;
     this.distanceWalked = 0;
     this.dashCD = this.dodgeCD = this.burstT = this.perfectT = 0;
+    this.stepY = 0; // visual lag that hides instant step-ups and step-downs
+    this.model.resetPose();
   }
 
   get alive() { return !this.dead; }
@@ -205,13 +209,19 @@ export class Player {
     }
     this.root.rotation.y = this.yaw;
 
-    if (this.burstT > 0) {
-      const speed = 17 * Math.min(1, this.burstT / dt);
-      this.vel.x = this.burstX * speed; this.vel.z = this.burstZ * speed;
-      this.burstT = Math.max(0, this.burstT - dt);
+    let stepX = this.vel.x, stepZ = this.vel.z;
+    if (this.burstT > 0 && dt > 0) {
+      // The burst covers part of its last frame; the rest of that frame already uses the exit speed.
+      // Running on out of a dash keeps the run going, and the distance is the same at any frame rate.
+      const k = Math.min(1, this.burstT / dt);
+      const exitX = ml > 0.1 ? tx : this.burstX * 3, exitZ = ml > 0.1 ? tz : this.burstZ * 3;
+      stepX = this.burstX * BURST_SPEED * k + exitX * (1 - k); stepZ = this.burstZ * BURST_SPEED * k + exitZ * (1 - k);
+      this.burstT -= dt;
+      if (this.burstT > 1e-4) { this.vel.x = this.burstX * BURST_SPEED; this.vel.z = this.burstZ * BURST_SPEED; }
+      else { this.burstT = 0; this.vel.x = exitX; this.vel.z = exitZ; }
     }
     const ox = this.pos.x, oz = this.pos.z;
-    this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
+    this.pos.x += stepX * dt; this.pos.z += stepZ * dt;
     const contact = world.colliders.resolve(this.pos, PLAYER.radius, PLAYER.height);
     if (contact) {
       // remove velocity into the wall
@@ -228,7 +238,12 @@ export class Player {
       this.vel.y = PLAYER.jumpV * (this.game.profile.has('jump') ? Math.sqrt(1.15) : 1); this.grounded = false; this.coyoteT = 0; this.jumpBufT = 0;
       ev.emit('player:jump', { pos: this.pos }); this.model.impulse('jump');
     }
+    const y0 = this.pos.y, wasGrounded = this.grounded;
     this._integrateVertical(dt);
+    // The body snaps onto curbs and props; the model eases there instead of popping.
+    const dy = this.pos.y - y0;
+    if (wasGrounded && this.grounded && Math.abs(dy) > 0.08) this.stepY = clamp(this.stepY - dy, -0.5, 0.5);
+    this.stepY = damp(this.stepY, 0, 14, dt);
 
     // footsteps + acoustic alert for Nightmare / smart enemy investigation
     if (this.grounded && this.speed > 0.5) {
@@ -248,9 +263,10 @@ export class Player {
     if (animAction === 'jab') animAction = act.comboIndex % 2 === 0 ? 'punchL' : 'punchR';
     if (animAction === 'jab2') animAction = 'punchR';
     this.model.animate(dt, {
-      speed: this.grounded ? Math.hypot(this.vel.x, this.vel.z) : 0, grounded: this.grounded, vy: this.vel.y,
+      speed: this.grounded ? Math.min(this.speed, Math.hypot(this.vel.x, this.vel.z)) : 0, // no running on the spot against a wall
+      grounded: this.grounded, vy: this.vel.y,
       action: animAction, actionT: act ? clamp(act.t / act.duration, 0, 1) : 0,
-      devil: this.devil, dead: false, hurtT: this.hurtT,
+      devil: this.devil, dead: false, hurtT: this.hurtT, stepY: this.stepY,
     });
   }
 
@@ -264,9 +280,10 @@ export class Player {
   _integrateVertical(dt) {
     const world = this.game.world;
     const slamming = this.action && this.action.type === 'slam';
+    const vy0 = this.vel.y;
     if (slamming) this.vel.y = Math.max(PLAYER.slamV, this.vel.y - PLAYER.gravity * 3.2 * dt);
     else this.vel.y -= PLAYER.gravity * (this.game.gravity ?? 1) * dt;
-    this.pos.y += this.vel.y * dt;
+    this.pos.y += (vy0 + this.vel.y) / 2 * dt; // average speed over the frame: same jump height at any frame rate
     if (!this.grounded) { this.airTime += dt; this.peakY = Math.max(this.peakY, this.pos.y); }
     // CR-007: probe with the full body radius (same as resolve) and only land while falling
     const ground = world.colliders.groundAt(this.pos.x, this.pos.z, this.pos.y + 0.05, PLAYER.radius * 2);

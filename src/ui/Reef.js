@@ -6,17 +6,32 @@ import { SKILLS, TRACK, SKIN_COSTS } from '../game/Profile.js';
 export function portraitFactory(game) {
   const cards = new Map();
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(43,1,.1,12);
-  camera.position.set(.65,1.36,3.85);
-  camera.lookAt(0,1.05,0);
+  const camera = new THREE.PerspectiveCamera(37,1,.1,12);
   const key = new THREE.DirectionalLight(0xfff3dc,2.2);
   key.position.set(3,5,4);
   scene.add(key,new THREE.HemisphereLight(0xe3ffff,0xffc4aa,1.4));
+  const box = new THREE.Box3(), part = new THREE.Box3();
+  // Fit the visible parts, so tall hats and horns stay inside the card.
+  const frame = root => {
+    box.makeEmpty();
+    root.updateMatrixWorld(true);
+    root.traverseVisible(o => {
+      if (!o.isMesh || o.userData.isOutline) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      box.union(part.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld));
+    });
+    const mid = (box.min.y + box.max.y) / 2;
+    const half = Math.max(box.max.y - box.min.y, box.max.x - box.min.x, 2.1) / 2 * 1.13;
+    camera.position.set(.65,mid + .3,3.85);
+    camera.lookAt(0,mid,0);
+    camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(half / 3.7));
+    camera.updateProjectionMatrix();
+  };
   return id => {
     if (cards.has(id)) return cards.get(id);
     const {player,renderer,canvas} = game;
     const root = player.root;
-    const pos = root.position.clone(), rot = root.rotation.clone(), old = player.model.getSkin();
+    const pos = root.position.clone(), rot = root.rotation.clone(), scale = root.scale.clone(), visible = root.visible, old = player.model.getSkin();
     const size = Math.min(canvas.width,canvas.height,400);
     const img = document.createElement('canvas');
     img.width = img.height = 320;
@@ -25,17 +40,21 @@ export function portraitFactory(game) {
       scene.add(root);
       root.position.set(0,0,0);
       root.rotation.set(0,-.12,0);
+      root.scale.setScalar(1);
+      root.visible = true;
       player.model.setSkin(id);
+      renderer.setRenderTarget(null);
       renderer.setViewport(0,0,size/renderer.getPixelRatio(),size/renderer.getPixelRatio());
       renderer.setClearColor(0x193662,1);
-      renderer.render(scene,camera);
+      // Cards are cached, so never photograph a knocked-out, mid-punch or devil pose.
+      player.model.withIdlePose(() => { frame(root); renderer.render(scene,camera); });
       img.getContext('2d').drawImage(canvas,0,canvas.height-size,size,size,0,0,320,320);
       cards.set(id,img);
     } finally {
       renderer.setClearColor(color,alpha);
       renderer.setViewport(0,0,canvas.width/renderer.getPixelRatio(),canvas.height/renderer.getPixelRatio());
       game.scene.add(root);
-      root.position.copy(pos); root.rotation.copy(rot);
+      root.position.copy(pos); root.rotation.copy(rot); root.scale.copy(scale); root.visible = visible;
       player.model.setSkin(old);
     }
     return img;

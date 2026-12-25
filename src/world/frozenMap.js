@@ -1350,7 +1350,7 @@ export function buildFrozenMap({ colliders, heightAt, playerStart }) {
   root.add(terrain);
 
   // ---- Frosted Cobblestone Roads & Loop Corridors ----
-  const roadMat = (len) => {
+  const roadMat = (len, y) => {
     const t = frostRoadTexture().clone();
     t.needsUpdate = true;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -1358,12 +1358,12 @@ export function buildFrozenMap({ colliders, heightAt, playerStart }) {
     const m = toonMat(0xffffff, { map: t, emissive: 0x102238, emissiveIntensity: 0.32, unique: true, steps: 4 });
     m.polygonOffset = true;
     m.polygonOffsetFactor = -2;
-    m.polygonOffsetUnits = -2;
+    m.polygonOffsetUnits = -2 + Math.round((0.03 - y) * 1000) * 2; // crossing roads are a few mm apart: push the lower one back
     return applyCaustics(m, 0.14, [0.52, 0.86, 1.0], 0.42);
   };
   const addPath = (ax, az, bx, bz, hw, y = 0.024) => {
     const len = Math.hypot(bx - ax, bz - az);
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2, len), roadMat(len));
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2, len), roadMat(len, y));
     mesh.rotation.order = 'YXZ';
     mesh.rotation.y = Math.atan2(bx - ax, bz - az);
     mesh.rotation.x = -Math.PI / 2;

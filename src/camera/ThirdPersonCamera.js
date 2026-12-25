@@ -8,6 +8,19 @@ const BOOM_LIFT = 2.4;   // extra height (m) at full squeeze
 const BOOM_AHEAD = 1.6;  // look-at point moves this far ahead of the player at full boom
 const BOOM_DROP = 1.2;   // ... and this far down
 
+const FOLLOW_XZ = 26, FOLLOW_Y = 9; // follow stiffness (1/s)
+
+/**
+ * Exact exponential follow of a target that moves linearly from p0 to p1 during dt. Plain damp()
+ * treats the target as standing still, so its lag depends on dt and Patrick wobbles against the
+ * camera whenever a frame is late. This keeps the lag at speed / lambda for any frame time.
+ */
+function follow(cur, p0, p1, lambda, dt) {
+  if (dt <= 1e-6) return cur;
+  const lag = (p1 - p0) / dt / lambda;
+  return p1 - lag + (cur - p0 + lag) * Math.exp(-lambda * dt);
+}
+
 export class ThirdPersonCamera {
   constructor(camera, colliders, heightAt) {
     this.camera = camera;
@@ -19,6 +32,7 @@ export class ThirdPersonCamera {
     this.minDist = 3.2; this.maxDist = 11;
     this.effDist = 6.8;
     this.target = new THREE.Vector3();
+    this._focus = new THREE.Vector3();
     this.trauma = 0;
     this.time = 0;
     this.sensitivity = 1;
@@ -35,6 +49,7 @@ export class ThirdPersonCamera {
   reset(focus, yaw = 0) {
     this.yaw = yaw; this.pitch = 0.3; this.targetDist = this.dist = this.effDist = 6.8; this.boom = 0;
     this.target.set(focus.x, focus.y + 1.55, focus.z);
+    this._focus.copy(this.target);
     this.trauma = 0; this.punchV = 0;
   }
 
@@ -50,25 +65,30 @@ export class ThirdPersonCamera {
   get forward() { return { x: -Math.sin(this.yaw), z: -Math.cos(this.yaw) }; }
   get right() { return { x: Math.cos(this.yaw), z: -Math.sin(this.yaw) }; }
 
-  update(dt, input, focus, { speed = 0, devil = false } = {}) {
+  /** Apply look input. Runs before the player moves, so movement follows this frame's view direction. */
+  look(dt, input) {
+    const s = 0.0023 * this.sensitivity;
+    this.yaw -= input.lookX * s + (Number(input.down('KeyL')) - Number(input.down('KeyK'))) * dt * 2.4;
+    this.pitch = clamp(this.pitch + input.lookY * s * (this.invertY ? -1 : 1), -0.35, 1.2);
+    if (input.wheel) this.targetDist = clamp(this.targetDist + input.wheel * 0.8, this.minDist, this.maxDist);
+  }
+
+  /** `followDt` is the player's own frame time, so hit-stop and slow motion do not pull the camera ahead. */
+  update(dt, focus, { speed = 0, devil = false, followDt = dt } = {}) {
     this.time += dt;
-    if (input) {
-      const s = 0.0023 * this.sensitivity;
-      this.yaw -= input.lookX * s + (Number(input.down('KeyL')) - Number(input.down('KeyK'))) * dt * 2.4;
-      this.pitch = clamp(this.pitch + input.lookY * s * (this.invertY ? -1 : 1), -0.35, 1.2);
-      if (input.wheel) this.targetDist = clamp(this.targetDist + input.wheel * 0.8, this.minDist, this.maxDist);
-    }
     this.dist = damp(this.dist, this.targetDist, 8, dt);
     // smooth follow (vertical smoothing hides jump jitter)
-    this.target.x = damp(this.target.x, focus.x, 22, dt);
-    this.target.z = damp(this.target.z, focus.z, 22, dt);
-    this.target.y = damp(this.target.y, focus.y + 1.55, 9, dt);
+    const last = this._focus, fy = focus.y + 1.55;
+    this.target.x = follow(this.target.x, last.x, focus.x, FOLLOW_XZ, followDt);
+    this.target.z = follow(this.target.z, last.z, focus.z, FOLLOW_XZ, followDt);
+    this.target.y = follow(this.target.y, last.y, fy, FOLLOW_Y, followDt);
+    last.set(focus.x, fy, focus.z);
     this._place(dt);
     // fov kick when running / devil
     this.fovKick = damp(this.fovKick, clamp((speed - 4.5) / 4, 0, 1) * 6 + (devil ? 4 : 0), 4, dt);
     this.punchV = damp(this.punchV, 0, 2.6, dt);
     const fov = this.fovBase + this.fovKick - this.punchV;
-    if (Math.abs(this.camera.fov - fov) > 0.05) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
+    if (Math.abs(this.camera.fov - fov) > 0.002) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
   }
 
   _place(dt) {

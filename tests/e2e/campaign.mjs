@@ -93,7 +93,7 @@ export async function campaign(page, shot) {
     assert.equal(await run(()=>__GAME__.game.profile.skin),id);
   }
   await click('tree');
-  for(const skill of ['speed','jump','flow','punch','spin','slam','regen','guard']) {
+  for(const skill of ['speed','jump','flow','punch','spin','slam','health','regen','guard']) {
     await page.click('[data-buy="'+skill+'"]');
   }
   await shot('tree');
@@ -111,7 +111,8 @@ export async function campaign(page, shot) {
   await click('play');
   await choose('true');
   await start();
-  await run(()=>__GAME__.advance(3.1));
+  // the opening mutation offer delays the first wave
+  await run(()=>{const d=__GAME__.game.director;for(let i=0;i<30&&!d.enemies.length;i++)__GAME__.advance(.5);});
   assert(await run(()=>__GAME__.game.director.enemies.length===3 && __GAME__.game.director.enemies.every(n=>n.hardScaled)));
   await menu();
 }

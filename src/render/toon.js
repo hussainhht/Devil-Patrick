@@ -54,7 +54,7 @@ export function outlineMaterial(width = 0.03, color = 0x1b1030) {
       .replace('#include <common>', '#include <common>\nuniform float uOutline;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * uOutline;');
   };
-  m.customProgramCacheKey = () => `outline-${width}`;
+  m.customProgramCacheKey = () => 'outline'; // the width is a uniform, so every width shares one program
   outlineCache.set(key, m);
   return m;
 }

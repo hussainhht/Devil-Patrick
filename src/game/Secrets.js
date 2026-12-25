@@ -223,9 +223,12 @@ export class SecretManager {
     this.runSecretsFound = 0;
     this.switchStates.clear();
     this.runeOrder = 0;
-    this.secretEndingArmed = this.game.profile.secrets.has('frozen_secret_ending_altar') && this.game.profile.visitorTalks > 0;
+    this.secretEndingArmed = this.game.profile.secrets.has('frozen_secret_ending_altar') && this._endingReady();
     this.syncMap();
   }
+
+  /** The altar answers those who met the Visitor or know enough of the reef's secrets. */
+  _endingReady() { const p = this.game.profile; return p.visitorTalks > 0 || p.secrets.size >= 3; }
 
   syncMap() {
     const map = this.game.world?.map || 'coral';
@@ -300,9 +303,7 @@ export class SecretManager {
       g.fx?.sparks?.({ x: 0, y: 6, z: -18 }, 40, 0xffe878);
     }
     if (s.id === 'frozen_secret_ending_altar') {
-      if (g.profile.visitorTalks > 0 || g.profile.secrets.size >= 3) {
-        this.secretEndingArmed = true;
-      }
+      if (this._endingReady()) this.secretEndingArmed = true;
     }
     if (showLore) {
       g.ui?.showSubtitle?.(`${s.name}: ${s.lore}`, 5.5);

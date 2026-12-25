@@ -188,7 +188,10 @@ export class Evolution {
   }
 
   /** Close an unanswered offer: the tide picks the first shell. */
-  settleOffer() { if (this.offering) this.take(0, true); }
+  settleOffer() {
+    if (this.offering) this.take(0, true);
+    while (this.bonusPicks > 0) { this.bonusPicks--; if (!this.offer()) break; this.take(0, true); } // a captain's second pick is not lost
+  }
 
   take(index, auto = false) {
     const c = this.choices[index]; if (!c) return false;

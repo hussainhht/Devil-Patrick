@@ -26,8 +26,19 @@ import { RNG } from './rng.js';
 import { Evolution } from '../game/Evolution.js';
 import { PostFX } from '../render/PostFX.js';
 import { Companion } from '../game/Companion.js';
+import { NPC, NPC_TYPES } from '../entities/NPC.js';
 
 const BEST_KEY = 'coral-row-best';
+// Detail steps taken when the frame rate stays low. All keep the same shader programs, so a step
+// does not trigger a recompile hitch in the middle of a fight.
+const DETAIL_STEPS = [
+  { samples: 4, packed: false, ratio: 9, shadow: 2048 },
+  { samples: 4, packed: true, ratio: 9, shadow: 2048 },
+  { samples: 2, packed: true, ratio: 1, shadow: 2048 },
+  { samples: 0, packed: true, ratio: 1, shadow: 1024 },
+  { samples: 0, packed: true, ratio: 0.85, shadow: 1024 },
+  { samples: 0, packed: true, ratio: 0.75, shadow: 1024 },
+];
 
 export class Game {
   constructor(canvas) {
@@ -49,8 +60,9 @@ export class Game {
       master: 0.8, music: 0.55, sfx: 0.9, sensitivity: 1, invertY: false, muted: false,
       subtitles: true, reducedFlashing: false, reducedShake: false, reducedMotion: false,
     };
-    this.perf = { frames: 0, fpsWindow: [], fps: 0, frameMs: 0, lowFpsT: 0, pixelRatio: 1 };
+    this.perf = { frames: 0, fpsWindow: [], fps: 0, frameMs: 0, lowFpsT: 0, pixelRatio: 1, detail: 0, settleT: 0, trial: null, locked: false };
     this.rng = new RNG(99);
+    this._warmed = new Set();
     this.loadSettings();
 
     const t0 = performance.now();
@@ -110,16 +122,24 @@ export class Game {
     this.input.onLockChange = (locked) => {
       if (locked && (this.input.usingTouch || !this.input.canLock())) { this.input.exitLock(); return; }
       if (locked) this.hadLock = true;
-      if (!locked && this.state === 'playing' && this.hadLock) this.pause();
+      if (locked || this.state !== 'playing' || !this.hadLock) return;
+      // the browser takes Escape for itself while the mouse is captured: close an open dialogue first
+      if (!this.ui?.dialogue?.open) { this.pause(); return; }
+      this.hadLock = false; this.ui.closeDialogue();
+      // switching to another window releases the mouse too, and that must still pause
+      setTimeout(() => { if (this.state === 'playing' && !document.hasFocus()) this.pause(); }, 60);
     };
+    // Dialogue controls while playing (non-blocking — player can still close/advance anytime). Capture
+    // phase, so the key that turns a page does not also reach Input and make Patrick jump.
+    window.addEventListener('keydown', (e) => {
+      if (!this.ui?.dialogue?.open || this.state !== 'playing' || !['Space', 'Enter', 'Tab', 'Escape'].includes(e.code)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (e.repeat) return;
+      if (e.code === 'Space' || e.code === 'Enter') this.ui.advanceDialogue(); else this.ui.closeDialogue();
+    }, true);
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
-      // Dialogue controls while playing (non-blocking — player can still close/advance anytime)
-      if (this.ui?.dialogue?.open && this.state === 'playing') {
-        if (e.code === 'Space' || e.code === 'Enter') { this.ui.advanceDialogue(); e.preventDefault(); return; }
-        if (e.code === 'Tab') { this.ui.closeDialogue(); e.preventDefault(); return; }
-        if (e.code === 'Escape') { this.ui.closeDialogue(); e.preventDefault(); return; }
-      }
+      if (e.code === 'Escape' && this.ui?.closeShopModal?.()) return;
       if (e.code === 'Escape' && ['controls', 'settings', 'credits', 'reef', 'skins', 'setup', 'tree', 'shop', 'inventory', 'achievements', 'stats'].includes(this.ui?.current)) {
         this.ui.onAction('back');
         return;
@@ -150,10 +170,10 @@ export class Game {
     for (const txt of ['?', 'Hi!', '?!', 'Uh...']) {
       this.renderer.initTexture(emoteTexture(txt, '#ffffff'));
     }
-    if (this.post.enabled) this.renderer.setRenderTarget(this.post.scene); // warm the programs the first frame will use
+    this.renderer.setRenderTarget(this.post.enabled ? this.post.scene : null); // warm the programs the first frame will use
     this.renderer.compile(this.scene, this.camera);
     this.renderer.setRenderTarget(null);
-    this._warmPools();
+    this._warmScene();
     this.camCtl.reset(this.player.pos, 0);
     this.warmupDone = performance.now() - t0;
     this.last = performance.now();
@@ -161,19 +181,36 @@ export class Game {
   }
 
   /**
-   * Upload every pooled effect once at boot, so the first lightning bolt or anchor of a run does not
-   * hitch. Draws into the small off-screen target; nothing reaches the canvas.
+   * Draw everything a run on this map can show once, before play. The graphics driver finishes a shader
+   * and uploads a mesh on its first draw, which otherwise stalls the game for up to a quarter second when
+   * a new raider, effect or street comes into view. The next real frame covers what this draws.
    */
-  _warmPools() {
-    if (!this.post.enabled) return;
-    const pool = [...this.evo.pooled, ...this.director.champion.anchors.flatMap((a) => [a.mesh, a.edge, a.fill]), this.jib.root, this.jib.bubble, ...this.fx.numbers.map((n) => n.sprite), ...this.fx.rings.map((r) => r.mesh)];
-    const was = pool.map((o) => o.visible), culled = new Map();
-    for (const o of pool) { o.visible = true; o.traverse((c) => { culled.set(c, c.frustumCulled); c.frustumCulled = false; }); }
-    this.renderer.setRenderTarget(this.post.scene);
-    this.renderer.render(this.scene, this.camera);
-    this.renderer.setRenderTarget(null);
-    for (const [o, c] of culled) o.frustumCulled = c;
-    pool.forEach((o, i) => { o.visible = was[i]; });
+  _warmScene() {
+    const key = `${this.settings.map}:${this.post.enabled}:${this.renderer.shadowMap.enabled}`;
+    if (this._warmed.has(key)) return;
+    this._warmed.add(key);
+    // One of each raider, kept off-stage for good: three.js frees a program with its last material.
+    this._warmRigs ||= Object.keys(NPC_TYPES).map((type, i) => new NPC(this.npcs, { type, seed: i + 1, x: this.player.pos.x, z: this.player.pos.z }).root);
+    this.scene.add(...this._warmRigs);
+    const otherMaps = new Set([...this.world._mapCache.values()].map((m) => m.group).filter((group) => !group.visible));
+    const saved = [], hiddenLights = [];
+    const visit = (o, shown) => {
+      if (otherMaps.has(o)) return;
+      shown &&= o.visible;
+      saved.push([o, o.visible, o.frustumCulled, o.count]);
+      if (o.isLight && !shown) hiddenLights.push(o); // the number of lights is part of every program
+      o.visible = true; o.frustumCulled = false;
+      if (o.isInstancedMesh) o.count = Math.max(1, o.count);
+      for (const c of o.children) visit(c, shown);
+    };
+    visit(this.scene, true);
+    for (const l of hiddenLights) l.visible = false;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.post.render(this.scene, this.camera);
+    const gl = this.renderer.getContext();
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); // wait here, not in the first fight
+    for (const [o, visible, culled, count] of saved) { o.visible = visible; o.frustumCulled = culled; if (o.isInstancedMesh) o.count = count; }
+    this.scene.remove(...this._warmRigs);
   }
 
   // ------------------------------------------------------------------ settings
@@ -224,25 +261,31 @@ export class Game {
   }
   applyQuality() {
     const q = this.settings.quality === 'auto' ? (this.input.touchDevice ? 'low' : 'high') : this.settings.quality;
-    const pr = q === 'low' ? 0.8 : q === 'medium' ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    if (this._qualityFor !== this.settings.quality) { // a new choice starts again at full detail
+      this._qualityFor = this.settings.quality;
+      Object.assign(this.perf, { detail: 0, lowFpsT: 0, settleT: 0, trial: null, locked: false });
+    }
+    const step = DETAIL_STEPS[this.perf.detail];
+    const pr = Math.min(step.ratio, q === 'low' ? 0.8 : q === 'medium' ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     this.perf.pixelRatio = pr;
     this.renderer.setPixelRatio(pr);
     this.renderer.shadowMap.enabled = q !== 'low';
-    if (this.post) this.post.enabled = q !== 'low';
+    if (this.post) { this.post.enabled = q !== 'low'; this.post.setDetail(step.samples, step.packed); }
     if (this.fx) this.fx.quality = q === 'low' ? 0.5 : 1;
     this.world?.snowfall?.setDensity?.(q === 'low' ? 0.45 : q === 'medium' ? 0.75 : 1.0);
     if (this.world?.sun) {
-      const size = q === 'high' ? 2048 : 1024;
+      const size = q === 'high' ? step.shadow : 1024;
       if (this.world.sun.shadow.mapSize.x !== size) {
         this.world.sun.shadow.mapSize.set(size, size);
         this.world.sun.shadow.map?.dispose(); this.world.sun.shadow.map = null;
       }
     }
+    this.renderer.shadowMap.needsUpdate = true; // the map may have been replaced while paused
     if (this.camera && this.canvas.clientWidth) this.resize();
   }
   setMuted(m) { this.settings.muted = m; this.audio.setMuted(m); this.saveSettings(); this.ui?.refreshSettings(); }
 
-  get bestScore() { try { return +(localStorage.getItem(BEST_KEY) || 0); } catch { return 0; } }
+  get bestScore() { try { const v = Number(localStorage.getItem(BEST_KEY)); return Number.isFinite(v) && v > 0 ? Math.floor(v) : 0; } catch { return 0; } }
   set bestScore(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch { /* ignore */ } }
 
   resize() {
@@ -274,11 +317,12 @@ export class Game {
     if (this.settings.map === 'dark' && !this.profile.dark) return;
     this.settings.difficulty = normalizeDifficulty(this.settings.difficulty, !!this.settings.hard);
     this.settings.hard = this.getDifficulty().hardFlag;
-    this.director.twist.end(); // restore borrowed light and fog before the map sets its own
+    this.director.twist.end(); this.randomEvents.suspend(0); // restore borrowed light and fog before the map sets its own
     this.world.configure(this.settings.map, this.settings.time, this.settings.difficulty);
     this.audio.setEnvironment?.(this.settings.map);
-    this.resetRun();
+    this.resetRun({ crowd: this.settings.mode !== 'infinite' }); // Infinite Play starts on an empty street
     this.director.begin();
+    this._warmScene(); // only the first run on a map
     this.state = 'playing';
     this.input.requestLock();
     this.audio.setPaused(false);
@@ -287,7 +331,7 @@ export class Game {
     this.events.emit('game:start', {});
   }
 
-  resetRun() {
+  resetRun({ crowd = true } = {}) {
     this.hadLock = false;
     this._matchCommitted = false;
     this.input.clear();
@@ -312,7 +356,7 @@ export class Game {
     this.player.model.setSkin(this.profile.skin);
     this.player.reset({ x: PLAYER_START.x, z: PLAYER_START.z, yaw: PLAYER_START.yaw });
     this.camCtl.reset(this.player.pos, 0);
-    this.npcs.spawnInitial();
+    if (crowd) this.npcs.spawnInitial();
     this.timeScale = 1; this.hitStopT = 0; this.slowT = 0; this.gameOverT = 0; this.fireAcc = 0;
     this._resolving = false; this._pendingDefeats = [];
     this.ui?.onDevil(false); // CR-002: clear the devil overlay left by the previous run
@@ -578,11 +622,11 @@ export class Game {
 
   // ------------------------------------------------------------------ loop
   run() {
-    const loop = () => {
+    const loop = (now = performance.now()) => {
       requestAnimationFrame(loop);
-      const now = performance.now();
-      let dt = (now - this.last) / 1000; this.last = now;
-      if (dt > 0.1) dt = 0.1;
+      // The frame timestamp is locked to the display; performance.now() here also contains however
+      // late this callback ran, which shows up as uneven steps while running.
+      const dt = Math.min(0.1, Math.max(0, (now - this.last) / 1000)); this.last = now;
       this.trackPerf(dt);
       if (!this.manual) this.update(dt);
       this.render();
@@ -597,23 +641,39 @@ export class Game {
     p.frameMs = dt * 1000;
     p.fpsWindow.push(dt); if (p.fpsWindow.length > 60) p.fpsWindow.shift();
     p.fps = p.fpsWindow.length / p.fpsWindow.reduce((a, b) => a + b, 0);
-    // adaptive resolution when FPS is low for a while during play
-    if (this.state === 'playing' && p.fpsWindow.length >= 60) {
-      if (p.fps < 38) p.lowFpsT += dt; else p.lowFpsT = Math.max(0, p.lowFpsT - dt);
-      if (p.lowFpsT > 3 && this.post.enabled) { // drop the cinematic pass before touching resolution
-        this.post.enabled = false; p.lowFpsT = 0;
-        this.events.emit('perf:downscale', { pixelRatio: p.pixelRatio, post: false });
-      } else if (p.lowFpsT > 3 && p.pixelRatio > 0.75) {
-        p.pixelRatio = Math.max(0.75, p.pixelRatio - 0.15);
-        this.renderer.setPixelRatio(p.pixelRatio); this.resize(); p.lowFpsT = 0;
-        this.events.emit('perf:downscale', { pixelRatio: p.pixelRatio });
-      }
-    }
+    if (this.state === 'playing' && p.fpsWindow.length >= 60) this._adaptDetail(dt);
+  }
+
+  /**
+   * Lower the detail when play stays below a smooth frame rate. On Auto that means 60 fps: a steady
+   * 45 fps on a 60 Hz screen alternates 16 and 33 ms frames, which looks like stutter. If three steps
+   * in a row do not help (a 30/50 Hz screen, or the CPU is the limit), the detail is given back.
+   */
+  _adaptDetail(dt) {
+    const p = this.perf;
+    if (p.locked) return;
+    if (p.settleT > 0) { p.settleT -= dt; return; }
+    const giveBack = () => { p.detail = p.trial.detail; p.locked = true; p.trial = null; this.applyQuality(); };
+    if (p.trial && p.fps < p.trial.fps * 1.04) {
+      if (++p.trial.misses >= 3) { giveBack(); return; }
+    } else p.trial = null;
+    const auto = this.settings.quality === 'auto', limit = auto ? 54 : 38;
+    p.lowFpsT = p.fps < limit ? p.lowFpsT + dt : Math.max(0, p.lowFpsT - dt);
+    if (!p.trial && p.lowFpsT < (auto ? 1.5 : 3)) return;
+    // Without the cinematic pass and shadows (Low), only the resolution of a step matters: skip the others.
+    let next = p.detail + 1;
+    while (!this.post.enabled && next < DETAIL_STEPS.length && DETAIL_STEPS[next].ratio >= p.pixelRatio) next++;
+    if (next >= DETAIL_STEPS.length) { if (p.trial) giveBack(); else p.locked = true; return; }
+    p.trial ||= { detail: p.detail, fps: p.fps, misses: 0 };
+    p.detail = next; p.lowFpsT = 0; p.settleT = 1.6; // long enough for a fresh 60-frame average
+    this.applyQuality();
+    this.events.emit('perf:downscale', { pixelRatio: p.pixelRatio, detail: p.detail });
   }
 
   update(rawDt) {
-    if (this.hitStopT > 0) { this.hitStopT -= rawDt; this.timeScale = 0.08; }
-    else if (this.slowT > 0) { this.slowT -= rawDt; this.timeScale = this.slowScale; }
+    const paused = this.state === 'paused'; // hit-stop and bullet time wait for the player too
+    if (this.hitStopT > 0) { if (!paused) this.hitStopT -= rawDt; this.timeScale = 0.08; }
+    else if (this.slowT > 0) { if (!paused) this.slowT -= rawDt; this.timeScale = this.slowScale; }
     else this.timeScale = 1;
     const dt = rawDt * this.timeScale;
     const playerDt = this.slowT > 0 && this.slowPlayer && this.hitStopT <= 0 ? Math.min(rawDt, dt * 3) : dt;
@@ -623,12 +683,14 @@ export class Game {
     if (simulate) {
       this.time += dt;
       if (playing) {
-        this.rules.update(dt);
+        if (!this.player.dead) this.rules.update(dt); // the clock stops at the knockout
+        this.camCtl.look(rawDt, this.input);
         this.player.update(playerDt, this.input, this.camCtl);
         if (this.gameOverT > 0) { this.gameOverT -= rawDt; if (this.gameOverT <= 0) this.gameOver(); }
       } else {
         // menu / gameover: idle Patrick
-        this.player.model.animate(dt, { speed: 0, grounded: true, vy: 0, dead: this.player.dead, hurtT: 0 });
+        const previewing = this.ui?.current === 'shop' || this.ui?.current === 'inventory';
+        this.player.model.animate(dt, { speed: 0, grounded: true, vy: 0, dead: this.player.dead, hurtT: 0, devil: previewing && !!this.ui.shopState?.previewDevil });
       }
       this.npcs.update(dt);
       if (playing && !this.player.dead) {
@@ -654,10 +716,9 @@ export class Game {
       this.secrets?.update(dt);
       this.evo.update(dt, playing && !this.player.dead);
       this.jib.update(dt, playing && !this.player.dead);
-      this.fx.update(dt, this.camera);
       if (this.rules.devilActive && playing) { this.fireAcc = (this.fireAcc || 0) + dt * 36; while (this.fireAcc >= 1) { this.fx.fire(this.player.pos, 1); this.fireAcc -= 1; } } // CR-006
     }
-    if (playing || this.state === 'gameover') this.camCtl.update(rawDt, playing ? this.input : null, this.player.pos, { speed: this.player.speed, devil: this.rules.devilActive });
+    if (playing || this.state === 'gameover') this.camCtl.update(rawDt, this.player.pos, { speed: this.player.speed, devil: this.rules.devilActive, followDt: playing ? playerDt : dt });
     else if (this.ui?.current === 'menu' && this.camera.aspect > 1.1) {
       const { x, y, z } = this.player.pos;
       this.camera.position.set(x + .7, y + 1.28, z - 3.45);
@@ -685,6 +746,7 @@ export class Game {
     else if (this.state === 'menu' || this.state === 'loading') this.camCtl.orbit(rawDt, { x: 0, z: -7 }, 30, 9);
     // when walls squeeze the camera right up to the player, hide the model instead of filling the screen with it
     this.player.model.root.visible = !(playing || this.state === 'gameover') || this.camera.position.distanceTo(this.camCtl.target) > 1.9;
+    if (simulate) this.fx.update(dt, this.camera); // glow sprites face the camera, so they wait for its final angle
     this.fx.placeComics(this.camera); // after the camera and player visibility are final for this frame
     if (simulate) this.npcs.updateLod(this.camera);
     this.world.update(rawDt, globalUniforms.uTime.value, this.player.pos, this.camera);
@@ -692,12 +754,15 @@ export class Game {
     const f = this.camCtl.forward;
     this.audio.setListener(this.camera.position, { x: f.x, z: f.z });
     this.audio.update(rawDt);
-    this.post.update(rawDt, { slow: playing && this.slowT > 0 && this.slowPlayer, speed: playing && this.player.burstT > 0 ? 1 : 0, calm: this.settings.reducedFlashing || this.settings.reducedMotion });
+    this.post.update(paused ? 0 : rawDt, { slow: playing && this.slowT > 0 && this.slowPlayer, speed: playing && this.player.burstT > 0 ? 1 : 0, calm: this.settings.reducedFlashing || this.settings.reducedMotion });
     this.ui?.update(rawDt);
     this.input.endFrame();
   }
 
-  render() { this.post.render(this.scene, this.camera); }
+  render() {
+    this.renderer.shadowMap.autoUpdate = this.state !== 'paused'; // nothing moves behind the pause menu
+    this.post.render(this.scene, this.camera);
+  }
 
   /** Synchronously advance the simulation (tests). */
   advance(seconds, step = 1 / 60) {

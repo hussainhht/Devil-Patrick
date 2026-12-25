@@ -67,6 +67,8 @@ function segDistXZ(px, pz, ax, az, bx, bz) {
   return Math.hypot(px - (ax + vx * t), pz - (az + vz * t));
 }
 
+const _back = new THREE.Vector3(), _right = new THREE.Vector3(), _up = new THREE.Vector3(), _focus = new THREE.Vector3();
+
 export class World {
   constructor(scene) {
     this.scene = scene;
@@ -226,24 +228,24 @@ export class World {
     group.add(terrain);
 
     // ---- primary roads ----
-    const roadMat = (len) => {
+    const roadMat = (len, y) => {
       const t = safeRoadTexture().clone();
       t.needsUpdate = true;
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.repeat.set(1, len / 9);
       const m = toonMat(0xffffff, { map: t, unique: true, steps: 4 });
-      m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2;
+      m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2 + Math.round((0.03 - y) * 1000) * 2; // crossing roads are a few mm apart: push the lower one back
       return applyCaustics(m, 0.18);
     };
     const mainX0 = -78, mainX1 = 58, mainLen = mainX1 - mainX0;
-    const main = new THREE.Mesh(new THREE.PlaneGeometry(ROAD.halfWidth * 2, mainLen), roadMat(mainLen));
+    const main = new THREE.Mesh(new THREE.PlaneGeometry(ROAD.halfWidth * 2, mainLen), roadMat(mainLen, 0.03));
     main.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
     main.position.set((mainX0 + mainX1) / 2, 0.03, ROAD.z);
     main.receiveShadow = true;
     group.add(main);
 
     const crossZ0 = -82, crossZ1 = 82, crossLen = crossZ1 - crossZ0;
-    const cross = new THREE.Mesh(new THREE.PlaneGeometry(CROSS_ROAD.halfWidth * 2, crossLen), roadMat(crossLen));
+    const cross = new THREE.Mesh(new THREE.PlaneGeometry(CROSS_ROAD.halfWidth * 2, crossLen), roadMat(crossLen, 0.02));
     cross.rotation.x = -Math.PI / 2;
     cross.position.set(CROSS_ROAD.x, 0.02, (crossZ0 + crossZ1) / 2);
     cross.receiveShadow = true;
@@ -447,10 +449,15 @@ export class World {
     const sun = this.sun;
     const sc = sun.shadow.camera;
     const texel = (sc.right - sc.left) / sun.shadow.mapSize.x;
-    const fx0 = focus?.x ?? 0, fz0 = focus?.z ?? 0;
-    const fx = Math.round(fx0 / texel) * texel, fz = Math.round(fz0 / texel) * texel;
-    sun.position.set(fx + this.sunOffset.x, this.sunOffset.y, fz + this.sunOffset.z);
-    sun.target.position.set(fx, 0, fz);
+    // Snap along the shadow map's own axes; a world-aligned grid does not match them and the edges crawl.
+    _back.copy(this.sunOffset).normalize();
+    _right.crossVectors(sc.up, _back).normalize();
+    _up.crossVectors(_back, _right);
+    _focus.set(focus?.x ?? 0, 0, focus?.z ?? 0);
+    const r = _focus.dot(_right), u = _focus.dot(_up);
+    _focus.addScaledVector(_right, Math.round(r / texel) * texel - r).addScaledVector(_up, Math.round(u / texel) * texel - u);
+    sun.position.copy(_focus).add(this.sunOffset);
+    sun.target.position.copy(_focus);
 
     if (camera?.position) this.sky.position.copy(camera.position);
     if (camera) this.godRays.update(t, camera);

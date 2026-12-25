@@ -29,7 +29,8 @@ export function playSegment() {
       target = path[0] || d.target;
       if (i && i%120===0) path = route();
     } else if (d.enemies.length) {
-      target = d.enemies.filter(n=>!n.shielded).reduce((a,b)=>distance(a.pos,p.pos)<distance(b.pos,p.pos)?a:b).pos;
+      const open = d.enemies.filter(n=>!n.shielded); // the guards arrive one frame after the shield
+      target = (open.length?open:d.enemies).reduce((a,b)=>distance(a.pos,p.pos)<distance(b.pos,p.pos)?a:b).pos;
     }
     const input = {forward:0,right:0,run:false};
     if (target) {

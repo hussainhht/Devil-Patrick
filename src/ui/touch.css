@@ -105,14 +105,14 @@
   pointer-events: auto;
   background: rgb(42 16 48 / .9);
 }
-[data-touch] .toasts { top: calc(var(--safe-top) + 60px); inset-inline: max(80px, 16vw); }
+[data-touch] .toasts { top: calc(var(--safe-top) + 104px); inset-inline: max(80px, 16vw); }
 [data-touch] .toast { font-size: clamp(14px, 3.5vmin, 23px); overflow-wrap: anywhere; }
 
 @media (orientation: portrait) {
   [data-touch] .hud:has(.touch-controls:not([hidden])) .rotate-tip {
     display: block;
     position: absolute;
-    top: calc(var(--safe-top) + 124px);
+    top: calc(var(--safe-top) + 168px);
     left: 50%;
     transform: translateX(-50%);
     width: max-content;
@@ -123,7 +123,8 @@
     text-align: center;
     font: 600 13px var(--ui-font);
   }
-  [data-touch] .toasts { top: calc(var(--safe-top) + 160px); inset-inline: 12%; }
+  [data-touch] .toasts { top: calc(var(--safe-top) + 204px); inset-inline: 12%; }
+  [data-touch] .earnings { max-width: 36vw; margin-left: auto; }
 }
 
 @media (max-height: 290px) {

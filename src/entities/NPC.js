@@ -11,6 +11,9 @@ import { clamp, dampAngle, RNG } from '../core/rng.js';
 import { wrapAngle } from '../combat/Combat.js';
 
 const STEER_OFFSETS = [0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.3, -2.3, 2.9, -2.9]; // probe angles for _steer (hoisted, CR-012)
+const HELD_OFFSETS = [0, 0.5, 1.0, 1.6, 2.3, 2.9, -0.5, -1.0, -1.6, -2.3, -2.9]; // same, chosen side first
+const AVOID_HOLD = 1.2;  // seconds a side is kept after the last blocked probe
+const LUNGE_TIME = 0.24; // seconds a lunge travels
 const _losA = new THREE.Vector3(), _losB = new THREE.Vector3();
 
 export const RAID_TYPES = Object.freeze(['tank', 'flanker', 'elite']);
@@ -194,6 +197,8 @@ export class NPC {
     this.investigatePos = null;
     this.detourTarget = null;
     this.detourT = 0;
+    this.avoidSide = this.rng.sign(); this.avoidT = 0;
+    this.hpFloor = 0; // a boss cannot be hit past this point until its next phase starts
 
     // tactical & telegraph state
     this.flankSign = (this.id % 2 === 0) ? 1 : -1;
@@ -326,7 +331,7 @@ export class NPC {
         this.rig.setExpression?.('scared'); // CR-014
         if (this.rng.chance(0.75)) this.showEmote(this.rng.pick(['AAH!', 'HELP!', 'EEK!', '!!']), '#ffe3e3', 1.4);
         if (this.screamCD <= 0 && this.rng.chance(0.6 * severity)) { this.game.events.emit('npc:scream', { npc: this }); this.screamCD = this.rng.float(2, 4); }
-      } else this.stateDur = Math.max(this.stateDur, this.stateT + 6);
+      } else if (this.state === 'flee') this.stateDur = Math.max(this.stateDur, this.stateT + 6);
     } else if (!this.aggro) {
       this.aggro = true;
       this.showEmote(this.type === 'police' ? 'STOP!' : 'HEY!', '#fff2a8', 1.4);
@@ -341,6 +346,7 @@ export class NPC {
       this.rig.setDisguised?.(false);
     }
     this.hp -= damage;
+    if (this.hpFloor && this.hp <= this.hpFloor) { this.hp = this.hpFloor; this.hpFloor = 0; this.shielded = true; }
     this.flash = 1;
     this.lastHitT = 0;
     this.hbT = 3.5;
@@ -585,6 +591,7 @@ export class NPC {
     this.specialCD = Math.max(0, this.specialCD - dt);
     this.rallyCD = Math.max(0, this.rallyCD - dt);
     this.detourT = Math.max(0, this.detourT - dt);
+    this.avoidT = Math.max(0, this.avoidT - dt);
     this.lastHitT += dt;
     this.flash = Math.max(0, this.flash - dt * 5);
     this.rig.setFlash?.(this.flash);
@@ -602,7 +609,7 @@ export class NPC {
     const toP = this._toP || (this._toP = { x: 0, z: 0 }); // scratch objects: no per-frame allocation (CR-012)
     toP.x = player.pos.x - this.pos.x; toP.z = player.pos.z - this.pos.z;
     const dP = Math.hypot(toP.x, toP.z);
-    let desiredSpeed = 0, faceYaw = null, moveDir = null;
+    let desiredSpeed = 0, faceYaw = null, moveDir = null, lungeSpeed = null;
     const heat = this.game.rules.heatLevel;
 
     // Raid types (non-ambush) are ALWAYS hostile & chasing the player
@@ -812,10 +819,10 @@ export class NPC {
         const atk = this.activeAttack;
         if (this.lungeActive && atk?.kind === 'lane') {
           faceYaw = this.lockedYaw;
-          if (this.stateT < 0.24) {
-            moveDir = this.lungeDir;
-            desiredSpeed = (atk.length / 0.24) * 0.92;
-          }
+          // Distance comes from the lunge's own clock, so it is the same at any frame rate.
+          const reach = (t) => 1 - Math.pow(1 - clamp(t / LUNGE_TIME, 0, 1), 1.25);
+          moveDir = this.lungeDir;
+          desiredSpeed = lungeSpeed = atk.length * 0.92 * (reach(this.stateT) - reach(this.stateT - dt)) / Math.max(dt, 1e-4);
           if (!this._strikeHitDone && player.alive) {
             const hitR = Math.max(this.radius + 0.65, atk.halfWidth + 0.35);
             const dy = Math.abs(player.pos.y - this.pos.y);
@@ -859,9 +866,10 @@ export class NPC {
     }
 
     // ---------------- move ----------------
-    const accel = this.airborne ? 2 : (this.lungeActive ? 34 : 14);
+    const accel = this.airborne ? 2 : 14;
     const tvx = moveDir ? moveDir.x * desiredSpeed : 0, tvz = moveDir ? moveDir.z * desiredSpeed : 0;
-    if (this.state !== 'stagger' || this.stateT > 0.25) {
+    if (lungeSpeed !== null) { this.vel.x = tvx; this.vel.z = tvz; }
+    else if (this.state !== 'stagger' || this.stateT > 0.25) {
       this.vel.x += (tvx - this.vel.x) * Math.min(1, accel * dt);
       this.vel.z += (tvz - this.vel.z) * Math.min(1, accel * dt);
     } else { this.vel.x *= Math.exp(-3 * dt); this.vel.z *= Math.exp(-3 * dt); }
@@ -883,13 +891,13 @@ export class NPC {
     }
     const moved = Math.hypot(this.pos.x - ox, this.pos.z - oz);
     const speed = moved / Math.max(dt, 1e-4);
-    if (moveDir && desiredSpeed > 0.5 && speed < desiredSpeed * 0.25) {
+    if (moveDir && lungeSpeed === null && desiredSpeed > 0.5 && speed < desiredSpeed * 0.25) {
       this.stuckT += dt;
       if (this.stuckT > 0.7) {
         this.stuckT = 0;
         if (this.state === 'wander') this.setState('idle', 0.4);
         else {
-          this.fleeBias = this.rng.sign();
+          this.avoidSide = -this.avoidSide; this.avoidT = AVOID_HOLD;
           this.flankSign = -this.flankSign;
           const nav = world.randomNavTarget(this.pos.x, this.pos.z, 4, 14, () => this.rng.next());
           if (nav) { this.detourTarget = nav; this.detourT = 1.6; }
@@ -914,15 +922,29 @@ export class NPC {
 
   /** Pick a free direction close to (dx,dz) using short probes against static colliders. */
   _steer(world, dx, dz) {
-    const bias = this.fleeBias || 1;
     const a0 = Math.atan2(dx, dz);
     const probe = 2.2;
-    for (const off of STEER_OFFSETS) {
-      const a = a0 + off * bias;
+    // Going around something: keep to the side chosen first. Picking the nearest free angle afresh
+    // every frame flips between left and right in front of a wide wall, and the fish shakes on the spot.
+    const held = this.avoidT > 0;
+    for (const off of held ? HELD_OFFSETS : STEER_OFFSETS) {
+      const a = a0 + off * this.avoidSide;
       const x = this.pos.x + Math.sin(a) * probe, z = this.pos.z + Math.cos(a) * probe;
-      if (!world.colliders.blocked(x, z, this.radius * 0.9)) return this._dirOut(Math.sin(a), Math.cos(a));
+      if (world.colliders.blocked(x, z, this.radius * 0.9)) continue;
+      if (off) { if (off < 0) this.avoidSide = -this.avoidSide; this.avoidT = AVOID_HOLD; }
+      return this._dirOut(Math.sin(a), Math.cos(a));
     }
     return this._dirOut(dx, dz);
+  }
+
+  /** Forget everything tied to the old position before the Director moves this fish. */
+  relocate(x, y, z) {
+    this._clearTelegraph();
+    this.pos.set(x, y, z); this.vel.set(0, 0, 0);
+    this.airborne = false; this.detourT = this.avoidT = this.stuckT = 0; this.detourTarget = null;
+    if (this.disguised) { this.disguised = false; this.rig.setDisguised?.(false); }
+    this.setState('chase'); this.aggro = true; this.attackCD = 1;
+    this.stalled = 0;
   }
 
   /** Per-NPC scratch direction (valid until the next call; consumed within the same update). */
@@ -1046,6 +1068,7 @@ export class NPC {
   }
 
   dispose() {
+    this.alive = false; // delayed effects may still hold this fish
     this.telegraph?.dispose?.();
     this.root.parent?.remove(this.root);
     this.rig.dispose?.();

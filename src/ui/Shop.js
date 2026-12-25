@@ -201,7 +201,21 @@ export function buildShopAndInventory(ui, h, portrait) {
       <div class="detail-actions">${actionBtn}</div>`;
   }
 
-  function renderShop() {
+  let shownList = '';
+  /** Rebuild a screen without losing keyboard focus or the place in the list. */
+  function keepPlace(grid, render) {
+    const list = [ui.current, state.category, state.rarity, state.invFilter, state.collection].join();
+    const el = document.activeElement, top = list === shownList ? grid.scrollTop : 0; // a new filter starts at the top
+    shownList = list;
+    const attr = screens[ui.current]?.contains(el) && [...el.attributes].find((a) => /^data-(item-id|item-act|shop-|inv-)/.test(a.name));
+    render();
+    grid.scrollTop = top;
+    if (attr && !document.contains(el)) screens[ui.current].querySelector(`[${attr.name}="${attr.value}"]:enabled`)?.focus({ preventScroll: true });
+  }
+  const renderShop = () => keepPlace(ui.refs.shopGrid, drawShop);
+  const renderInventory = () => keepPlace(ui.refs.invGrid, drawInventory);
+
+  function drawShop() {
     ui.refs.shopCoins.textContent = `🪙 ${p.coins.toLocaleString()} Coins`;
     ui.refs.shopTabs.innerHTML = SHOP_CATEGORIES.map((c) =>
       `<button type="button" data-shop-cat="${c.id}" aria-pressed="${state.category === c.id}">${c.label}</button>`
@@ -236,7 +250,7 @@ export function buildShopAndInventory(ui, h, portrait) {
     ui.refs.shopDevilBtn?.setAttribute('aria-pressed', String(state.previewDevil));
   }
 
-  function renderInventory() {
+  function drawInventory() {
     ui.refs.invCount.textContent = `${p.ownsCount()} / ${CATALOG.length} Owned`;
     for (const b of ui.refs.invTabs.querySelectorAll('[data-inv-filter]')) {
       b.setAttribute('aria-pressed', String(b.dataset.invFilter === state.invFilter));
@@ -420,12 +434,21 @@ export function buildShopAndInventory(ui, h, portrait) {
     handleActionClick(e);
   });
 
+  /** Escape cancels the purchase dialog before it leaves the shop. Returns true if it was open. */
+  ui.closeShopModal = () => {
+    if (ui.current !== 'shop' || ui.refs.shopModal.hidden) return false;
+    g.audio.play('ui_back');
+    closeConfirmModal();
+    return true;
+  };
+
   ui.initShopStages = () => {
     bindStage(ui.refs.shopStage);
     bindStage(ui.refs.invStage);
   };
 
   ui.refreshShopScreens = (name) => {
+    if (name !== 'shop' && name !== 'inventory') g.player.root.rotation.y = g.player.yaw; // undo the preview turntable
     if (name === 'shop') {
       closeConfirmModal();
       state.previewYaw = 0;

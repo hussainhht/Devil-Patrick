@@ -772,18 +772,18 @@ export function buildDarkMap({ colliders, heightAt, playerStart }) {
   root.add(terrain);
 
   // ---- Causeway Roads & Glowing Objective Forecourt Rings ----
-  const causewayMat = (len) => {
+  const causewayMat = (len, y) => {
     const t = abyssRoadTexture().clone();
     t.needsUpdate = true;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(1, len / 9);
     const m = toonMat(0xffffff, { map: t, emissive: 0x0b2a36, emissiveIntensity: 0.48, unique: true, steps: 4 });
-    m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2;
+    m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2 + Math.round((0.03 - y) * 1000) * 2; // crossing roads are a few mm apart: push the lower one back
     return applyCaustics(m, 0.16, [0.22, 0.94, 1.0], 0.5);
   };
   const addCauseway = (ax, az, bx, bz, hw, y = 0.024) => {
     const len = Math.hypot(bx - ax, bz - az);
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2, len), causewayMat(len));
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2, len), causewayMat(len, y));
     mesh.rotation.order = 'YXZ';
     mesh.rotation.y = Math.atan2(bx - ax, bz - az);
     mesh.rotation.x = -Math.PI / 2;

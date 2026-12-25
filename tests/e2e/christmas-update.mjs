@@ -194,6 +194,7 @@ try {
   await G(() => {
     const g = window.__GAME__.game;
     const boss = g.director.boss;
+    g.director.enraged = true; boss.hpFloor = 0; // skip the shield phase
     boss.shielded = false;
     boss.takeHit({ damage: 9999, knock: { x: 0, y: 2, z: -2 }, attack: { name: 'haymaker' }, from: g.player.pos });
     g.advance(0.5);

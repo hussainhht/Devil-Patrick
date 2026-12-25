@@ -444,7 +444,7 @@ export class UI {
       for (const key of ['dash', 'dodge']) {
         const el = this._touchMob?.[key] || ((this._touchMob ||= {})[key] = this.touchControls.element.querySelector('.touch-' + key));
         if (!el) continue;
-        el.disabled = p[key + 'CD'] > 0;
+        this.touchControls.setDisabled(el, p[key + 'CD'] > 0);
         el.querySelector('span').textContent = el.disabled ? cd(p[key + 'CD']) : key;
       }
     });
@@ -468,7 +468,7 @@ export class UI {
     set('devil', Math.round(r.devilMeter), (v) => { this.refs.devil.style.width = `${v}%`; });
     set('devilReady', r.devilReady, (v) => {
       this.refs.devilBar.classList.toggle('ready', v);
-      this.touchControls.devil.disabled = !v;
+      this.touchControls.setDisabled(this.touchControls.devil, !v);
     });
     const devilLabel = r.devilReady ? (g.input.usingTouch ? 'DEVIL READY' : 'DEVIL READY [Q]') : 'DEVIL';
     set('devilLabel', devilLabel, (v) => { this.refs.devilLabel.textContent = v; });

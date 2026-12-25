@@ -52,6 +52,19 @@ export class PostFX {
     this.size = new THREE.Vector2();
   }
 
+  /**
+   * Cost of the scene buffer, the main expense of this pass on integrated GPUs: multisampling (4, 2
+   * or 0) and `packed`, a 32-bit HDR format with half the bandwidth and slightly coarser gradients.
+   */
+  setDetail(samples, packed) {
+    const t = this.scene.texture;
+    packed = packed && this.renderer.extensions.has('EXT_color_buffer_float');
+    const type = packed ? THREE.UnsignedInt101111Type : THREE.HalfFloatType;
+    if (this.scene.samples === samples && t.type === type) return;
+    this.scene.samples = samples; t.type = type; t.format = packed ? THREE.RGBFormat : THREE.RGBAFormat;
+    this.scene.dispose(); // reallocated on the next render
+  }
+
   /** One-shot impact kick (0..1). */
   pulse(x) { this.pulseV = Math.max(this.pulseV, x); }
   clear() { this.pulseV = this.slowV = this.speedV = 0; }

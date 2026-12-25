@@ -119,24 +119,11 @@ export class Director {
       if (world.colliders.blocked(x,z,1.5)) continue;
       const to = new THREE.Vector3(x,world.heightAt(x,z)+1,z);
       if (i < 24 && world.colliders.segmentT(to, new THREE.Vector3(p.x,p.y+1,p.z), .55) < 1) continue;
-      npc.pos.set(x,to.y-1,z);
-      npc.vel.set(0,0,0);
-      npc.setState('chase');
-      npc.aggro = true;
-      npc.attackCD = 1;
-      npc.stalled = 0;
+      npc.relocate(x,to.y-1,z);
       return;
     }
     const spot = world.navPoints.find(v => Math.hypot(v.x - p.x, v.y - p.z) > 8 && !world.colliders.blocked(v.x, v.y, 1.3));
-    if (spot) {
-      npc.pos.set(spot.x, world.heightAt(spot.x, spot.y), spot.y);
-      npc.vel.set(0, 0, 0);
-      if (npc.disguised) { npc.disguised = false; npc.rig.setDisguised?.(false); }
-      npc.setState('chase');
-      npc.aggro = true;
-      npc.attackCD = 1;
-      npc.stalled = 0;
-    }
+    if (spot) npc.relocate(spot.x, world.heightAt(spot.x, spot.y), spot.y);
   }
 
   spawn(type, stats = { hp: 1, speed: 1 }) {
@@ -172,6 +159,7 @@ export class Director {
     this.fight([isFrozen ? 'frost_regent' : 'elite'], 'boss');
     const boss = this.boss = this.enemies[0];
     boss.hp = boss.maxHp = diffCfg.bossHp;
+    boss.hpFloor = boss.maxHp / 2; // even the strongest hit has to go through the shield phase
     boss.root.scale.multiplyScalar(isFrozen ? 1.25 : 1.35);
     boss.radius *= 1.2;
     this.enraged = false;
@@ -309,7 +297,8 @@ export class Director {
       // Re-enter away from the player if stranded behind scenery.
       n.stalled = d > 6 && d >= (n.closest ?? Infinity) - .5 ? (n.stalled || 0) + dt : 0;
       if (!n.stalled) n.closest = d;
-      if (n.stalled > 9 || d > 42) { this.place(n); n.closest = Infinity; }
+      const patience = n.lod === 3 ? 9 : 16; // avoid moving a fish the player is looking at
+      if (n.stalled > patience || d > 42) { this.place(n); n.closest = Infinity; }
     }
     if (this.phase === 'boss') { this.bossFight(dt); return; }
     const raidMode = this.phase === 'raid';
@@ -322,7 +311,6 @@ export class Director {
     if (raidMode) {
       this.cleared = this.wave;
       g.profile.record(g.settings.map, diffCfg.id, this.wave);
-      if (diffCfg.hardFlag) g.profile.record(g.settings.map, true, this.wave);
       g.award(25);
       const coins = g.awardCoins?.(15) || 0;
       g.checkAchievements?.();

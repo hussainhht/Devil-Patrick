@@ -122,6 +122,12 @@ export class TouchControls {
     } else if (cancelled) this.state.pressed.delete(p.action);
   }
 
+  /** Disable a button. A disabled button never sees its pointerup, so let go of any finger on it first. */
+  setDisabled(el, disabled) {
+    if (disabled) for (const [id, p] of this.pointers) if (p.el === el) this.release(id, false);
+    el.disabled = disabled;
+  }
+
   setSprint(active) {
     this.state.run = active;
     this.sprint.setAttribute('aria-pressed', String(active));

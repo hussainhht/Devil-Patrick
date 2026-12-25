@@ -1,5 +1,24 @@
 # Changelog — Devil Patrick: The Christmas Nightmare
 
+## [Unreleased]
+
+### Smoother movement
+- The camera keeps a constant distance under uneven frame times, hit-stop and slow motion, and looking around takes effect in the same frame.
+- Dash and dodge flow back into the run instead of stopping dead. Dash, jump and enemy lunge distances no longer depend on the frame rate.
+- Patrick eases onto curbs and props, a finished spin no longer unwinds backwards, and he does not run on the spot against a wall.
+- Auto quality aims for a steady 60 fps by lowering anti-aliasing and shadow detail in small steps. It gives the detail back if that does not help.
+- Raiders, effects and the street are prepared while loading, so they no longer stall the first fight.
+
+### Fixed
+- Inventory and shop portraits showed a piece of the fallen character when opened after a knockout. Portraits now always use a standing pose and fit every hat and claw.
+- Enemies shook in place behind wide buildings instead of walking round them.
+- One very strong hit could skip the boss shield phase.
+- Space jumped while turning dialogue pages, and Escape paused instead of closing the dialogue.
+- HUD elements covered each other on small windows and phones, and showed above the pause menu.
+- Touch dash and dodge buttons could stick. Reduced flash left a permanent red vignette.
+- Fog from a random event could leak into the next run, a captain's second mutation could be lost, and a damaged best score showed as NaN.
+- Shadow edges crawled while walking and crossing roads flickered.
+
 ## [0.3.0] — Evolution
 
 ### Patrick evolves during a run

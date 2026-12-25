@@ -223,7 +223,6 @@
   animation: none !important;
   transition-duration: 0.01ms !important;
 }
-#ui-root[data-reduced-flashing] .vignette,
 #ui-root[data-reduced-flashing] .devil-tint.on {
   animation: none !important;
   opacity: 0.25 !important;

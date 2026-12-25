@@ -62,6 +62,7 @@ export class RandomEventManager {
   }
 
   reset() {
+    this._endEvent(); // give back borrowed fog and sunlight
     this.active = null;
     this.checkTimer = 18;
     this.cooldowns = new Map();
@@ -143,6 +144,8 @@ export class RandomEventManager {
       if (this.active) this._endEvent();
       return;
     }
+
+    if (this.game.director.twist.active?.id === 'abyss') return; // a Blackout wave owns the fog and the sun
 
     if (this.active) {
       const a = this.active;

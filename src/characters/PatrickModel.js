@@ -6,7 +6,7 @@
 // (squirrel-inspired space diver). Faces +Z, feet at y = 0.
 import * as THREE from 'three';
 import { toonMat, addOutline, outlineMaterial, mergeColored, limbGeometry } from '../render/toon.js';
-import { damp, clamp } from '../core/rng.js';
+import { angleDiff, damp, clamp } from '../core/rng.js';
 import { SKINS, DEFAULT_SKIN_ID, getSkinConfig, getSkinTrunksTexture } from './skins.js';
 import { buildExtraSkinGeometries, EXTRA_SKIN_META } from './skinGeometries.js';
 import { createAccessoryAttachment } from './skinAccessories.js';
@@ -760,6 +760,7 @@ export function createPatrick(skinOrOpts) {
     phase: 0, t: 0, blinkT: 2, squash: 0, devilAmt: 0, expression: 'happy', flash: 0,
     armL: REST_L.clone(), armR: REST_R.clone(),
     legLx: 0, legRx: 0, hipY: 0, hipRX: 0, hipRZ: 0, spinY: 0, lean: 0,
+    drop: 0, stepY: 0, breathe: 0,
   };
 
   const bodyC = new THREE.Color(initCfg.body);
@@ -997,6 +998,33 @@ export function createPatrick(skinOrOpts) {
   // Initialize exact visibility and colors for the starting skin
   setSkin(initCfg.id);
 
+  /** Write the blended pose in `st` to the rig. */
+  function applyPose() {
+    armL.pivot.quaternion.setFromUnitVectors(_up, st.armL);
+    armR.pivot.quaternion.setFromUnitVectors(_up, st.armR);
+    legL.pivot.rotation.x = st.legLx; legR.pivot.rotation.x = st.legRx;
+    hips.position.y = HIP_Y + st.hipY + st.drop + st.stepY;
+    hips.rotation.set(st.hipRX, st.spinY, st.hipRZ, 'YXZ');
+    const sq = st.squash;
+    hips.scale.set(1 + sq * 0.25, 1 - sq * 0.3 + st.breathe, 1 + sq * 0.25);
+  }
+
+  /** Snap to the standing idle pose: no blend left over from a knockout, slam or devil mode. */
+  function resetPose() {
+    Object.assign(st, { phase: 0, squash: 0, devilAmt: 0, flash: 0, blinkT: 3, hipY: 0, hipRX: 0, hipRZ: 0, spinY: 0, legLx: 0, legRx: 0, stepY: 0 });
+    animate(1, { speed: 0, grounded: true, vy: 0 });
+  }
+
+  /** Run `fn` with the rig in its idle pose, then put the live pose back (skin portraits). */
+  function withIdlePose(fn) {
+    const saved = { ...st, armL: st.armL.clone(), armR: st.armR.clone() };
+    try { resetPose(); fn(); } finally {
+      const { skinId, silhouette, expression, devilOn, armL: aL, armR: aR, ...pose } = saved;
+      Object.assign(st, pose); st.armL.copy(aL); st.armR.copy(aR);
+      setExpression(expression); _applyDevilProps(devilOn); applyColors(); applyPose();
+    }
+  }
+
   /**
    * s: { speed, maxSpeed, grounded, vy, action, actionT, devil, dead, hurtT }
    * action: null | 'punchL' | 'punchR' | 'haymaker' | 'spin' | 'slam' | 'slamLand' | 'transform'
@@ -1036,6 +1064,7 @@ export function createPatrick(skinOrOpts) {
     }
 
     const a = s.action, at = s.actionT || 0;
+    if (a !== 'spin') st.spinY = angleDiff(0, st.spinY); // drop the full turns of a finished spin, or it unwinds backwards
     if (a === 'punchL' || a === 'punchR') {
       const fwd = at < 0.25 ? -0.2 : 1;
       const dir = _tmpP.set(a === 'punchL' ? 0.18 : -0.18, 0.08, fwd).normalize();
@@ -1064,18 +1093,13 @@ export function createPatrick(skinOrOpts) {
 
     // ---- blend ----
     st.armL.lerp(aL, k).normalize(); st.armR.lerp(aR, k).normalize();
-    armL.pivot.quaternion.setFromUnitVectors(_up, st.armL);
-    armR.pivot.quaternion.setFromUnitVectors(_up, st.armR);
     st.legLx += (tLegL - st.legLx) * k; st.legRx += (tLegR - st.legRx) * k;
-    legL.pivot.rotation.x = st.legLx; legR.pivot.rotation.x = st.legRx;
     st.hipY += (hipY - st.hipY) * k; st.hipRX += (hipRX + lean - st.hipRX) * (s.dead ? k * 0.35 : k); st.hipRZ += (hipRZ - st.hipRZ) * k;
-    hips.position.y = HIP_Y + st.hipY + (s.dead ? -0.1 : 0);
-    hips.rotation.set(st.hipRX, st.spinY, st.hipRZ, 'YXZ');
+    st.drop = s.dead ? -0.1 : 0; st.stepY = s.stepY || 0; st.breathe = breathe;
 
     // squash & stretch
     st.squash = damp(st.squash, 0, 9, dt);
-    const sq = st.squash;
-    hips.scale.set(1 + sq * 0.25, 1 - sq * 0.3 + breathe, 1 + sq * 0.25);
+    applyPose();
 
     // subtle organic secondary motion per silhouette
     if (st.silhouette === 'jelly') {
@@ -1131,6 +1155,8 @@ export function createPatrick(skinOrOpts) {
     pivots: { hips, armL: armL.pivot, armR: armR.pivot, legL: legL.pivot, legR: legR.pivot },
     animate,
     impulse(name) { if (name === 'land') st.squash = 0.55; if (name === 'jump') st.squash = -0.35; if (name === 'hit') st.flash = 0.8; },
+    resetPose,
+    withIdlePose,
     setExpression,
     setDevil,
     setSkin,
